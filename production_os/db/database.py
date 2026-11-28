@@ -2,15 +2,13 @@ import sqlite3
 from pathlib import Path
 from typing import Optional, Dict, Any, List
 import json
-from datetime import datetime
+from production_os.config.env import settings
 
 class ProductionDatabase:
     """Persistent SQLite ledger for Stick Man Story Generation projects, runs, checkpoints, and costs."""
 
     def __init__(self, db_path: Optional[Path] = None):
-        if db_path is None:
-            db_path = Path("e:/Youtube/Stick Man Story Generation/production_os/db/production.db")
-        self.db_path = Path(db_path)
+        self.db_path = Path(db_path) if db_path else settings.db_path
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._init_schema()
 
@@ -105,7 +103,6 @@ class ProductionDatabase:
 
     def record_run(self, run_id: str, project_id: str, stage: str, status: str = 'in_progress'):
         with self.get_connection() as conn:
-            # Ensure parent project exists
             conn.execute(
                 """INSERT OR IGNORE INTO projects (id, title, type, status)
                    VALUES (?, ?, 'short', 'active')""",

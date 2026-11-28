@@ -4,6 +4,7 @@ from typing import Dict, Any, List, Optional, TypedDict
 from langgraph.graph import StateGraph, END
 from langgraph.checkpoint.sqlite import SqliteSaver
 
+from production_os.config.env import settings
 from production_os.agents.director import DirectorAgent, ScriptPackage
 from production_os.agents.studio import StudioAgent
 from production_os.agents.growth import GrowthAgent
@@ -35,14 +36,17 @@ class ProductionState(TypedDict):
     # Growth Outputs
     packaging: Optional[Dict[str, Any]]
     
-    # Human Approval Gates
-    human_approved_script: bool
-    human_approved_video: bool
-    human_approved_packaging: bool
+    # Human Approval Gates (Explicit boolean flags)
+    human_approved_script: Optional[bool]
+    human_approved_video: Optional[bool]
+    human_approved_packaging: Optional[bool]
+    
+    # Error & Rejection audit trail
+    rejection_reason: Optional[str]
 
 class ProductionWorkflowEngine:
-    """LangGraph deterministic state machine with SqliteSaver persistent checkpointing across restarts,
-    dynamic multi-format routing, and explicit human approval interruptions."""
+    """LangGraph deterministic state machine with SqliteSaver persistent checkpointing across process restarts,
+    dynamic multi-format routing, explicit rejection barriers, and strict human approval gates."""
 
     def __init__(self, db: ProductionDatabase, router: ModelRouter, checkpointer_db_path: Optional[Path] = None):
         self.db = db
@@ -51,8 +55,8 @@ class ProductionWorkflowEngine:
         self.studio = StudioAgent(router, db)
         self.growth = GrowthAgent(router, db)
         
-        # Checkpointer SQLite connection
-        ckpt_path = checkpointer_db_path or Path("e:/Youtube/Stick Man Story Generation/production_os/db/checkpoints.db")
+        # Checkpointer SQLite connection resolved dynamically inside workspace
+        ckpt_path = checkpointer_db_path or settings.checkpoints_db_path
         ckpt_path.parent.mkdir(parents=True, exist_ok=True)
         self.ckpt_conn = sqlite3.connect(str(ckpt_path), check_same_thread=False)
         self.checkpointer = SqliteSaver(self.ckpt_conn)
@@ -85,22 +89,32 @@ class ProductionWorkflowEngine:
         self.db.record_run(state["run_id"], state["project_id"], "script_authored", status="paused_approval")
         return {
             "stage": "script_authored",
-            "script_package": script.model_dump()
+            "script_package": script.model_dump(),
+            "facts_verified": len(script.unverified_claims) == 0
         }
 
     def _node_voiceover_ingestion(self, state: ProductionState) -> Dict[str, Any]:
-        """Halts cleanly until human supplies VO audio file."""
-        vo_ready = bool(state.get("voiceover_path"))
+        """Validates that audio file physically exists on disk and is not 0 bytes before approving Gate 2."""
+        vo_path = state.get("voiceover_path")
+        valid_vo = False
+        if vo_path:
+            p = Path(vo_path)
+            # Support relative workspace paths or absolute
+            resolved_p = p if p.is_absolute() else settings.workspace_root / p
+            valid_vo = resolved_p.exists() and resolved_p.stat().st_size > 1024
+
         return {
-            "stage": "voiceover_ingested" if vo_ready else "awaiting_voiceover",
-            "voiceover_approved": vo_ready
+            "stage": "voiceover_ingested" if valid_vo else "awaiting_voiceover",
+            "voiceover_approved": valid_vo,
+            "rejection_reason": None if valid_vo else "Audio file missing or empty"
         }
 
     def _node_studio_build_and_sheet(self, state: ProductionState) -> Dict[str, Any]:
-        pipeline = self.studio.route_pipeline(state.get("video_format", "short"))
+        fmt = state.get("video_format", "short")
+        pipeline = self.studio.route_pipeline(fmt)
         self.studio.verify_assets_and_rigs(pipeline)
         proj_path = f"projects/{state['project_id']}"
-        sheet_res = self.studio.render_contact_sheet(proj_path, dry_run=True)
+        sheet_res = self.studio.render_contact_sheet(proj_path, video_format=fmt, dry_run=True)
         self.db.record_run(state["run_id"], state["project_id"], "contact_sheet_generated", status="paused_approval")
         return {
             "stage": "contact_sheet_generated",
@@ -108,11 +122,11 @@ class ProductionWorkflowEngine:
         }
 
     def _node_studio_full_render(self, state: ProductionState) -> Dict[str, Any]:
+        fmt = state.get("video_format", "short")
         proj_path = f"projects/{state['project_id']}"
-        render_res = self.studio.render_full_video(proj_path, dry_run=True)
-        mix_res = self.studio.mix_audio(proj_path, dry_run=True)
+        render_res = self.studio.render_full_video(proj_path, video_format=fmt, dry_run=True)
+        mix_res = self.studio.mix_audio(proj_path, video_format=fmt, dry_run=True)
         
-        # Audio tail fade to prevent QA failure
         faded_mp4 = self.studio.apply_audio_tail_fade(
             mix_res["target_wav"],
             duration_sec=state.get("target_duration_sec") or 42.0,
@@ -127,6 +141,7 @@ class ProductionWorkflowEngine:
             line2="JUST HAPPENED.",
             accent="#38bdf8",
             out_path=f"03_Content/Short_Form/Exported_Videos/{state['project_id']}/thumb_1080x1920.png",
+            video_format=fmt,
             dry_run=True
         )
         self.db.record_run(state["run_id"], state["project_id"], "rendered_and_muxed")
@@ -151,18 +166,26 @@ class ProductionWorkflowEngine:
             "packaging": pkg
         }
 
-    # Gate Conditionals
+    # Strict Gate Conditionals (Fails closed on False or None; halts on Rejection)
     def _gate_script_approved(self, state: ProductionState) -> str:
-        return "voiceover_ingestion" if state.get("human_approved_script") else "pause_for_script_approval"
+        if state.get("human_approved_script") is True:
+            return "voiceover_ingestion"
+        return "pause_for_script_approval"
 
     def _gate_voiceover_provided(self, state: ProductionState) -> str:
-        return "studio_build_and_sheet" if state.get("voiceover_approved") else "pause_for_voiceover"
+        if state.get("voiceover_approved") is True:
+            return "studio_build_and_sheet"
+        return "pause_for_voiceover"
 
     def _gate_sheet_approved(self, state: ProductionState) -> str:
-        return "studio_full_render" if state.get("contact_sheet_approved") else "pause_for_sheet_approval"
+        if state.get("contact_sheet_approved") is True:
+            return "studio_full_render"
+        return "pause_for_sheet_approval"
 
     def _gate_video_approved(self, state: ProductionState) -> str:
-        return "growth_packaging" if state.get("human_approved_video") else "pause_for_video_approval"
+        if state.get("human_approved_video") is True:
+            return "growth_packaging"
+        return "pause_for_video_approval"
 
     def _build_graph(self) -> Any:
         workflow = StateGraph(ProductionState)
@@ -177,7 +200,7 @@ class ProductionWorkflowEngine:
         workflow.set_entry_point("research_and_facts")
         workflow.add_edge("research_and_facts", "author_script")
 
-        # Routing with Approval Gates
+        # Routing with Explicit Approval Gates
         workflow.add_conditional_edges(
             "author_script",
             self._gate_script_approved,

@@ -1,100 +1,107 @@
-version: '1.0'
-system_name: 'Stick Man Production OS Model Router'
+version: '2.0'
+system_name: 'Stick Man Production OS Authorized Model Router'
 
-# Cost per 1M tokens ($)
+# Estimated & Verified Pricing per 1M Tokens (USD)
 pricing:
-  gemini-2.5-flash:
-    input: 0.075
-    output: 0.30
-  gemini-2.5-pro:
-    input: 1.25
-    output: 5.00
-  claude-3-7-sonnet:
-    input: 3.00
-    output: 15.00
-  claude-3-5-haiku:
+  # Groq (Verified official published rates)
+  llama-3.3-70b-versatile:
+    input: 0.59
+    output: 0.79
+  llama-3.1-8b-instant:
+    input: 0.05
+    output: 0.08
+  mixtral-8x7b-32768:
+    input: 0.24
+    output: 0.24
+
+  # OpenRouter (Aggregator pricing)
+  meta-llama/llama-3.3-70b-instruct:
+    input: 0.40
+    output: 0.40
+  deepseek/deepseek-chat:
+    input: 0.14
+    output: 0.28
+  google/gemini-2.0-flash-001:
+    input: 0.10
+    output: 0.40
+  anthropic/claude-3.5-haiku:
     input: 0.80
     output: 4.00
+
+  # OpenAI (Verified official rates)
   gpt-4o:
     input: 2.50
     output: 10.00
   gpt-4o-mini:
     input: 0.15
     output: 0.60
-  deepseek-chat:
-    input: 0.14
-    output: 0.28
-  grok-2:
-    input: 2.00
-    output: 10.00
 
-# Task-to-Model Routing Policy
+# Provider Endpoints & Configurations
+providers:
+  groq:
+    base_url: 'https://api.groq.com/openai/v1'
+    env_key: 'GROQ_API_KEY'
+  openrouter:
+    base_url: 'https://openrouter.ai/api/v1'
+    env_key: 'OPENROUTER_API_KEY'
+  openai:
+    base_url: 'https://api.openai.com/v1'
+    env_key: 'OPENAI_API_KEY'
+
+# Task-to-Model Routing Policy (Authorized Providers Only: groq, openrouter, openai)
 task_routes:
-  # Simple, economical tasks
+  # Economical classification & formatting tasks
   classification:
-    provider: gemini
-    model: gemini-2.5-flash
-    fallback_provider: openai
-    fallback_model: gpt-4o-mini
+    provider: groq
+    model: llama-3.1-8b-instant
+    fallback_provider: openrouter
+    fallback_model: meta-llama/llama-3.3-70b-instruct
     temperature: 0.1
 
   formatting_and_parsing:
-    provider: gemini
-    model: gemini-2.5-flash
+    provider: groq
+    model: llama-3.1-8b-instant
     fallback_provider: openai
     fallback_model: gpt-4o-mini
     temperature: 0.2
 
-  # Strategic, research, and deep reasoning
+  # Topic research & expectation flips
   viral_topic_research:
-    provider: gemini
-    model: gemini-2.5-pro
-    fallback_provider: anthropic
-    fallback_model: claude-3-7-sonnet
+    provider: groq
+    model: llama-3.3-70b-versatile
+    fallback_provider: openrouter
+    fallback_model: meta-llama/llama-3.3-70b-instruct
     temperature: 0.7
 
+  # Scriptwriting & comedic hooks
   scriptwriting_and_hooks:
-    provider: anthropic
-    model: claude-3-7-sonnet
-    fallback_provider: gemini
-    fallback_model: gemini-2.5-pro
+    provider: groq
+    model: llama-3.3-70b-versatile
+    fallback_provider: openrouter
+    fallback_model: deepseek/deepseek-chat
     temperature: 0.75
 
+  # Scientific fact checking & physics verification
   fact_checking_and_physics:
-    provider: gemini
-    model: gemini-2.5-pro
+    provider: groq
+    model: llama-3.3-70b-versatile
     fallback_provider: openai
     fallback_model: gpt-4o
     temperature: 0.1
 
-  # High-precision coding and animation scene generation
-  animation_scene_authoring:
-    provider: anthropic
-    model: claude-3-7-sonnet
-    fallback_provider: openai
-    fallback_model: gpt-4o
-    temperature: 0.3
-
-  scene_debugging_and_fix:
-    provider: anthropic
-    model: claude-3-7-sonnet
-    fallback_provider: gemini
-    fallback_model: gemini-2.5-pro
-    temperature: 0.2
-
-  # Growth, SEO, and Telemetry diagnosis
+  # Growth, SEO packaging, and Telemetry analysis
   growth_packaging_and_seo:
-    provider: gemini
-    model: gemini-2.5-flash
-    fallback_provider: anthropic
-    fallback_model: claude-3-5-haiku
+    provider: groq
+    model: llama-3.3-70b-versatile
+    fallback_provider: openai
+    fallback_model: gpt-4o-mini
     temperature: 0.6
 
   telemetry_retrospective:
-    provider: gemini
-    model: gemini-2.5-pro
-    fallback_provider: openai
-    fallback_model: gpt-4o
+    provider: groq
+    model: llama-3.3-70b-versatile
+    fallback_provider: openrouter
+    fallback_model: meta-llama/llama-3.3-70b-instruct
     temperature: 0.4
 
 # Deterministic local tasks (EXEMPT from LLM routing - ALWAYS Local GPU/CPU)

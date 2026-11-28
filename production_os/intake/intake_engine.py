@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 from typing import Dict, Any, Optional
 from pydantic import BaseModel
+from production_os.config.env import settings
 
 class IntakePreferences(BaseModel):
     video_format: str = "short"                 # "short" (9:16) or "longform" (16:9)
@@ -17,7 +18,7 @@ class ProductionIntakeEngine:
     and constructs validated launch configurations."""
 
     def __init__(self, prefs_path: Optional[Path] = None):
-        self.prefs_path = prefs_path or Path("e:/Youtube/Stick Man Story Generation/production_os/config/user_preferences.json")
+        self.prefs_path = prefs_path or settings.user_preferences_path
         self.prefs = self._load_preferences()
 
     def _load_preferences(self) -> IntakePreferences:

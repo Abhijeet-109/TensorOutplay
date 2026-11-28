@@ -1,7 +1,10 @@
 import sys
 import argparse
 from pathlib import Path
-sys.path.insert(0, str(Path("e:/Youtube/Stick Man Story Generation")))
+
+# Resolve workspace root dynamically
+WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(WORKSPACE_ROOT))
 
 from production_os.db.database import ProductionDatabase
 from production_os.router.model_router import ModelRouter
@@ -31,8 +34,10 @@ def main():
     resume_parser.add_argument("--run-id", required=True, help="Run ID")
     resume_parser.add_argument("--project", required=True, help="Project slug")
     resume_parser.add_argument("--approve-script", action="store_true", help="Approve script (Gate 1)")
+    resume_parser.add_argument("--reject-script", action="store_true", help="Reject script (Gate 1)")
     resume_parser.add_argument("--voiceover-path", default=None, help="Path to approved VO audio (Gate 2)")
     resume_parser.add_argument("--approve-sheet", action="store_true", help="Approve contact sheet (Gate 3)")
+    resume_parser.add_argument("--reject-sheet", action="store_true", help="Reject contact sheet (Gate 3)")
     resume_parser.add_argument("--approve-video", action="store_true", help="Approve final video (Gate 4)")
 
     # Costs command
@@ -61,7 +66,7 @@ def main():
             print(f"   Current Default: {item.get('default') or item.get('current')}\n")
 
     elif args.command == "start-run":
-        router = ModelRouter()
+        router = ModelRouter(allow_live_calls=False)
         engine = ProductionWorkflowEngine(db, router)
         run_id = f"run_{args.project}"
         config = {"configurable": {"thread_id": run_id}}
@@ -84,9 +89,10 @@ def main():
             final_video_path=None,
             thumbnail_path=None,
             packaging=None,
-            human_approved_script=False,
-            human_approved_video=False,
-            human_approved_packaging=False
+            human_approved_script=None,
+            human_approved_video=None,
+            human_approved_packaging=None,
+            rejection_reason=None
         )
         
         out = engine.graph.invoke(state, config=config)
@@ -97,11 +103,10 @@ def main():
         print(f"Run this to approve: python production_os/cli.py resume-run --run-id {run_id} --project {args.project} --approve-script\n")
 
     elif args.command == "resume-run":
-        router = ModelRouter()
+        router = ModelRouter(allow_live_calls=False)
         engine = ProductionWorkflowEngine(db, router)
         config = {"configurable": {"thread_id": args.run_id}}
 
-        # Fetch checkpointed state
         checkpoint = engine.graph.get_state(config)
         if not checkpoint.values:
             print(f"Error: No checkpoint found for thread '{args.run_id}'")
@@ -109,14 +114,27 @@ def main():
 
         current_state = dict(checkpoint.values)
 
+        if args.reject_script:
+            current_state["human_approved_script"] = False
+            current_state["rejection_reason"] = "Script rejected by human producer"
+            print("[Gate 1 REJECTED] Script rejected. Workflow halted.")
+            engine.graph.update_state(config, current_state)
+            return
+
         if args.approve_script:
             current_state["human_approved_script"] = True
             print("[Gate 1] Script approved by human producer.")
 
         if args.voiceover_path:
             current_state["voiceover_path"] = args.voiceover_path
-            current_state["voiceover_approved"] = True
-            print(f"[Gate 2] Voiceover ingested from: {args.voiceover_path}")
+            print(f"[Gate 2] Ingesting voiceover: {args.voiceover_path}")
+
+        if args.reject_sheet:
+            current_state["contact_sheet_approved"] = False
+            current_state["rejection_reason"] = "Contact sheet rejected by visual QC"
+            print("[Gate 3 REJECTED] Contact sheet rejected. GPU render halted.")
+            engine.graph.update_state(config, current_state)
+            return
 
         if args.approve_sheet:
             current_state["contact_sheet_approved"] = True
@@ -129,6 +147,8 @@ def main():
         # Resume execution from checkpoint
         out = engine.graph.invoke(current_state, config=config)
         print(f"\n[RESUMED] New Stage Reached: {out['stage']}")
+        if out.get("rejection_reason"):
+            print(f"[STATUS] {out['rejection_reason']}")
         if out.get("packaging"):
             print("[Packaging Generated]:", out["packaging"]["youtube"]["title"])
 

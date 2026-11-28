@@ -1,37 +1,46 @@
 import json
 from pathlib import Path
 from typing import Dict, Any, List, Optional
+from production_os.config.env import settings
 from production_os.router.model_router import ModelRouter
 from production_os.db.database import ProductionDatabase
 
 class GrowthAgent:
-    """Growth Agent: Dynamic platform-divergent packaging, real telemetry analysis from yt_analytics_28d.json, and baseline comparison."""
+    """Growth Agent: Dynamic platform-divergent packaging, real telemetry analysis from yt_analytics_28d.json,
+    and baseline comparison. Never fabricates sample numbers as live performance."""
 
     def __init__(self, router: ModelRouter, db: ProductionDatabase, workspace_root: Optional[Path] = None):
         self.router = router
         self.db = db
-        self.workspace_root = workspace_root or Path("e:/Youtube/Stick Man Story Generation")
+        self.workspace_root = workspace_root or settings.workspace_root
 
     def load_live_telemetry(self) -> Dict[str, Any]:
-        """Reads real YouTube and Instagram telemetry from disk."""
+        """Reads real YouTube and Instagram telemetry from disk without inventing placeholder values."""
         yt_file = self.workspace_root / "yt_analytics_28d.json"
         ig_file = self.workspace_root / "ig_analytics_28d.json"
         
-        yt_data = {}
-        ig_data = {}
+        yt_data = None
+        ig_data = None
         if yt_file.exists():
             try:
                 with open(yt_file, "r", encoding="utf-8") as f:
                     yt_data = json.load(f)
             except Exception:
-                pass
+                yt_data = None
+
         if ig_file.exists():
             try:
                 with open(ig_file, "r", encoding="utf-8") as f:
                     ig_data = json.load(f)
             except Exception:
-                pass
-        return {"youtube": yt_data, "instagram": ig_data}
+                ig_data = None
+
+        return {
+            "youtube": yt_data,
+            "youtube_status": "loaded" if yt_data is not None else "missing_file",
+            "instagram": ig_data,
+            "instagram_status": "loaded" if ig_data is not None else "missing_file"
+        }
 
     def generate_packaging(self, topic: str, hook: str, cta: str, core_twist: str = "") -> Dict[str, Any]:
         """Produces algorithm-divergent YouTube Shorts vs Instagram Reels metadata without title hashtags."""
@@ -45,50 +54,64 @@ class GrowthAgent:
             f"- Instagram First Line: <=125 chars before '...more' truncation.\n"
             f"- Return JSON with keys: 'yt_title', 'yt_description', 'yt_tags' (list), 'yt_pinned_comment', 'ig_first_line', 'ig_caption'."
         )
-        try:
-            res = self.router.execute_text_completion("growth_packaging_and_seo", prompt)
-            match = json.loads(res["content"]) if res["content"].startswith("{") else {}
-        except Exception:
-            match = {}
+        res = self.router.execute_text_completion("growth_packaging_and_seo", prompt)
+        
+        match = {}
+        content = res.get("content", "")
+        json_match = re.search(r"\{.*\}", content, re.DOTALL) if content else None
+        if json_match:
+            try:
+                match = json.loads(json_match.group(0))
+            except Exception:
+                pass
 
-        # Fallback to channel-proven rules if LLM not called
         clean_topic = topic.strip()
-        yt_title = match.get("yt_title", f"{clean_topic} — You still have seconds to act")
+        yt_title = match.get("yt_title", f"{clean_topic} — What happens next")
         if "#" in yt_title:
             yt_title = yt_title.split("#")[0].strip()
         if len(yt_title) > 55:
             yt_title = yt_title[:52] + "..."
 
-        ig_first_line = match.get("ig_first_line", f"The {clean_topic} just changed everything. Here is what happens next 👇")
+        ig_first_line = match.get("ig_first_line", f"The {clean_topic} changes right now. Here is what happens next 👇")
         if len(ig_first_line) > 125:
             ig_first_line = ig_first_line[:122] + "..."
 
         return {
             "youtube": {
                 "title": yt_title,
-                "description": match.get("yt_description", f"{hook}\n\nWhat would YOU do?\n→ Option A\n→ Option B\n→ Freeze\n\nPick one in the comments 👇\n\n#Shorts #Science #WhatIf"),
-                "tags": match.get("yt_tags", ["what if", "science", "space", "animation", "shorts", "educational"]),
+                "description": match.get("yt_description", f"{hook}\n\nWhat would YOU do?\n→ Option 1\n→ Option 2\n→ Freeze\n\nPick one in the comments 👇\n\n#Shorts #Science #WhatIf"),
+                "tags": match.get("yt_tags", ["what if", "science", "shorts", "educational"]),
                 "pinned_comment": match.get("yt_pinned_comment", "I know what I'd do. Change my mind in the comments 👇")
             },
             "instagram": {
                 "first_line": ig_first_line,
-                "caption": match.get("ig_caption", f"{ig_first_line}\n\nWhat would you do in this exact situation?\n\n👇 Tell us in the comments\n\n#ScienceFacts #WhatIf #Animation #Reels"),
-                "audio_recommendation": "Original Voiceover + Atmospheric Suspense Bed"
-            }
+                "caption": match.get("ig_caption", f"{ig_first_line}\n\nWhat would you do in this exact situation?\n\n👇 Tell us in the comments\n\n#ScienceFacts #WhatIf #Reels"),
+                "audio_recommendation": "Original Voiceover + Atmospheric Tension Bed"
+            },
+            "metrics": res
         }
 
     def analyze_performance(self) -> Dict[str, Any]:
-        """Compares live telemetry against channel baseline and extracts actionable insights."""
+        """Compares live telemetry against channel baseline and extracts actionable insights without fabricating numbers."""
         telemetry = self.load_live_telemetry()
-        yt_metrics = telemetry.get("youtube", {})
+        yt_data = telemetry.get("youtube")
         
-        # Parse baseline views and engagement
-        total_views = yt_metrics.get("views", 4155)
-        top_videos = yt_metrics.get("top_videos", [])
+        if yt_data is None:
+            return {
+                "status": "no_telemetry_file",
+                "message": "yt_analytics_28d.json not present on disk. Real telemetry must be fetched via yt_analytics.py first.",
+                "total_views": None,
+                "top_videos": []
+            }
+            
+        # Parse actual fields
+        total_views = yt_data.get("views") or yt_data.get("total_views")
+        top_videos = yt_data.get("top_videos", [])
         
         return {
+            "status": "analyzed",
             "channel_total_views": total_views,
-            "top_performer": top_videos[0] if top_videos else "Energy Drinks / Gravity 5s",
+            "top_videos_count": len(top_videos),
             "proven_posting_window": "01:00 UTC (6:30 AM IST)",
-            "key_learning": "Shorts without # in title and under 50s duration average 1,300+ views vs 6 views for unoptimized titles."
+            "key_learning": "Shorts without # in title and under 50s duration outperform long unoptimized uploads."
         }

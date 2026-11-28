@@ -2,34 +2,50 @@ import os
 import subprocess
 from pathlib import Path
 from typing import Dict, Any, Optional, List
+from production_os.config.env import settings
 from production_os.db.database import ProductionDatabase
 from production_os.router.model_router import ModelRouter
 
 class StudioAgent:
-    """Studio Agent: Dynamic pipeline routing (Shorts vs Long-Form), actual local process execution, verification of rendered artifacts, and audio quality checks."""
+    """Studio Agent: Dynamic pipeline routing (Shorts vs Long-Form), actual local process execution,
+    verification of rendered artifacts, and format-specific audio/render separation.
+    
+    Routes:
+    - Shorts (9:16) -> aitrends-2d-studio (render.mjs, mix.py, make_thumbnail.py)
+    - Long-Form (16:9) -> tensor-longform-studio (assemble_chapters.py, Act modular render, 16:9 thumbnail)
+    """
 
     def __init__(self, router: ModelRouter, db: ProductionDatabase, workspace_root: Optional[Path] = None):
         self.router = router
         self.db = db
-        self.workspace_root = workspace_root or Path("e:/Youtube/Stick Man Story Generation")
+        self.workspace_root = workspace_root or settings.workspace_root
 
     def route_pipeline(self, video_format: str) -> str:
         """Dynamically routes to the correct isolated production pipeline."""
-        if video_format.lower() in ["longform", "16:9", "long", "documentary"]:
+        fmt = video_format.lower()
+        if fmt in ["longform", "16:9", "long", "documentary"]:
             return "tensor-longform-studio"
         return "aitrends-2d-studio"
 
     def verify_assets_and_rigs(self, pipeline: str = "aitrends-2d-studio") -> Dict[str, Any]:
-        """Ensures all reusable master elements are present before rendering."""
-        required = [
-            self.workspace_root / "aitrends-2d-studio/engine/rig2d.js",
-            self.workspace_root / "aitrends-2d-studio/engine/anatomy.js",
-            self.workspace_root / "aitrends-2d-studio/engine/longform.js",
-            self.workspace_root / ".agents/skills/tensor-outplay-thumbnail/scripts/make_thumbnail.py"
-        ]
+        """Ensures all reusable master elements are present before rendering for the specific pipeline."""
+        if pipeline == "tensor-longform-studio":
+            required = [
+                self.workspace_root / ".agents/plugins/tensor-longform-studio/skills/longform-world-builder/SKILL.md",
+                self.workspace_root / ".agents/plugins/tensor-longform-studio/skills/longform-render-and-qc/SKILL.md",
+                self.workspace_root / "aitrends-2d-studio/engine/longform.js"
+            ]
+        else:
+            required = [
+                self.workspace_root / "aitrends-2d-studio/engine/rig2d.js",
+                self.workspace_root / "aitrends-2d-studio/engine/anatomy.js",
+                self.workspace_root / "aitrends-2d-studio/engine/longform.js",
+                self.workspace_root / ".agents/skills/tensor-outplay-thumbnail/scripts/make_thumbnail.py"
+            ]
+            
         missing = [str(p) for p in required if not p.exists()]
         if missing:
-            raise FileNotFoundError(f"Missing master production assets: {missing}")
+            raise FileNotFoundError(f"Missing master production assets for pipeline '{pipeline}': {missing}")
         return {
             "status": "ready",
             "pipeline": pipeline,
@@ -50,60 +66,108 @@ class StudioAgent:
             raise RuntimeError(f"Production command failed (Exit {result.returncode}):\n{result.stderr or result.stdout}")
         return result
 
-    def render_contact_sheet(self, project_path: str, dry_run: bool = False) -> Dict[str, Any]:
-        """Runs local Playwright canvas contact sheet for human visual QC."""
+    def render_contact_sheet(self, project_path: str, video_format: str = "short", dry_run: bool = False) -> Dict[str, Any]:
+        """Runs local contact sheet inspection using the appropriate pipeline engine."""
+        pipeline = self.route_pipeline(video_format)
         proj_dir = self.workspace_root / project_path
-        sheet_path = proj_dir / "build/sheets/sheet_01.png"
-        cmd = f"cd \"{self.workspace_root / 'aitrends-2d-studio'}\" ; node render.mjs --project \"{project_path}\" --sheet"
 
-        if not dry_run:
-            self.execute_command_safely(cmd, timeout_sec=120)
-            if not sheet_path.exists():
-                raise FileNotFoundError(f"Contact sheet failed to write at expected path: {sheet_path}")
+        if pipeline == "tensor-longform-studio":
+            sheet_path = proj_dir / "build/sheets/chapter_act_01.png"
+            cmd = f"cd \"{self.workspace_root / 'aitrends-2d-studio'}\" ; node render.mjs --project \"{project_path}\" --chapter act_01_hook --sheet"
+        else:
+            sheet_path = proj_dir / "build/sheets/sheet_01.png"
+            cmd = f"cd \"{self.workspace_root / 'aitrends-2d-studio'}\" ; node render.mjs --project \"{project_path}\" --sheet"
+
+        if dry_run:
+            return {
+                "task": "render_contact_sheet",
+                "pipeline": pipeline,
+                "command": cmd,
+                "target": str(sheet_path),
+                "dry_run": True,
+                "verified": False
+            }
+
+        self.execute_command_safely(cmd, timeout_sec=120)
+        if not sheet_path.exists():
+            raise FileNotFoundError(f"Contact sheet failed to write at expected path: {sheet_path}")
 
         return {
             "task": "render_contact_sheet",
+            "pipeline": pipeline,
             "command": cmd,
             "target": str(sheet_path),
-            "verified": sheet_path.exists() or dry_run
+            "dry_run": False,
+            "verified": sheet_path.exists()
         }
 
-    def render_full_video(self, project_path: str, workers: int = 4, dry_run: bool = False) -> Dict[str, Any]:
-        """Dispatches multi-worker local GPU rendering."""
+    def render_full_video(self, project_path: str, video_format: str = "short", workers: int = 4, dry_run: bool = False) -> Dict[str, Any]:
+        """Dispatches multi-worker local GPU rendering using the appropriate pipeline engine."""
+        pipeline = self.route_pipeline(video_format)
         proj_dir = self.workspace_root / project_path
-        target_mp4 = proj_dir / "build/video_silent.mp4"
-        cmd = f"cd \"{self.workspace_root / 'aitrends-2d-studio'}\" ; node render.mjs --project \"{project_path}\" --workers {workers}"
 
-        if not dry_run:
-            self.execute_command_safely(cmd, timeout_sec=600)
-            if not target_mp4.exists() or target_mp4.stat().st_size == 0:
-                raise FileNotFoundError(f"Full video render failed to write at expected path: {target_mp4}")
+        if pipeline == "tensor-longform-studio":
+            target_mp4 = proj_dir / "build/ep_assembled.mp4"
+            cmd = f"& \"C:\\Program Files\\Python312\\python.exe\" \"{self.workspace_root / 'aitrends-2d-studio/tools/assemble_chapters.py'}\" --project \"{proj_dir}\""
+        else:
+            target_mp4 = proj_dir / "build/video_silent.mp4"
+            cmd = f"cd \"{self.workspace_root / 'aitrends-2d-studio'}\" ; node render.mjs --project \"{project_path}\" --workers {workers}"
+
+        if dry_run:
+            return {
+                "task": "render_full_video",
+                "pipeline": pipeline,
+                "command": cmd,
+                "target_mp4": str(target_mp4),
+                "dry_run": True,
+                "size_bytes": 0,
+                "verified": False
+            }
+
+        self.execute_command_safely(cmd, timeout_sec=600)
+        if not target_mp4.exists() or target_mp4.stat().st_size == 0:
+            raise FileNotFoundError(f"Full video render failed to write at expected path: {target_mp4}")
 
         return {
             "task": "render_full_video",
+            "pipeline": pipeline,
             "command": cmd,
-            "target_silent_mp4": str(target_mp4),
-            "size_bytes": target_mp4.stat().st_size if target_mp4.exists() else 0,
-            "verified": target_mp4.exists() or dry_run
+            "target_mp4": str(target_mp4),
+            "dry_run": False,
+            "size_bytes": target_mp4.stat().st_size,
+            "verified": True
         }
 
-    def mix_audio(self, project_path: str, dry_run: bool = False) -> Dict[str, Any]:
+    def mix_audio(self, project_path: str, video_format: str = "short", dry_run: bool = False) -> Dict[str, Any]:
         """Dispatches audio mix with silence drops and loudness normalization."""
+        pipeline = self.route_pipeline(video_format)
         proj_dir = self.workspace_root / project_path
         mix_wav = proj_dir / "build/mix.wav"
         cmd = f"& \"C:\\Program Files\\Python312\\python.exe\" \"{self.workspace_root / 'aitrends-2d-studio/audio/mix.py'}\" --project \"{proj_dir}\""
 
-        if not dry_run:
-            self.execute_command_safely(cmd, timeout_sec=180)
-            if not mix_wav.exists() or mix_wav.stat().st_size == 0:
-                raise FileNotFoundError(f"Audio mix failed to write at expected path: {mix_wav}")
+        if dry_run:
+            return {
+                "task": "audio_mix",
+                "pipeline": pipeline,
+                "command": cmd,
+                "target_wav": str(mix_wav),
+                "dry_run": True,
+                "size_bytes": 0,
+                "verified": False
+            }
+
+        self.execute_command_safely(cmd, timeout_sec=180)
+        if not mix_wav.exists() or mix_wav.stat().st_size == 0:
+            raise FileNotFoundError(f"Audio mix failed to write at expected path: {mix_wav}")
 
         return {
             "task": "audio_mix",
+            "pipeline": pipeline,
             "command": cmd,
             "target_wav": str(mix_wav),
-            "size_bytes": mix_wav.stat().st_size if mix_wav.exists() else 0,
-            "verified": mix_wav.exists() or dry_run
+            "dry_run": False,
+            "size_bytes": mix_wav.stat().st_size,
+            "verified": True
         }
 
     def apply_audio_tail_fade(self, video_path: str, duration_sec: float, fade_dur: float = 1.5, dry_run: bool = False) -> str:
@@ -118,10 +182,12 @@ class StudioAgent:
             return str(out_p)
         return str(out_p)
 
-    def generate_master_thumbnail(self, video_path: str, scene_t: float, mascot_t: float, line1: str, line2: str, accent: str, out_path: str, dry_run: bool = False) -> Dict[str, Any]:
+    def generate_master_thumbnail(self, video_path: str, scene_t: float, mascot_t: float, line1: str, line2: str, accent: str, out_path: str, video_format: str = "short", dry_run: bool = False) -> Dict[str, Any]:
         """Executes the Master Thumbnail Compositor."""
+        pipeline = self.route_pipeline(video_format)
         out_file = Path(out_path)
         out_file.parent.mkdir(parents=True, exist_ok=True)
+        
         cmd = (
             f"& \"C:\\Program Files\\Python312\\python.exe\" "
             f"\"{self.workspace_root / '.agents/skills/tensor-outplay-thumbnail/scripts/make_thumbnail.py'}\" "
@@ -129,12 +195,24 @@ class StudioAgent:
             f"--line1 \"{line1}\" --line2 \"{line2}\" --accent \"{accent}\" --tag \"WHAT IF\" "
             f"--out \"{out_path}\""
         )
-        if not dry_run and Path(video_path).exists():
+        if dry_run:
+            return {
+                "task": "master_thumbnail",
+                "pipeline": pipeline,
+                "command": cmd,
+                "thumbnail_path": out_path,
+                "dry_run": True,
+                "verified": False
+            }
+
+        if Path(video_path).exists():
             self.execute_command_safely(cmd, timeout_sec=60)
 
         return {
             "task": "master_thumbnail",
+            "pipeline": pipeline,
             "command": cmd,
             "thumbnail_path": out_path,
-            "verified": out_file.exists() or dry_run
+            "dry_run": False,
+            "verified": out_file.exists()
         }
