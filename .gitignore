@@ -40,3 +40,6 @@ Thumbs.db
 **/models/**/blobs/
 **/models/**/snapshots/
 **/.cache/huggingface/
+
+# Local production database state
+production_os/db/*.db

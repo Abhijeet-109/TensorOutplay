@@ -1,0 +1,107 @@
+version: '1.0'
+system_name: 'Stick Man Production OS Model Router'
+
+# Cost per 1M tokens ($)
+pricing:
+  gemini-2.5-flash:
+    input: 0.075
+    output: 0.30
+  gemini-2.5-pro:
+    input: 1.25
+    output: 5.00
+  claude-3-7-sonnet:
+    input: 3.00
+    output: 15.00
+  claude-3-5-haiku:
+    input: 0.80
+    output: 4.00
+  gpt-4o:
+    input: 2.50
+    output: 10.00
+  gpt-4o-mini:
+    input: 0.15
+    output: 0.60
+  deepseek-chat:
+    input: 0.14
+    output: 0.28
+  grok-2:
+    input: 2.00
+    output: 10.00
+
+# Task-to-Model Routing Policy
+task_routes:
+  # Simple, economical tasks
+  classification:
+    provider: gemini
+    model: gemini-2.5-flash
+    fallback_provider: openai
+    fallback_model: gpt-4o-mini
+    temperature: 0.1
+
+  formatting_and_parsing:
+    provider: gemini
+    model: gemini-2.5-flash
+    fallback_provider: openai
+    fallback_model: gpt-4o-mini
+    temperature: 0.2
+
+  # Strategic, research, and deep reasoning
+  viral_topic_research:
+    provider: gemini
+    model: gemini-2.5-pro
+    fallback_provider: anthropic
+    fallback_model: claude-3-7-sonnet
+    temperature: 0.7
+
+  scriptwriting_and_hooks:
+    provider: anthropic
+    model: claude-3-7-sonnet
+    fallback_provider: gemini
+    fallback_model: gemini-2.5-pro
+    temperature: 0.75
+
+  fact_checking_and_physics:
+    provider: gemini
+    model: gemini-2.5-pro
+    fallback_provider: openai
+    fallback_model: gpt-4o
+    temperature: 0.1
+
+  # High-precision coding and animation scene generation
+  animation_scene_authoring:
+    provider: anthropic
+    model: claude-3-7-sonnet
+    fallback_provider: openai
+    fallback_model: gpt-4o
+    temperature: 0.3
+
+  scene_debugging_and_fix:
+    provider: anthropic
+    model: claude-3-7-sonnet
+    fallback_provider: gemini
+    fallback_model: gemini-2.5-pro
+    temperature: 0.2
+
+  # Growth, SEO, and Telemetry diagnosis
+  growth_packaging_and_seo:
+    provider: gemini
+    model: gemini-2.5-flash
+    fallback_provider: anthropic
+    fallback_model: claude-3-5-haiku
+    temperature: 0.6
+
+  telemetry_retrospective:
+    provider: gemini
+    model: gemini-2.5-pro
+    fallback_provider: openai
+    fallback_model: gpt-4o
+    temperature: 0.4
+
+# Deterministic local tasks (EXEMPT from LLM routing - ALWAYS Local GPU/CPU)
+deterministic_local_tasks:
+  - headless_canvas_rendering
+  - audio_voice_cloning_pocket_tts
+  - audio_mix_and_loudness_normalisation
+  - video_mux_ffmpeg
+  - thumbnail_compositor_anton
+  - whisper_timestamp_extraction
