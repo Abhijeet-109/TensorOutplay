@@ -61,9 +61,22 @@ def main():
         device = "cpu"
     model_name = a.model + (".en" if a.lang == "en" and a.model in ("tiny", "base", "small", "medium") else "")
     print(f"loading whisper '{model_name}' on {device} (first run downloads the model)…")
-    model = WhisperModel(model_name, device=device, compute_type="float16" if device == "cuda" else "int8")
-    audio = load_audio(audio_path, 16000)
-    segs, info = model.transcribe(audio, language=a.lang, word_timestamps=True, vad_filter=True, beam_size=5)
+    try:
+        model = WhisperModel(model_name, device=device, compute_type="float16" if device == "cuda" else "int8")
+        audio = load_audio(audio_path, 16000)
+        segs, info = model.transcribe(audio, language=a.lang, word_timestamps=True, vad_filter=True, beam_size=5)
+        # Test generator iteration to catch runtime CUDA cublas missing dll
+        segs = list(segs)
+    except Exception as e:
+        if device == "cuda":
+            print(f"CUDA transcription failed ({e}), falling back to CPU int8...")
+            device = "cpu"
+            model = WhisperModel(model_name, device="cpu", compute_type="int8")
+            audio = load_audio(audio_path, 16000)
+            segs, info = model.transcribe(audio, language=a.lang, word_timestamps=True, vad_filter=True, beam_size=5)
+            segs = list(segs)
+        else:
+            raise
     words = []
     for s in segs:
         for w in s.words or []:
