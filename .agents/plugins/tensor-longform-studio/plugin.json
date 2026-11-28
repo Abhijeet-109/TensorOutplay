@@ -1,0 +1,26 @@
+{
+  "name": "tensor-longform-studio",
+  "displayName": "Tensor Outplay Long-Form Studio",
+  "version": "1.0.0",
+  "description": "Dedicated 7-12 minute Hybrid Long-Form animated storytelling & docu-science explainer pipeline (Creator 1 architectural worlds, d3-geo maps, physical metaphors & citations + Creator 2 micro-acting, dialogue callbacks, silence drops & 15s YouTube End-Screen diorama).",
+  "author": {
+    "name": "Tensor Outplay"
+  },
+  "suggestedPrompts": [
+    "Make an 8-minute Long-Form video about...",
+    "Plan a Hybrid Long-Form script and 6-Act storyboard for...",
+    "Render and QC Act 1 of my Long-Form project"
+  ],
+  "keywords": [
+    "long-form",
+    "youtube",
+    "storytelling",
+    "what if",
+    "hybrid explainer",
+    "d3-geo",
+    "iconify",
+    "hyperframes",
+    "three.js",
+    "voicestudio"
+  ]
+}

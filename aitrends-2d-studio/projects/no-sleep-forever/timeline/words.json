@@ -1,0 +1,715 @@
+{
+ "source": "whisper:small.en+script",
+ "words": [
+  {
+   "word": "Stop",
+   "start": 0.0,
+   "end": 0.38
+  },
+  {
+   "word": "sleeping",
+   "start": 0.38,
+   "end": 0.74
+  },
+  {
+   "word": "forever,",
+   "start": 0.74,
+   "end": 1.16
+  },
+  {
+   "word": "and",
+   "start": 1.16,
+   "end": 1.62
+  },
+  {
+   "word": "you",
+   "start": 1.62,
+   "end": 1.74
+  },
+  {
+   "word": "suddenly",
+   "start": 1.74,
+   "end": 2.1
+  },
+  {
+   "word": "unlock",
+   "start": 2.1,
+   "end": 2.54
+  },
+  {
+   "word": "three",
+   "start": 2.54,
+   "end": 3.0
+  },
+  {
+   "word": "thousand",
+   "start": 3.0,
+   "end": 3.46
+  },
+  {
+   "word": "extra",
+   "start": 3.46,
+   "end": 3.88
+  },
+  {
+   "word": "hours",
+   "start": 3.88,
+   "end": 4.2
+  },
+  {
+   "word": "every",
+   "start": 4.2,
+   "end": 4.68
+  },
+  {
+   "word": "year.",
+   "start": 4.68,
+   "end": 5.04
+  },
+  {
+   "word": "At",
+   "start": 5.54,
+   "end": 5.7
+  },
+  {
+   "word": "first,",
+   "start": 5.7,
+   "end": 6.0
+  },
+  {
+   "word": "it",
+   "start": 6.3,
+   "end": 6.48
+  },
+  {
+   "word": "feels",
+   "start": 6.48,
+   "end": 6.68
+  },
+  {
+   "word": "like",
+   "start": 6.68,
+   "end": 6.88
+  },
+  {
+   "word": "a",
+   "start": 6.88,
+   "end": 7.0
+  },
+  {
+   "word": "superpower.",
+   "start": 7.0,
+   "end": 7.52
+  },
+  {
+   "word": "Twenty-four",
+   "start": 7.52,
+   "end": 8.6
+  },
+  {
+   "word": "hours",
+   "start": 8.6,
+   "end": 8.84
+  },
+  {
+   "word": "in,",
+   "start": 8.84,
+   "end": 9.2
+  },
+  {
+   "word": "your",
+   "start": 9.46,
+   "end": 9.62
+  },
+  {
+   "word": "brain",
+   "start": 9.62,
+   "end": 9.9
+  },
+  {
+   "word": "floods",
+   "start": 9.9,
+   "end": 10.38
+  },
+  {
+   "word": "with",
+   "start": 10.38,
+   "end": 10.62
+  },
+  {
+   "word": "dopamine",
+   "start": 10.62,
+   "end": 11.02
+  },
+  {
+   "word": "to",
+   "start": 11.02,
+   "end": 11.26
+  },
+  {
+   "word": "fight",
+   "start": 11.26,
+   "end": 11.52
+  },
+  {
+   "word": "exhaustion.",
+   "start": 11.52,
+   "end": 12.08
+  },
+  {
+   "word": "Your",
+   "start": 12.48,
+   "end": 12.6
+  },
+  {
+   "word": "focus",
+   "start": 12.6,
+   "end": 12.94
+  },
+  {
+   "word": "sharpens,",
+   "start": 12.94,
+   "end": 13.5
+  },
+  {
+   "word": "and",
+   "start": 13.5,
+   "end": 13.86
+  },
+  {
+   "word": "you",
+   "start": 13.86,
+   "end": 14.02
+  },
+  {
+   "word": "feel",
+   "start": 14.02,
+   "end": 14.3
+  },
+  {
+   "word": "unstoppable.",
+   "start": 14.3,
+   "end": 15.02
+  },
+  {
+   "word": "By",
+   "start": 15.96,
+   "end": 16.06
+  },
+  {
+   "word": "Day",
+   "start": 16.06,
+   "end": 16.24
+  },
+  {
+   "word": "Three,",
+   "start": 16.24,
+   "end": 16.7
+  },
+  {
+   "word": "the",
+   "start": 17.08,
+   "end": 17.22
+  },
+  {
+   "word": "high",
+   "start": 17.22,
+   "end": 17.48
+  },
+  {
+   "word": "crashes.",
+   "start": 17.48,
+   "end": 17.98
+  },
+  {
+   "word": "While",
+   "start": 18.66,
+   "end": 18.82
+  },
+  {
+   "word": "you",
+   "start": 18.82,
+   "end": 19.02
+  },
+  {
+   "word": "sleep,",
+   "start": 19.02,
+   "end": 19.34
+  },
+  {
+   "word": "your",
+   "start": 19.52,
+   "end": 19.74
+  },
+  {
+   "word": "brain",
+   "start": 19.74,
+   "end": 20.02
+  },
+  {
+   "word": "flushes",
+   "start": 20.02,
+   "end": 20.42
+  },
+  {
+   "word": "out",
+   "start": 20.42,
+   "end": 20.72
+  },
+  {
+   "word": "toxic",
+   "start": 20.72,
+   "end": 21.1
+  },
+  {
+   "word": "proteins.",
+   "start": 21.1,
+   "end": 21.68
+  },
+  {
+   "word": "Without",
+   "start": 22.16,
+   "end": 22.4
+  },
+  {
+   "word": "sleep,",
+   "start": 22.4,
+   "end": 22.78
+  },
+  {
+   "word": "that",
+   "start": 22.94,
+   "end": 23.16
+  },
+  {
+   "word": "waste",
+   "start": 23.16,
+   "end": 23.44
+  },
+  {
+   "word": "builds",
+   "start": 23.44,
+   "end": 23.84
+  },
+  {
+   "word": "up,",
+   "start": 23.84,
+   "end": 24.2
+  },
+  {
+   "word": "triggering",
+   "start": 24.32,
+   "end": 24.62
+  },
+  {
+   "word": "paranoia",
+   "start": 24.62,
+   "end": 25.26
+  },
+  {
+   "word": "and",
+   "start": 25.26,
+   "end": 25.62
+  },
+  {
+   "word": "vivid",
+   "start": 25.62,
+   "end": 26.0
+  },
+  {
+   "word": "hallucinations.",
+   "start": 26.0,
+   "end": 26.5
+  },
+  {
+   "word": "By",
+   "start": 27.22,
+   "end": 27.56
+  },
+  {
+   "word": "Day",
+   "start": 27.56,
+   "end": 27.76
+  },
+  {
+   "word": "Seven,",
+   "start": 27.76,
+   "end": 28.26
+  },
+  {
+   "word": "stress",
+   "start": 28.64,
+   "end": 28.78
+  },
+  {
+   "word": "hormones",
+   "start": 28.78,
+   "end": 29.22
+  },
+  {
+   "word": "surge.",
+   "start": 29.22,
+   "end": 29.74
+  },
+  {
+   "word": "Your",
+   "start": 30.28,
+   "end": 30.38
+  },
+  {
+   "word": "heart",
+   "start": 30.38,
+   "end": 30.62
+  },
+  {
+   "word": "races",
+   "start": 30.62,
+   "end": 31.14
+  },
+  {
+   "word": "uncontrollably,",
+   "start": 31.14,
+   "end": 31.96
+  },
+  {
+   "word": "your",
+   "start": 32.2,
+   "end": 32.34
+  },
+  {
+   "word": "immune",
+   "start": 32.34,
+   "end": 32.6
+  },
+  {
+   "word": "system",
+   "start": 32.6,
+   "end": 32.94
+  },
+  {
+   "word": "collapses,",
+   "start": 32.94,
+   "end": 33.42
+  },
+  {
+   "word": "and",
+   "start": 33.82,
+   "end": 33.94
+  },
+  {
+   "word": "your",
+   "start": 33.94,
+   "end": 34.06
+  },
+  {
+   "word": "brain",
+   "start": 34.06,
+   "end": 34.34
+  },
+  {
+   "word": "starts",
+   "start": 34.34,
+   "end": 34.62
+  },
+  {
+   "word": "forcing",
+   "start": 34.62,
+   "end": 35.02
+  },
+  {
+   "word": "five-second",
+   "start": 35.02,
+   "end": 35.96
+  },
+  {
+   "word": "micro-sleeps,",
+   "start": 35.96,
+   "end": 36.9
+  },
+  {
+   "word": "shutting",
+   "start": 36.9,
+   "end": 37.16
+  },
+  {
+   "word": "down",
+   "start": 37.16,
+   "end": 37.56
+  },
+  {
+   "word": "while",
+   "start": 37.56,
+   "end": 37.8
+  },
+  {
+   "word": "your",
+   "start": 37.8,
+   "end": 37.94
+  },
+  {
+   "word": "eyes",
+   "start": 37.94,
+   "end": 38.26
+  },
+  {
+   "word": "are",
+   "start": 38.26,
+   "end": 38.46
+  },
+  {
+   "word": "wide",
+   "start": 38.46,
+   "end": 38.72
+  },
+  {
+   "word": "open.",
+   "start": 38.72,
+   "end": 39.04
+  },
+  {
+   "word": "Around",
+   "start": 39.7,
+   "end": 39.88
+  },
+  {
+   "word": "Day",
+   "start": 39.88,
+   "end": 40.12
+  },
+  {
+   "word": "Eleven,",
+   "start": 40.12,
+   "end": 40.86
+  },
+  {
+   "word": "your",
+   "start": 40.86,
+   "end": 40.96
+  },
+  {
+   "word": "speech",
+   "start": 40.96,
+   "end": 41.32
+  },
+  {
+   "word": "breaks",
+   "start": 41.32,
+   "end": 41.6
+  },
+  {
+   "word": "down,",
+   "start": 41.6,
+   "end": 41.94
+  },
+  {
+   "word": "your",
+   "start": 42.24,
+   "end": 42.36
+  },
+  {
+   "word": "memory",
+   "start": 42.36,
+   "end": 42.72
+  },
+  {
+   "word": "wipes",
+   "start": 42.72,
+   "end": 43.1
+  },
+  {
+   "word": "in",
+   "start": 43.1,
+   "end": 43.3
+  },
+  {
+   "word": "real",
+   "start": 43.3,
+   "end": 43.58
+  },
+  {
+   "word": "time,",
+   "start": 43.58,
+   "end": 44.0
+  },
+  {
+   "word": "and",
+   "start": 44.28,
+   "end": 44.42
+  },
+  {
+   "word": "organ",
+   "start": 44.42,
+   "end": 44.78
+  },
+  {
+   "word": "failure",
+   "start": 44.78,
+   "end": 45.12
+  },
+  {
+   "word": "begins.",
+   "start": 45.12,
+   "end": 45.52
+  },
+  {
+   "word": "You",
+   "start": 46.18,
+   "end": 46.3
+  },
+  {
+   "word": "don't",
+   "start": 46.3,
+   "end": 46.42
+  },
+  {
+   "word": "just",
+   "start": 46.42,
+   "end": 46.6
+  },
+  {
+   "word": "get",
+   "start": 46.6,
+   "end": 46.78
+  },
+  {
+   "word": "tired.",
+   "start": 46.78,
+   "end": 47.22
+  },
+  {
+   "word": "Your",
+   "start": 47.64,
+   "end": 47.8
+  },
+  {
+   "word": "nervous",
+   "start": 47.8,
+   "end": 48.14
+  },
+  {
+   "word": "system",
+   "start": 48.14,
+   "end": 48.56
+  },
+  {
+   "word": "simply",
+   "start": 48.56,
+   "end": 48.94
+  },
+  {
+   "word": "shuts",
+   "start": 48.94,
+   "end": 49.3
+  },
+  {
+   "word": "off.",
+   "start": 49.3,
+   "end": 49.68
+  },
+  {
+   "word": "Sleep",
+   "start": 50.46,
+   "end": 50.58
+  },
+  {
+   "word": "isn't",
+   "start": 50.58,
+   "end": 51.02
+  },
+  {
+   "word": "wasted",
+   "start": 51.02,
+   "end": 51.36
+  },
+  {
+   "word": "time.",
+   "start": 51.36,
+   "end": 51.8
+  },
+  {
+   "word": "It's",
+   "start": 52.24,
+   "end": 52.48
+  },
+  {
+   "word": "nightly",
+   "start": 52.48,
+   "end": 52.82
+  },
+  {
+   "word": "life",
+   "start": 52.82,
+   "end": 53.2
+  },
+  {
+   "word": "support.",
+   "start": 53.2,
+   "end": 53.6
+  },
+  {
+   "word": "Would",
+   "start": 54.28,
+   "end": 54.4
+  },
+  {
+   "word": "you",
+   "start": 54.4,
+   "end": 54.54
+  },
+  {
+   "word": "survive",
+   "start": 54.54,
+   "end": 54.86
+  },
+  {
+   "word": "three",
+   "start": 54.86,
+   "end": 55.1
+  },
+  {
+   "word": "days?",
+   "start": 55.1,
+   "end": 55.34
+  },
+  {
+   "word": "Hit",
+   "start": 55.34,
+   "end": 55.98
+  },
+  {
+   "word": "like,",
+   "start": 55.98,
+   "end": 56.26
+  },
+  {
+   "word": "and",
+   "start": 56.26,
+   "end": 56.58
+  },
+  {
+   "word": "subscribe",
+   "start": 56.58,
+   "end": 56.98
+  },
+  {
+   "word": "for",
+   "start": 56.98,
+   "end": 57.2
+  },
+  {
+   "word": "the",
+   "start": 57.2,
+   "end": 57.32
+  },
+  {
+   "word": "next",
+   "start": 57.32,
+   "end": 57.5
+  },
+  {
+   "word": "experiment!",
+   "start": 57.5,
+   "end": 57.98
+  }
+ ]
+}

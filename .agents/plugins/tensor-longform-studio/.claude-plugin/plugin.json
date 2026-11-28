@@ -1,0 +1,9 @@
+{
+  "name": "tensor-longform-studio",
+  "version": "1.0.0",
+  "description": "Dedicated Hybrid Long-Form animation pipeline with Act-modular scenes, architectural sets, offline d3-geo world maps, Iconify SVG props, micro-acting rigs, silence-drop audio mixing, and YouTube End-Screen dioramas.",
+  "author": {
+    "name": "Tensor Outplay"
+  },
+  "keywords": ["long-form", "youtube", "stick figure", "docu-science", "sitcom acting", "d3-geo", "three.js", "act-modular"]
+}

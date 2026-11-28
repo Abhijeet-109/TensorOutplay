@@ -1,0 +1,118 @@
+{
+  "generated_at": "2026-11-28T13:33:54",
+  "channel": {
+    "id": "UCoc-UMxk1upRhCG1DyzD9Lw",
+    "title": "Tensor Outplay",
+    "subscribers": 9,
+    "lifetime_views": 5087,
+    "video_count": 6
+  },
+  "window_28d": {
+    "start": "2026-10-31",
+    "end": "2026-11-28"
+  },
+  "analytics_28d_summary": {
+    "views": 52,
+    "estimated_minutes_watched": 23,
+    "average_view_duration_sec": 49,
+    "subscribers_gained": 2
+  },
+  "analytics_28d_top_10": [
+    {
+      "video_id": "fLLD7iJ_4Dg",
+      "title": "Earth without gravity for 5 seconds \ud83d\ude28",
+      "views": 47,
+      "estimated_minutes_watched": 16,
+      "average_view_duration_sec": 41,
+      "subscribers_gained": 1
+    },
+    {
+      "video_id": "HGlOsmF5nt4",
+      "title": "What If You Could Never Feel Pain? | (The Deadly Truth)",
+      "views": 5,
+      "estimated_minutes_watched": 6,
+      "average_view_duration_sec": 94,
+      "subscribers_gained": 1
+    }
+  ],
+  "live_all_videos": [
+    {
+      "video_id": "k_6ktM4747A",
+      "title": "I replaced all water with energy drinks for 30 days",
+      "published_at": "2026-11-27T01:00:39Z",
+      "duration": "PT1M5S",
+      "views": 1419,
+      "likes": 39,
+      "comments": 4,
+      "privacy_status": "public",
+      "status": "public"
+    },
+    {
+      "video_id": "fLLD7iJ_4Dg",
+      "title": "Earth without gravity for 5 seconds \ud83d\ude28",
+      "published_at": "2026-11-26T01:00:33Z",
+      "duration": "PT1M7S",
+      "views": 1369,
+      "likes": 32,
+      "comments": 0,
+      "privacy_status": "public",
+      "status": "public"
+    },
+    {
+      "video_id": "ukal9a-Mfgo",
+      "title": "Day 11 without sleep \u2014 your brain starts eating itself",
+      "published_at": "2026-11-26T14:00:15Z",
+      "duration": "PT59S",
+      "views": 1220,
+      "likes": 32,
+      "comments": 1,
+      "privacy_status": "public",
+      "status": "public"
+    },
+    {
+      "video_id": "1PFHve0Pec4",
+      "title": "This room is so quiet you can hear your blood",
+      "published_at": "2026-11-27T13:30:31Z",
+      "duration": "PT1M1S",
+      "views": 1103,
+      "likes": 22,
+      "comments": 2,
+      "privacy_status": "public",
+      "status": "public"
+    },
+    {
+      "video_id": "z3BDxXe8i9Y",
+      "title": "Earth without oxygen for 5 seconds \ud83d\ude28",
+      "published_at": "2026-11-28T00:30:33Z",
+      "duration": "PT48S",
+      "views": 277,
+      "likes": 4,
+      "comments": 1,
+      "privacy_status": "public",
+      "status": "public"
+    },
+    {
+      "video_id": "HGlOsmF5nt4",
+      "title": "What If You Could Never Feel Pain? | (The Deadly Truth)",
+      "published_at": "2026-11-25T08:45:00Z",
+      "duration": "PT2M3S",
+      "views": 6,
+      "likes": 1,
+      "comments": 0,
+      "privacy_status": "public",
+      "status": "public"
+    },
+    {
+      "video_id": "YadssQQBkzY",
+      "title": "Never hold in a sneeze \u2014 your throat can rip open",
+      "published_at": "2026-11-27T17:14:14Z",
+      "duration": "PT36S",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "privacy_status": "private",
+      "scheduled_publish_at": "2026-11-28T13:30:00Z",
+      "status": "scheduled"
+    }
+  ]
+}

@@ -1,0 +1,769 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Viral YouTube Thumbnail</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #000; overflow: hidden; }
+    canvas { display: block; width: 1920px; height: 1080px; }
+  </style>
+</head>
+<body>
+  <canvas id="c_viral" width="1920" height="1080"></canvas>
+
+  <script type="module">
+    import { E, setStyle, S, circle, ring, seg, rr, poly, linGrad, radGrad, glow, text, FONTS } from './engine/core.js';
+
+    async function loadFonts() {
+      const F = [
+        ['Fredoka', '700', 'fredoka/files/fredoka-latin-700-normal.woff2'],
+        ['Nunito', '900', 'nunito/files/nunito-latin-900-normal.woff2']
+      ];
+      for (const [fam, w, file] of F) {
+        try {
+          const ff = new FontFace(fam, `url(/node_modules/@fontsource/${file})`, { weight: w });
+          await ff.load();
+          document.fonts.add(ff);
+        } catch (e) {
+          console.warn('Font fallback', e);
+        }
+      }
+    }
+
+    // Helper: Draw 2.5D shaded spherical head with directional rim light
+    function drawVolumetricHead(g, x, y, r, rimColor = '#ffaa00', rimSide = 'right', fireBounce = false) {
+      g.save();
+
+      // 1. Shaded Sphere Body (Soft radial gradient creates 3D ball volume)
+      const lightX = rimSide === 'right' ? x + r * 0.35 : x - r * 0.35;
+      const lightY = y - r * 0.35;
+      const headGrad = g.createRadialGradient(lightX, lightY, r * 0.08, x, y, r);
+      headGrad.addColorStop(0, '#2e263c');    // soft upper specular
+      headGrad.addColorStop(0.4, '#140e1c');  // mid tone
+      headGrad.addColorStop(0.85, '#08050e'); // shadow
+      headGrad.addColorStop(1, '#020104');    // deep core
+      g.fillStyle = headGrad;
+      g.beginPath();
+      g.arc(x, y, r, 0, Math.PI * 2);
+      g.fill();
+
+      // 2. Directional Rim Light (Crisp glowing contour on outer silhouette)
+      g.beginPath();
+      if (rimSide === 'right') {
+        g.arc(x, y, r - 3, -Math.PI * 0.35, Math.PI * 0.45);
+      } else {
+        g.arc(x, y, r - 3, Math.PI * 0.55, Math.PI * 1.35);
+      }
+      g.strokeStyle = rimColor;
+      g.lineWidth = 10;
+      g.lineCap = 'round';
+      g.stroke();
+
+      // Inner soft highlight line
+      g.lineWidth = 4;
+      g.strokeStyle = '#ffffff';
+      g.stroke();
+
+      // 3. Fire Bounce Highlight (Warm orange glow on the side facing the fire)
+      if (fireBounce) {
+        g.beginPath();
+        if (rimSide === 'right') {
+          g.arc(x, y, r - 3, Math.PI * 0.65, Math.PI * 1.25);
+        } else {
+          g.arc(x, y, r - 3, -Math.PI * 0.25, Math.PI * 0.35);
+        }
+        g.strokeStyle = '#ff9900';
+        g.lineWidth = 9;
+        g.lineCap = 'round';
+        g.stroke();
+      }
+
+      g.restore();
+    }
+
+    // Helper: Draw chunky YouTuber sticker text with thick black border & drop shadow
+    function drawStickerText(g, str, x, y, size, textColor = '#ffffff', strokeColor = '#08060c', strokeWidth = 26, rot = 0) {
+      g.save();
+      g.translate(x, y);
+      if (rot) g.rotate(rot);
+      g.font = `900 ${size}px "Nunito", sans-serif`;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+
+      // Drop shadow (thick black blurred)
+      g.lineJoin = 'round';
+      g.lineCap = 'round';
+      g.lineWidth = strokeWidth + 14;
+      g.strokeStyle = 'rgba(0, 0, 0, 0.9)';
+      g.strokeText(str, 0, 12);
+
+      // Main Outer Stroke
+      g.lineWidth = strokeWidth;
+      g.strokeStyle = strokeColor;
+      g.strokeText(str, 0, 0);
+
+      // Main Fill
+      g.fillStyle = textColor;
+      g.fillText(str, 0, 0);
+      g.restore();
+    }
+
+    // Helper: Draw high-CTR curved 3D YouTube marker arrow
+    function drawMarkerArrow(g, x1, y1, cx, cy, x2, y2) {
+      g.save();
+
+      // 1. Shaft Drop shadow
+      g.strokeStyle = 'rgba(0,0,0,0.85)';
+      g.lineWidth = 26;
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(x1, y1 + 10);
+      g.quadraticCurveTo(cx, cy + 10, x2 - 10, y2);
+      g.stroke();
+
+      // 2. Black outline for shaft
+      g.strokeStyle = '#08060c';
+      g.lineWidth = 26;
+      g.beginPath();
+      g.moveTo(x1, y1);
+      g.quadraticCurveTo(cx, cy, x2 - 10, y2 - 10);
+      g.stroke();
+
+      // 3. Red inner shaft
+      g.strokeStyle = '#ef4444';
+      g.lineWidth = 18;
+      g.beginPath();
+      g.moveTo(x1, y1);
+      g.quadraticCurveTo(cx, cy, x2 - 10, y2 - 10);
+      g.stroke();
+
+      // 4. White highlight stripe
+      g.strokeStyle = '#fca5a5';
+      g.lineWidth = 6;
+      g.beginPath();
+      g.moveTo(x1 + 10, y1 - 2);
+      g.quadraticCurveTo(cx, cy - 4, x2 - 25, y2 - 25);
+      g.stroke();
+
+      // 5. Arrow Head at (x2, y2)
+      const angle = Math.atan2(y2 - cy, x2 - cx);
+      const len = 48, width = 34;
+
+      g.translate(x2, y2);
+      g.rotate(angle);
+
+      // Head shadow
+      g.fillStyle = 'rgba(0,0,0,0.85)';
+      g.beginPath();
+      g.moveTo(10, 10);
+      g.lineTo(-len + 10, -width + 10);
+      g.lineTo(-len * 0.5 + 10, 10);
+      g.lineTo(-len + 10, width + 10);
+      g.closePath();
+      g.fill();
+
+      // Head outline & fill
+      g.fillStyle = '#ef4444';
+      g.strokeStyle = '#08060c';
+      g.lineWidth = 7;
+      g.lineJoin = 'round';
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.lineTo(-len, -width);
+      g.lineTo(-len * 0.5, 0);
+      g.lineTo(-len, width);
+      g.closePath();
+      g.fill();
+      g.stroke();
+
+      g.restore();
+    }
+
+    // Helper: Draw organic fluid roaring fire
+    function drawRoaringFire(g, fx, fy, scale = 1.0) {
+      g.save();
+
+      // Deep intense ambient heat glow
+      glow(g, fx, fy - 60 * scale, 400 * scale, '#ea580c', 0.65);
+      glow(g, fx, fy - 60 * scale, 220 * scale, '#facc15', 0.85);
+
+      // Layer 1: Outer Crimson / Vermilion Flame
+      const gradRed = g.createLinearGradient(fx, fy + 80 * scale, fx, fy - 260 * scale);
+      gradRed.addColorStop(0, '#f97316');
+      gradRed.addColorStop(0.35, '#ea580c');
+      gradRed.addColorStop(0.75, '#dc2626');
+      gradRed.addColorStop(1, '#991b1b');
+      g.fillStyle = gradRed;
+
+      g.beginPath();
+      g.moveTo(fx, fy + 45 * scale);
+      g.bezierCurveTo(fx - 110 * scale, fy + 35 * scale, fx - 135 * scale, fy - 70 * scale, fx - 85 * scale, fy - 180 * scale);
+      g.bezierCurveTo(fx - 65 * scale, fy - 120 * scale, fx - 35 * scale, fy - 150 * scale, fx - 15 * scale, fy - 260 * scale);
+      g.bezierCurveTo(fx + 10 * scale, fy - 160 * scale, fx + 35 * scale, fy - 190 * scale, fx + 55 * scale, fy - 290 * scale);
+      g.bezierCurveTo(fx + 75 * scale, fy - 160 * scale, fx + 125 * scale, fy - 120 * scale, fx + 115 * scale, fy - 50 * scale);
+      g.bezierCurveTo(fx + 125 * scale, fy + 15 * scale, fx + 85 * scale, fy + 45 * scale, fx, fy + 45 * scale);
+      g.closePath();
+      g.fill();
+
+      // Layer 2: Mid Vibrant Orange Flame
+      const gradOrange = g.createLinearGradient(fx, fy + 35 * scale, fx, fy - 210 * scale);
+      gradOrange.addColorStop(0, '#fbbf24');
+      gradOrange.addColorStop(0.4, '#f59e0b');
+      gradOrange.addColorStop(0.85, '#ea580c');
+      gradOrange.addColorStop(1, '#ef4444');
+      g.fillStyle = gradOrange;
+
+      g.beginPath();
+      g.moveTo(fx, fy + 35 * scale);
+      g.bezierCurveTo(fx - 80 * scale, fy + 25 * scale, fx - 100 * scale, fy - 50 * scale, fx - 55 * scale, fy - 140 * scale);
+      g.bezierCurveTo(fx - 40 * scale, fy - 95 * scale, fx - 15 * scale, fy - 125 * scale, fx + 10 * scale, fy - 210 * scale);
+      g.bezierCurveTo(fx + 30 * scale, fy - 120 * scale, fx + 80 * scale, fy - 90 * scale, fx + 75 * scale, fy - 35 * scale);
+      g.bezierCurveTo(fx + 85 * scale, fy + 10 * scale, fx + 55 * scale, fy + 35 * scale, fx, fy + 35 * scale);
+      g.closePath();
+      g.fill();
+
+      // Layer 3: Inner Golden Yellow Flame
+      const gradYellow = g.createLinearGradient(fx, fy + 25 * scale, fx, fy - 160 * scale);
+      gradYellow.addColorStop(0, '#fef08a');
+      gradYellow.addColorStop(0.55, '#facc15');
+      gradYellow.addColorStop(1, '#f59e0b');
+      g.fillStyle = gradYellow;
+
+      g.beginPath();
+      g.moveTo(fx, fy + 25 * scale);
+      g.bezierCurveTo(fx - 50 * scale, fy + 15 * scale, fx - 65 * scale, fy - 30 * scale, fx - 30 * scale, fy - 95 * scale);
+      g.bezierCurveTo(fx - 15 * scale, fy - 70 * scale, fx + 5 * scale, fy - 95 * scale, fx + 18 * scale, fy - 150 * scale);
+      g.bezierCurveTo(fx + 30 * scale, fy - 80 * scale, fx + 55 * scale, fy - 60 * scale, fx + 48 * scale, fy - 20 * scale);
+      g.bezierCurveTo(fx + 55 * scale, fy + 10 * scale, fx + 35 * scale, fy + 25 * scale, fx, fy + 25 * scale);
+      g.closePath();
+      g.fill();
+
+      // Layer 4: Pure White Hot Core
+      g.fillStyle = '#ffffff';
+      g.beginPath();
+      g.moveTo(fx, fy + 15 * scale);
+      g.bezierCurveTo(fx - 28 * scale, fy + 10 * scale, fx - 35 * scale, fy - 20 * scale, fx - 8 * scale, fy - 65 * scale);
+      g.bezierCurveTo(fx + 8 * scale, fy - 45 * scale, fx + 28 * scale, fy - 30 * scale, fx + 22 * scale, fy - 5 * scale);
+      g.bezierCurveTo(fx + 28 * scale, fy + 8 * scale, fx + 18 * scale, fy + 15 * scale, fx, fy + 15 * scale);
+      g.closePath();
+      g.fill();
+
+      // Holographic Cybernetic Orbit Rings
+      g.strokeStyle = 'rgba(0, 240, 255, 0.85)';
+      g.lineWidth = 4;
+      g.beginPath();
+      g.ellipse(fx, fy + 15 * scale, 175 * scale, 52 * scale, -0.15, 0, Math.PI * 2);
+      g.stroke();
+
+      g.strokeStyle = 'rgba(0, 240, 255, 0.4)';
+      g.lineWidth = 2.5;
+      g.beginPath();
+      g.ellipse(fx, fy + 15 * scale, 225 * scale, 68 * scale, -0.15, 0, Math.PI * 2);
+      g.stroke();
+
+      // Cyber Ticks
+      for (let a = 0; a < Math.PI * 2; a += Math.PI / 6) {
+        const tx = fx + Math.cos(a) * 175 * scale;
+        const ty = fy + 15 * scale + Math.sin(a) * 52 * scale;
+        circle(g, tx, ty, 3.5, '#00f0ff');
+      }
+
+      // Floating Blazing Embers & Sparks
+      const embers = [
+        [fx - 130 * scale, fy - 210 * scale, 6], [fx + 100 * scale, fy - 260 * scale, 7],
+        [fx - 35 * scale, fy - 330 * scale, 5], [fx + 140 * scale, fy - 160 * scale, 6],
+        [fx - 150 * scale, fy - 120 * scale, 5], [fx + 65 * scale, fy - 360 * scale, 8],
+        [fx - 85 * scale, fy - 280 * scale, 6], [fx + 160 * scale, fy - 200 * scale, 5]
+      ];
+      for (const [ex, ey, er] of embers) {
+        circle(g, ex, ey, er, '#fef08a');
+        glow(g, ex, ey, er * 4, '#ea580c', 0.9);
+      }
+
+      g.restore();
+    }
+
+    async function render() {
+      await loadFonts();
+      setStyle('dusk');
+
+      const canvas = document.getElementById('c_viral');
+      const g = canvas.getContext('2d');
+      const W = 1920, H = 1080;
+
+      // ==========================================
+      // 1. ATMOSPHERIC BACKGROUND & BOKEH PARTICLES
+      // ==========================================
+      const bg = g.createRadialGradient(W * 0.58, H * 0.55, 100, W * 0.58, H * 0.55, W * 0.85);
+      bg.addColorStop(0, '#2d1424');
+      bg.addColorStop(0.35, '#190e22');
+      bg.addColorStop(0.7, '#0f0a17');
+      bg.addColorStop(1, '#050308');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, W, H);
+
+      // Blurred Depth-of-Field Bokeh Discs
+      const bokehs = [
+        [240, 180, 50, 'rgba(255, 255, 255, 0.08)'],
+        [380, 310, 75, 'rgba(255, 200, 120, 0.06)'],
+        [160, 460, 40, 'rgba(255, 255, 255, 0.05)'],
+        [740, 160, 60, 'rgba(255, 180, 80, 0.08)'],
+        [980, 240, 45, 'rgba(255, 255, 255, 0.06)'],
+        [1160, 140, 55, 'rgba(255, 140, 50, 0.1)'],
+        [1680, 180, 65, 'rgba(255, 170, 0, 0.09)'],
+        [1820, 360, 80, 'rgba(255, 255, 255, 0.05)'],
+        [1540, 420, 45, 'rgba(255, 120, 40, 0.08)'],
+        [860, 440, 70, 'rgba(255, 160, 60, 0.07)'],
+        [540, 220, 35, 'rgba(255, 255, 255, 0.06)']
+      ];
+      for (const [bx, by, br, bcol] of bokehs) {
+        g.fillStyle = bcol;
+        g.beginPath();
+        g.arc(bx, by, br, 0, Math.PI * 2);
+        g.fill();
+      }
+
+      // Faint futuristic science lab grid in background
+      g.strokeStyle = 'rgba(56, 189, 248, 0.04)';
+      g.lineWidth = 1.5;
+      for (let x = 80; x < W; x += 120) {
+        g.beginPath();
+        g.moveTo(x, 180);
+        g.lineTo(x, 900);
+        g.stroke();
+      }
+      for (let y = 200; y < 900; y += 120) {
+        g.beginPath();
+        g.moveTo(80, y);
+        g.lineTo(W - 80, y);
+        g.stroke();
+      }
+
+      // Massive Radial Fire Warmth Lighting in center-right
+      const fireGlow = g.createRadialGradient(1140, 620, 50, 1140, 620, 850);
+      fireGlow.addColorStop(0, 'rgba(255, 110, 20, 0.54)');
+      fireGlow.addColorStop(0.3, 'rgba(245, 158, 11, 0.28)');
+      fireGlow.addColorStop(0.65, 'rgba(220, 38, 38, 0.12)');
+      fireGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      g.fillStyle = fireGlow;
+      g.fillRect(0, 0, W, H);
+
+      // ==========================================
+      // 2. LEFT CHARACTER: JAKE (TOTAL TERROR / SHOCK)
+      // ==========================================
+      const jakeX = 460;
+      const jHeadY = 560;
+      const jR = 145; // Huge head for mobile thumbnail readability!
+      const jBodyY = jHeadY + 115;
+
+      g.save();
+
+      // Hood drapery behind neck
+      g.fillStyle = '#14532d';
+      g.beginPath();
+      g.ellipse(jakeX, jHeadY + 115, jR * 0.95, 40, 0, 0, Math.PI * 2);
+      g.fill();
+
+      // Jake Green Hoodie (Chest-up, volumetric cloth with firelight bounce)
+      const jakeGrad = g.createLinearGradient(jakeX - 220, 0, jakeX + 220, 0);
+      jakeGrad.addColorStop(0, '#14532d');
+      jakeGrad.addColorStop(0.35, '#16a34a');
+      jakeGrad.addColorStop(0.75, '#22c55e');
+      jakeGrad.addColorStop(1, '#15803d');
+      g.fillStyle = jakeGrad;
+
+      g.beginPath();
+      g.moveTo(jakeX - 190, jBodyY + 30);
+      g.quadraticCurveTo(jakeX, jBodyY - 40, jakeX + 190, jBodyY + 30);
+      g.lineTo(jakeX + 260, H + 50);
+      g.lineTo(jakeX - 260, H + 50);
+      g.closePath();
+      g.fill();
+
+      // Kangaroo pouch pocket line
+      g.strokeStyle = '#14532d';
+      g.lineWidth = 5;
+      g.beginPath();
+      g.moveTo(jakeX - 120, jBodyY + 280);
+      g.quadraticCurveTo(jakeX, jBodyY + 240, jakeX + 120, jBodyY + 280);
+      g.stroke();
+
+      // Firelight orange rim on Jake's right side (facing fire)
+      g.strokeStyle = '#ff9900';
+      g.lineWidth = 10;
+      g.beginPath();
+      g.moveTo(jakeX + 175, jBodyY + 20);
+      g.lineTo(jakeX + 250, H);
+      g.stroke();
+
+      // Hoodie Drawstrings
+      seg(g, [[jakeX - 35, jBodyY + 30], [jakeX - 32, jBodyY + 210]], 8, '#ffffff');
+      seg(g, [[jakeX + 35, jBodyY + 30], [jakeX + 32, jBodyY + 210]], 8, '#ffffff');
+      circle(g, jakeX - 32, jBodyY + 215, 6, '#cbd5e1');
+      circle(g, jakeX + 32, jBodyY + 215, 6, '#cbd5e1');
+
+      // Arms Clutching Head (Expressive Hands-on-Head Horror Pose)
+      // Left Arm Sleeve
+      seg(g, [[jakeX - 170, jBodyY + 60], [jakeX - 230, jHeadY - 10], [jakeX - 125, jHeadY - 65]], 54, '#16a34a');
+      // Right Arm Sleeve (catches bright firelight!)
+      seg(g, [[jakeX + 170, jBodyY + 60], [jakeX + 230, jHeadY - 10], [jakeX + 125, jHeadY - 65]], 54, '#22c55e');
+      seg(g, [[jakeX + 180, jBodyY + 70], [jakeX + 240, jHeadY - 10], [jakeX + 135, jHeadY - 65]], 10, '#ffaa00');
+
+      // Wrist Cuffs
+      seg(g, [[jakeX - 145, jHeadY - 75], [jakeX - 115, jHeadY - 60]], 56, '#14532d');
+      seg(g, [[jakeX + 115, jHeadY - 60], [jakeX + 145, jHeadY - 75]], 56, '#15803d');
+
+      // Hands Gripping Skull (Curved palm & fingers gripping temples)
+      circle(g, jakeX - 105, jHeadY - 75, 30, '#0e0b12');
+      circle(g, jakeX + 105, jHeadY - 75, 30, '#0e0b12');
+      // Fingers clutching head
+      for (let i = 0; i < 3; i++) {
+        circle(g, jakeX - 120 + i * 14, jHeadY - 95, 11, '#0e0b12');
+        circle(g, jakeX + 120 - i * 14, jHeadY - 95, 11, '#0e0b12');
+      }
+      ring(g, jakeX + 105, jHeadY - 75, 32, 5, '#ffaa00'); // fire rim on right hand
+
+      // Jake Volumetric Head (with fire bounce on right side!)
+      drawVolumetricHead(g, jakeX, jHeadY, jR, '#4ade80', 'left', true);
+
+      // Backwards Green Cap with realistic visor
+      g.fillStyle = '#16a34a';
+      g.beginPath();
+      g.ellipse(jakeX - 5, jHeadY - 45, jR * 1.02, jR * 0.78, 0, Math.PI, Math.PI * 2);
+      g.fill();
+      // Cap Brim pointing backwards to left
+      g.fillStyle = '#14532d';
+      g.beginPath();
+      g.moveTo(jakeX - 70, jHeadY - 45);
+      g.quadraticCurveTo(jakeX - 170, jHeadY - 35, jakeX - 190, jHeadY - 20);
+      g.lineTo(jakeX - 90, jHeadY - 25);
+      g.closePath();
+      g.fill();
+      // Cap button on top
+      circle(g, jakeX - 5, jHeadY - 125, 12, '#15803d');
+
+      // Anime Panic / Horror Shock Eyes
+      const jEyeY = jHeadY - 10;
+      // Left Eye
+      circle(g, jakeX - 45, jEyeY, 44, '#ffffff');
+      circle(g, jakeX - 45, jEyeY, 20, '#0e0b12');
+      circle(g, jakeX - 52, jEyeY - 6, 8, '#ffffff'); // reflection
+      // Right Eye (wide staring directly at fire)
+      circle(g, jakeX + 55, jEyeY, 44, '#ffffff');
+      circle(g, jakeX + 55, jEyeY, 20, '#0e0b12');
+      circle(g, jakeX + 48, jEyeY - 6, 8, '#ffffff');
+
+      // Angled Panic Eyebrows
+      g.strokeStyle = '#ffffff';
+      g.lineWidth = 10;
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(jakeX - 85, jEyeY - 55);
+      g.lineTo(jakeX - 15, jEyeY - 42);
+      g.stroke();
+      g.beginPath();
+      g.moveTo(jakeX + 85, jEyeY - 55);
+      g.lineTo(jakeX + 15, jEyeY - 42);
+      g.stroke();
+
+      // Screaming Wide Open Mouth with Teeth & Throat
+      g.fillStyle = '#08060c';
+      g.beginPath();
+      g.ellipse(jakeX + 10, jHeadY + 65, 36, 52, 0, 0, Math.PI * 2);
+      g.fill();
+      g.strokeStyle = '#ffffff';
+      g.lineWidth = 8;
+      g.stroke();
+      // Red Throat & Tongue
+      g.fillStyle = '#ef4444';
+      g.beginPath();
+      g.ellipse(jakeX + 10, jHeadY + 80, 24, 28, 0, 0, Math.PI * 2);
+      g.fill();
+      // Top teeth bar
+      g.fillStyle = '#ffffff';
+      g.fillRect(jakeX - 18, jHeadY + 32, 56, 14);
+
+      // Anime Panic Stress / Rage Mark (3 angled red lines)
+      g.strokeStyle = '#f43f5e';
+      g.lineWidth = 7;
+      seg(g, [[jakeX - 110, jHeadY - 20], [jakeX - 85, jHeadY - 35]], 7, '#f43f5e');
+      seg(g, [[jakeX - 120, jHeadY], [jakeX - 90, jHeadY - 15]], 7, '#f43f5e');
+      seg(g, [[jakeX - 110, jHeadY + 20], [jakeX - 85, jHeadY + 5]], 7, '#f43f5e');
+
+      // Flying Anime Sweat Droplets
+      const sweats = [
+        [jakeX - 180, jHeadY - 60], [jakeX - 155, jHeadY + 30],
+        [jakeX + 180, jHeadY - 45], [jakeX + 165, jHeadY + 45]
+      ];
+      for (const [sx, sy] of sweats) {
+        g.fillStyle = '#38bdf8';
+        g.beginPath();
+        g.moveTo(sx, sy - 26);
+        g.quadraticCurveTo(sx + 18, sy, sx, sy + 20);
+        g.quadraticCurveTo(sx - 18, sy, sx, sy - 26);
+        g.fill();
+        glow(g, sx, sy, 25, '#38bdf8', 0.6);
+      }
+
+      // Jake Speech Sticker Pill: "HE'S SMILING?!"
+      rr(g, jakeX - 190, jHeadY - 265, 380, 88, 44);
+      g.fillStyle = '#ffffff';
+      g.fill();
+      g.strokeStyle = '#08060c';
+      g.lineWidth = 7;
+      g.stroke();
+      text(g, "HE'S SMILING?!", jakeX, jHeadY - 221, {
+        size: 36, font: FONTS.title, weight: 900, color: '#e11d48'
+      });
+      // Speech pointer tail pointing down to Jake
+      g.fillStyle = '#ffffff';
+      g.beginPath();
+      g.moveTo(jakeX + 30, jHeadY - 180);
+      g.lineTo(jakeX + 65, jHeadY - 142);
+      g.lineTo(jakeX + 75, jHeadY - 180);
+      g.closePath();
+      g.fill();
+      seg(g, [[jakeX + 30, jHeadY - 180], [jakeX + 65, jHeadY - 142], [jakeX + 75, jHeadY - 180]], 6, '#08060c');
+
+      g.restore();
+
+      // ==========================================
+      // 3. RIGHT CHARACTER: THE HERO (FEARLESS IN FLAMES)
+      // ==========================================
+      const mcX = 1460;
+      const mcHeadY = 540;
+      const mcR = 155;
+      const mcBodyY = mcHeadY + 120;
+
+      g.save();
+
+      // Hood drapery behind neck
+      g.fillStyle = '#122e56';
+      g.beginPath();
+      g.ellipse(mcX, mcHeadY + 115, mcR * 0.95, 42, 0, 0, Math.PI * 2);
+      g.fill();
+
+      // Royal Blue Hoodie with 2.5D Volumetric shading & Fire Bounce
+      const hoodGrad = g.createLinearGradient(mcX - 220, 0, mcX + 220, 0);
+      hoodGrad.addColorStop(0, '#102a52');  // shadow
+      hoodGrad.addColorStop(0.35, '#1e56a0'); // signature blue
+      hoodGrad.addColorStop(0.75, '#2563eb'); // mid tone
+      hoodGrad.addColorStop(1, '#1d4ed8');
+      g.fillStyle = hoodGrad;
+
+      g.beginPath();
+      g.moveTo(mcX - 190, mcBodyY + 30);
+      g.quadraticCurveTo(mcX, mcBodyY - 40, mcX + 190, mcBodyY + 30);
+      g.lineTo(mcX + 260, H + 50);
+      g.lineTo(mcX - 260, H + 50);
+      g.closePath();
+      g.fill();
+
+      // Kangaroo pouch pocket line
+      g.strokeStyle = '#0f274a';
+      g.lineWidth = 5;
+      g.beginPath();
+      g.moveTo(mcX - 120, mcBodyY + 280);
+      g.quadraticCurveTo(mcX, mcBodyY + 240, mcX + 120, mcBodyY + 280);
+      g.stroke();
+
+      // Warm Firelight Rim on MC's Chest & Right Arm
+      g.strokeStyle = '#ffaa00';
+      g.lineWidth = 12;
+      g.beginPath();
+      g.moveTo(mcX - 180, mcBodyY + 30);
+      g.lineTo(mcX - 250, H);
+      g.stroke();
+
+      // Hoodie Drawstrings
+      seg(g, [[mcX - 35, mcBodyY + 30], [mcX - 32, mcBodyY + 210]], 8, '#ffffff');
+      seg(g, [[mcX + 35, mcBodyY + 30], [mcX + 32, mcBodyY + 210]], 8, '#ffffff');
+      circle(g, mcX - 32, mcBodyY + 215, 6, '#cbd5e1');
+      circle(g, mcX + 32, mcBodyY + 215, 6, '#cbd5e1');
+
+      // MC's Arm gracefully bending forward and cupping the fire
+      const flameX = 1140;
+      const flameY = 620;
+
+      // Blue Sleeve curving naturally from shoulder to wrist
+      seg(g, [[mcX - 150, mcBodyY + 65], [mcX - 225, flameY + 85], [flameX + 75, flameY + 50]], 74, '#1e56a0');
+      // Firelight edge on top of arm
+      seg(g, [[mcX - 140, mcBodyY + 45], [mcX - 215, flameY + 60], [flameX + 65, flameY + 25]], 12, '#ffaa00');
+
+      // Wrist Cuff
+      seg(g, [[flameX + 65, flameY + 20], [flameX + 65, flameY + 75]], 24, '#153e75');
+
+      // Cyan Cyber Data Bracelet on MC's wrist
+      rr(g, flameX + 50, flameY + 22, 28, 54, 10);
+      g.fillStyle = '#0f172a';
+      g.fill();
+      g.strokeStyle = '#00f0ff';
+      g.lineWidth = 4;
+      g.stroke();
+      circle(g, flameX + 64, flameY + 49, 5, '#00f0ff');
+      glow(g, flameX + 64, flameY + 49, 20, '#00f0ff', 0.8);
+
+      // Cupped Solid Black Palm directly underneath the roaring flame!
+      g.fillStyle = '#0e0b12';
+      g.beginPath();
+      g.ellipse(flameX + 5, flameY + 48, 48, 30, -0.1, 0, Math.PI * 2);
+      g.fill();
+
+      // Cupped Fingers wrapping under flame
+      g.beginPath();
+      g.moveTo(flameX - 35, flameY + 38);
+      g.quadraticCurveTo(flameX, flameY + 75, flameX + 45, flameY + 45);
+      g.strokeStyle = '#0e0b12';
+      g.lineWidth = 26;
+      g.lineCap = 'round';
+      g.stroke();
+
+      // Glowing Amber Rim along fingertips catching firelight
+      g.strokeStyle = '#ffaa00';
+      g.lineWidth = 6;
+      g.stroke();
+
+      // MC Volumetric 2.5D Head
+      drawVolumetricHead(g, mcX, mcHeadY, mcR, '#ffaa00', 'right', true);
+
+      // Facial Features (Warm Cream #f4efe6: Confident, calm, fearless smile)
+      const mcEyeY = mcHeadY - 15;
+      circle(g, mcX - 52, mcEyeY, 22, '#f4efe6');
+      circle(g, mcX + 52, mcEyeY, 22, '#f4efe6');
+      // Calm, confident pupils
+      circle(g, mcX - 56, mcEyeY, 11, '#0e0b12');
+      circle(g, mcX + 48, mcEyeY, 11, '#0e0b12');
+      // Specular eye reflections
+      circle(g, mcX - 59, mcEyeY - 4, 5, '#ffffff');
+      circle(g, mcX + 45, mcEyeY - 4, 5, '#ffffff');
+
+      // Relaxed, Confident Eyebrows
+      g.strokeStyle = '#f4efe6';
+      g.lineWidth = 9;
+      g.lineCap = 'round';
+      g.beginPath();
+      g.arc(mcX - 52, mcEyeY - 38, 32, Math.PI * 1.15, Math.PI * 1.85);
+      g.stroke();
+      g.beginPath();
+      g.arc(mcX + 52, mcEyeY - 38, 32, Math.PI * 1.15, Math.PI * 1.85);
+      g.stroke();
+
+      // Cheerful Fearless Smile
+      g.beginPath();
+      g.arc(mcX, mcEyeY + 34, 46, 0.22, Math.PI - 0.22);
+      g.stroke();
+
+      g.restore();
+
+      // ==========================================
+      // 4. ROARING STYLIZED FLAME (CUPPED IN HAND)
+      // ==========================================
+      drawRoaringFire(g, flameX, flameY, 1.05);
+
+      // ==========================================
+      // 5. GAMING HUD STATUS PILL (FLOATING ABOVE FLAME)
+      // ==========================================
+      const hudX = 1140, hudY = 270; // Placed perfectly above the flame, zero occlusion!
+      g.save();
+
+      // Drop shadow for HUD
+      g.shadowColor = 'rgba(0, 240, 255, 0.45)';
+      g.shadowBlur = 30;
+
+      // Dark Glassmorphic Pill
+      rr(g, hudX - 170, hudY - 50, 340, 100, 50);
+      g.fillStyle = 'rgba(10, 15, 30, 0.94)';
+      g.fill();
+      g.shadowBlur = 0; // reset
+      g.strokeStyle = '#00f0ff';
+      g.lineWidth = 5;
+      g.stroke();
+
+      // Heart Icon + "PAIN: 0%"
+      text(g, '💔', hudX - 105, hudY - 4, { size: 44, font: FONTS.ui, color: '#ef4444' });
+      text(g, 'PAIN: 0%', hudX + 35, hudY - 4, {
+        size: 46, font: FONTS.title, weight: 900, color: '#00f0ff'
+      });
+
+      // Subtitle telemetry inside HUD
+      text(g, '[DAMAGE NULLIFIED]', hudX, hudY + 30, {
+        size: 14, font: FONTS.code, weight: 700, color: '#7dd3fc', spacing: 2
+      });
+
+      // Connecting High-Tech Pointer Line down to the fire's top tongue
+      seg(g, [[hudX, hudY + 50], [flameX, flameY - 260]], 4, '#00f0ff');
+      circle(g, flameX, flameY - 260, 8, '#00f0ff');
+      circle(g, flameX, flameY - 260, 4, '#ffffff');
+
+      g.restore();
+
+      // ==========================================
+      // 6. VIRAL HOOK TYPOGRAPHY & RED POINTER ARROW
+      // ==========================================
+      // Sweeping 3D Red Marker Arrow pointing from Title directly to the Fire!
+      drawMarkerArrow(g, 840, 220, 960, 290, 1045, 480);
+
+      // Top-Left Category Badge: "WHAT IF..."
+      rr(g, 90, 60, 270, 72, 20);
+      g.fillStyle = '#ffcc00';
+      g.fill();
+      g.strokeStyle = '#08060c';
+      g.lineWidth = 6;
+      g.stroke();
+      text(g, 'WHAT IF...', 225, 96, {
+        size: 38, font: FONTS.title, weight: 900, color: '#08060c'
+      });
+
+      // Main Giant Sticker Headline: "FEEL ZERO PAIN?!"
+      g.save();
+      g.translate(1080, 115);
+      g.rotate(-0.035); // dynamic tilt for urgency!
+
+      g.font = '900 102px "Nunito", sans-serif';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.lineJoin = 'round';
+      g.lineCap = 'round';
+
+      // Heavy Black Outer Stroke & Drop Shadow
+      g.lineWidth = 36;
+      g.strokeStyle = '#000000';
+      g.strokeText('FEEL ZERO PAIN?!', 0, 14); // shadow
+      g.lineWidth = 28;
+      g.strokeStyle = '#08060c';
+      g.strokeText('FEEL ZERO PAIN?!', 0, 0);
+
+      // Multi-color Fills
+      const wZero = g.measureText('FEEL ZERO ').width;
+      const wTotal = g.measureText('FEEL ZERO PAIN?!').width;
+      const startX = -wTotal / 2;
+
+      g.textAlign = 'left';
+      g.fillStyle = '#ffffff';
+      g.fillText('FEEL ZERO ', startX, 0);
+
+      g.fillStyle = '#ffe600';
+      g.fillText('PAIN?!', startX + wZero, 0);
+      g.restore();
+
+      // Bottom-Left Curiosity Sub-Sticker: "IS HE IMMORTAL?!"
+      drawStickerText(g, 'IS HE IMMORTAL?!', 460, 1005, 62, '#ffffff', '#08060c', 22, 0.02);
+
+      // Cinematic Vignette (Preserves safe zones, keeps corners moody)
+      const vig = g.createRadialGradient(W / 2, H / 2, W * 0.45, W / 2, H / 2, W * 0.88);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(0,0,0,0.68)');
+      g.fillStyle = vig;
+      g.fillRect(0, 0, W, H);
+
+      window.VIRAL_COMPLETE = true;
+    }
+
+    render().catch(err => {
+      console.error('Viral render error:', err);
+      window.VIRAL_ERROR = err.message;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>No Sleep — Dual 9:16 Covers</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #000; display: flex; flex-direction: column; gap: 20px; }
+  </style>
+</head>
+<body>
+  <canvas id="c_vert_a" width="1080" height="1920"></canvas>
+  <canvas id="c_vert_b" width="1080" height="1920"></canvas>
+
+  <script type="module">
+    import { circle, ring, seg, rr, glow } from './engine/core.js';
+
+    async function loadFonts() {
+      const F = [
+        ['Nunito', '900', 'nunito/files/nunito-latin-900-normal.woff2']
+      ];
+      for (const [fam, w, file] of F) {
+        try {
+          const ff = new FontFace(fam, `url(/node_modules/@fontsource/${file})`, { weight: w });
+          await ff.load();
+          document.fonts.add(ff);
+        } catch {}
+      }
+    }
+
+    // Crisp editorial block text: solid 3D black shadow + thick dark outline, zero muddy blur
+    function drawBlockText(g, str, x, y, size, color, opts = {}) {
+      const { align = 'center', shadowOffset = 14, strokeW = 22 } = opts;
+      g.save();
+      g.font = `900 ${size}px "Nunito", sans-serif`;
+      g.textAlign = align;
+      g.textBaseline = 'middle';
+      g.lineJoin = 'round';
+      g.lineCap = 'round';
+
+      g.fillStyle = '#000000';
+      for (let s = 1; s <= shadowOffset; s += 2) {
+        g.fillText(str, x + s * 0.65, y + s);
+      }
+
+      g.lineWidth = strokeW;
+      g.strokeStyle = '#050408';
+      g.strokeText(str, x, y);
+
+      g.fillStyle = color;
+      g.fillText(str, x, y);
+      g.restore();
+    }
+
+    // Seamless continuous dual-rim circle (eliminates 12/6 o'clock notch seams)
+    function drawSeamlessRimHead(g, cx, cy, r, opts = {}) {
+      const { leftCol = '#7ee8ff', midCol = '#ffbe0b', rightCol = '#ff5747', rimW = 16, stare = 'wide' } = opts;
+      g.save();
+
+      const rimG = g.createLinearGradient(cx - r, cy, cx + r, cy);
+      rimG.addColorStop(0.0, leftCol);
+      rimG.addColorStop(0.45, leftCol);
+      rimG.addColorStop(0.55, midCol);
+      rimG.addColorStop(1.0, rightCol);
+
+      // Soft subtle rim aura
+      g.save();
+      g.shadowColor = rightCol;
+      g.shadowBlur = 22;
+      g.beginPath();
+      g.arc(cx, cy, r + rimW * 0.35, 0, Math.PI * 2);
+      g.strokeStyle = rimG;
+      g.lineWidth = rimW;
+      g.stroke();
+      g.restore();
+
+      // Sharp foreground rim ring
+      g.beginPath();
+      g.arc(cx, cy, r + rimW * 0.35, 0, Math.PI * 2);
+      g.strokeStyle = rimG;
+      g.lineWidth = rimW;
+      g.stroke();
+
+      // Matte dark charcoal-obsidian head fill
+      const hg = g.createRadialGradient(cx - r * 0.25, cy - r * 0.28, r * 0.08, cx, cy, r);
+      hg.addColorStop(0, '#1c1a29');
+      hg.addColorStop(0.58, '#0f0d16');
+      hg.addColorStop(1, '#06050a');
+      g.fillStyle = hg;
+      g.beginPath();
+      g.arc(cx, cy, r, 0, Math.PI * 2);
+      g.fill();
+
+      const eyeOffsetX = r * 0.35;
+      const eyeY = cy - r * 0.05;
+      const eyeR = stare === 'wide' ? r * 0.195 : r * 0.175;
+
+      // Exhausted under-eye bags
+      g.strokeStyle = 'rgba(139, 92, 246, 0.65)';
+      g.lineWidth = r * 0.045;
+      g.lineCap = 'round';
+      for (const sx of [-1, 1]) {
+        g.beginPath();
+        g.arc(cx + sx * eyeOffsetX, eyeY + eyeR * 0.34, eyeR * 1.15, 0.2, Math.PI - 0.2);
+        g.stroke();
+      }
+
+      if (stare === 'wide') {
+        for (const sx of [-1, 1]) {
+          const ex = cx + sx * eyeOffsetX;
+          circle(g, ex, eyeY, eyeR, '#f4efe6');
+          ring(g, ex, eyeY, eyeR * 0.87, r * 0.02, 'rgba(239, 68, 68, 0.48)');
+          circle(g, ex, eyeY, eyeR * 0.31, '#07060b');
+          circle(g, ex - eyeR * 0.14, eyeY - eyeR * 0.14, eyeR * 0.11, '#ffffff');
+        }
+        // Worried slanted eyebrows (/ \)
+        g.strokeStyle = '#f4efe6';
+        g.lineWidth = r * 0.075;
+        g.beginPath();
+        g.moveTo(cx - eyeOffsetX - r * 0.22, eyeY - eyeR * 1.15);
+        g.lineTo(cx - eyeOffsetX + r * 0.15, eyeY - eyeR * 1.52);
+        g.stroke();
+        g.beginPath();
+        g.moveTo(cx + eyeOffsetX - r * 0.15, eyeY - eyeR * 1.52);
+        g.lineTo(cx + eyeOffsetX + r * 0.22, eyeY - eyeR * 1.15);
+        g.stroke();
+
+        // Small shocked/exhausted gasp mouth
+        const my = cy + r * 0.45;
+        g.fillStyle = '#f4efe6';
+        g.beginPath();
+        g.ellipse(cx, my, r * 0.105, r * 0.135, 0, 0, Math.PI * 2);
+        g.fill();
+        circle(g, cx, my, r * 0.055, '#07060b');
+      } else {
+        // Deadpan exhausted 1000-yard half-lidded stare
+        for (const sx of [-1, 1]) {
+          const ex = cx + sx * eyeOffsetX;
+          circle(g, ex, eyeY, eyeR, '#f4efe6');
+          ring(g, ex, eyeY, eyeR * 0.86, r * 0.018, 'rgba(239, 68, 68, 0.42)');
+          circle(g, ex, eyeY + eyeR * 0.08, eyeR * 0.28, '#07060b');
+          // Heavy top eyelid mask
+          g.fillStyle = '#0d0b14';
+          g.beginPath();
+          g.arc(ex, eyeY, eyeR + 2, Math.PI * 1.02, Math.PI * 1.98);
+          g.closePath();
+          g.fill();
+          // Heavy straight horizontal lid/brow bar
+          g.strokeStyle = '#f4efe6';
+          g.lineWidth = r * 0.07;
+          g.beginPath();
+          g.moveTo(ex - eyeR * 1.15, eyeY - r * 0.02);
+          g.lineTo(ex + eyeR * 1.15, eyeY - r * 0.02);
+          g.stroke();
+        }
+        // Flat tired dash mouth
+        const my = cy + r * 0.44;
+        g.strokeStyle = '#f4efe6';
+        g.lineWidth = r * 0.075;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(cx - r * 0.15, my);
+        g.lineTo(cx + r * 0.15, my);
+        g.stroke();
+      }
+
+      g.restore();
+    }
+
+    function drawBokeh(g, dots) {
+      for (const [x, y, r, col] of dots) {
+        const gr = g.createRadialGradient(x, y, r * 0.08, x, y, r);
+        gr.addColorStop(0, col);
+        gr.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = gr;
+        g.beginPath();
+        g.arc(x, y, r, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+
+    function drawFloatingCoffeeMug(g, mx, my, scale, tiltRad) {
+      g.save();
+      g.translate(mx, my);
+      g.rotate(tiltRad);
+      g.scale(scale, scale);
+
+      // Soft steam wisps
+      for (const [sx, sy, sr, sa] of [[-12, -88, 22, 0.22], [6, -135, 30, 0.15], [-8, -190, 38, 0.09]]) {
+        circle(g, sx, sy, sr, `rgba(226, 238, 255, ${sa})`);
+      }
+      // Handle
+      ring(g, 38, 0, 20, 10, '#e2ddd4');
+      // Body
+      rr(g, -38, -48, 76, 96, 12);
+      g.fillStyle = '#f4efe6';
+      g.fill();
+      // Dark coffee top rim
+      g.fillStyle = '#3b1f14';
+      g.beginPath();
+      g.ellipse(0, -44, 34, 10, 0, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+    }
+
+    // -----------------------------------------------------------------------
+    // COVER A (Primary 9:16): "NO SLEEP? / DAY 11 / SHUTDOWN"
+    // Minimalist Shock + Seamless Dual Rim + Flatlining ECG + Tilted Coffee Mug
+    // -----------------------------------------------------------------------
+    function drawCoverA() {
+      const c = document.getElementById('c_vert_a');
+      const g = c.getContext('2d');
+      const W = 1080, H = 1920;
+
+      const bg = g.createRadialGradient(W / 2, H * 0.54, 60, W / 2, H * 0.54, 1120);
+      bg.addColorStop(0, '#152047');
+      bg.addColorStop(0.46, '#090e22');
+      bg.addColorStop(1, '#03040a');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, W, H);
+
+      drawBokeh(g, [
+        [170, 680, 95, 'rgba(126, 232, 255, 0.16)'],
+        [910, 720, 115, 'rgba(239, 68, 68, 0.18)'],
+        [220, 1340, 130, 'rgba(126, 232, 255, 0.12)'],
+        [870, 1280, 110, 'rgba(255, 170, 50, 0.15)'],
+        [540, 1040, 420, 'rgba(239, 68, 68, 0.13)']
+      ]);
+
+      // Background ECG: heartbeat on left -> flatline on right
+      g.save();
+      g.strokeStyle = 'rgba(239, 68, 68, 0.42)';
+      g.lineWidth = 6;
+      g.lineJoin = 'round';
+      g.beginPath();
+      const ey = 1060;
+      g.moveTo(0, ey);
+      g.lineTo(115, ey); g.lineTo(155, ey - 145); g.lineTo(195, ey + 80); g.lineTo(235, ey);
+      g.lineTo(W, ey);
+      g.stroke();
+      g.restore();
+
+      const hx = W / 2, hy = 1045, hr = 280;
+
+      // Royal blue hoodie shoulders
+      const sg = g.createLinearGradient(hx - 390, hy + 180, hx + 390, hy + 520);
+      sg.addColorStop(0, '#123061');
+      sg.addColorStop(0.5, '#1e56a0');
+      sg.addColorStop(1, '#10254a');
+      g.fillStyle = sg;
+      g.beginPath();
+      g.ellipse(hx, hy + 465, 385, 265, 0, Math.PI, Math.PI * 2);
+      g.fill();
+
+      g.fillStyle = '#0d254b';
+      g.beginPath();
+      g.ellipse(hx, hy + 240, 215, 58, 0, 0, Math.PI * 2);
+      g.fill();
+
+      // Seamless dual-rim exhausted head
+      drawSeamlessRimHead(g, hx, hy, hr, { leftCol: '#7ee8ff', midCol: '#ffbe0b', rightCol: '#ff5247', rimW: 16, stare: 'wide' });
+
+      // Tilted floating coffee mug cleanly above ECG peak
+      drawFloatingCoffeeMug(g, 168, 845, 1.05, -0.24);
+
+      // Subtle sweat drop
+      g.fillStyle = '#7ee8ff';
+      g.beginPath();
+      g.moveTo(hx - 228, hy - 142);
+      g.quadraticCurveTo(hx - 200, hy - 98, hx - 228, hy - 70);
+      g.quadraticCurveTo(hx - 256, hy - 98, hx - 228, hy - 142);
+      g.fill();
+
+      // Top 3-Tier Editorial Headline (Strictly inside 3:4 IG crop & Top Safe Zone)
+      drawBlockText(g, 'NO SLEEP?', W / 2, 290, 152, '#ffd026', { strokeW: 22, shadowOffset: 14 });
+      drawBlockText(g, 'DAY 11', W / 2, 458, 168, '#ff4747', { strokeW: 22, shadowOffset: 14 });
+      drawBlockText(g, 'SHUTDOWN', W / 2, 608, 118, '#ffffff', { strokeW: 19, shadowOffset: 12 });
+
+      const vig = g.createRadialGradient(W / 2, H / 2, W * 0.42, W / 2, H / 2, H * 0.68);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(0,0,0,0.62)');
+      g.fillStyle = vig;
+      g.fillRect(0, 0, W, H);
+    }
+
+    // -----------------------------------------------------------------------
+    // COVER B (A/B 9:16 Variant): "ZERO SLEEP / 11 DAYS"
+    // Deadpan 4-AM stare clutching giant steaming coffee mug (FEEL NOTHING vibe)
+    // -----------------------------------------------------------------------
+    function drawCoverB() {
+      const c = document.getElementById('c_vert_b');
+      const g = c.getContext('2d');
+      const W = 1080, H = 1920;
+
+      const bg = g.createRadialGradient(W / 2, H * 0.56, 70, W / 2, H * 0.56, 1080);
+      bg.addColorStop(0, '#29152b');
+      bg.addColorStop(0.45, '#0c1026');
+      bg.addColorStop(1, '#04050b');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, W, H);
+
+      glow(g, 540, 1020, 480, '#ffaa00', 0.16);
+      drawBokeh(g, [
+        [200, 620, 110, 'rgba(255, 190, 11, 0.14)'],
+        [890, 740, 120, 'rgba(126, 232, 255, 0.14)'],
+        [180, 1340, 100, 'rgba(255, 80, 50, 0.15)'],
+        [900, 1260, 120, 'rgba(255, 190, 11, 0.12)']
+      ]);
+
+      const hx = W / 2, hy = 935, hr = 248;
+
+      // Steaming wisps rising from held coffee mug (behind face/chest)
+      for (const [sx, sy, sr, sa] of [[505, 1140, 50, 0.18], [555, 1030, 65, 0.13], [490, 920, 78, 0.09]]) {
+        circle(g, sx, sy, sr, `rgba(235, 244, 255, ${sa})`);
+      }
+
+      // Blue hoodie torso + upper arms reaching inward to hold mug
+      const sg = g.createLinearGradient(hx - 340, hy + 180, hx + 340, hy + 580);
+      sg.addColorStop(0, '#123061');
+      sg.addColorStop(0.5, '#1e56a0');
+      sg.addColorStop(1, '#0c1d3d');
+      g.fillStyle = sg;
+      g.beginPath();
+      g.ellipse(hx, hy + 465, 360, 290, 0, Math.PI, Math.PI * 2);
+      g.fill();
+
+      // Arms curving forward toward center mug (kept cleanly above flat torso bottom edge)
+      seg(g, [[hx - 245, hy + 305], [hx - 255, hy + 410], [hx - 125, hy + 402]], 82, '#1b4f94');
+      seg(g, [[hx + 245, hy + 305], [hx + 255, hy + 410], [hx + 125, hy + 402]], 82, '#16417c');
+
+      // Head with warm amber-right + cool cyan-left seamless dual rim
+      drawSeamlessRimHead(g, hx, hy, hr, { leftCol: '#7ee8ff', midCol: '#ffd026', rightCol: '#ff9500', rimW: 16, stare: 'deadpan' });
+
+      // Giant steaming coffee mug held in center (above Shorts bottom safe boundary Y = 1480)
+      const mx = hx, my = hy + 395;
+      // Subtle caffeine-shake motion arcs on both sides of mug
+      g.save();
+      g.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+      g.lineWidth = 6;
+      g.lineCap = 'round';
+      for (const sx of [-1, 1]) {
+        g.beginPath();
+        g.arc(mx + sx * 120, my, 48, sx > 0 ? -0.6 : Math.PI - 0.6, sx > 0 ? 0.6 : Math.PI + 0.6);
+        g.stroke();
+      }
+      g.restore();
+
+      // Mug handle + body
+      ring(g, mx + 82, my + 8, 36, 17, '#e2ddd4');
+      rr(g, mx - 82, my - 88, 164, 185, 22);
+      g.fillStyle = '#f4efe6';
+      g.fill();
+      g.strokeStyle = '#08070c';
+      g.lineWidth = 6;
+      g.stroke();
+
+      // Both black ink hands gripping mug sides
+      for (const sx of [-1, 1]) {
+        const handX = mx + sx * 84;
+        circle(g, handX, my + 10, 32, '#07060b');
+        for (let i = 0; i < 3; i++) {
+          circle(g, handX - sx * 18, my - 20 + i * 28, 14, '#07060b');
+        }
+      }
+
+      // Top 2-Tier Headline (Extra clean, huge mobile readability)
+      drawBlockText(g, 'ZERO SLEEP', W / 2, 315, 154, '#ffd026', { strokeW: 22, shadowOffset: 15 });
+      drawBlockText(g, '11 DAYS', W / 2, 495, 192, '#ffffff', { strokeW: 24, shadowOffset: 16 });
+
+      const vig = g.createRadialGradient(W / 2, H / 2, W * 0.42, W / 2, H / 2, H * 0.68);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(0,0,0,0.62)');
+      g.fillStyle = vig;
+      g.fillRect(0, 0, W, H);
+    }
+
+    async function renderAll() {
+      await loadFonts();
+      drawCoverA();
+      drawCoverB();
+      window.NO_SLEEP_THUMBS_READY = true;
+    }
+
+    renderAll().catch(err => { window.NO_SLEEP_THUMBS_ERR = err.stack || err.message; });
+  </script>
+</body>
+</html>

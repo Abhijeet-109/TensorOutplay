@@ -1,0 +1,42 @@
+﻿# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.env
+client_secret_*.json
+credentials.json
+token.json
+*_token.json
+*secret*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies and language caches
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime logs and temporary files
+*.log
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# Generated build and render outputs
+**/dist/
+**/build/
+**/.cache/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/playwright-report/
+**/test-results/
+
+# Model download/cache directories
+**/models/**/blobs/
+**/models/**/snapshots/
+**/.cache/huggingface/

@@ -1,0 +1,23 @@
+{
+ "title": "If Earth lost oxygen for 5 seconds",
+ "aspect": "9:16",
+ "resolution": "1080p",
+ "fps": 30,
+ "style": "dusk",
+ "voiceover": "input/voiceover_cta.wav",
+ "script": null,
+ "duration": 47.474,
+ "captions": false,
+ "bars": null,
+ "fadeIn": 0.3,
+ "fadeOut": 0.45,
+ "music": {
+  "enabled": true,
+  "gainDb": -17
+ },
+ "sfx": {
+  "enabled": true,
+  "gainDb": -6
+ },
+ "loudness": -14
+}

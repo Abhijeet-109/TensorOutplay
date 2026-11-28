@@ -1,0 +1,38 @@
+{
+  "title": "What If You Only Drank Energy Drinks for 30 Days?",
+  "duration": 64.06,
+  "music": [
+    { "start": 0.0,   "end": 15.9,  "mood": "wonder",  "intensity": 0.58 },
+    { "start": 15.9,  "end": 30.15, "mood": "mystery", "intensity": 0.78 },
+    { "start": 30.15, "end": 53.05, "mood": "tension", "intensity": 0.94 },
+    { "start": 53.05, "end": 64.06, "mood": "hopeful", "intensity": 0.62 }
+  ],
+  "shots": [
+    { "id": "s001", "start": 0.0,   "end": 2.25,  "in": { "type": "cut" }, "line": "Stop drinking water for 30 days,", "amb": { "name": "roomtone", "gain": -22 }, "sfx": [{ "name": "pop", "at": 0.15, "gain": -9 }, { "name": "swish", "at": 0.65, "gain": -7 }] },
+    { "id": "s002", "start": 2.25,  "end": 5.10,  "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.34 }, "line": "and replace every sip with energy drinks.", "amb": { "name": "roomtone", "gain": -22 }, "sfx": [{ "name": "hit", "at": 0.35, "gain": -8, "pitch": 1.35 }, { "name": "pop", "at": 1.25, "gain": -7, "pitch": 1.2 }] },
+    { "id": "s003", "start": 5.10,  "end": 7.20,  "in": { "type": "inverseZoom", "dur": 0.36 }, "line": "Day 1 feels incredible.", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "shimmer", "at": 0.25, "dur": 1.6, "gain": -8 }, { "name": "ding", "at": 1.05, "gain": -8 }] },
+    { "id": "s004", "start": 7.20,  "end": 9.60,  "in": { "type": "zoomThrough", "dur": 0.34 }, "line": "Within 20 minutes, caffeine plugs into", "amb": { "name": "hum", "gain": -23 }, "sfx": [{ "name": "powerup", "at": 0.25, "dur": 1.5, "gain": -9 }] },
+    { "id": "s005", "start": 9.60,  "end": 12.20, "in": { "type": "zoomThrough", "dur": 0.34 }, "line": "your brain's fatigue receptors, blocking tiredness", "amb": { "name": "hum", "gain": -23 }, "sfx": [{ "name": "pop", "at": 0.45, "gain": -8 }, { "name": "hit", "at": 1.45, "gain": -8, "pitch": 1.5 }] },
+    { "id": "s006", "start": 12.20, "end": 14.35, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.32 }, "line": "while sugar rockets your blood pressure", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "whoosh", "at": 0.2, "gain": -8 }, { "name": "counter", "at": 0.45, "dur": 1.2, "gain": -10 }] },
+    { "id": "s007", "start": 14.35, "end": 15.90, "in": { "type": "zoomThrough", "dur": 0.30 }, "line": "and spikes your focus.", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "blip", "at": 0.4, "gain": -7 }, { "name": "riser", "at": 0.55, "dur": 1.0, "gain": -9 }] },
+    { "id": "s008", "start": 15.90, "end": 18.70, "in": { "type": "rackFocus", "dur": 0.36 }, "line": "By day 3, the crash hits hard.", "sfx": [{ "name": "stinger", "at": 0.15, "dur": 1.8, "gain": -7 }, { "name": "impact", "at": 1.25, "dur": 1.2, "gain": -7 }] },
+    { "id": "s009", "start": 18.70, "end": 22.25, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.34 }, "line": "With zero pure water, your blood thickens like syrup.", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "slowmo", "at": 1.2, "dur": 1.5, "gain": -8 }] },
+    { "id": "s010", "start": 22.25, "end": 25.60, "in": { "type": "zoomThrough", "dur": 0.34 }, "line": "Your kidneys burn overtime filtering acid and taurine,", "amb": { "name": "hum", "gain": -21 }, "sfx": [{ "name": "riser", "at": 0.3, "dur": 1.6, "gain": -9 }, { "name": "glitch", "at": 1.8, "gain": -8 }] },
+    { "id": "s011", "start": 25.60, "end": 27.60, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.30 }, "line": "while constricted arteries", "amb": { "name": "hum", "gain": -21 }, "sfx": [{ "name": "whoosh", "at": 0.15, "gain": -8 }] },
+    { "id": "s012", "start": 27.60, "end": 30.15, "in": { "type": "inverseZoom", "dur": 0.34 }, "line": "force your heart past 140 beats a minute.", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "heartbeat", "at": 0.08, "dur": 2.3, "gain": -5 }] },
+    { "id": "s013", "start": 30.15, "end": 33.05, "in": { "type": "rackFocus", "dur": 0.34 }, "line": "By day 14, adenosine floods back in,", "amb": { "name": "hum", "gain": -21 }, "sfx": [{ "name": "stinger", "at": 0.15, "dur": 1.6, "gain": -8 }, { "name": "whoosh", "at": 1.1, "gain": -8 }] },
+    { "id": "s014", "start": 33.05, "end": 35.85, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.32 }, "line": "locking your brain in exhausted overdrive.", "amb": { "name": "roomtone", "gain": -20 }, "sfx": [{ "name": "glitch", "at": 1.0, "gain": -7 }] },
+    { "id": "s015", "start": 35.85, "end": 37.30, "in": { "type": "whip", "dir": 1, "dur": 0.24 }, "line": "Sleep fractures.", "sfx": [{ "name": "hit", "at": 0.2, "gain": -6 }, { "name": "glitch", "at": 0.4, "gain": -7 }] },
+    { "id": "s016", "start": 37.30, "end": 40.45, "in": { "type": "zoomThrough", "dur": 0.32 }, "line": "Your heart starts misfiring erratic electrical beats.", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "heartbeat", "at": 0.08, "dur": 2.4, "gain": -5 }, { "name": "glitch", "at": 1.15, "gain": -6 }] },
+    { "id": "s017", "start": 40.45, "end": 43.75, "in": { "type": "rackFocus", "dur": 0.34 }, "line": "By day 21, acid eats away your stomach lining,", "amb": { "name": "hum", "gain": -21 }, "sfx": [{ "name": "riser", "at": 0.3, "dur": 1.8, "gain": -8 }] },
+    { "id": "s018", "start": 43.75, "end": 45.95, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.30 }, "line": "and every nerve trembles.", "amb": { "name": "hum", "gain": -21 }, "sfx": [{ "name": "buzz", "at": 0.2, "dur": 1.4, "gain": -9 }, { "name": "glitch", "at": 0.9, "gain": -7 }] },
+    { "id": "s019", "start": 45.95, "end": 48.20, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.30 }, "line": "By day 30, severe dehydration", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "stinger", "at": 0.15, "dur": 1.6, "gain": -7 }, { "name": "counter", "at": 0.55, "dur": 1.0, "gain": -10 }] },
+    { "id": "s020", "start": 48.20, "end": 50.65, "in": { "type": "zoomThrough", "dur": 0.32 }, "line": "pushes your organs toward total failure...", "amb": { "name": "hum", "gain": -21 }, "sfx": [{ "name": "heartbeat", "at": 0.1, "dur": 1.8, "gain": -6 }, { "name": "riser", "at": 0.8, "dur": 1.4, "gain": -8 }] },
+    { "id": "s021", "start": 50.65, "end": 53.05, "in": { "type": "cut" }, "line": "until your nervous system pulls the plug.", "sfx": [{ "name": "slowmo", "at": 0.15, "dur": 1.5, "gain": -8 }, { "name": "impact", "at": 1.85, "dur": 1.1, "gain": -6 }] },
+    { "id": "s022", "start": 53.05, "end": 53.65, "in": { "type": "dip", "dur": 0.24 }, "silence": true, "line": "(stillness beat)", "sfx": [] },
+    { "id": "s023", "start": 53.65, "end": 55.55, "in": { "type": "inverseZoom", "dur": 0.38 }, "line": "Turns out, water wasn't boring.", "amb": { "name": "roomtone", "gain": -23 }, "sfx": [{ "name": "shimmer", "at": 0.2, "dur": 1.6, "gain": -8 }] },
+    { "id": "s024", "start": 55.55, "end": 58.50, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.34 }, "line": "It was the quiet coolant keeping your engine alive.", "amb": { "name": "roomtone", "gain": -23 }, "sfx": [{ "name": "ding", "at": 1.8, "gain": -8 }] },
+    { "id": "s025", "start": 58.50, "end": 60.45, "in": { "type": "zoomThrough", "dur": 0.28 }, "line": "Could you last even one week?", "sfx": [{ "name": "pop", "at": 0.2, "gain": -8 }] },
+    { "id": "s026", "start": 60.45, "end": 64.06, "in": { "type": "cutCurve", "axis": "y", "dir": -1, "dur": 0.34 }, "line": "Hit like, and subscribe for the next experiment!", "amb": { "name": "roomtone", "gain": -23 }, "sfx": [{ "name": "pop", "at": 0.23, "gain": -7, "pitch": 1.15 }, { "name": "ding", "at": 0.79, "gain": -7 }] }
+  ]
+}

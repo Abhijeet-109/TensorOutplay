@@ -1,0 +1,37 @@
+{
+  "title": "What If You Were Trapped in a Room With Zero Echo?",
+  "duration": 60.66,
+  "music": [
+    { "start": 0.0,   "end": 16.15, "mood": "mystery", "intensity": 0.55 },
+    { "start": 16.15, "end": 24.75, "mood": "calm",    "intensity": 0.35 },
+    { "start": 24.75, "end": 50.65, "mood": "tension", "intensity": 0.92 },
+    { "start": 50.65, "end": 60.66, "mood": "hopeful", "intensity": 0.62 }
+  ],
+  "shots": [
+    { "id": "s001", "start": 0.0,   "end": 3.05,  "in": { "type": "cut" }, "line": "Step inside the quietest room on Earth...", "amb": { "name": "roomtone", "gain": -20 }, "sfx": [{ "name": "footstep", "at": 0.45, "gain": -7 }, { "name": "footstep", "at": 0.95, "gain": -8 }] },
+    { "id": "s002", "start": 3.05,  "end": 5.95,  "in": { "type": "zoomThrough", "dur": 0.34 }, "line": "and your own body turns into a horror movie.", "amb": { "name": "roomtone", "gain": -22 }, "sfx": [{ "name": "stinger", "at": 0.35, "dur": 1.8, "gain": -7 }] },
+    { "id": "s003", "start": 5.95,  "end": 8.65,  "in": { "type": "inverseZoom", "dur": 0.36 }, "line": "Every wall, floor, and ceiling is packed", "amb": { "name": "roomtone", "gain": -24 }, "sfx": [{ "name": "whoosh", "at": 0.15, "gain": -8 }] },
+    { "id": "s004", "start": 8.65,  "end": 10.95, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.32 }, "line": "with meter-deep fiberglass wedges,", "amb": { "name": "roomtone", "gain": -25 }, "sfx": [{ "name": "swish", "at": 0.25, "gain": -9 }] },
+    { "id": "s005", "start": 10.95, "end": 13.45, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.32 }, "line": "dropping noise to minus 20 decibels—", "amb": { "name": "hum", "gain": -26 }, "sfx": [{ "name": "counter", "at": 0.25, "dur": 1.2, "gain": -10 }, { "name": "blip", "at": 1.5, "gain": -8 }] },
+    { "id": "s006", "start": 13.45, "end": 16.15, "in": { "type": "zoomThrough", "dur": 0.34 }, "line": "quieter than human ears can even detect.", "amb": { "name": "hum", "gain": -26 }, "sfx": [{ "name": "shimmer", "at": 0.3, "dur": 1.4, "gain": -10 }] },
+    { "id": "s007", "start": 16.15, "end": 18.50, "in": { "type": "rackFocus", "dur": 0.36 }, "line": "At first, it feels peaceful.", "amb": { "name": "roomtone", "gain": -28 }, "sfx": [{ "name": "hit", "at": 1.15, "gain": -7, "pitch": 0.7 }] },
+    { "id": "s008", "start": 18.50, "end": 20.10, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.30 }, "line": "You whisper hello...", "sfx": [{ "name": "pop", "at": 0.58, "gain": -11 }] },
+    { "id": "s009", "start": 20.10, "end": 24.75, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.32 }, "line": "and the sound dies instantly, swallowed whole without a single echo.", "sfx": [{ "name": "slowmo", "at": 0.7, "dur": 1.4, "gain": -9 }] },
+    { "id": "s010", "start": 24.75, "end": 26.55, "in": { "type": "cut" }, "line": "Then your brain panics.", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "impact", "at": 0.25, "dur": 1.2, "gain": -6 }] },
+    { "id": "s011", "start": 26.55, "end": 28.55, "in": { "type": "zoomThrough", "dur": 0.32 }, "line": "Starved of outside sound,", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "blip", "at": 0.3, "gain": -8 }] },
+    { "id": "s012", "start": 28.55, "end": 32.30, "in": { "type": "zoomThrough", "dur": 0.34 }, "line": "your auditory cortex cranks its internal volume to maximum.", "amb": { "name": "hum", "gain": -20 }, "sfx": [{ "name": "powerup", "at": 0.4, "dur": 2.0, "gain": -8 }, { "name": "riser", "at": 1.6, "dur": 1.5, "gain": -8 }] },
+    { "id": "s013", "start": 32.30, "end": 35.10, "in": { "type": "inverseZoom", "dur": 0.34 }, "line": "Suddenly, your heart booms like a war drum.", "amb": { "name": "hum", "gain": -21 }, "sfx": [{ "name": "heartbeat", "at": 0.15, "dur": 2.4, "gain": -3 }, { "name": "impact", "at": 1.15, "dur": 1.1, "gain": -7 }] },
+    { "id": "s014", "start": 35.10, "end": 37.75, "in": { "type": "zoomThrough", "dur": 0.32 }, "line": "You hear blood rushing through your neck arteries...", "amb": { "name": "hum", "gain": -21 }, "sfx": [{ "name": "whoosh", "at": 0.85, "gain": -6 }] },
+    { "id": "s015", "start": 37.75, "end": 40.05, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.30 }, "line": "your lungs scraping like sandpaper...", "amb": { "name": "wind", "gain": -20 }, "sfx": [{ "name": "buzz", "at": 0.45, "dur": 1.4, "gain": -9 }] },
+    { "id": "s016", "start": 40.05, "end": 42.50, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.30 }, "line": "and your knee joints popping when you shift.", "amb": { "name": "roomtone", "gain": -22 }, "sfx": [{ "name": "hit", "at": 0.99, "gain": -5, "pitch": 1.6 }] },
+    { "id": "s017", "start": 42.50, "end": 44.20, "in": { "type": "rackFocus", "dur": 0.32 }, "line": "Without echoes to map the room,", "amb": { "name": "roomtone", "gain": -24 }, "sfx": [{ "name": "blip", "at": 0.35, "gain": -9 }] },
+    { "id": "s018", "start": 44.20, "end": 46.00, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.30 }, "line": "your balance collapses.", "sfx": [{ "name": "crash", "at": 0.74, "dur": 1.2, "gain": -6 }] },
+    { "id": "s019", "start": 46.00, "end": 48.35, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.32 }, "line": "Most people quit before 45 minutes,", "amb": { "name": "roomtone", "gain": -22 }, "sfx": [{ "name": "clock", "at": 0.15, "dur": 2.0, "gain": -9 }] },
+    { "id": "s020", "start": 48.35, "end": 50.65, "in": { "type": "pushFast", "dur": 0.30 }, "line": "hearing phantom whispers that aren't there...", "amb": { "name": "hum", "gain": -21 }, "sfx": [{ "name": "glitch", "at": 0.45, "gain": -8 }, { "name": "stinger", "at": 0.9, "dur": 1.5, "gain": -8 }] },
+    { "id": "s021", "start": 50.65, "end": 51.15, "in": { "type": "dip", "dur": 0.22 }, "silence": true, "line": "(stillness beat)", "sfx": [] },
+    { "id": "s022", "start": 51.15, "end": 52.80, "in": { "type": "inverseZoom", "dur": 0.36 }, "line": "because silence isn't empty.", "amb": { "name": "hum", "gain": -23 }, "sfx": [{ "name": "shimmer", "at": 0.15, "dur": 1.4, "gain": -9 }] },
+    { "id": "s023", "start": 52.80, "end": 54.95, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.34 }, "line": "Your brain needs the world to talk back.", "amb": { "name": "roomtone", "gain": -22 }, "sfx": [{ "name": "ding", "at": 0.9, "gain": -8 }] },
+    { "id": "s024", "start": 54.95, "end": 56.95, "in": { "type": "zoomThrough", "dur": 0.30 }, "line": "How long would you survive?", "sfx": [{ "name": "pop", "at": 0.2, "gain": -8 }] },
+    { "id": "s025", "start": 56.95, "end": 60.66, "in": { "type": "cutCurve", "axis": "y", "dir": -1, "dur": 0.34 }, "line": "Hit like, and subscribe for the next experiment!", "amb": { "name": "roomtone", "gain": -23 }, "sfx": [{ "name": "pop", "at": 0.21, "gain": -7, "pitch": 1.15 }, { "name": "ding", "at": 0.83, "gain": -7 }] }
+  ]
+}

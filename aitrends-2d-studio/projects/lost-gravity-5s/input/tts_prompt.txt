@@ -1,0 +1,21 @@
+# ElevenLabs TTS Generation Instructions
+
+### Recommended Settings:
+- Voice: Adam, George, or Marcus (Deep, narrative, cinematic tone)
+- Model: Eleven Multilingual v2 or Eleven English v1
+- Stability: 45% (allows dramatic dynamic variation)
+- Similarity / Clarity: 75%
+- Style Exaggeration: 15%
+- Speaker Boost: ON
+
+### Pacing & Pauses:
+- The script is timed for a total duration of 56 to 58 seconds.
+- Deliver the opening with a steady, curiosity-inducing hook.
+- Quicken the pace slightly on the supersonic catapult and decompression lines.
+- Give a distinct 0.5s pause between "Three... two... one." and "Five seconds are up."
+- Deliver the final call-to-action with high energy and direct address.
+
+### Export Format:
+- Save as MP3 (44.1 kHz, 128 kbps or higher).
+- Place or drag the file into this project folder as:
+  e:\Youtube\Stick Man Story Generation\aitrends-2d-studio\projects\lost-gravity-5s\input\voiceover.mp3

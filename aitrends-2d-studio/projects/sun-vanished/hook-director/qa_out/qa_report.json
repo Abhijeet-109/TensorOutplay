@@ -1,0 +1,27 @@
+[
+  {
+    "level": "INFO",
+    "check": "format",
+    "detail": "1080x1920 @ 60/1, 39.30s, audio=yes"
+  },
+  {
+    "level": "PASS",
+    "check": "opening",
+    "detail": "frame 0 has content (luminance 62/255)"
+  },
+  {
+    "level": "WARN",
+    "check": "ending frame",
+    "detail": "last frame is black: OK only as a deliberate hold with sound, never as a leftover"
+  },
+  {
+    "level": "INFO",
+    "check": "ending hold",
+    "detail": "picture is still moving at the final frame (typical of a cut-off; confirm it is intentional)"
+  },
+  {
+    "level": "FAIL",
+    "check": "audio tail",
+    "detail": "audio is still at full level at the final sample: HARD CUT (no fade, no sting, no decay). reference level -18 dB, last 120ms -28 dB, last 1.5s windows [-12, -18, -19, -20, -20, -26]"
+  }
+]

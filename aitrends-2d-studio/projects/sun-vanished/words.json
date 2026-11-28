@@ -1,0 +1,845 @@
+{
+ "source": "whisper",
+ "words": [
+  {
+   "word": "The",
+   "start": 0.0,
+   "end": 0.06
+  },
+  {
+   "word": "Sun",
+   "start": 0.06,
+   "end": 0.24
+  },
+  {
+   "word": "vanishes.",
+   "start": 0.24,
+   "end": 0.66
+  },
+  {
+   "word": "You",
+   "start": 0.86,
+   "end": 0.92
+  },
+  {
+   "word": "still",
+   "start": 0.92,
+   "end": 1.12
+  },
+  {
+   "word": "have",
+   "start": 1.12,
+   "end": 1.34
+  },
+  {
+   "word": "8",
+   "start": 1.34,
+   "end": 1.54
+  },
+  {
+   "word": "minutes.",
+   "start": 1.54,
+   "end": 1.78
+  },
+  {
+   "word": "Not",
+   "start": 1.86,
+   "end": 2.02
+  },
+  {
+   "word": "slowly.",
+   "start": 2.02,
+   "end": 2.28
+  },
+  {
+   "word": "Not",
+   "start": 2.54,
+   "end": 2.62
+  },
+  {
+   "word": "a",
+   "start": 2.62,
+   "end": 2.68
+  },
+  {
+   "word": "warning.",
+   "start": 2.68,
+   "end": 2.96
+  },
+  {
+   "word": "Right",
+   "start": 3.16,
+   "end": 3.24
+  },
+  {
+   "word": "now.",
+   "start": 3.24,
+   "end": 3.52
+  },
+  {
+   "word": "Gone.",
+   "start": 3.64,
+   "end": 3.72
+  },
+  {
+   "word": "The",
+   "start": 4.0,
+   "end": 4.04
+  },
+  {
+   "word": "light",
+   "start": 4.04,
+   "end": 4.2
+  },
+  {
+   "word": "hitting",
+   "start": 4.2,
+   "end": 4.4
+  },
+  {
+   "word": "your",
+   "start": 4.4,
+   "end": 4.56
+  },
+  {
+   "word": "eyes",
+   "start": 4.56,
+   "end": 4.72
+  },
+  {
+   "word": "right",
+   "start": 4.72,
+   "end": 4.86
+  },
+  {
+   "word": "now?",
+   "start": 4.86,
+   "end": 5.08
+  },
+  {
+   "word": "That's",
+   "start": 5.22,
+   "end": 5.44
+  },
+  {
+   "word": "8",
+   "start": 5.44,
+   "end": 5.6
+  },
+  {
+   "word": "minutes",
+   "start": 5.6,
+   "end": 5.82
+  },
+  {
+   "word": "old.",
+   "start": 5.82,
+   "end": 6.08
+  },
+  {
+   "word": "You",
+   "start": 6.24,
+   "end": 6.3
+  },
+  {
+   "word": "just",
+   "start": 6.3,
+   "end": 6.48
+  },
+  {
+   "word": "don't",
+   "start": 6.48,
+   "end": 6.76
+  },
+  {
+   "word": "know",
+   "start": 6.76,
+   "end": 6.88
+  },
+  {
+   "word": "it",
+   "start": 6.88,
+   "end": 6.98
+  },
+  {
+   "word": "yet.",
+   "start": 6.98,
+   "end": 7.12
+  },
+  {
+   "word": "For",
+   "start": 7.34,
+   "end": 7.34
+  },
+  {
+   "word": "the",
+   "start": 7.34,
+   "end": 7.46
+  },
+  {
+   "word": "first",
+   "start": 7.46,
+   "end": 7.66
+  },
+  {
+   "word": "three",
+   "start": 7.66,
+   "end": 7.94
+  },
+  {
+   "word": "minutes",
+   "start": 7.94,
+   "end": 8.16
+  },
+  {
+   "word": "—",
+   "start": 8.16,
+   "end": 8.4
+  },
+  {
+   "word": "nothing",
+   "start": 8.4,
+   "end": 8.7
+  },
+  {
+   "word": "changes.",
+   "start": 8.7,
+   "end": 8.98
+  },
+  {
+   "word": "Sky's",
+   "start": 8.98,
+   "end": 9.36
+  },
+  {
+   "word": "still",
+   "start": 9.36,
+   "end": 9.5
+  },
+  {
+   "word": "blue.",
+   "start": 9.5,
+   "end": 9.72
+  },
+  {
+   "word": "Sun's",
+   "start": 10.04,
+   "end": 10.26
+  },
+  {
+   "word": "still",
+   "start": 10.26,
+   "end": 10.42
+  },
+  {
+   "word": "visible.",
+   "start": 10.42,
+   "end": 10.6
+  },
+  {
+   "word": "Your",
+   "start": 10.84,
+   "end": 10.88
+  },
+  {
+   "word": "phone",
+   "start": 10.88,
+   "end": 11.12
+  },
+  {
+   "word": "still",
+   "start": 11.12,
+   "end": 11.38
+  },
+  {
+   "word": "works.",
+   "start": 11.38,
+   "end": 11.62
+  },
+  {
+   "word": "You'd",
+   "start": 11.98,
+   "end": 12.06
+  },
+  {
+   "word": "probably",
+   "start": 12.06,
+   "end": 12.28
+  },
+  {
+   "word": "just...",
+   "start": 12.28,
+   "end": 12.72
+  },
+  {
+   "word": "scroll.",
+   "start": 12.72,
+   "end": 13.08
+  },
+  {
+   "word": "Then",
+   "start": 13.4,
+   "end": 13.46
+  },
+  {
+   "word": "every",
+   "start": 13.46,
+   "end": 13.7
+  },
+  {
+   "word": "screen",
+   "start": 13.7,
+   "end": 14.06
+  },
+  {
+   "word": "on",
+   "start": 14.06,
+   "end": 14.24
+  },
+  {
+   "word": "Earth",
+   "start": 14.24,
+   "end": 14.44
+  },
+  {
+   "word": "lights",
+   "start": 14.44,
+   "end": 14.66
+  },
+  {
+   "word": "up.",
+   "start": 14.66,
+   "end": 14.88
+  },
+  {
+   "word": "Scientists",
+   "start": 14.88,
+   "end": 15.26
+  },
+  {
+   "word": "figured",
+   "start": 15.26,
+   "end": 15.5
+  },
+  {
+   "word": "it",
+   "start": 15.5,
+   "end": 15.68
+  },
+  {
+   "word": "out.",
+   "start": 15.68,
+   "end": 15.82
+  },
+  {
+   "word": "The",
+   "start": 15.98,
+   "end": 16.0
+  },
+  {
+   "word": "Sun",
+   "start": 16.0,
+   "end": 16.18
+  },
+  {
+   "word": "is",
+   "start": 16.18,
+   "end": 16.32
+  },
+  {
+   "word": "gone.",
+   "start": 16.32,
+   "end": 16.52
+  },
+  {
+   "word": "And",
+   "start": 16.74,
+   "end": 16.74
+  },
+  {
+   "word": "in",
+   "start": 16.74,
+   "end": 16.82
+  },
+  {
+   "word": "four",
+   "start": 16.82,
+   "end": 17.04
+  },
+  {
+   "word": "more",
+   "start": 17.04,
+   "end": 17.26
+  },
+  {
+   "word": "minutes",
+   "start": 17.26,
+   "end": 17.5
+  },
+  {
+   "word": "—",
+   "start": 17.5,
+   "end": 17.78
+  },
+  {
+   "word": "gravity",
+   "start": 17.78,
+   "end": 17.96
+  },
+  {
+   "word": "goes",
+   "start": 17.96,
+   "end": 18.28
+  },
+  {
+   "word": "with",
+   "start": 18.28,
+   "end": 18.44
+  },
+  {
+   "word": "it.",
+   "start": 18.44,
+   "end": 18.52
+  },
+  {
+   "word": "Earth",
+   "start": 18.68,
+   "end": 18.68
+  },
+  {
+   "word": "flies",
+   "start": 18.68,
+   "end": 19.02
+  },
+  {
+   "word": "off",
+   "start": 19.02,
+   "end": 19.22
+  },
+  {
+   "word": "into",
+   "start": 19.22,
+   "end": 19.42
+  },
+  {
+   "word": "deep",
+   "start": 19.42,
+   "end": 19.66
+  },
+  {
+   "word": "space.",
+   "start": 19.66,
+   "end": 19.94
+  },
+  {
+   "word": "Sixty-seven",
+   "start": 19.94,
+   "end": 20.57
+  },
+  {
+   "word": "thousand",
+   "start": 20.57,
+   "end": 21.2
+  },
+  {
+   "word": "miles",
+   "start": 21.2,
+   "end": 21.36
+  },
+  {
+   "word": "per",
+   "start": 21.36,
+   "end": 21.56
+  },
+  {
+   "word": "hour.",
+   "start": 21.56,
+   "end": 21.76
+  },
+  {
+   "word": "But",
+   "start": 21.88,
+   "end": 22.0
+  },
+  {
+   "word": "here's",
+   "start": 22.0,
+   "end": 22.26
+  },
+  {
+   "word": "the",
+   "start": 22.26,
+   "end": 22.36
+  },
+  {
+   "word": "part",
+   "start": 22.36,
+   "end": 22.48
+  },
+  {
+   "word": "nobody",
+   "start": 22.48,
+   "end": 22.78
+  },
+  {
+   "word": "tells",
+   "start": 22.78,
+   "end": 23.2
+  },
+  {
+   "word": "you.",
+   "start": 23.2,
+   "end": 23.38
+  },
+  {
+   "word": "You",
+   "start": 23.42,
+   "end": 23.5
+  },
+  {
+   "word": "won't",
+   "start": 23.5,
+   "end": 23.76
+  },
+  {
+   "word": "freeze",
+   "start": 23.76,
+   "end": 23.92
+  },
+  {
+   "word": "instantly.",
+   "start": 23.92,
+   "end": 24.3
+  },
+  {
+   "word": "You",
+   "start": 24.56,
+   "end": 24.62
+  },
+  {
+   "word": "won't",
+   "start": 24.62,
+   "end": 24.86
+  },
+  {
+   "word": "even",
+   "start": 24.86,
+   "end": 24.98
+  },
+  {
+   "word": "feel",
+   "start": 24.98,
+   "end": 25.26
+  },
+  {
+   "word": "it.",
+   "start": 25.26,
+   "end": 25.4
+  },
+  {
+   "word": "You'll",
+   "start": 25.46,
+   "end": 25.58
+  },
+  {
+   "word": "just...",
+   "start": 25.58,
+   "end": 25.82
+  },
+  {
+   "word": "slowly",
+   "start": 25.82,
+   "end": 26.08
+  },
+  {
+   "word": "run",
+   "start": 26.08,
+   "end": 26.48
+  },
+  {
+   "word": "out",
+   "start": 26.48,
+   "end": 26.6
+  },
+  {
+   "word": "of",
+   "start": 26.6,
+   "end": 26.72
+  },
+  {
+   "word": "warmth.",
+   "start": 26.72,
+   "end": 26.9
+  },
+  {
+   "word": "Over",
+   "start": 26.9,
+   "end": 27.16
+  },
+  {
+   "word": "days.",
+   "start": 27.16,
+   "end": 27.42
+  },
+  {
+   "word": "The",
+   "start": 27.64,
+   "end": 27.68
+  },
+  {
+   "word": "last",
+   "start": 27.68,
+   "end": 27.8
+  },
+  {
+   "word": "thing",
+   "start": 27.8,
+   "end": 28.04
+  },
+  {
+   "word": "to",
+   "start": 28.04,
+   "end": 28.18
+  },
+  {
+   "word": "die...",
+   "start": 28.18,
+   "end": 28.44
+  },
+  {
+   "word": "is",
+   "start": 28.44,
+   "end": 28.9
+  },
+  {
+   "word": "hope.",
+   "start": 28.9,
+   "end": 29.04
+  },
+  {
+   "word": "Your",
+   "start": 29.04,
+   "end": 29.28
+  },
+  {
+   "word": "phone",
+   "start": 29.28,
+   "end": 29.5
+  },
+  {
+   "word": "is",
+   "start": 29.5,
+   "end": 29.66
+  },
+  {
+   "word": "in",
+   "start": 29.66,
+   "end": 29.72
+  },
+  {
+   "word": "your",
+   "start": 29.72,
+   "end": 29.82
+  },
+  {
+   "word": "hand.",
+   "start": 29.82,
+   "end": 30.0
+  },
+  {
+   "word": "The",
+   "start": 30.18,
+   "end": 30.22
+  },
+  {
+   "word": "sky",
+   "start": 30.22,
+   "end": 30.38
+  },
+  {
+   "word": "is",
+   "start": 30.38,
+   "end": 30.54
+  },
+  {
+   "word": "still",
+   "start": 30.54,
+   "end": 30.7
+  },
+  {
+   "word": "blue.",
+   "start": 30.7,
+   "end": 30.92
+  },
+  {
+   "word": "You",
+   "start": 31.06,
+   "end": 31.14
+  },
+  {
+   "word": "still",
+   "start": 31.14,
+   "end": 31.34
+  },
+  {
+   "word": "have",
+   "start": 31.34,
+   "end": 31.5
+  },
+  {
+   "word": "sunlight",
+   "start": 31.5,
+   "end": 31.7
+  },
+  {
+   "word": "on",
+   "start": 31.7,
+   "end": 31.98
+  },
+  {
+   "word": "your",
+   "start": 31.98,
+   "end": 32.04
+  },
+  {
+   "word": "face.",
+   "start": 32.04,
+   "end": 32.24
+  },
+  {
+   "word": "What",
+   "start": 32.38,
+   "end": 32.46
+  },
+  {
+   "word": "do",
+   "start": 32.46,
+   "end": 32.54
+  },
+  {
+   "word": "you",
+   "start": 32.54,
+   "end": 32.62
+  },
+  {
+   "word": "do",
+   "start": 32.62,
+   "end": 32.76
+  },
+  {
+   "word": "with",
+   "start": 32.76,
+   "end": 32.88
+  },
+  {
+   "word": "the",
+   "start": 32.88,
+   "end": 32.96
+  },
+  {
+   "word": "last",
+   "start": 32.96,
+   "end": 33.18
+  },
+  {
+   "word": "8",
+   "start": 33.18,
+   "end": 33.42
+  },
+  {
+   "word": "minutes",
+   "start": 33.42,
+   "end": 33.62
+  },
+  {
+   "word": "of",
+   "start": 33.62,
+   "end": 33.78
+  },
+  {
+   "word": "warmth",
+   "start": 33.78,
+   "end": 34.02
+  },
+  {
+   "word": "this",
+   "start": 34.02,
+   "end": 34.24
+  },
+  {
+   "word": "planet",
+   "start": 34.24,
+   "end": 34.46
+  },
+  {
+   "word": "will",
+   "start": 34.46,
+   "end": 34.62
+  },
+  {
+   "word": "ever",
+   "start": 34.62,
+   "end": 34.82
+  },
+  {
+   "word": "feel?",
+   "start": 34.82,
+   "end": 35.1
+  },
+  {
+   "word": "Call",
+   "start": 35.1,
+   "end": 35.34
+  },
+  {
+   "word": "someone.",
+   "start": 35.34,
+   "end": 35.54
+  },
+  {
+   "word": "Go",
+   "start": 35.74,
+   "end": 35.8
+  },
+  {
+   "word": "outside.",
+   "start": 35.8,
+   "end": 36.02
+  },
+  {
+   "word": "Or",
+   "start": 36.02,
+   "end": 36.4
+  },
+  {
+   "word": "sit",
+   "start": 36.4,
+   "end": 36.6
+  },
+  {
+   "word": "there",
+   "start": 36.6,
+   "end": 36.74
+  },
+  {
+   "word": "frozen.",
+   "start": 36.74,
+   "end": 37.0
+  },
+  {
+   "word": "Eight...",
+   "start": 37.3,
+   "end": 37.36
+  },
+  {
+   "word": "seven...",
+   "start": 37.58,
+   "end": 37.9
+  },
+  {
+   "word": "six...",
+   "start": 38.24,
+   "end": 38.3
+  }
+ ]
+}

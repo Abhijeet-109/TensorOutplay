@@ -1,0 +1,94 @@
+﻿# Workspace Shared Memory & Production Handoff
+
+**Last Updated:** 2026-11-28  
+**Active Priorities:** Next Short-Form video. `hook-director` skill now ACTIVE â€” read it before every new script. `08_Brain_Deletes_Nose` is fully exported & done (YT Full used for both YT + IG â€” no second cut). Bad IG Loop cut deleted. C drive caches cleared (~9+ GB). Old project `build/` folders on E cleaned (~657 MB freed).
+
+---
+
+## 1. Ready Studio Engines & Upgrades
+- **Short-Form (`aitrends-2d-studio/`):** 9:16 @ 30fps (`dusk` default), mixed-case `<= 3`-word captions (or `captions: false`), `>=30px` 9:16 `hudHeader` labels (`ui2d.js`), sweeping ICU phosphor `ecgMonitor` w/ live BP/BPM bounce (`ui2d.js`), tight phoneme `talkAmount` sync (`core.js`), smooth raised-cosine `>=0.8s` `silence` & `Â±0.22s` crossfaded `amb` beds (`audio/mix.py`), `crash` SFX (`audio/sfx.py`), `motion-doctrine` & `cut-the-curve` velocity seams.
+- **8-Layer Modular Vitruvian 8-Head Classical Athletic Human Anatomy Atlas (`engine/anatomy.js`, synced to plugin kit):**
+  - `drawHumanAnatomyLayer(g, layerName, cx, cy, s, t, o)` renders each layer **independently** at 8-head classical athletic proportions (`crown -410 -> pubic symphysis 0 -> soles +410`, mid-thigh hands `+118`, muscular deltoids/forearms/quads/calves, defined facial planes) with 3D surface reliefs (`skin`), Level 5 recursive capillary arborization (`veins`, `arteries`), Sobotta/Netter micro-detailed viscera (`organs`: grey-pink cortical gyri, textured bronchial lungs, 20-haustra colon + 16 coiled small-intestine loops, falciform liver, biliary/renal/bladder), hyaline capsules (`joints`), striated Ã©corchÃ© (`muscle`), articulated `bones`, and radiographic `xray`. Approved sheet saved at [Human_Anatomy_8_Layers_Sheet.png](file:///e:/Youtube/Stick%20Man%20Story%20Generation/02_Studio_Core/Human_Anatomy_8_Layers_Sheet.png).
+- **Scientific Micro-Detail & World Builders (`engine/longform.js`, `engine/fx2d.js`, `engine/player.js`, `engine/rig2d.js` synced to kit + `tensor-outplay-micro-detail` Skill):**
+  - `drawOrbitalEarth` (offline `d3-geo` biomes, night city lights, terminator, dual cloud shells, kinetic $\text{O}_2$/$\text{N}_2$ dumbbells), `drawMolecularSphere` (3D-shaded atoms for tetrahedral $\text{SiO}_4$ / $117^\circ$ $\text{O}_3$), `drawAerodynamicCar` (alloy spokes, calipers, wet asphalt reflection, road-cone taillights), `drawWidebodyJetliner` (slender fuselage, 28 flickering windows, nav/strobe, turbofan spool-down blur), upgraded `drawRealisticEar` (translucent cyan temporal shell), raglan-seamed/folded `bigFace` + `drawFigure`, velocity-matched `player.js` seams (`cutCurve`, `zoomThrough`, `inverseZoom`, `rackFocus`), and `FACTS.md` + `STYLE_LOCK.md` pre-render verification gates.
+- **Thumbnail Compositor (`tensor-outplay-thumbnail` Skill Installed):**
+  - Location: `.agents/skills/tensor-outplay-thumbnail/` (`SKILL.md`, `scripts/make_thumbnail.py`, `assets/Anton-Regular.ttf`).
+  - Composites 3-colour (`#080A14` ink, `#F2EEE3` off-white, 1 scene accent), top-third `Anton` all-caps hook + bottom-right MC reaction cutout straight from rendered MP4 frames (checked at `120px` mobile-feed preview; `16:9` uses dedicated 2-column composition).
+- **Upgraded Multi-Layer Medical Anatomy & Beverage Engines (`engine/longform.js`, synced to plugin kit):**
+  - `drawHumanAnatomySilhouette` (delegates directly to `engine/anatomy.js` `xray`/`skin`/custom layer)
+  - `drawRealisticEar` (temporal mastoid cutaway, sculpted pinna/helix/concha, auditory canal, conical eardrum vibration, malleus/incus/stapes ossicles, 3 semicircular canals, 2.5-turn cochlea & CN VIII neural pulse)
+  - `drawRealisticLungs` (3-lobe right + 2-lobe left w/ cardiac notch, hyaline C-ring trachea, branching bronchioles, alveolar glow & diaphragm dome)
+  - `drawAnatomicalHeart` (aortic arch, vena cava, coronary arteries, lub-dub squeeze, SAâ†’AVâ†’Purkinje wave)
+  - `drawAnatomicalKidneys` (cortex, renal pyramids, renal artery/vein, pelvis, ureters & filtrate)
+  - `drawAnatomicalStomach` (J-shaped cutaway, rugae folds, wave-physics acid pool & ulceration)
+  - `drawAnatomicalArtery` (undulating tunica adventitia/media/intima, biconcave RBC Poiseuille flow â€” zero sewer pipes)
+  - `drawNervousSystemAnatomy` (brain + cerebellum + spinal cord + curved plexuses + action-potential nodes â€” zero straight wires)
+  - `drawBeverageCan` (chamfered shoulder + oval rim + diagonal graphics + condensation â€” zero AA battery look)
+  - Plus `drawMuscleBundle`, `drawKneeJoint`, `drawAbdomenAppendix`, `drawHandGrip`, `drawBleedingWound`, offline `d3-geo` maps, `dotMatrix`, `polaroidFrame`, `splitComparePanel`, `youtubeEndScreen`.
+  - **Strict Rule:** Reserve `@iconify-json/healthicons` for `<= 110px` UI badges only; never blow them up into giant glowing hero organs.
+- **Dual-Platform Analytics Suite (`yt-analytics` & `ig-analytics` Skills):**
+  - **YouTube Analytics:** Workspace script [yt_analytics.py](file:///e:/Youtube/Stick%20Man%20Story%20Generation/yt_analytics.py) + OAuth `token.json` authenticated for **Tensor Outplay** (`UCoc-UMxk1upRhCG1DyzD9Lw`). Pulls 28-day analytics and per-video metrics into `yt_analytics_28d.json`.
+  - **Instagram Analytics:** Workspace script [ig_analytics.py](file:///e:/Youtube/Stick%20Man%20Story%20Generation/ig_analytics.py) + Meta Graph API v27.0 System User Token (`ACCESS_TOKEN_FOR_IG`, permanent SUAT) authenticated for **@tensoroutplay** (`ID: 17841428340097502`). Pulls 28-day reach/engagement and per-Reel metrics (`views`, `reach`, `likes`, `comments`, `saved`, `shares`, `avg_watch_time_sec`) into `ig_analytics_28d.json`.
+  - **Rule locked:** Call the respective script (`yt_analytics.py` for YouTube, `ig_analytics.py` for Instagram) whenever user asks for platform data, and present data using **KPI cards, tables, visual charts/canvas, and original algorithmic diagnosis**.
+- **Full 6-Crew Production Studio Setup:**
+  1. **Viral Script & Hook Architect:** `viral-script-architect` (`.agents/agents/viral-script-architect.md` + `.agents/skills/viral-script-architect/SKILL.md`) â€” 35â€“40s dark-humor twists, 3s expectation flips, ticking-clock cliffhangers & incomplete-story comment CTAs engineered from 500K+ `Training_Videos` + live telemetry.
+  2. **Short-Form Video Maker:** `aitrends-2d-studio` (`make-2d-video`)
+  3. **Long-Form Video Maker:** `tensor-longform-studio` (`make-longform-video`)
+  4. **Thumbnail Maker:** `tensor-outplay-thumbnail` (`scripts/make_thumbnail.py`)
+  5. **Desc & SEO Maker:** `desc-seo-packager` subagent (`.agents/agents/tensor-outplay-packager.md` + `.agents/skills/tensor-outplay-packaging/SKILL.md`) â€” auto-invoked post-render right after thumbnail to generate algorithm-divergent YouTube + Instagram titles, descriptions, hashtags, backend tags (`<=500 chars`), pinned comments, IG Topics, and search-optimized semantic keyword clusters backed by live telemetry.
+  6. **Channel Analytics & Craft Leads:** `yt-analytics`, `ig-analytics`, `tensor-outplay-micro-detail`, `voice-cloner`
+- **Live Channel State (`yt_analytics_28d.json` â€” Nov 27, 2026 20:19 IST):** **8 subs**, **4,155 live views across 5 Shorts** (`Energy Drinks` 1,384 / 38 likes / 4 comments; `Gravity 5s` 1,348 / 32 likes; `Sleep 11d` 1,187 / 32 likes; `Quietest Room` 230 / 7 likes in 1h19m; `Pain 2:03` 6). Top proof: curiosity-led `<60s` Shorts @ `01:00 UTC` (`6:30 AM IST`) with zero `#` in title & no `"What If"` prefix dominate distribution; strong end-screen comment CTAs address low comment-to-view ratios.
+- **Completed Exports:**
+  - `03_Content/Long_Form/Exported_Videos/01_Zero_Physical_Pain/` (Baseline + Remastered `1080p @ 30fps`)
+  - `03_Content/Short_Form/Exported_Videos/02_Earth_Lost_Gravity_5s/`
+  - `03_Content/Short_Form/Exported_Videos/03_No_Sleep_Forever/`
+  - `03_Content/Short_Form/Exported_Videos/04_Energy_Drinks_30_Days/` (`1080p @ 30fps`, `64.06s`, `-15.0 LUFS`)
+  - `03_Content/Short_Form/Exported_Videos/05_Zero_Echo_Room/` (`1080p @ 30fps`, `60.66s`)
+  - `03_Content/Short_Form/Exported_Videos/06_Earth_Lost_Oxygen_5s/` (`1080p @ 30fps`, `47.474s`, `-14 LUFS`, lossless stitched interactive Like+Comment CTA, verified `1080Ã—1920` thumbnail & `seo_packaging.md`)
+  - `03_Content/Short_Form/Exported_Videos/07_Never_Hold_In_A_Sneeze/` (`1080p @ 30fps`, `35.85s`, `-14 LUFS`, one-shot medical-atlas anatomy pass, verified `1080Ã—1920` thumbnail & `seo_packaging.md`)
+  - `03_Content/Short_Form/Exported_Videos/08_Brain_Deletes_Nose/` (`08_Brain_Deletes_Nose_YT_Full.mp4`, `39.47s` @ 60fps, `1080Ã—1920`, `-14 LUFS`, `Rank-It` ending, verified thumbnail & `seo_packaging.md`) â€” **YT Full used for BOTH YT & IG. Bad IG Loop cut DELETED.**
+- **hook-director Skill ACTIVE** (`e:\Youtube\Stick Man Story Generation\.agents\skills\hook-director\`): 9-phase workflow gate mandatory before any new script. Never trim one platform from another. QA: `scripts/qa_ending.py`.
+- **Next Up:** Next Short-Form video using hook-director 9-phase workflow from scratch (brief â†’ debate â†’ last beat â†’ beat sheet â†’ script â†’ direction â†’ build â†’ QA â†’ packaging).
+
+## 2. Voice System State
+- **VoiceStudio (`_tools/VoiceStudio*`):** Deleted (`~37 GB` freed). `E:` drive has `~31+ GB` free.
+- **Current Fast Local Option:** [Launch_Voice_Cloner.bat](file:///e:/Youtube/Stick%20Man%20Story%20Generation/Launch_Voice_Cloner.bat) (`Pocket-TTS ONNX`, CPU, `0 GB VRAM`).
+- **Voice Studio (Phase 1 Ready, Phases 2â€“4 Deferred):** `Voice Studio\` (`app\engines\{gpu_hq.py, cpu_fast.py, master_fx.py}`, `voices\{abhijeet, mike_tyson}\ref.{wav,txt}`, `models\` with cached `F5TTS_v1_Base`, `vocos-mel-24khz`, `faster-whisper-base.en` on `GTX 1650 CUDA`). Resume Phases 2â€“4 (Google Stitch UI + SSE server) when requested by user.
+- **Temporary VO Workflow for Tomorrow's 2 Shorts:** User provides ElevenLabs MP3/WAV (or tests via `Voice Studio\app\benchmark_phase1.py`).
+
+
+## 3. Permanent Director's Standing Order
+- **Never hold back on frames or shots.** GPU is strong. Every video gets as many scenes, shots and frames as the story demands — never cap or reduce for performance reasons. This applies to all future videos forever.
+
+
+---
+
+## VIDEO #09 — What If the Sun Vanished? ✅ COMPLETE
+**Date:** 2026-11-28
+**Project slug:** sun-vanished
+**Export path:** 03_Content/Short_Form/Exported_Videos/09_Sun_Vanished/09_Sun_Vanished_YT_Full.mp4
+**Duration:** 39.3s | **FPS:** 60 | **Resolution:** 1080×1920 9:16
+**Voice:** Mike (Pocket-TTS) — 38.65s paced VO
+**Shots:** 18 | **Frames:** 2358 | **Render time:** 7m16s
+
+### Key specs
+- Hook: "The Sun vanishes. You still have 8 minutes."
+- Ending type: Disaster Timeline + Countdown → Question-Lock (8→7→6... freeze)
+- CTA: WHAT DO YOU DO? CALL SOMEONE / GO OUTSIDE / SIT FROZEN
+- Pinned comment seed: "I'd go outside and look up. Change my mind. 👇"
+- hook-director QA: 0 FAIL ✅ (audio tail fade fixed post-mix)
+
+### Thumbnail
+- CHOSEN: thumb_sun_vanished_1080x1920.png (v1 — Earth + bold text, clean)
+- Located: 03_Content/Short_Form/Exported_Videos/09_Sun_Vanished/
+
+### Bugs fixed this session (permanent learnings)
+- ease.expoIn DOES NOT EXIST → use ease.power4Out or cubic (vanishP^3)
+- thermometerCompare DOES NOT EXIST in longform.js → draw inline
+- expr: 'serious' DOES NOT EXIST → use 'determined' or 'deadpan'
+- drawFigureFront may not exist → always use drawFigure + facing:1
+- Render MUST run with BypassSandbox:true (needs localhost access)
+- mix.py auto-muxes final video — no separate ffmpeg mux needed
+- Audio tail fade: always run afade=t=out:st=(duration-1.5):d=1.5 post-mix
+- make_thumbnail.py requires: --scene-t --mascot-t --line1 --line2 (all required)
+- music mood "none" is invalid → use "tension" at intensity: 0

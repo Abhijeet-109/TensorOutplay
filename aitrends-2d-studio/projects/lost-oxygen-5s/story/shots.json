@@ -1,0 +1,183 @@
+{
+  "title": "If Earth lost oxygen for 5 seconds",
+  "duration": 47.474,
+  "music": [
+    { "start": 0.0, "end": 7.72, "mood": "mystery", "intensity": 0.55 },
+    { "start": 7.72, "end": 17.85, "mood": "tension", "intensity": 0.82 },
+    { "start": 17.85, "end": 34.80, "mood": "action", "intensity": 0.94 },
+    { "start": 34.80, "end": 41.20, "mood": "dark", "intensity": 0.98 },
+    { "start": 41.20, "end": 47.474, "mood": "tension", "intensity": 0.66 }
+  ],
+  "shots": [
+    {
+      "id": "s001", "start": 0.0, "end": 2.25,
+      "in": { "type": "cut" },
+      "line": "Wait! Don't hold your breath!",
+      "amb": { "name": "city", "gain": -23 },
+      "sfx": [
+        { "name": "pop", "at": 0.05, "gain": -7, "pitch": 1.15 },
+        { "name": "riser", "at": 0.85, "dur": 1.35, "gain": -8 }
+      ]
+    },
+    {
+      "id": "s002", "start": 2.25, "end": 5.30,
+      "in": { "type": "zoomThrough", "dur": 0.36 },
+      "line": "If Earth lost oxygen for five seconds,",
+      "amb": { "name": "hum", "gain": -24 },
+      "sfx": [
+        { "name": "whoosh", "at": 0.05, "gain": -6, "pitch": 0.85 },
+        { "name": "clock", "at": 1.35, "dur": 1.6, "rate": 2.2, "gain": -11 }
+      ]
+    },
+    {
+      "id": "s003", "start": 5.30, "end": 7.72,
+      "in": { "type": "inverseZoom", "dur": 0.36 },
+      "line": "suffocating isn't even what kills you.",
+      "amb": { "name": "roomtone", "gain": -24 },
+      "sfx": [
+        { "name": "heartbeat", "at": 0.15, "dur": 1.6, "bpm": 84, "gain": -7 },
+        { "name": "hit", "at": 1.38, "gain": -7, "pitch": 0.8 }
+      ]
+    },
+    {
+      "id": "s004", "start": 7.72, "end": 10.95,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.34 },
+      "line": "At second one, air pressure plunges 21%,",
+      "amb": { "name": "wind", "gain": -22 },
+      "sfx": [
+        { "name": "tick", "at": 0.12, "gain": -5, "pitch": 1.2 },
+        { "name": "slowmo", "at": 1.4, "dur": 1.6, "gain": -7 }
+      ]
+    },
+    {
+      "id": "s005", "start": 10.95, "end": 14.20,
+      "in": { "type": "zoomThrough", "dur": 0.34 },
+      "line": "slamming your inner ear until your eardrums rupture.",
+      "amb": { "name": "hum", "gain": -23 },
+      "sfx": [
+        { "name": "impact", "at": 0.12, "dur": 0.8, "gain": -8, "pitch": 1.35 },
+        { "name": "input/sfx_tinnitus.wav", "at": 2.15, "gain": -6 }
+      ]
+    },
+    {
+      "id": "s006", "start": 14.20, "end": 17.85,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.34 },
+      "line": "At second two, the daytime sky snaps pitch black,",
+      "amb": { "name": "wind", "gain": -21 },
+      "sfx": [
+        { "name": "tick", "at": 0.18, "gain": -5, "pitch": 1.08 },
+        { "name": "input/sfx_sky_snap.wav", "at": 2.18, "gain": -5 }
+      ]
+    },
+    {
+      "id": "s007", "start": 17.85, "end": 19.75,
+      "in": { "type": "zoomThrough", "dur": 0.30 },
+      "line": "and without ozone,",
+      "amb": { "name": "hum", "gain": -24 },
+      "sfx": [
+        { "name": "flash", "at": 0.25, "gain": -8 },
+        { "name": "glitch", "at": 0.75, "gain": -9 }
+      ]
+    },
+    {
+      "id": "s008", "start": 19.75, "end": 22.40,
+      "in": { "type": "zoomThrough", "dur": 0.30 },
+      "line": "brutal UV radiation scorches exposed skin.",
+      "amb": { "name": "hum", "gain": -23 },
+      "sfx": [
+        { "name": "buzz", "at": 0.15, "dur": 1.4, "gain": -9 },
+        { "name": "stinger", "at": 0.9, "dur": 1.5, "gain": -9 }
+      ]
+    },
+    {
+      "id": "s009", "start": 22.40, "end": 25.05,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.32 },
+      "line": "At second three, every concrete skyscraper",
+      "amb": { "name": "wind", "gain": -22 },
+      "sfx": [
+        { "name": "tick", "at": 0.12, "gain": -5, "pitch": 0.96 },
+        { "name": "riser", "at": 1.1, "dur": 1.4, "gain": -7 }
+      ]
+    },
+    {
+      "id": "s010", "start": 25.05, "end": 27.10,
+      "in": { "type": "cut" },
+      "line": "and bridge crumbles into dust,",
+      "amb": { "name": "wind", "gain": -20 },
+      "sfx": [
+        { "name": "crash", "at": 0.08, "dur": 1.6, "gain": -5 },
+        { "name": "input/sfx_crumble.wav", "at": 0.35, "gain": -6 }
+      ]
+    },
+    {
+      "id": "s011", "start": 27.10, "end": 29.24,
+      "in": { "type": "zoomThrough", "dur": 0.28 },
+      "line": "because oxygen glues concrete together.",
+      "amb": { "name": "roomtone", "gain": -24 },
+      "sfx": [
+        { "name": "blip", "at": 0.15, "gain": -8, "pitch": 1.2 },
+        { "name": "hit", "at": 0.95, "gain": -8, "pitch": 1.45 }
+      ]
+    },
+    {
+      "id": "s012", "start": 29.24, "end": 32.50,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.32 },
+      "line": "Every gas engine stalls mid-highway.",
+      "amb": { "name": "city", "gain": -22 },
+      "sfx": [
+        { "name": "carpass", "at": 0.08, "dur": 1.8, "gain": -7 },
+        { "name": "powerup", "at": 1.35, "dur": 1.1, "gain": -9 }
+      ]
+    },
+    {
+      "id": "s013", "start": 32.50, "end": 34.80,
+      "in": { "type": "cutCurve", "axis": "y", "dir": -1, "dur": 0.30 },
+      "line": "Planes lose lift in darkening skies.",
+      "amb": { "name": "wind", "gain": -19 },
+      "sfx": [
+        { "name": "whistle", "at": 0.25, "dur": 1.4, "gain": -8 }
+      ]
+    },
+    {
+      "id": "s014", "start": 34.80, "end": 38.25,
+      "in": { "type": "cutCurve", "axis": "y", "dir": 1, "dur": 0.32 },
+      "line": "At second four, Earth's crust, 45% oxygen,",
+      "amb": { "name": "hum", "gain": -22 },
+      "sfx": [
+        { "name": "tick", "at": 0.12, "gain": -5, "pitch": 0.85 },
+        { "name": "thunder", "at": 1.8, "dur": 1.8, "gain": -7 }
+      ]
+    },
+    {
+      "id": "s015", "start": 38.25, "end": 41.20,
+      "in": { "type": "cut" },
+      "line": "literally caves in beneath your feet.",
+      "amb": { "name": "wind", "gain": -19 },
+      "sfx": [
+        { "name": "impact", "at": 0.15, "dur": 2.0, "gain": -4 },
+        { "name": "input/sfx_crumble.wav", "at": 0.55, "gain": -6 }
+      ]
+    },
+    {
+      "id": "s016", "start": 41.20, "end": 44.434,
+      "in": { "type": "inverseZoom", "dur": 0.36 },
+      "line": "Five seconds sounds harmless. Still think you'd survive?",
+      "amb": { "name": "roomtone", "gain": -24 },
+      "sfx": [
+        { "name": "whoosh", "at": 0.05, "gain": -7, "pitch": 1.25 },
+        { "name": "stinger", "at": 1.75, "dur": 2.2, "gain": -7 }
+      ]
+    },
+    {
+      "id": "s017", "start": 44.434, "end": 47.474,
+      "in": { "type": "cut" },
+      "line": "Comment below, what would you actually do?",
+      "amb": { "name": "roomtone", "gain": -24 },
+      "sfx": [
+        { "name": "pop", "at": 0.08, "gain": -5, "pitch": 1.25 },
+        { "name": "blip", "at": 0.58, "gain": -6, "pitch": 1.35 },
+        { "name": "pop", "at": 1.72, "gain": -7, "pitch": 1.05 }
+      ]
+    }
+  ]
+}

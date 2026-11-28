@@ -1,0 +1,367 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>MC Character Replica Showcase</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0a0810; font-family: 'Nunito', sans-serif; color: #fff; padding: 20px; }
+    canvas { display: block; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+  </style>
+</head>
+<body>
+  <canvas id="c_hero" width="1920" height="1080"></canvas>
+  <canvas id="c_avatar" width="1080" height="1080"></canvas>
+  <canvas id="c_trans" width="1920" height="1080"></canvas>
+  <canvas id="c_sheet" width="2560" height="1440"></canvas>
+
+  <script type="module">
+    import { E, setStyle, S, circle, seg, rr, poly, linGrad, radGrad, glow, text, FONTS } from './engine/core.js';
+    import { drawFigure, bigFace, POSES } from './engine/rig2d.js';
+    import { HERO } from './projects/zero-pain/scenes/cast.js';
+
+    async function loadFonts() {
+      const F = [
+        ['Fredoka', '600', 'fredoka/files/fredoka-latin-600-normal.woff2'],
+        ['Fredoka', '700', 'fredoka/files/fredoka-latin-700-normal.woff2'],
+        ['Nunito', '700', 'nunito/files/nunito-latin-700-normal.woff2'],
+        ['Nunito', '800', 'nunito/files/nunito-latin-800-normal.woff2'],
+        ['Nunito', '900', 'nunito/files/nunito-latin-900-normal.woff2']
+      ];
+      for (const [fam, w, file] of F) {
+        try {
+          const ff = new FontFace(fam, `url(/node_modules/@fontsource/${file})`, { weight: w });
+          await ff.load();
+          document.fonts.add(ff);
+        } catch (e) {
+          console.warn('Font load fallback', fam, w, e);
+        }
+      }
+    }
+
+    function drawCinematicBackdrop(g, w, h) {
+      // Atmospheric studio backdrop gradient (Cinematic Dusk theme)
+      const bg = g.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0.0, '#1c1528');
+      bg.addColorStop(0.35, '#2e1f3a');
+      bg.addColorStop(0.68, '#4a2d48');
+      bg.addColorStop(0.88, '#6b3a4a');
+      bg.addColorStop(1.0, '#261622');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, w, h);
+
+      // Radial key light / spotlight behind subject
+      const spot = g.createRadialGradient(w / 2, h * 0.52, 50, w / 2, h * 0.52, 650);
+      spot.addColorStop(0, 'rgba(255, 175, 90, 0.22)');
+      spot.addColorStop(0.4, 'rgba(230, 120, 80, 0.12)');
+      spot.addColorStop(0.8, 'rgba(100, 40, 70, 0.05)');
+      spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      g.fillStyle = spot;
+      g.fillRect(0, 0, w, h);
+
+      // Floor plane & horizon line
+      const floorY = h * 0.81;
+      const floorGrad = g.createLinearGradient(0, floorY, 0, h);
+      floorGrad.addColorStop(0, 'rgba(20, 14, 25, 0.85)');
+      floorGrad.addColorStop(1, 'rgba(10, 7, 14, 0.95)');
+      g.fillStyle = floorGrad;
+      g.fillRect(0, floorY, w, h - floorY);
+
+      // Subtle warm horizon rim
+      g.strokeStyle = 'rgba(255, 170, 100, 0.25)';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(0, floorY);
+      g.lineTo(w, floorY);
+      g.stroke();
+
+      // Atmospheric floating particles
+      const seeds = [
+        [0.2, 0.35, 3.5, 0.3], [0.35, 0.22, 2.5, 0.4], [0.72, 0.28, 4.0, 0.35],
+        [0.82, 0.48, 3.0, 0.25], [0.25, 0.65, 2.8, 0.3], [0.78, 0.68, 3.2, 0.4],
+        [0.48, 0.25, 2.0, 0.5], [0.55, 0.32, 2.5, 0.45], [0.15, 0.52, 3.0, 0.2]
+      ];
+      for (const [rx, ry, pr, op] of seeds) {
+        g.save();
+        g.globalCompositeOperation = 'lighter';
+        g.fillStyle = `rgba(255, 190, 110, ${op})`;
+        g.beginPath();
+        g.arc(rx * w, ry * h, pr, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+      }
+
+      // Vignette
+      const vig = g.createRadialGradient(w / 2, h / 2, w * 0.35, w / 2, h / 2, w * 0.75);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(0,0,0,0.65)');
+      g.fillStyle = vig;
+      g.fillRect(0, 0, w, h);
+    }
+
+    async function renderAll() {
+      await loadFonts();
+      setStyle('dusk');
+
+      // ==========================================
+      // 1. HERO FULL BODY (1920x1080)
+      // ==========================================
+      const cHero = document.getElementById('c_hero');
+      const gHero = cHero.getContext('2d');
+      drawCinematicBackdrop(gHero, 1920, 1080);
+
+      // Render Hero Figure (Centered, scale 2.45, feet at y = 875)
+      drawFigure(gHero, {
+        x: 960,
+        y: 875,
+        s: 2.45,
+        facing: 1,
+        pose: POSES.stand,
+        outfit: HERO,
+        expr: 'smile',
+        rim: { dir: [-0.9, -0.4], w: 5, color: '#ffaa00' },
+        shadow: true
+      });
+
+      // Subtle stylish badge
+      rr(gHero, 60, 50, 410, 68, 12);
+      gHero.fillStyle = 'rgba(18, 14, 28, 0.85)';
+      gHero.fill();
+      gHero.strokeStyle = 'rgba(255, 170, 0, 0.4)';
+      gHero.lineWidth = 1.5;
+      gHero.stroke();
+
+      circle(gHero, 86, 84, 8, '#ffaa00');
+      text(gHero, 'MAIN CHARACTER REPLICA', 115, 75, {
+        size: 20, font: FONTS.title, weight: 700, color: '#ffffff', align: 'left'
+      });
+      text(gHero, 'CANON 2D STICK RIG • SIGNATURE BLUE HOODIE', 115, 98, {
+        size: 13, font: FONTS.ui, weight: 800, color: '#ffc68a', align: 'left'
+      });
+
+      // ==========================================
+      // 2. AVATAR / CLOSE-UP PORTRAIT (1080x1080)
+      // ==========================================
+      const cAv = document.getElementById('c_avatar');
+      const gAv = cAv.getContext('2d');
+
+      // Rich circular studio spotlight gradient
+      const bgAv = gAv.createRadialGradient(540, 520, 80, 540, 540, 640);
+      bgAv.addColorStop(0, '#3a2342');
+      bgAv.addColorStop(0.45, '#221528');
+      bgAv.addColorStop(0.85, '#120a16');
+      bgAv.addColorStop(1, '#08050a');
+      gAv.fillStyle = bgAv;
+      gAv.fillRect(0, 0, 1080, 1080);
+
+      // Warm amber halo behind head
+      const halo = gAv.createRadialGradient(480, 480, 50, 480, 480, 380);
+      halo.addColorStop(0, 'rgba(255, 170, 0, 0.25)');
+      halo.addColorStop(0.6, 'rgba(255, 120, 40, 0.08)');
+      halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      gAv.fillStyle = halo;
+      gAv.fillRect(0, 0, 1080, 1080);
+
+      // Giant face close up
+      bigFace(gAv, 540, 540, 260, {
+        outfit: HERO,
+        expr: 'smile',
+        rimColor: '#ffaa00',
+        rimSide: -1
+      });
+
+      // Subtle framing ring border
+      gAv.strokeStyle = 'rgba(255, 170, 0, 0.35)';
+      gAv.lineWidth = 14;
+      gAv.strokeRect(7, 7, 1066, 1066);
+
+      // ==========================================
+      // 3. TRANSPARENT FULL BODY (1920x1080)
+      // ==========================================
+      const cTrans = document.getElementById('c_trans');
+      const gTrans = cTrans.getContext('2d');
+      gTrans.clearRect(0, 0, 1920, 1080);
+
+      // Draw Figure with clean contact shadow on transparent alpha
+      drawFigure(gTrans, {
+        x: 960,
+        y: 875,
+        s: 2.45,
+        facing: 1,
+        pose: POSES.stand,
+        outfit: HERO,
+        expr: 'smile',
+        rim: { dir: [-0.9, -0.4], w: 5, color: '#ffaa00' },
+        shadow: true
+      });
+
+      // ==========================================
+      // 4. CHARACTER MODEL SHEET (2560x1440)
+      // ==========================================
+      const cSheet = document.getElementById('c_sheet');
+      const gSheet = cSheet.getContext('2d');
+
+      // Studio Blueprint / Dark Slate Backdrop
+      gSheet.fillStyle = '#100e17';
+      gSheet.fillRect(0, 0, 2560, 1440);
+
+      // Subtle Tech Grid
+      gSheet.strokeStyle = 'rgba(255, 255, 255, 0.035)';
+      gSheet.lineWidth = 1;
+      for (let x = 80; x < 2560; x += 80) {
+        gSheet.beginPath(); gSheet.moveTo(x, 0); gSheet.lineTo(x, 1440); gSheet.stroke();
+      }
+      for (let y = 80; y < 1440; y += 80) {
+        gSheet.beginPath(); gSheet.moveTo(0, y); gSheet.lineTo(2560, y); gSheet.stroke();
+      }
+
+      // Sheet Header
+      text(gSheet, 'CHARACTER MODEL SPECIFICATION', 120, 95, {
+        size: 38, font: FONTS.title, weight: 700, color: '#ffffff', align: 'left'
+      });
+      text(gSheet, 'CANON DESIGN • 2D STICK RIG SYSTEM • LOCKED GEOMETRY & PALETTE', 120, 145, {
+        size: 18, font: FONTS.ui, weight: 800, color: '#ffaa00', align: 'left'
+      });
+
+      // Horizontal separator rule
+      gSheet.strokeStyle = 'rgba(255, 170, 0, 0.4)';
+      gSheet.lineWidth = 2;
+      gSheet.beginPath();
+      gSheet.moveTo(120, 175);
+      gSheet.lineTo(2440, 175);
+      gSheet.stroke();
+
+      // View 1: Standing Hero (Left panel)
+      rr(gSheet, 120, 220, 680, 850, 16);
+      gSheet.fillStyle = 'rgba(22, 18, 32, 0.85)';
+      gSheet.fill();
+      gSheet.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      gSheet.lineWidth = 1.5;
+      gSheet.stroke();
+
+      text(gSheet, '01 / HERO STANDING POSE', 160, 275, {
+        size: 22, font: FONTS.title, weight: 700, color: '#fff', align: 'left'
+      });
+      text(gSheet, 'Neutral Confident Stance • 1.0x Aspect Ratio', 160, 305, {
+        size: 14, font: FONTS.ui, weight: 800, color: '#9fb6d8', align: 'left'
+      });
+
+      drawFigure(gSheet, {
+        x: 460,
+        y: 960,
+        s: 2.3,
+        facing: 1,
+        pose: POSES.stand,
+        outfit: HERO,
+        expr: 'smile',
+        rim: { dir: [-0.9, -0.4], w: 5, color: '#ffaa00' },
+        shadow: true
+      });
+
+      // View 2: Explaining / Active Pose (Center panel)
+      rr(gSheet, 840, 220, 680, 850, 16);
+      gSheet.fillStyle = 'rgba(22, 18, 32, 0.85)';
+      gSheet.fill();
+      gSheet.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      gSheet.lineWidth = 1.5;
+      gSheet.stroke();
+
+      text(gSheet, '02 / NARRATIVE / EXPLAIN POSE', 880, 275, {
+        size: 22, font: FONTS.title, weight: 700, color: '#fff', align: 'left'
+      });
+      text(gSheet, 'Dynamic Speaking Gesture • Storytelling Mode', 880, 305, {
+        size: 14, font: FONTS.ui, weight: 800, color: '#9fb6d8', align: 'left'
+      });
+
+      drawFigure(gSheet, {
+        x: 1180,
+        y: 960,
+        s: 2.3,
+        facing: 1,
+        pose: POSES.explain,
+        outfit: HERO,
+        expr: 'smile',
+        rim: { dir: [-0.9, -0.4], w: 5, color: '#ffaa00' },
+        shadow: true
+      });
+
+      // View 3: Giant Close-Up Head (Right panel)
+      rr(gSheet, 1560, 220, 880, 850, 16);
+      gSheet.fillStyle = 'rgba(22, 18, 32, 0.85)';
+      gSheet.fill();
+      gSheet.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      gSheet.lineWidth = 1.5;
+      gSheet.stroke();
+
+      text(gSheet, '03 / CLOSE-UP PORTRAIT (BIGFACE)', 1600, 275, {
+        size: 22, font: FONTS.title, weight: 700, color: '#fff', align: 'left'
+      });
+      text(gSheet, 'Warm Cream Dot Eyes • Friendly Smile • Left Rim Crescent', 1600, 305, {
+        size: 14, font: FONTS.ui, weight: 800, color: '#9fb6d8', align: 'left'
+      });
+
+      bigFace(gSheet, 2000, 650, 210, {
+        outfit: HERO,
+        expr: 'smile',
+        rimColor: '#ffaa00',
+        rimSide: -1
+      });
+
+      // ==========================================
+      // COLOR PALETTE SWATCHES (Bottom panel)
+      // ==========================================
+      const swatches = [
+        { name: 'Dark Ink Body', hex: '#0e0b12', rgb: 'rgb(14, 11, 18)', role: 'Head & limbs base' },
+        { name: 'Far Limbs Depth', hex: '#2b2333', rgb: 'rgb(43, 35, 51)', role: 'Rear arm & leg shading' },
+        { name: 'Signature Hoodie', hex: '#1e56a0', rgb: 'rgb(30, 86, 160)', role: 'Primary clothing color' },
+        { name: 'Hoodie Shadow Trim', hex: '#153e75', rgb: 'rgb(21, 62, 117)', role: 'Hem & folds shadow' },
+        { name: 'Facial Features', hex: '#f4efe6', rgb: 'rgb(244, 239, 230)', role: 'Dot eyes & expressive mouth' },
+        { name: 'Golden Amber Rim', hex: '#ffaa00', rgb: 'rgb(255, 170, 0)', role: 'Key cinematic contour light' }
+      ];
+
+      const startX = 120;
+      const swatchW = 360;
+      const swatchH = 240;
+      const gap = 24;
+
+      swatches.forEach((sw, i) => {
+        const sx = startX + i * (swatchW + gap);
+        const sy = 1120;
+
+        rr(gSheet, sx, sy, swatchW, swatchH, 12);
+        gSheet.fillStyle = 'rgba(25, 20, 36, 0.9)';
+        gSheet.fill();
+        gSheet.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        gSheet.lineWidth = 1;
+        gSheet.stroke();
+
+        // Color Block preview
+        rr(gSheet, sx + 16, sy + 16, swatchW - 32, 105, 8);
+        gSheet.fillStyle = sw.hex;
+        gSheet.fill();
+        gSheet.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+        gSheet.lineWidth = 1;
+        gSheet.stroke();
+
+        // Labels
+        text(gSheet, sw.name, sx + 20, sy + 150, {
+          size: 19, font: FONTS.title, weight: 700, color: '#ffffff', align: 'left'
+        });
+        text(gSheet, sw.hex, sx + 20, sy + 180, {
+          size: 17, font: FONTS.ui, weight: 900, color: '#ffaa00', align: 'left'
+        });
+        text(gSheet, sw.role, sx + 20, sy + 210, {
+          size: 13, font: FONTS.ui, weight: 700, color: '#8e9ab0', align: 'left'
+        });
+      });
+
+      window.RENDER_COMPLETE = true;
+    }
+
+    renderAll().catch(err => {
+      console.error('Render error:', err);
+      window.RENDER_ERROR = err.message;
+    });
+  </script>
+</body>
+</html>

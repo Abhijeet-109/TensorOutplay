@@ -1,0 +1,464 @@
+[
+ {
+  "i": 0,
+  "start": 0.0,
+  "end": 1.96,
+  "text": "You grab a boiling brass kettle."
+ },
+ {
+  "i": 1,
+  "start": 1.96,
+  "end": 3.16,
+  "text": "Bare skin."
+ },
+ {
+  "i": 2,
+  "start": 3.7,
+  "end": 4.8,
+  "text": "Steam hisses..."
+ },
+ {
+  "i": 3,
+  "start": 5.24,
+  "end": 6.2,
+  "text": "but you feel nothing."
+ },
+ {
+  "i": 4,
+  "start": 6.72,
+  "end": 8.44,
+  "text": "A brutal skateboard wipeout."
+ },
+ {
+  "i": 5,
+  "start": 8.8,
+  "end": 9.58,
+  "text": "Snapped wood."
+ },
+ {
+  "i": 6,
+  "start": 10.14,
+  "end": 10.36,
+  "text": "Pain?"
+ },
+ {
+  "i": 7,
+  "start": 11.02,
+  "end": 11.48,
+  "text": "Not a whisper."
+ },
+ {
+  "i": 8,
+  "start": 12.02,
+  "end": 12.74,
+  "text": "You stand..."
+ },
+ {
+  "i": 9,
+  "start": 13.32,
+  "end": 13.56,
+  "text": "grinning."
+ },
+ {
+  "i": 10,
+  "start": 14.5,
+  "end": 16.46,
+  "text": "Normal brains scream at forty-five degrees."
+ },
+ {
+  "i": 11,
+  "start": 17.08,
+  "end": 17.34,
+  "text": "You?"
+ },
+ {
+  "i": 12,
+  "start": 17.88,
+  "end": 18.12,
+  "text": "Nothing."
+ },
+ {
+  "i": 13,
+  "start": 18.8,
+  "end": 20.86,
+  "text": "What if you felt zero physical pain?"
+ },
+ {
+  "i": 14,
+  "start": 21.36,
+  "end": 21.92,
+  "text": "At first..."
+ },
+ {
+  "i": 15,
+  "start": 22.38,
+  "end": 23.7,
+  "text": "it feels like godhood."
+ },
+ {
+  "i": 16,
+  "start": 24.16,
+  "end": 26.56,
+  "text": "You crunch ghost peppers like sweet candy."
+ },
+ {
+  "i": 17,
+  "start": 27.0,
+  "end": 27.38,
+  "text": "The catch?"
+ },
+ {
+  "i": 18,
+  "start": 27.72,
+  "end": 29.18,
+  "text": "Your best friend stares..."
+ },
+ {
+  "i": 19,
+  "start": 29.92,
+  "end": 30.06,
+  "text": "stunned."
+ },
+ {
+  "i": 20,
+  "start": 30.7,
+  "end": 33.36,
+  "text": "How did you sprint barefoot across jagged winter ice?"
+ },
+ {
+  "i": 21,
+  "start": 34.02,
+  "end": 34.52,
+  "text": "In the gym..."
+ },
+ {
+  "i": 22,
+  "start": 35.06,
+  "end": 37.0,
+  "text": "you lift until iron bends."
+ },
+ {
+  "i": 23,
+  "start": 37.54,
+  "end": 38.44,
+  "text": "Zero muscle burn."
+ },
+ {
+  "i": 24,
+  "start": 38.8,
+  "end": 39.46,
+  "text": "But your fibers?"
+ },
+ {
+  "i": 25,
+  "start": 39.96,
+  "end": 41.12,
+  "text": "They tear in silence."
+ },
+ {
+  "i": 26,
+  "start": 41.82,
+  "end": 43.26,
+  "text": "You step on broken glass."
+ },
+ {
+  "i": 27,
+  "start": 43.7,
+  "end": 44.82,
+  "text": "Red footprints appear..."
+ },
+ {
+  "i": 28,
+  "start": 44.82,
+  "end": 45.92,
+  "text": "without warning."
+ },
+ {
+  "i": 29,
+  "start": 46.42,
+  "end": 47.54,
+  "text": "Pain is not your enemy."
+ },
+ {
+  "i": 30,
+  "start": 47.9,
+  "end": 48.72,
+  "text": "It is your shield."
+ },
+ {
+  "i": 31,
+  "start": 49.2,
+  "end": 50.32,
+  "text": "Without nociceptors..."
+ },
+ {
+  "i": 32,
+  "start": 50.52,
+  "end": 51.4,
+  "text": "who protects you?"
+ },
+ {
+  "i": 33,
+  "start": 51.4,
+  "end": 53.38,
+  "text": "Your knees grind down."
+ },
+ {
+  "i": 34,
+  "start": 53.38,
+  "end": 54.48,
+  "text": "Charcot joints..."
+ },
+ {
+  "i": 35,
+  "start": 54.9,
+  "end": 57.22,
+  "text": "microfractures chewing bone while you run."
+ },
+ {
+  "i": 36,
+  "start": 57.9,
+  "end": 58.38,
+  "text": "Scary, right?"
+ },
+ {
+  "i": 37,
+  "start": 59.28,
+  "end": 59.4,
+  "text": "Inside..."
+ },
+ {
+  "i": 38,
+  "start": 59.82,
+  "end": 60.92,
+  "text": "an appendix swells."
+ },
+ {
+  "i": 39,
+  "start": 61.42,
+  "end": 62.32,
+  "text": "No fever ache."
+ },
+ {
+  "i": 40,
+  "start": 62.52,
+  "end": 63.36,
+  "text": "No warning stab."
+ },
+ {
+  "i": 41,
+  "start": 63.86,
+  "end": 64.48,
+  "text": "How would you know?"
+ },
+ {
+  "i": 42,
+  "start": 64.9,
+  "end": 66.82,
+  "text": "Your sister spots your bleeding hands."
+ },
+ {
+  "i": 43,
+  "start": 67.3,
+  "end": 67.92,
+  "text": "She weeps..."
+ },
+ {
+  "i": 44,
+  "start": 68.16,
+  "end": 70.16,
+  "text": "fastening a glowing monitor to your wrist."
+ },
+ {
+  "i": 45,
+  "start": 70.88,
+  "end": 72.0,
+  "text": "Promise me you check the screen."
+ },
+ {
+  "i": 46,
+  "start": 72.5,
+  "end": 73.52,
+  "text": "Can a pulsing gauge..."
+ },
+ {
+  "i": 47,
+  "start": 73.52,
+  "end": 75.3,
+  "text": "ever replace human instinct?"
+ },
+ {
+  "i": 48,
+  "start": 75.86,
+  "end": 76.24,
+  "text": "Then..."
+ },
+ {
+  "i": 49,
+  "start": 76.74,
+  "end": 77.52,
+  "text": "sirens wail."
+ },
+ {
+  "i": 50,
+  "start": 77.84,
+  "end": 79.9,
+  "text": "An old warehouse collapses in flames."
+ },
+ {
+  "i": 51,
+  "start": 79.9,
+  "end": 82.12,
+  "text": "Two children remain trapped inside."
+ },
+ {
+  "i": 52,
+  "start": 82.62,
+  "end": 84.64,
+  "text": "Firefighters pull back from lethal heat."
+ },
+ {
+  "i": 53,
+  "start": 84.64,
+  "end": 85.66,
+  "text": "You?"
+ },
+ {
+  "i": 54,
+  "start": 85.66,
+  "end": 86.6,
+  "text": "You push forward..."
+ },
+ {
+  "i": 55,
+  "start": 86.88,
+  "end": 88.34,
+  "text": "walking straight into fire."
+ },
+ {
+  "i": 56,
+  "start": 88.8,
+  "end": 91.04,
+  "text": "A burning iron rafter pins a child."
+ },
+ {
+  "i": 57,
+  "start": 91.34,
+  "end": 92.26,
+  "text": "His eyes widen."
+ },
+ {
+  "i": 58,
+  "start": 92.7,
+  "end": 93.3,
+  "text": "Can you lift it?"
+ },
+ {
+  "i": 59,
+  "start": 93.66,
+  "end": 95.32,
+  "text": "Your wrist gauge flashes crimson..."
+ },
+ {
+  "i": 60,
+  "start": 95.66,
+  "end": 96.46,
+  "text": "heart redlining."
+ },
+ {
+  "i": 61,
+  "start": 96.9,
+  "end": 97.62,
+  "text": "Lift the rafter..."
+ },
+ {
+  "i": 62,
+  "start": 97.62,
+  "end": 98.72,
+  "text": "or save yourself?"
+ },
+ {
+  "i": 63,
+  "start": 99.22,
+  "end": 100.7,
+  "text": "You grip blistering metal."
+ },
+ {
+  "i": 64,
+  "start": 101.12,
+  "end": 101.8,
+  "text": "Tendons snap..."
+ },
+ {
+  "i": 65,
+  "start": 102.08,
+  "end": 104.5,
+  "text": "but you heave until both kids scramble free."
+ },
+ {
+  "i": 66,
+  "start": 104.84,
+  "end": 105.92,
+  "text": "You collapse outside."
+ },
+ {
+  "i": 67,
+  "start": 105.92,
+  "end": 108.86,
+  "text": "Real patients with SCN9A mutations..."
+ },
+ {
+  "i": 68,
+  "start": 108.86,
+  "end": 111.3,
+  "text": "survive only through constant caution."
+ },
+ {
+  "i": 69,
+  "start": 111.8,
+  "end": 112.1,
+  "text": "Worth it?"
+ },
+ {
+  "i": 70,
+  "start": 112.54,
+  "end": 114.3,
+  "text": "Look closely at your hands right now."
+ },
+ {
+  "i": 71,
+  "start": 114.7,
+  "end": 115.34,
+  "text": "What if a cut..."
+ },
+ {
+  "i": 72,
+  "start": 115.34,
+  "end": 116.56,
+  "text": "was already bleeding?"
+ },
+ {
+  "i": 73,
+  "start": 117.06,
+  "end": 118.02,
+  "text": "Would you give up pain..."
+ },
+ {
+  "i": 74,
+  "start": 118.02,
+  "end": 118.54,
+  "text": "forever?"
+ },
+ {
+  "i": 75,
+  "start": 119.08,
+  "end": 119.62,
+  "text": "Tell us below."
+ },
+ {
+  "i": 76,
+  "start": 120.08,
+  "end": 121.44,
+  "text": "Hit like and subscribe for more!"
+ }
+]

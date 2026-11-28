@@ -1,0 +1,90 @@
+[
+ {
+  "i": 0,
+  "start": 0.0,
+  "speechStart": 0.0,
+  "speechEnd": 1.82,
+  "text": "Wait! Don't hold your breath!",
+  "end": 2.27
+ },
+ {
+  "i": 1,
+  "start": 2.27,
+  "speechStart": 2.42,
+  "speechEnd": 7.66,
+  "text": "If Earth lost oxygen for five seconds, suffocating isn't even what kills you.",
+  "end": 7.65
+ },
+ {
+  "i": 2,
+  "start": 7.65,
+  "speechStart": 7.8,
+  "speechEnd": 13.88,
+  "text": "At second one, air pressure plunges 21%, slamming your inner ear until your eardrums rupture.",
+  "end": 14.23
+ },
+ {
+  "i": 3,
+  "start": 14.23,
+  "speechStart": 14.38,
+  "speechEnd": 17.66,
+  "text": "At second two, the daytime sky snaps pitch black,",
+  "end": 17.87
+ },
+ {
+  "i": 4,
+  "start": 17.87,
+  "speechStart": 18.02,
+  "speechEnd": 22.02,
+  "text": "and without ozone, brutal UV radiation scorches exposed skin.",
+  "end": 22.35
+ },
+ {
+  "i": 5,
+  "start": 22.35,
+  "speechStart": 22.5,
+  "speechEnd": 25.16,
+  "text": "At second three, every concrete skyscraper",
+  "end": 25.01
+ },
+ {
+  "i": 6,
+  "start": 25.01,
+  "speechStart": 25.16,
+  "speechEnd": 29.24,
+  "text": "and bridge crumbles into dust, because oxygen glues concrete together.",
+  "end": 29.09
+ },
+ {
+  "i": 7,
+  "start": 29.09,
+  "speechStart": 29.24,
+  "speechEnd": 32.0,
+  "text": "Every gas engine stalls mid -highway.",
+  "end": 32.43
+ },
+ {
+  "i": 8,
+  "start": 32.43,
+  "speechStart": 32.58,
+  "speechEnd": 34.22,
+  "text": "Planes lose lift in darkening skies.",
+  "end": 34.73
+ },
+ {
+  "i": 9,
+  "start": 34.73,
+  "speechStart": 34.88,
+  "speechEnd": 40.76,
+  "text": "At second four, Earth's crust, 45 % oxygen, literally caves in beneath your feet.",
+  "end": 41.11
+ },
+ {
+  "i": 10,
+  "start": 41.11,
+  "speechStart": 41.26,
+  "speechEnd": 44.04,
+  "text": "Five seconds sounds harmless. Still think you'd survive?",
+  "end": 45.54
+ }
+]

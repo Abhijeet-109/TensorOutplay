@@ -1,0 +1,23 @@
+{
+  "title": "What If the Sun Vanished?",
+  "aspect": "9:16",
+  "resolution": "1080p",
+  "fps": 60,
+  "style": "dusk",
+  "voiceover": "input/voiceover.mp3",
+  "script": "input/script.txt",
+  "duration": 39.3,
+  "captions": false,
+  "bars": null,
+  "fadeIn": 0.0,
+  "fadeOut": 0.35,
+  "music": {
+    "enabled": true,
+    "gainDb": -18
+  },
+  "sfx": {
+    "enabled": true,
+    "gainDb": -5
+  },
+  "loudness": -14
+}

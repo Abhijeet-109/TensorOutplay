@@ -1,0 +1,35 @@
+{
+  "title": "What If You Never Slept Again?",
+  "duration": 58.279,
+  "music": [
+    { "start": 0.0,  "end": 15.8,  "mood": "wonder",  "intensity": 0.55 },
+    { "start": 15.8, "end": 27.15, "mood": "mystery", "intensity": 0.72 },
+    { "start": 27.15,"end": 50.35, "mood": "tension", "intensity": 0.92 },
+    { "start": 50.35,"end": 58.28, "mood": "hopeful", "intensity": 0.62 }
+  ],
+  "shots": [
+    { "id": "s001", "start": 0.0,   "end": 2.1,   "in": { "type": "cut" }, "line": "Stop sleeping forever, and you suddenly", "amb": { "name": "roomtone", "gain": -22 }, "sfx": [{ "name": "swish", "at": 0.15, "gain": -8 }] },
+    { "id": "s002", "start": 2.1,   "end": 5.3,   "in": { "type": "zoomThrough", "dur": 0.36 }, "line": "unlock three thousand extra hours every year.", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "counter", "at": 0.25, "dur": 1.6, "gain": -10 }, { "name": "ding", "at": 2.1, "gain": -8 }] },
+    { "id": "s003", "start": 5.3,   "end": 7.6,   "in": { "type": "inverseZoom", "dur": 0.38 }, "line": "At first, it feels like a superpower.", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "shimmer", "at": 0.6, "dur": 1.6, "gain": -8 }] },
+    { "id": "s004", "start": 7.6,   "end": 9.6,   "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.34 }, "line": "Twenty-four hours in,", "amb": { "name": "roomtone", "gain": -22 }, "sfx": [{ "name": "tick", "at": 0.2, "gain": -8 }, { "name": "pop", "at": 0.5, "gain": -8 }] },
+    { "id": "s005", "start": 9.6,   "end": 12.4,  "in": { "type": "zoomThrough", "dur": 0.36 }, "line": "your brain floods with dopamine to fight exhaustion.", "amb": { "name": "hum", "gain": -23 }, "sfx": [{ "name": "powerup", "at": 0.25, "dur": 1.6, "gain": -9 }] },
+    { "id": "s006", "start": 12.4,  "end": 15.8,  "in": { "type": "inverseZoom", "dur": 0.36 }, "line": "Your focus sharpens, and you feel unstoppable.", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "blip", "at": 0.45, "gain": -7 }, { "name": "riser", "at": 1.6, "dur": 1.6, "gain": -8 }] },
+    { "id": "s007", "start": 15.8,  "end": 18.6,  "in": { "type": "rackFocus", "dur": 0.38 }, "line": "By Day Three, the high crashes.", "sfx": [{ "name": "stinger", "at": 0.2, "dur": 2.0, "gain": -7 }, { "name": "impact", "at": 1.5, "dur": 1.2, "gain": -7 }] },
+    { "id": "s008", "start": 18.6,  "end": 22.1,  "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.35 }, "line": "While you sleep, your brain flushes out toxic proteins.", "amb": { "name": "wind", "gain": -24 }, "sfx": [{ "name": "whoosh", "at": 0.5, "gain": -7 }] },
+    { "id": "s009", "start": 22.1,  "end": 24.3,  "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.34 }, "line": "Without sleep, that waste builds up,", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "pop", "at": 0.6, "gain": -8 }, { "name": "blip", "at": 1.3, "gain": -8 }] },
+    { "id": "s010", "start": 24.3,  "end": 27.15, "in": { "type": "whip", "dir": 1, "dur": 0.28 }, "line": "triggering paranoia and vivid hallucinations.", "amb": { "name": "roomtone", "gain": -20 }, "sfx": [{ "name": "glitch", "at": 0.4, "gain": -8 }, { "name": "heartbeat", "at": 1.2, "dur": 1.4, "gain": -6 }] },
+    { "id": "s011", "start": 27.15, "end": 30.2,  "in": { "type": "zoomThrough", "dur": 0.36 }, "line": "By Day Seven, stress hormones surge.", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "riser", "at": 0.3, "dur": 1.8, "gain": -8 }] },
+    { "id": "s012", "start": 30.2,  "end": 32.15, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.32 }, "line": "Your heart races uncontrollably,", "amb": { "name": "hum", "gain": -23 }, "sfx": [{ "name": "heartbeat", "at": 0.05, "dur": 1.9, "gain": -5 }] },
+    { "id": "s013", "start": 32.15, "end": 33.9,  "in": { "type": "rackFocus", "dur": 0.32 }, "line": "your immune system collapses,", "sfx": [{ "name": "hit", "at": 0.65, "gain": -6 }, { "name": "glitch", "at": 0.85, "gain": -8 }] },
+    { "id": "s014", "start": 33.9,  "end": 36.85, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.34 }, "line": "and your brain starts forcing five-second micro-sleeps,", "amb": { "name": "hum", "gain": -21 }, "sfx": [{ "name": "glitch", "at": 1.1, "gain": -7 }, { "name": "slowmo", "at": 1.6, "dur": 1.2, "gain": -8 }] },
+    { "id": "s015", "start": 36.85, "end": 39.65, "in": { "type": "zoomThrough", "dur": 0.34 }, "line": "shutting down while your eyes are wide open.", "amb": { "name": "roomtone", "gain": -20 }, "sfx": [{ "name": "freeze", "at": 0.2, "dur": 2.0, "gain": -8 }] },
+    { "id": "s016", "start": 39.65, "end": 42.2,  "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.34 }, "line": "Around Day Eleven, your speech breaks down,", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "glitch", "at": 1.2, "gain": -6 }] },
+    { "id": "s017", "start": 42.2,  "end": 44.2,  "in": { "type": "rackFocus", "dur": 0.34 }, "line": "your memory wipes in real time,", "sfx": [{ "name": "blip", "at": 0.4, "gain": -8 }, { "name": "swish", "at": 0.9, "gain": -8 }] },
+    { "id": "s018", "start": 44.2,  "end": 46.15, "in": { "type": "zoomThrough", "dur": 0.34 }, "line": "and organ failure begins.", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "heartbeat", "at": 0.1, "dur": 1.6, "gain": -6 }] },
+    { "id": "s019", "start": 46.15, "end": 47.6,  "in": { "type": "inverseZoom", "dur": 0.32 }, "line": "You don't just get tired.", "sfx": [{ "name": "whoosh", "at": 0.1, "gain": -8 }] },
+    { "id": "s020", "start": 47.6,  "end": 50.35, "in": { "type": "cut" }, "line": "Your nervous system simply shuts off.", "sfx": [{ "name": "stinger", "at": 0.8, "dur": 1.8, "gain": -7 }, { "name": "hit", "at": 1.6, "gain": -7 }] },
+    { "id": "s021", "start": 50.35, "end": 54.15, "in": { "type": "flash", "dur": 0.32 }, "line": "Sleep isn't wasted time. It's nightly life support.", "amb": { "name": "roomtone", "gain": -23 }, "sfx": [{ "name": "shimmer", "at": 0.25, "dur": 2.2, "gain": -8 }, { "name": "ding", "at": 2.4, "gain": -8 }] },
+    { "id": "s022", "start": 54.15, "end": 55.34, "in": { "type": "inverseZoom", "dur": 0.28 }, "line": "Would you survive three days?", "sfx": [{ "name": "pop", "at": 0.15, "gain": -8 }] },
+    { "id": "s023", "start": 55.34, "end": 58.28, "in": { "type": "cutCurve", "axis": "y", "dir": -1, "dur": 0.36 }, "line": "Hit like, and subscribe for the next experiment!", "amb": { "name": "roomtone", "gain": -23 }, "sfx": [{ "name": "pop", "at": 0.62, "gain": -7, "pitch": 1.15 }, { "name": "ding", "at": 1.24, "gain": -7 }] }
+  ]
+}

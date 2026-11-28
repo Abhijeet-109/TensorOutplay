@@ -1,0 +1,55 @@
+{
+  "title": "What If You Felt Zero Physical Pain (Remastered)",
+  "duration": 122.94,
+  "music": [
+    { "start": 0.0,   "end": 21.36, "mood": "mystery",  "intensity": 0.55 },
+    { "start": 21.36, "end": 46.42, "mood": "playful",  "intensity": 0.65 },
+    { "start": 46.42, "end": 75.86, "mood": "tension",  "intensity": 0.75 },
+    { "start": 75.86, "end": 105.92,"mood": "action",   "intensity": 0.92 },
+    { "start": 105.92,"end": 122.94,"mood": "hopeful",  "intensity": 0.60 }
+  ],
+  "shots": [
+    { "id": "s01_kitchen",       "act": "act_01_hook", "start": 0.0,   "end": 1.96,  "in": { "type": "fade", "dur": 0.3 }, "sfx": [{ "at": 0.1, "name": "whoosh", "gain": -10 }], "amb": { "name": "roomtone", "gain": -22 }, "line": "You grab a boiling brass kettle." },
+    { "id": "s02_kettle_macro",  "act": "act_01_hook", "start": 1.96,  "end": 3.70,  "in": { "type": "zoomThrough", "dur": 0.35 }, "sfx": [{ "at": 0.1, "name": "hum", "gain": -10 }], "line": "Bare skin." },
+    { "id": "s03_steam_plume",   "act": "act_01_hook", "start": 3.70,  "end": 5.24,  "in": { "type": "cutCurve", "dur": 0.35, "dir": -1 }, "sfx": [{ "at": 0.1, "name": "whoosh", "gain": -12 }], "line": "Steam hisses..." },
+    { "id": "s04_bigface_calm",  "act": "act_01_hook", "start": 5.24,  "end": 6.72,  "in": { "type": "rackFocus", "dur": 0.35 }, "sfx": [{ "at": 0.1, "name": "shimmer", "gain": -12 }], "line": "but you feel nothing." },
+    { "id": "s05_skate_wipeout", "act": "act_01_hook", "start": 6.72,  "end": 8.80,  "in": { "type": "flash", "dur": 0.22 }, "sfx": [{ "at": 0.2, "name": "impact", "gain": -5 }], "amb": { "name": "city", "gain": -22 }, "line": "A brutal skateboard wipeout." },
+    { "id": "s06_snap_macro",    "act": "act_01_hook", "start": 8.80,  "end": 10.14, "in": { "type": "zoomThrough", "dur": 0.3 }, "sfx": [{ "at": 0.08, "name": "hit", "gain": -5 }], "line": "Snapped wood." },
+    { "id": "s07_jake_stunned",  "act": "act_01_hook", "start": 10.14, "end": 11.48, "silence": true, "in": { "type": "cutCurve", "dur": 0.3, "dir": 1 }, "sfx": [{ "at": 0.05, "name": "blip", "gain": -8 }], "line": "Pain? Not a whisper." },
+    { "id": "s08_stand_grin",    "act": "act_01_hook", "start": 11.48, "end": 14.50, "in": { "type": "inverseZoom", "dur": 0.45 }, "sfx": [{ "at": 0.2, "name": "shimmer", "gain": -12 }], "line": "You stand... grinning." },
+    { "id": "s09_brain_45c",     "act": "act_01_hook", "start": 14.50, "end": 17.08, "in": { "type": "cutCurve", "dur": 0.4, "dir": -1 }, "sfx": [{ "at": 0.2, "name": "blip", "gain": -9 }], "line": "Normal brains scream at forty-five degrees." },
+    { "id": "s10_you_nothing",   "act": "act_01_hook", "start": 17.08, "end": 18.80, "silence": true, "in": { "type": "rackFocus", "dur": 0.35 }, "sfx": [{ "at": 0.15, "name": "shimmer", "gain": -14 }], "line": "You? Nothing." },
+    { "id": "s11_title",         "act": "act_01_hook", "start": 18.80, "end": 21.36, "in": { "type": "fade", "dur": 0.45 }, "sfx": [{ "at": 0.25, "name": "whoosh", "gain": -7 }], "line": "What if you felt zero physical pain?" },
+
+    { "id": "s12_godhood_3d",    "act": "act_02_premise", "start": 21.36, "end": 24.16, "in": { "type": "zoomThrough", "dur": 0.45 }, "sfx": [{ "at": 0.2, "name": "shimmer", "gain": -9 }], "line": "At first... it feels like godhood." },
+    { "id": "s13_peppers_diner", "act": "act_02_premise", "start": 24.16, "end": 27.00, "in": { "type": "cutCurve", "dur": 0.4, "dir": -1 }, "sfx": [{ "at": 0.25, "name": "hit", "gain": -10 }], "line": "You crunch ghost peppers like sweet candy." },
+    { "id": "s14_jake_cafe",     "act": "act_02_premise", "start": 27.00, "end": 29.18, "in": { "type": "cutCurve", "dur": 0.35, "dir": 1 }, "sfx": [{ "at": 0.2, "name": "whoosh", "gain": -12 }], "amb": { "name": "roomtone", "gain": -22 }, "line": "The catch? Your best friend stares..." },
+    { "id": "s14b_stunned_beat", "act": "act_02_premise", "start": 29.18, "end": 30.70, "silence": true, "in": { "type": "cut" }, "sfx": [{ "at": 0.05, "name": "impact", "gain": -11 }], "line": "stunned." },
+    { "id": "s15_ice_sprint",    "act": "act_02_premise", "start": 30.70, "end": 34.02, "in": { "type": "cutCurve", "dur": 0.4, "dir": -1 }, "sfx": [{ "at": 0.2, "name": "whoosh", "gain": -9 }], "amb": { "name": "wind", "gain": -18 }, "line": "How did you sprint barefoot across jagged winter ice?" },
+    { "id": "s16_gym_iron",      "act": "act_02_premise", "start": 34.02, "end": 37.54, "in": { "type": "cutCurve", "dur": 0.4, "dir": 1 }, "sfx": [{ "at": 0.4, "name": "thunder", "gain": -9 }], "line": "In the gym... you lift until iron bends." },
+    { "id": "s17_fibers_xray",   "act": "act_02_premise", "start": 37.54, "end": 41.82, "in": { "type": "zoomThrough", "dur": 0.45 }, "sfx": [{ "at": 1.2, "name": "hit", "gain": -7 }], "line": "Zero muscle burn. But your fibers? They tear in silence." },
+    { "id": "s18_broken_glass",  "act": "act_02_premise", "start": 41.82, "end": 46.42, "in": { "type": "rackFocus", "dur": 0.45 }, "sfx": [{ "at": 0.6, "name": "hit", "gain": -6 }], "line": "You step on broken glass. Red footprints appear... without warning." },
+
+    { "id": "s19_pain_shield",   "act": "act_03_science", "start": 46.42, "end": 49.20, "in": { "type": "inverseZoom", "dur": 0.45 }, "sfx": [{ "at": 0.2, "name": "shimmer", "gain": -8 }], "line": "Pain is not your enemy. It is your shield." },
+    { "id": "s20_world_cases",   "act": "act_03_science", "start": 49.20, "end": 51.40, "in": { "type": "zoomThrough", "dur": 0.45 }, "sfx": [{ "at": 0.2, "name": "blip", "gain": -10 }], "line": "Without nociceptors... who protects you?" },
+    { "id": "s21_charcot_chalk", "act": "act_03_science", "start": 51.40, "end": 57.90, "in": { "type": "cutCurve", "dur": 0.4, "dir": -1 }, "sfx": [{ "at": 1.5, "name": "hit", "gain": -9 }], "line": "Your knees grind down. Charcot joints... microfractures chewing bone while you run." },
+    { "id": "s22_scary_beat",    "act": "act_03_science", "start": 57.90, "end": 59.28, "silence": true, "in": { "type": "rackFocus", "dur": 0.3 }, "sfx": [{ "at": 0.1, "name": "stinger", "gain": -9 }], "line": "Scary, right?" },
+    { "id": "s23_appendix_xray", "act": "act_03_science", "start": 59.28, "end": 64.90, "in": { "type": "zoomThrough", "dur": 0.4 }, "sfx": [{ "at": 0.4, "name": "heartbeat", "gain": -6 }], "line": "Inside... an appendix swells. No fever ache. No warning stab. How would you know?" },
+
+    { "id": "s24_maya_spots",    "act": "act_04_escalation", "start": 64.90, "end": 68.16, "in": { "type": "rackFocus", "dur": 0.45 }, "sfx": [{ "at": 0.2, "name": "shimmer", "gain": -12 }], "amb": { "name": "roomtone", "gain": -22 }, "line": "Your sister spots your bleeding hands. She weeps..." },
+    { "id": "s25_wrist_watch",   "act": "act_04_escalation", "start": 68.16, "end": 72.50, "in": { "type": "zoomThrough", "dur": 0.4 }, "sfx": [{ "at": 0.4, "name": "tick", "gain": -8 }, { "at": 2.4, "name": "blip", "gain": -8 }], "line": "fastening a glowing monitor to your wrist. Promise me you check the screen." },
+    { "id": "s26_split_instinct","act": "act_04_escalation", "start": 72.50, "end": 75.86, "in": { "type": "cutCurve", "dur": 0.4, "dir": 1 }, "sfx": [{ "at": 0.3, "name": "hum", "gain": -12 }], "line": "Can a pulsing gauge... ever replace human instinct?" },
+    { "id": "s27_sirens_news",   "act": "act_04_escalation", "start": 75.86, "end": 77.84, "in": { "type": "flash", "dur": 0.25 }, "sfx": [{ "at": 0.2, "name": "whistle", "gain": -8 }], "line": "Then... sirens wail." },
+    { "id": "s28_warehouse",     "act": "act_04_escalation", "start": 77.84, "end": 82.62, "in": { "type": "cutCurve", "dur": 0.4, "dir": -1 }, "sfx": [{ "at": 0.3, "name": "impact", "gain": -5 }], "amb": { "name": "wind", "gain": -18 }, "line": "An old warehouse collapses in flames. Two children remain trapped inside." },
+    { "id": "s29_walk_into_fire","act": "act_04_escalation", "start": 82.62, "end": 88.80, "in": { "type": "zoomThrough", "dur": 0.45 }, "sfx": [{ "at": 0.4, "name": "thunder", "gain": -7 }], "amb": { "name": "wind", "gain": -16 }, "line": "Firefighters pull back from lethal heat. You? You push forward... walking straight into fire." },
+
+    { "id": "s30_child_pinned",  "act": "act_05_climax", "start": 88.80,  "end": 93.66, "in": { "type": "cutCurve", "dur": 0.4, "dir": -1 }, "amb": { "name": "wind", "gain": -16 }, "line": "A burning iron rafter pins a child. His eyes widen. Can you lift it?" },
+    { "id": "s31_wrist_redline", "act": "act_05_climax", "start": 93.66,  "end": 99.22, "in": { "type": "zoomThrough", "dur": 0.4 }, "sfx": [{ "at": 0.3, "name": "phonering", "gain": -9 }], "line": "Your wrist gauge flashes crimson... heart redlining. Lift the rafter... or save yourself?" },
+    { "id": "s32_grip_snap",     "act": "act_05_climax", "start": 99.22,  "end": 102.08,"in": { "type": "cutCurve", "dur": 0.35, "dir": 1 }, "sfx": [{ "at": 1.6, "name": "hit", "gain": -5 }], "line": "You grip blistering metal. Tendons snap..." },
+    { "id": "s33_heave_free",    "act": "act_05_climax", "start": 102.08, "end": 105.92,"in": { "type": "inverseZoom", "dur": 0.45 }, "sfx": [{ "at": 0.4, "name": "thunder", "gain": -6 }, { "at": 2.4, "name": "whoosh", "gain": -8 }], "line": "but you heave until both kids scramble free. You collapse outside." },
+
+    { "id": "s34_scn9a_helix",   "act": "act_06_outro",  "start": 105.92, "end": 111.80,"in": { "type": "rackFocus", "dur": 0.45 }, "sfx": [{ "at": 0.2, "name": "shimmer", "gain": -10 }], "line": "Real patients with SCN9A mutations... survive only through constant caution." },
+    { "id": "s35_look_hands",    "act": "act_06_outro",  "start": 111.80, "end": 116.56,"silence": true, "in": { "type": "inverseZoom", "dur": 0.45 }, "sfx": [{ "at": 0.05, "name": "stinger", "gain": -10 }], "line": "Worth it? Look closely at your hands right now. What if a cut... was already bleeding?" },
+    { "id": "s36_diorama_cta",   "act": "act_06_outro",  "start": 116.56, "end": 122.94,"in": { "type": "fade", "dur": 0.45 }, "sfx": [{ "at": 3.5, "name": "pop", "gain": -8 }, { "at": 4.2, "name": "ding", "gain": -7 }], "line": "Would you give up pain... forever? Tell us below. Hit like and subscribe for more!" }
+  ]
+}

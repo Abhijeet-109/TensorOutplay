@@ -1,0 +1,480 @@
+{
+ "source": "whisper:small.en+script",
+ "words": [
+  {
+   "word": "Your",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "word": "brain",
+   "start": 0.24,
+   "end": 0.64
+  },
+  {
+   "word": "is",
+   "start": 0.64,
+   "end": 0.88
+  },
+  {
+   "word": "lying",
+   "start": 0.88,
+   "end": 1.26
+  },
+  {
+   "word": "to",
+   "start": 1.26,
+   "end": 1.54
+  },
+  {
+   "word": "you",
+   "start": 1.54,
+   "end": 1.86
+  },
+  {
+   "word": "right",
+   "start": 1.86,
+   "end": 2.02
+  },
+  {
+   "word": "now.",
+   "start": 2.02,
+   "end": 2.48
+  },
+  {
+   "word": "And",
+   "start": 2.9,
+   "end": 3.0
+  },
+  {
+   "word": "you",
+   "start": 3.0,
+   "end": 3.12
+  },
+  {
+   "word": "just",
+   "start": 3.12,
+   "end": 3.3
+  },
+  {
+   "word": "looked",
+   "start": 3.3,
+   "end": 3.46
+  },
+  {
+   "word": "at",
+   "start": 3.46,
+   "end": 3.6
+  },
+  {
+   "word": "your",
+   "start": 3.6,
+   "end": 3.74
+  },
+  {
+   "word": "nose,",
+   "start": 3.74,
+   "end": 4.12
+  },
+  {
+   "word": "didn't",
+   "start": 4.22,
+   "end": 4.36
+  },
+  {
+   "word": "you?",
+   "start": 4.36,
+   "end": 4.66
+  },
+  {
+   "word": "Your",
+   "start": 5.06,
+   "end": 5.2
+  },
+  {
+   "word": "nose",
+   "start": 5.2,
+   "end": 5.44
+  },
+  {
+   "word": "is",
+   "start": 5.44,
+   "end": 5.66
+  },
+  {
+   "word": "always",
+   "start": 5.66,
+   "end": 6.04
+  },
+  {
+   "word": "there.",
+   "start": 6.04,
+   "end": 6.42
+  },
+  {
+   "word": "Your",
+   "start": 6.76,
+   "end": 6.84
+  },
+  {
+   "word": "brain",
+   "start": 6.84,
+   "end": 7.12
+  },
+  {
+   "word": "just",
+   "start": 7.12,
+   "end": 7.32
+  },
+  {
+   "word": "edits",
+   "start": 7.32,
+   "end": 7.64
+  },
+  {
+   "word": "it",
+   "start": 7.64,
+   "end": 7.84
+  },
+  {
+   "word": "out",
+   "start": 7.84,
+   "end": 8.06
+  },
+  {
+   "word": "using",
+   "start": 8.06,
+   "end": 8.36
+  },
+  {
+   "word": "Troxler",
+   "start": 8.36,
+   "end": 8.9
+  },
+  {
+   "word": "fading.",
+   "start": 8.9,
+   "end": 9.18
+  },
+  {
+   "word": "Same",
+   "start": 9.8,
+   "end": 9.92
+  },
+  {
+   "word": "reason",
+   "start": 9.92,
+   "end": 10.28
+  },
+  {
+   "word": "blinks",
+   "start": 10.28,
+   "end": 10.66
+  },
+  {
+   "word": "vanish,",
+   "start": 10.66,
+   "end": 11.0
+  },
+  {
+   "word": "and",
+   "start": 11.36,
+   "end": 11.48
+  },
+  {
+   "word": "saccadic",
+   "start": 11.48,
+   "end": 11.86
+  },
+  {
+   "word": "masking",
+   "start": 11.86,
+   "end": 12.48
+  },
+  {
+   "word": "blacks",
+   "start": 12.48,
+   "end": 12.78
+  },
+  {
+   "word": "out",
+   "start": 12.78,
+   "end": 13.0
+  },
+  {
+   "word": "your",
+   "start": 13.0,
+   "end": 13.16
+  },
+  {
+   "word": "eyes",
+   "start": 13.16,
+   "end": 13.42
+  },
+  {
+   "word": "between",
+   "start": 13.42,
+   "end": 13.78
+  },
+  {
+   "word": "every",
+   "start": 13.78,
+   "end": 14.08
+  },
+  {
+   "word": "glance.",
+   "start": 14.08,
+   "end": 14.44
+  },
+  {
+   "word": "Meanwhile,",
+   "start": 15.4,
+   "end": 15.4
+  },
+  {
+   "word": "sensory",
+   "start": 15.8,
+   "end": 16.04
+  },
+  {
+   "word": "gating",
+   "start": 16.04,
+   "end": 16.46
+  },
+  {
+   "word": "mutes",
+   "start": 16.46,
+   "end": 16.82
+  },
+  {
+   "word": "eyelids",
+   "start": 16.82,
+   "end": 17.34
+  },
+  {
+   "word": "scraping,",
+   "start": 17.34,
+   "end": 17.72
+  },
+  {
+   "word": "eyeballs",
+   "start": 18.16,
+   "end": 18.52
+  },
+  {
+   "word": "sliding,",
+   "start": 18.52,
+   "end": 18.98
+  },
+  {
+   "word": "and",
+   "start": 19.48,
+   "end": 19.64
+  },
+  {
+   "word": "organs",
+   "start": 19.64,
+   "end": 20.04
+  },
+  {
+   "word": "sloshing",
+   "start": 20.04,
+   "end": 20.7
+  },
+  {
+   "word": "against",
+   "start": 20.7,
+   "end": 20.92
+  },
+  {
+   "word": "your",
+   "start": 20.92,
+   "end": 21.18
+  },
+  {
+   "word": "ribs.",
+   "start": 21.18,
+   "end": 21.54
+  },
+  {
+   "word": "Now",
+   "start": 22.12,
+   "end": 22.32
+  },
+  {
+   "word": "imagine",
+   "start": 22.32,
+   "end": 22.68
+  },
+  {
+   "word": "every",
+   "start": 22.68,
+   "end": 23.3
+  },
+  {
+   "word": "filter",
+   "start": 23.3,
+   "end": 23.68
+  },
+  {
+   "word": "breaks,",
+   "start": 23.68,
+   "end": 24.1
+  },
+  {
+   "word": "for",
+   "start": 24.1,
+   "end": 24.72
+  },
+  {
+   "word": "10",
+   "start": 24.72,
+   "end": 25.06
+  },
+  {
+   "word": "seconds.",
+   "start": 25.06,
+   "end": 25.62
+  },
+  {
+   "word": "Blackout",
+   "start": 25.62,
+   "end": 26.58
+  },
+  {
+   "word": "strobes,",
+   "start": 26.58,
+   "end": 27.12
+  },
+  {
+   "word": "giant",
+   "start": 27.54,
+   "end": 27.78
+  },
+  {
+   "word": "nose",
+   "start": 27.78,
+   "end": 28.22
+  },
+  {
+   "word": "walls,",
+   "start": 28.22,
+   "end": 28.62
+  },
+  {
+   "word": "squeaking",
+   "start": 29.04,
+   "end": 29.4
+  },
+  {
+   "word": "eye",
+   "start": 29.4,
+   "end": 29.64
+  },
+  {
+   "word": "sockets,",
+   "start": 29.64,
+   "end": 30.06
+  },
+  {
+   "word": "and",
+   "start": 30.44,
+   "end": 30.56
+  },
+  {
+   "word": "wet",
+   "start": 30.56,
+   "end": 30.82
+  },
+  {
+   "word": "stomach",
+   "start": 30.82,
+   "end": 31.26
+  },
+  {
+   "word": "squishes.",
+   "start": 31.26,
+   "end": 31.76
+  },
+  {
+   "word": "You'd",
+   "start": 32.32,
+   "end": 32.5
+  },
+  {
+   "word": "barely",
+   "start": 32.5,
+   "end": 32.74
+  },
+  {
+   "word": "survive",
+   "start": 32.74,
+   "end": 33.24
+  },
+  {
+   "word": "10",
+   "start": 33.24,
+   "end": 33.62
+  },
+  {
+   "word": "seconds",
+   "start": 33.62,
+   "end": 34.1
+  },
+  {
+   "word": "before",
+   "start": 34.1,
+   "end": 34.5
+  },
+  {
+   "word": "realizing,",
+   "start": 34.5,
+   "end": 35.0
+  },
+  {
+   "word": "which",
+   "start": 35.54,
+   "end": 35.74
+  },
+  {
+   "word": "one",
+   "start": 35.74,
+   "end": 35.94
+  },
+  {
+   "word": "breaks",
+   "start": 35.94,
+   "end": 36.16
+  },
+  {
+   "word": "you",
+   "start": 36.16,
+   "end": 36.38
+  },
+  {
+   "word": "first?",
+   "start": 36.38,
+   "end": 36.66
+  },
+  {
+   "word": "Nose,",
+   "start": 37.54,
+   "end": 37.54
+  },
+  {
+   "word": "eyes,",
+   "start": 38.0,
+   "end": 38.24
+  },
+  {
+   "word": "or",
+   "start": 38.66,
+   "end": 38.72
+  },
+  {
+   "word": "guts?",
+   "start": 38.72,
+   "end": 39.0
+  }
+ ]
+}

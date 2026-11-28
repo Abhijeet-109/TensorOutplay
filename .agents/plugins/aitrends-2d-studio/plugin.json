@@ -1,0 +1,24 @@
+{
+  "name": "aitrends-2d-studio",
+  "displayName": "aiTrends 2D Studio",
+  "version": "0.2.0",
+  "description": "Autonomous one-shot engine to create cinematic stick-figure videos from any topic or voiceover: code-rendered 2D/3D scenes, locked hero rig with amber rim light, zero-collision spatial layout, auto Whisper timestamps, multi-style lighting, and ducked audio score.",
+  "author": {
+    "name": "aiTrends"
+  },
+  "suggestedPrompts": [
+    "Make a 2D video from this topic",
+    "Make a 2D video from this voiceover",
+    "Show style options with /video-styles"
+  ],
+  "keywords": [
+    "video",
+    "animation",
+    "stick figure",
+    "what if",
+    "three.js",
+    "whisper",
+    "motion graphics",
+    "explainer"
+  ]
+}

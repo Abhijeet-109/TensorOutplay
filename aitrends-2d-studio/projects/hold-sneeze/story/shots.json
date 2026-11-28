@@ -1,0 +1,162 @@
+{
+  "title": "Never hold in a sneeze",
+  "duration": 35.85,
+  "music": [
+    { "start": 0.0, "end": 6.80, "mood": "mystery", "intensity": 0.58 },
+    { "start": 6.80, "end": 14.70, "mood": "tension", "intensity": 0.86 },
+    { "start": 14.70, "end": 29.20, "mood": "action", "intensity": 0.96 },
+    { "start": 29.20, "end": 35.85, "mood": "hopeful", "intensity": 0.65 }
+  ],
+  "shots": [
+    {
+      "id": "s001", "start": 0.0, "end": 3.06,
+      "in": { "type": "cut" },
+      "line": "Wait! Never pinch your nose to hold in a sneeze.",
+      "amb": { "name": "roomtone", "gain": -24 },
+      "sfx": [
+        { "name": "pop", "at": 0.05, "gain": -6, "pitch": 1.15 },
+        { "name": "whoosh", "at": 1.05, "dur": 0.45, "gain": -8, "pitch": 1.25 },
+        { "name": "riser", "at": 1.7, "dur": 1.3, "gain": -8 }
+      ]
+    },
+    {
+      "id": "s002", "start": 3.06, "end": 6.80,
+      "in": { "type": "zoomThrough", "dur": 0.32 },
+      "line": "Your lungs blast trapped air out at up to 30 miles per hour.",
+      "amb": { "name": "hum", "gain": -23 },
+      "sfx": [
+        { "name": "input/sfx_air_rush.wav", "at": 0.45, "gain": -5 },
+        { "name": "heartbeat", "at": 0.25, "dur": 2.0, "bpm": 88, "gain": -8 }
+      ]
+    },
+    {
+      "id": "s003", "start": 6.80, "end": 8.45,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.30 },
+      "line": "Clamp your mouth and nose shut,",
+      "amb": { "name": "hum", "gain": -22 },
+      "sfx": [
+        { "name": "hit", "at": 0.35, "gain": -6, "pitch": 0.95 },
+        { "name": "kick", "at": 0.85, "gain": -7, "pitch": 0.8 }
+      ]
+    },
+    {
+      "id": "s004", "start": 8.45, "end": 11.68,
+      "in": { "type": "zoomThrough", "dur": 0.30 },
+      "line": "and internal airway pressure spikes 24 times higher.",
+      "amb": { "name": "hum", "gain": -21 },
+      "sfx": [
+        { "name": "riser", "at": 0.2, "dur": 1.6, "gain": -6, "pitch": 1.2 },
+        { "name": "buzz", "at": 1.55, "dur": 1.1, "gain": -11, "pitch": 1.35 }
+      ]
+    },
+    {
+      "id": "s005", "start": 11.68, "end": 14.70,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.30 },
+      "line": "With no exit, that shockwave slams backward,",
+      "amb": { "name": "wind", "gain": -21 },
+      "sfx": [
+        { "name": "whoosh", "at": 1.1, "dur": 0.65, "gain": -6, "pitch": 0.85 },
+        { "name": "impact", "at": 1.75, "dur": 1.1, "gain": -5, "pitch": 1.1 }
+      ]
+    },
+    {
+      "id": "s006", "start": 14.70, "end": 17.15,
+      "in": { "type": "zoomThrough", "dur": 0.28 },
+      "line": "ripping open the soft back of your throat",
+      "amb": { "name": "hum", "gain": -22 },
+      "sfx": [
+        { "name": "crash", "at": 0.14, "dur": 0.9, "gain": -7, "pitch": 1.25 },
+        { "name": "stinger", "at": 0.6, "dur": 1.5, "gain": -9 }
+      ]
+    },
+    {
+      "id": "s007", "start": 17.15, "end": 19.32,
+      "in": { "type": "inverseZoom", "dur": 0.32 },
+      "line": "and pushing air bubbles into your neck and chest.",
+      "amb": { "name": "roomtone", "gain": -22 },
+      "sfx": [
+        { "name": "blip", "at": 0.25, "gain": -7, "pitch": 1.3 },
+        { "name": "blip", "at": 0.75, "gain": -7, "pitch": 1.5 },
+        { "name": "heartbeat", "at": 0.15, "dur": 1.7, "bpm": 118, "gain": -7 }
+      ]
+    },
+    {
+      "id": "s008", "start": 19.32, "end": 22.25,
+      "in": { "type": "cutCurve", "axis": "y", "dir": -1, "dur": 0.30 },
+      "line": "Next, pressure rockets up your Eustachian tubes,",
+      "amb": { "name": "wind", "gain": -21 },
+      "sfx": [
+        { "name": "riser", "at": 0.75, "dur": 1.7, "gain": -6, "pitch": 1.35 }
+      ]
+    },
+    {
+      "id": "s009", "start": 22.25, "end": 23.70,
+      "in": { "type": "zoomThrough", "dur": 0.28 },
+      "line": "blowing out your eardrum.",
+      "amb": { "name": "hum", "gain": -22 },
+      "sfx": [
+        { "name": "input/sfx_eardrum_pop.wav", "at": 0.35, "gain": -4 },
+        { "name": "impact", "at": 0.65, "dur": 0.75, "gain": -7, "pitch": 1.4 }
+      ]
+    },
+    {
+      "id": "s010", "start": 23.70, "end": 25.82,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.28 },
+      "line": "Eye capillaries can snap crimson,",
+      "amb": { "name": "roomtone", "gain": -23 },
+      "sfx": [
+        { "name": "glitch", "at": 0.95, "gain": -8, "pitch": 1.4 },
+        { "name": "hit", "at": 1.0, "gain": -7, "pitch": 1.6 }
+      ]
+    },
+    {
+      "id": "s011", "start": 25.82, "end": 27.20,
+      "in": { "type": "rackFocus", "dur": 0.28 },
+      "line": "brain arteries spike,",
+      "amb": { "name": "hum", "gain": -21 },
+      "sfx": [
+        { "name": "heartbeat", "at": 0.05, "dur": 1.2, "bpm": 140, "gain": -5 },
+        { "name": "buzz", "at": 0.45, "dur": 0.8, "gain": -9 }
+      ]
+    },
+    {
+      "id": "s012", "start": 27.20, "end": 29.20,
+      "in": { "type": "cutCurve", "axis": "y", "dir": 1, "dur": 0.28 },
+      "line": "and the recoil can crack a rib.",
+      "amb": { "name": "roomtone", "gain": -22 },
+      "sfx": [
+        { "name": "input/sfx_rib_crack.wav", "at": 0.88, "gain": -4 },
+        { "name": "impact", "at": 0.92, "dur": 0.9, "gain": -6 }
+      ]
+    },
+    {
+      "id": "s013", "start": 29.20, "end": 30.70,
+      "in": { "type": "inverseZoom", "dur": 0.32 },
+      "line": "Grab your elbow next time.",
+      "amb": { "name": "city", "gain": -24 },
+      "sfx": [
+        { "name": "whoosh", "at": 0.12, "dur": 0.45, "gain": -7, "pitch": 1.2 },
+        { "name": "pop", "at": 0.65, "gain": -7, "pitch": 1.1 }
+      ]
+    },
+    {
+      "id": "s014", "start": 30.70, "end": 32.55,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.28 },
+      "line": "Hit like if you've held one in,",
+      "amb": { "name": "roomtone", "gain": -24 },
+      "sfx": [
+        { "name": "pop", "at": 0.22, "gain": -5, "pitch": 1.3 }
+      ]
+    },
+    {
+      "id": "s015", "start": 32.55, "end": 35.85,
+      "in": { "type": "cut" },
+      "line": "and comment below, where were you when you risked it?",
+      "amb": { "name": "roomtone", "gain": -24 },
+      "sfx": [
+        { "name": "blip", "at": 0.35, "gain": -6, "pitch": 1.35 },
+        { "name": "pop", "at": 1.75, "gain": -7, "pitch": 1.1 }
+      ]
+    }
+  ]
+}

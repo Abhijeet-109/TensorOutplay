@@ -1,0 +1,9 @@
+{
+  "name": "yt-analytics-studio",
+  "version": "0.1.0",
+  "description": "Live YouTube Analytics API v2 & YouTube Data API v3 reporting plugin for Tensor Outplay: pulls fresh OAuth channel/video telemetry and enforces structured KPI cards, tables, visual charts, and original data diagnosis.",
+  "author": {
+    "name": "Tensor Outplay Studio"
+  },
+  "keywords": ["youtube", "analytics", "reporting", "kpi", "dashboard", "retention", "oauth"]
+}

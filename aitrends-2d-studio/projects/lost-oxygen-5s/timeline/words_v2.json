@@ -1,0 +1,544 @@
+{
+  "words": [
+    {
+      "word": "Wait,",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "word": "don't",
+      "start": 0.72,
+      "end": 1.04
+    },
+    {
+      "word": "hold",
+      "start": 1.04,
+      "end": 1.2
+    },
+    {
+      "word": "your",
+      "start": 1.2,
+      "end": 1.4
+    },
+    {
+      "word": "breath!",
+      "start": 1.4,
+      "end": 1.68
+    },
+    {
+      "word": "If",
+      "start": 2.24,
+      "end": 2.36
+    },
+    {
+      "word": "Earth",
+      "start": 2.36,
+      "end": 2.58
+    },
+    {
+      "word": "lost",
+      "start": 2.58,
+      "end": 2.94
+    },
+    {
+      "word": "oxygen",
+      "start": 2.94,
+      "end": 3.34
+    },
+    {
+      "word": "for",
+      "start": 3.34,
+      "end": 3.6
+    },
+    {
+      "word": "5",
+      "start": 3.6,
+      "end": 3.98
+    },
+    {
+      "word": "seconds,",
+      "start": 3.98,
+      "end": 4.5
+    },
+    {
+      "word": "suffocating",
+      "start": 4.94,
+      "end": 5.36
+    },
+    {
+      "word": "isn't",
+      "start": 5.36,
+      "end": 5.74
+    },
+    {
+      "word": "even",
+      "start": 5.74,
+      "end": 5.94
+    },
+    {
+      "word": "what",
+      "start": 5.94,
+      "end": 6.14
+    },
+    {
+      "word": "kills",
+      "start": 6.14,
+      "end": 6.38
+    },
+    {
+      "word": "you.",
+      "start": 6.38,
+      "end": 6.94
+    },
+    {
+      "word": "At",
+      "start": 7.08,
+      "end": 7.2
+    },
+    {
+      "word": "second",
+      "start": 7.2,
+      "end": 7.4
+    },
+    {
+      "word": "one,",
+      "start": 7.4,
+      "end": 7.88
+    },
+    {
+      "word": "air",
+      "start": 8.18,
+      "end": 8.28
+    },
+    {
+      "word": "pressure",
+      "start": 8.28,
+      "end": 8.62
+    },
+    {
+      "word": "plunges",
+      "start": 8.62,
+      "end": 9.08
+    },
+    {
+      "word": "21%,",
+      "start": 9.08,
+      "end": 10.26
+    },
+    {
+      "word": "slamming",
+      "start": 10.26,
+      "end": 10.82
+    },
+    {
+      "word": "your",
+      "start": 10.82,
+      "end": 11.08
+    },
+    {
+      "word": "inner",
+      "start": 11.08,
+      "end": 11.32
+    },
+    {
+      "word": "ear",
+      "start": 11.32,
+      "end": 11.56
+    },
+    {
+      "word": "until",
+      "start": 11.56,
+      "end": 11.86
+    },
+    {
+      "word": "your",
+      "start": 11.86,
+      "end": 12.04
+    },
+    {
+      "word": "eardrums",
+      "start": 12.04,
+      "end": 12.5
+    },
+    {
+      "word": "rupture.",
+      "start": 12.5,
+      "end": 13.02
+    },
+    {
+      "word": "At",
+      "start": 13.54,
+      "end": 13.66
+    },
+    {
+      "word": "second",
+      "start": 13.66,
+      "end": 13.92
+    },
+    {
+      "word": "two,",
+      "start": 13.92,
+      "end": 14.3
+    },
+    {
+      "word": "the",
+      "start": 14.7,
+      "end": 14.72
+    },
+    {
+      "word": "daytime",
+      "start": 14.72,
+      "end": 15.1
+    },
+    {
+      "word": "sky",
+      "start": 15.1,
+      "end": 15.52
+    },
+    {
+      "word": "snaps",
+      "start": 15.52,
+      "end": 15.96
+    },
+    {
+      "word": "pitch",
+      "start": 15.96,
+      "end": 16.3
+    },
+    {
+      "word": "black,",
+      "start": 16.3,
+      "end": 16.72
+    },
+    {
+      "word": "and",
+      "start": 17.02,
+      "end": 17.1
+    },
+    {
+      "word": "without",
+      "start": 17.1,
+      "end": 17.36
+    },
+    {
+      "word": "ozone,",
+      "start": 17.36,
+      "end": 17.8
+    },
+    {
+      "word": "brutal",
+      "start": 18.24,
+      "end": 18.4
+    },
+    {
+      "word": "UV",
+      "start": 18.4,
+      "end": 18.86
+    },
+    {
+      "word": "radiation",
+      "start": 18.86,
+      "end": 19.48
+    },
+    {
+      "word": "scorches",
+      "start": 19.48,
+      "end": 20.1
+    },
+    {
+      "word": "exposed",
+      "start": 20.1,
+      "end": 20.54
+    },
+    {
+      "word": "skin.",
+      "start": 20.54,
+      "end": 21.02
+    },
+    {
+      "word": "At",
+      "start": 21.48,
+      "end": 21.6
+    },
+    {
+      "word": "second",
+      "start": 21.6,
+      "end": 21.9
+    },
+    {
+      "word": "three,",
+      "start": 21.9,
+      "end": 22.34
+    },
+    {
+      "word": "every",
+      "start": 22.72,
+      "end": 22.96
+    },
+    {
+      "word": "concrete",
+      "start": 22.96,
+      "end": 23.46
+    },
+    {
+      "word": "skyscraper",
+      "start": 23.46,
+      "end": 24.14
+    },
+    {
+      "word": "and",
+      "start": 24.14,
+      "end": 24.34
+    },
+    {
+      "word": "bridge",
+      "start": 24.34,
+      "end": 24.64
+    },
+    {
+      "word": "crumbles",
+      "start": 24.64,
+      "end": 25.2
+    },
+    {
+      "word": "into",
+      "start": 25.2,
+      "end": 25.48
+    },
+    {
+      "word": "dust,",
+      "start": 25.48,
+      "end": 25.92
+    },
+    {
+      "word": "because",
+      "start": 26.16,
+      "end": 26.38
+    },
+    {
+      "word": "oxygen",
+      "start": 26.38,
+      "end": 26.92
+    },
+    {
+      "word": "glues",
+      "start": 26.92,
+      "end": 27.38
+    },
+    {
+      "word": "concrete",
+      "start": 27.38,
+      "end": 27.82
+    },
+    {
+      "word": "together.",
+      "start": 27.82,
+      "end": 28.2
+    },
+    {
+      "word": "Every",
+      "start": 28.63,
+      "end": 28.98
+    },
+    {
+      "word": "gas",
+      "start": 28.98,
+      "end": 29.3
+    },
+    {
+      "word": "engine",
+      "start": 29.3,
+      "end": 29.68
+    },
+    {
+      "word": "stalls",
+      "start": 29.68,
+      "end": 30.12
+    },
+    {
+      "word": "mid",
+      "start": 30.12,
+      "end": 30.48
+    },
+    {
+      "word": "-highway,",
+      "start": 30.48,
+      "end": 31.04
+    },
+    {
+      "word": "planes",
+      "start": 31.64,
+      "end": 31.64
+    },
+    {
+      "word": "lose",
+      "start": 31.64,
+      "end": 31.9
+    },
+    {
+      "word": "lift",
+      "start": 31.9,
+      "end": 32.26
+    },
+    {
+      "word": "in",
+      "start": 32.26,
+      "end": 32.48
+    },
+    {
+      "word": "darkening",
+      "start": 32.48,
+      "end": 32.88
+    },
+    {
+      "word": "skies.",
+      "start": 32.88,
+      "end": 33.26
+    },
+    {
+      "word": "At",
+      "start": 33.88,
+      "end": 33.98
+    },
+    {
+      "word": "second",
+      "start": 33.98,
+      "end": 34.22
+    },
+    {
+      "word": "four,",
+      "start": 34.22,
+      "end": 34.7
+    },
+    {
+      "word": "Earth's",
+      "start": 35.12,
+      "end": 35.38
+    },
+    {
+      "word": "crust,",
+      "start": 35.38,
+      "end": 35.66
+    },
+    {
+      "word": "45",
+      "start": 36.04,
+      "end": 36.44
+    },
+    {
+      "word": "%",
+      "start": 36.44,
+      "end": 36.78
+    },
+    {
+      "word": "oxygen,",
+      "start": 36.78,
+      "end": 37.18
+    },
+    {
+      "word": "literally",
+      "start": 37.6,
+      "end": 37.86
+    },
+    {
+      "word": "caves",
+      "start": 37.86,
+      "end": 38.42
+    },
+    {
+      "word": "in",
+      "start": 38.42,
+      "end": 38.74
+    },
+    {
+      "word": "beneath",
+      "start": 38.74,
+      "end": 39.0
+    },
+    {
+      "word": "your",
+      "start": 39.0,
+      "end": 39.24
+    },
+    {
+      "word": "feet.",
+      "start": 39.24,
+      "end": 39.48
+    },
+    {
+      "word": "Five",
+      "start": 40.02,
+      "end": 40.26
+    },
+    {
+      "word": "seconds",
+      "start": 40.26,
+      "end": 40.54
+    },
+    {
+      "word": "sounds",
+      "start": 40.54,
+      "end": 40.96
+    },
+    {
+      "word": "harmless,",
+      "start": 40.96,
+      "end": 41.38
+    },
+    {
+      "word": "still",
+      "start": 41.88,
+      "end": 42.1
+    },
+    {
+      "word": "think",
+      "start": 42.1,
+      "end": 42.26
+    },
+    {
+      "word": "you'd",
+      "start": 42.26,
+      "end": 42.48
+    },
+    {
+      "word": "survive?",
+      "start": 42.48,
+      "end": 42.78
+    },
+    {
+      "word": "Comment",
+      "start": 43.36,
+      "end": 43.52
+    },
+    {
+      "word": "below,",
+      "start": 43.52,
+      "end": 43.88
+    },
+    {
+      "word": "what",
+      "start": 44.24,
+      "end": 44.4
+    },
+    {
+      "word": "would",
+      "start": 44.4,
+      "end": 44.54
+    },
+    {
+      "word": "you",
+      "start": 44.54,
+      "end": 44.78
+    },
+    {
+      "word": "actually",
+      "start": 44.78,
+      "end": 45.18
+    },
+    {
+      "word": "do?",
+      "start": 45.18,
+      "end": 45.46
+    }
+  ]
+}

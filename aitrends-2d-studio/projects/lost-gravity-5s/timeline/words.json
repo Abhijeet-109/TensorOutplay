@@ -1,0 +1,850 @@
+{
+ "source": "whisper:small.en+script",
+ "words": [
+  {
+   "word": "Right",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "word": "now,",
+   "start": 0.24,
+   "end": 0.62
+  },
+  {
+   "word": "gravity",
+   "start": 1.1,
+   "end": 1.24
+  },
+  {
+   "word": "is",
+   "start": 1.24,
+   "end": 1.56
+  },
+  {
+   "word": "the",
+   "start": 1.56,
+   "end": 1.7
+  },
+  {
+   "word": "only",
+   "start": 1.7,
+   "end": 2.06
+  },
+  {
+   "word": "thing",
+   "start": 2.06,
+   "end": 2.44
+  },
+  {
+   "word": "pinning",
+   "start": 2.44,
+   "end": 2.84
+  },
+  {
+   "word": "you",
+   "start": 2.84,
+   "end": 2.98
+  },
+  {
+   "word": "to",
+   "start": 2.98,
+   "end": 3.12
+  },
+  {
+   "word": "a",
+   "start": 3.12,
+   "end": 3.26
+  },
+  {
+   "word": "planet",
+   "start": 3.26,
+   "end": 3.56
+  },
+  {
+   "word": "spinning",
+   "start": 3.56,
+   "end": 3.9
+  },
+  {
+   "word": "at",
+   "start": 3.9,
+   "end": 4.12
+  },
+  {
+   "word": "one",
+   "start": 4.12,
+   "end": 4.59
+  },
+  {
+   "word": "thousand",
+   "start": 4.59,
+   "end": 5.06
+  },
+  {
+   "word": "miles",
+   "start": 5.06,
+   "end": 5.22
+  },
+  {
+   "word": "per",
+   "start": 5.22,
+   "end": 5.54
+  },
+  {
+   "word": "hour.",
+   "start": 5.54,
+   "end": 5.82
+  },
+  {
+   "word": "If",
+   "start": 6.26,
+   "end": 6.4
+  },
+  {
+   "word": "gravity",
+   "start": 6.4,
+   "end": 6.72
+  },
+  {
+   "word": "shut",
+   "start": 6.72,
+   "end": 6.98
+  },
+  {
+   "word": "off",
+   "start": 6.98,
+   "end": 7.2
+  },
+  {
+   "word": "for",
+   "start": 7.2,
+   "end": 7.36
+  },
+  {
+   "word": "just",
+   "start": 7.36,
+   "end": 7.62
+  },
+  {
+   "word": "five",
+   "start": 7.62,
+   "end": 8.02
+  },
+  {
+   "word": "seconds...",
+   "start": 8.02,
+   "end": 8.5
+  },
+  {
+   "word": "you",
+   "start": 9.04,
+   "end": 9.26
+  },
+  {
+   "word": "wouldn't",
+   "start": 9.26,
+   "end": 9.56
+  },
+  {
+   "word": "gently",
+   "start": 9.56,
+   "end": 10.0
+  },
+  {
+   "word": "float",
+   "start": 10.0,
+   "end": 10.4
+  },
+  {
+   "word": "like",
+   "start": 10.4,
+   "end": 10.62
+  },
+  {
+   "word": "an",
+   "start": 10.62,
+   "end": 10.76
+  },
+  {
+   "word": "astronaut.",
+   "start": 10.76,
+   "end": 11.2
+  },
+  {
+   "word": "Inertia",
+   "start": 11.82,
+   "end": 12.28
+  },
+  {
+   "word": "takes",
+   "start": 12.28,
+   "end": 12.5
+  },
+  {
+   "word": "over.",
+   "start": 12.5,
+   "end": 12.9
+  },
+  {
+   "word": "At",
+   "start": 13.42,
+   "end": 13.52
+  },
+  {
+   "word": "the",
+   "start": 13.52,
+   "end": 13.68
+  },
+  {
+   "word": "equator,",
+   "start": 13.68,
+   "end": 14.06
+  },
+  {
+   "word": "the",
+   "start": 14.3,
+   "end": 14.44
+  },
+  {
+   "word": "ground",
+   "start": 14.44,
+   "end": 14.68
+  },
+  {
+   "word": "beneath",
+   "start": 14.68,
+   "end": 14.96
+  },
+  {
+   "word": "you",
+   "start": 14.96,
+   "end": 15.2
+  },
+  {
+   "word": "keeps",
+   "start": 15.2,
+   "end": 15.46
+  },
+  {
+   "word": "spinning,",
+   "start": 15.46,
+   "end": 15.94
+  },
+  {
+   "word": "launching",
+   "start": 16.22,
+   "end": 16.44
+  },
+  {
+   "word": "cars,",
+   "start": 16.44,
+   "end": 17.04
+  },
+  {
+   "word": "oceans,",
+   "start": 17.3,
+   "end": 17.58
+  },
+  {
+   "word": "and",
+   "start": 17.84,
+   "end": 17.9
+  },
+  {
+   "word": "people",
+   "start": 17.9,
+   "end": 18.3
+  },
+  {
+   "word": "sideways",
+   "start": 18.3,
+   "end": 18.8
+  },
+  {
+   "word": "like",
+   "start": 18.8,
+   "end": 19.18
+  },
+  {
+   "word": "supersonic",
+   "start": 19.18,
+   "end": 19.94
+  },
+  {
+   "word": "bullets.",
+   "start": 19.94,
+   "end": 20.28
+  },
+  {
+   "word": "Worse?",
+   "start": 21.02,
+   "end": 21.16
+  },
+  {
+   "word": "Earth’s",
+   "start": 21.16,
+   "end": 22.08
+  },
+  {
+   "word": "atmosphere",
+   "start": 22.08,
+   "end": 22.44
+  },
+  {
+   "word": "has",
+   "start": 22.44,
+   "end": 22.72
+  },
+  {
+   "word": "nothing",
+   "start": 22.72,
+   "end": 23.16
+  },
+  {
+   "word": "holding",
+   "start": 23.16,
+   "end": 23.44
+  },
+  {
+   "word": "it",
+   "start": 23.44,
+   "end": 23.66
+  },
+  {
+   "word": "down.",
+   "start": 23.66,
+   "end": 23.94
+  },
+  {
+   "word": "Trillions",
+   "start": 24.52,
+   "end": 24.76
+  },
+  {
+   "word": "of",
+   "start": 24.76,
+   "end": 25.06
+  },
+  {
+   "word": "tons",
+   "start": 25.06,
+   "end": 25.32
+  },
+  {
+   "word": "of",
+   "start": 25.32,
+   "end": 25.5
+  },
+  {
+   "word": "air",
+   "start": 25.5,
+   "end": 25.76
+  },
+  {
+   "word": "explode",
+   "start": 25.76,
+   "end": 26.36
+  },
+  {
+   "word": "outward",
+   "start": 26.36,
+   "end": 26.84
+  },
+  {
+   "word": "into",
+   "start": 26.84,
+   "end": 27.16
+  },
+  {
+   "word": "space.",
+   "start": 27.16,
+   "end": 27.5
+  },
+  {
+   "word": "The",
+   "start": 27.96,
+   "end": 28.1
+  },
+  {
+   "word": "pressure",
+   "start": 28.1,
+   "end": 28.36
+  },
+  {
+   "word": "drops",
+   "start": 28.36,
+   "end": 28.76
+  },
+  {
+   "word": "to",
+   "start": 28.76,
+   "end": 29.08
+  },
+  {
+   "word": "absolute",
+   "start": 29.08,
+   "end": 29.6
+  },
+  {
+   "word": "zero.",
+   "start": 29.6,
+   "end": 30.14
+  },
+  {
+   "word": "Your",
+   "start": 30.6,
+   "end": 30.68
+  },
+  {
+   "word": "eardrums",
+   "start": 30.68,
+   "end": 31.18
+  },
+  {
+   "word": "rupture,",
+   "start": 31.18,
+   "end": 31.64
+  },
+  {
+   "word": "and",
+   "start": 31.92,
+   "end": 31.94
+  },
+  {
+   "word": "the",
+   "start": 31.94,
+   "end": 32.04
+  },
+  {
+   "word": "oxygen",
+   "start": 32.04,
+   "end": 32.4
+  },
+  {
+   "word": "in",
+   "start": 32.4,
+   "end": 32.62
+  },
+  {
+   "word": "your",
+   "start": 32.62,
+   "end": 32.74
+  },
+  {
+   "word": "bloodstream",
+   "start": 32.74,
+   "end": 33.2
+  },
+  {
+   "word": "begins",
+   "start": 33.2,
+   "end": 33.56
+  },
+  {
+   "word": "to",
+   "start": 33.56,
+   "end": 33.84
+  },
+  {
+   "word": "boil.",
+   "start": 33.84,
+   "end": 34.14
+  },
+  {
+   "word": "Inside",
+   "start": 34.74,
+   "end": 35.02
+  },
+  {
+   "word": "the",
+   "start": 35.02,
+   "end": 35.22
+  },
+  {
+   "word": "vacuum,",
+   "start": 35.22,
+   "end": 35.6
+  },
+  {
+   "word": "you",
+   "start": 35.9,
+   "end": 35.98
+  },
+  {
+   "word": "are",
+   "start": 35.98,
+   "end": 36.1
+  },
+  {
+   "word": "tumbling",
+   "start": 36.1,
+   "end": 36.58
+  },
+  {
+   "word": "through",
+   "start": 36.58,
+   "end": 36.88
+  },
+  {
+   "word": "freezing",
+   "start": 36.88,
+   "end": 37.42
+  },
+  {
+   "word": "chaos...",
+   "start": 37.42,
+   "end": 37.96
+  },
+  {
+   "word": "completely",
+   "start": 38.76,
+   "end": 38.86
+  },
+  {
+   "word": "unable",
+   "start": 38.86,
+   "end": 39.38
+  },
+  {
+   "word": "to",
+   "start": 39.38,
+   "end": 39.66
+  },
+  {
+   "word": "breathe.",
+   "start": 39.66,
+   "end": 39.94
+  },
+  {
+   "word": "Three...",
+   "start": 40.72,
+   "end": 40.9
+  },
+  {
+   "word": "two...",
+   "start": 41.42,
+   "end": 41.9
+  },
+  {
+   "word": "one.",
+   "start": 42.46,
+   "end": 42.84
+  },
+  {
+   "word": "Five",
+   "start": 43.46,
+   "end": 43.64
+  },
+  {
+   "word": "seconds",
+   "start": 43.64,
+   "end": 43.92
+  },
+  {
+   "word": "are",
+   "start": 43.92,
+   "end": 44.1
+  },
+  {
+   "word": "up.",
+   "start": 44.1,
+   "end": 44.3
+  },
+  {
+   "word": "And",
+   "start": 44.7,
+   "end": 45.12
+  },
+  {
+   "word": "gravity",
+   "start": 45.12,
+   "end": 45.54
+  },
+  {
+   "word": "turns",
+   "start": 45.54,
+   "end": 45.82
+  },
+  {
+   "word": "back",
+   "start": 45.82,
+   "end": 46.08
+  },
+  {
+   "word": "on.",
+   "start": 46.08,
+   "end": 46.36
+  },
+  {
+   "word": "Everything",
+   "start": 46.82,
+   "end": 47.2
+  },
+  {
+   "word": "that",
+   "start": 47.2,
+   "end": 47.34
+  },
+  {
+   "word": "was",
+   "start": 47.34,
+   "end": 47.48
+  },
+  {
+   "word": "thrown",
+   "start": 47.48,
+   "end": 47.76
+  },
+  {
+   "word": "into",
+   "start": 47.76,
+   "end": 47.98
+  },
+  {
+   "word": "the",
+   "start": 47.98,
+   "end": 48.14
+  },
+  {
+   "word": "sky",
+   "start": 48.14,
+   "end": 48.46
+  },
+  {
+   "word": "slams",
+   "start": 48.46,
+   "end": 48.96
+  },
+  {
+   "word": "back",
+   "start": 48.96,
+   "end": 49.34
+  },
+  {
+   "word": "into",
+   "start": 49.34,
+   "end": 49.54
+  },
+  {
+   "word": "the",
+   "start": 49.54,
+   "end": 49.7
+  },
+  {
+   "word": "crust",
+   "start": 49.7,
+   "end": 49.94
+  },
+  {
+   "word": "at",
+   "start": 49.94,
+   "end": 50.18
+  },
+  {
+   "word": "terminal",
+   "start": 50.18,
+   "end": 50.52
+  },
+  {
+   "word": "velocity",
+   "start": 50.52,
+   "end": 51.06
+  },
+  {
+   "word": "in",
+   "start": 51.06,
+   "end": 51.34
+  },
+  {
+   "word": "one",
+   "start": 51.34,
+   "end": 51.7
+  },
+  {
+   "word": "catastrophic",
+   "start": 51.7,
+   "end": 52.48
+  },
+  {
+   "word": "global",
+   "start": 52.48,
+   "end": 52.98
+  },
+  {
+   "word": "impact.",
+   "start": 52.98,
+   "end": 53.56
+  },
+  {
+   "word": "Cities",
+   "start": 54.14,
+   "end": 54.34
+  },
+  {
+   "word": "are",
+   "start": 54.34,
+   "end": 54.6
+  },
+  {
+   "word": "leveled",
+   "start": 54.6,
+   "end": 54.94
+  },
+  {
+   "word": "in",
+   "start": 54.94,
+   "end": 55.2
+  },
+  {
+   "word": "seconds.",
+   "start": 55.2,
+   "end": 55.74
+  },
+  {
+   "word": "The",
+   "start": 56.16,
+   "end": 56.36
+  },
+  {
+   "word": "planet",
+   "start": 56.36,
+   "end": 56.68
+  },
+  {
+   "word": "is",
+   "start": 56.68,
+   "end": 57.0
+  },
+  {
+   "word": "scarred...",
+   "start": 57.0,
+   "end": 57.68
+  },
+  {
+   "word": "all",
+   "start": 57.68,
+   "end": 58.18
+  },
+  {
+   "word": "because",
+   "start": 58.18,
+   "end": 58.54
+  },
+  {
+   "word": "of",
+   "start": 58.54,
+   "end": 58.84
+  },
+  {
+   "word": "a",
+   "start": 58.84,
+   "end": 59.0
+  },
+  {
+   "word": "five-second",
+   "start": 59.0,
+   "end": 59.62
+  },
+  {
+   "word": "pause.",
+   "start": 59.62,
+   "end": 60.06
+  },
+  {
+   "word": "Next",
+   "start": 60.72,
+   "end": 60.84
+  },
+  {
+   "word": "time",
+   "start": 60.84,
+   "end": 61.04
+  },
+  {
+   "word": "you",
+   "start": 61.04,
+   "end": 61.18
+  },
+  {
+   "word": "take",
+   "start": 61.18,
+   "end": 61.32
+  },
+  {
+   "word": "a",
+   "start": 61.32,
+   "end": 61.46
+  },
+  {
+   "word": "step,",
+   "start": 61.46,
+   "end": 61.76
+  },
+  {
+   "word": "thank",
+   "start": 62.16,
+   "end": 62.34
+  },
+  {
+   "word": "gravity.",
+   "start": 62.34,
+   "end": 62.8
+  },
+  {
+   "word": "Hit",
+   "start": 63.34,
+   "end": 63.44
+  },
+  {
+   "word": "like",
+   "start": 63.44,
+   "end": 63.68
+  },
+  {
+   "word": "if",
+   "start": 63.68,
+   "end": 63.86
+  },
+  {
+   "word": "you'd",
+   "start": 63.86,
+   "end": 64.04
+  },
+  {
+   "word": "survive,",
+   "start": 64.04,
+   "end": 64.44
+  },
+  {
+   "word": "and",
+   "start": 64.7,
+   "end": 64.88
+  },
+  {
+   "word": "subscribe",
+   "start": 64.88,
+   "end": 65.28
+  },
+  {
+   "word": "for",
+   "start": 65.28,
+   "end": 65.5
+  },
+  {
+   "word": "the",
+   "start": 65.5,
+   "end": 65.62
+  },
+  {
+   "word": "next",
+   "start": 65.62,
+   "end": 65.8
+  },
+  {
+   "word": "crisis!",
+   "start": 65.8,
+   "end": 66.14
+  }
+ ]
+}

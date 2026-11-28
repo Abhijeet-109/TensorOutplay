@@ -1,0 +1,27 @@
+{
+  "name": "aitrends-2d-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "aiTrends 2D Studio: code-rendered cinematic stick-figure story videos (2D canvas + Three.js), rendered frame-by-frame",
+  "dependencies": {
+    "@fontsource/fredoka": "5.1.0",
+    "@fontsource/nunito": "5.1.0",
+    "@fontsource/playfair-display": "5.1.0",
+    "@hyperframes/shader-transitions": "^0.9.98",
+    "@iconify-json/lucide": "^1.2.160",
+    "@iconify-json/tabler": "^1.2.47",
+    "canvg": "^4.0.3",
+    "d3-geo": "^3.1.2",
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
+    "lottie-web": "^5.13.0",
+    "playwright": "1.56.0",
+    "three": "0.169.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@iconify-json/healthicons": "^1.2.18"
+  }
+}

@@ -1,0 +1,253 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Zero Pain Thumbnail</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #000; overflow: hidden; }
+    canvas { display: block; width: 1920px; height: 1080px; }
+  </style>
+</head>
+<body>
+  <canvas id="c_thumb" width="1920" height="1080"></canvas>
+
+  <script type="module">
+    import { E, setStyle, S, circle, ring, seg, rr, poly, linGrad, radGrad, glow, text, FONTS } from './engine/core.js';
+    import { drawFigure, POSES } from './engine/rig2d.js';
+    import { HERO } from './projects/zero-pain/scenes/cast.js';
+
+    async function loadFonts() {
+      const F = [
+        ['Fredoka', '700', 'fredoka/files/fredoka-latin-700-normal.woff2'],
+        ['Nunito', '900', 'nunito/files/nunito-latin-900-normal.woff2']
+      ];
+      for (const [fam, w, file] of F) {
+        try {
+          const ff = new FontFace(fam, `url(/node_modules/@fontsource/${file})`, { weight: w });
+          await ff.load();
+          document.fonts.add(ff);
+        } catch (e) {
+          console.warn('Font fallback', e);
+        }
+      }
+    }
+
+    async function render() {
+      await loadFonts();
+      setStyle('dusk');
+
+      const canvas = document.getElementById('c_thumb');
+      const g = canvas.getContext('2d');
+      const W = 1920, H = 1080;
+
+      // 1. Cinematic Background Gradient
+      const bg = g.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#100b18');
+      bg.addColorStop(0.35, '#1e142a');
+      bg.addColorStop(0.7, '#381c34');
+      bg.addColorStop(1, '#502230');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, W, H);
+
+      // Radial Key Spotlight behind Character
+      const spot = g.createRadialGradient(1400, 540, 50, 1400, 540, 750);
+      spot.addColorStop(0, 'rgba(255, 160, 60, 0.28)');
+      spot.addColorStop(0.5, 'rgba(230, 80, 50, 0.12)');
+      spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      g.fillStyle = spot;
+      g.fillRect(0, 0, W, H);
+
+      // Floor Plane
+      const GY = 880;
+      const floor = g.createLinearGradient(0, GY, 0, H);
+      floor.addColorStop(0, 'rgba(18, 12, 24, 0.95)');
+      floor.addColorStop(1, '#0a070e');
+      g.fillStyle = floor;
+      g.fillRect(0, GY, W, H - GY);
+
+      // Subtle floor horizon line
+      seg(g, [[0, GY], [W, GY]], 2, 'rgba(255, 170, 0, 0.25)');
+
+      // Atmospheric glowing embers & floating particles
+      const embers = [
+        [1020, 720, 4, 0.8], [1150, 640, 5, 0.9], [1280, 520, 3, 0.7],
+        [980, 590, 4, 0.6], [1080, 480, 6, 0.85], [1200, 410, 3.5, 0.75],
+        [1350, 360, 5, 0.9], [1450, 440, 4, 0.7], [1580, 560, 3, 0.6],
+        [400, 280, 3, 0.4], [620, 210, 2.5, 0.5], [820, 340, 4, 0.55]
+      ];
+      for (const [ex, ey, er, ea] of embers) {
+        g.save();
+        g.globalCompositeOperation = 'lighter';
+        circle(g, ex, ey, er, `rgba(255, 190, 80, ${ea})`);
+        glow(g, ex, ey, er * 4, '#ff9900', ea * 0.5);
+        g.restore();
+      }
+
+      // ==========================================
+      // LEFT SIDE: HIGH-IMPACT THUMBNAIL TYPOGRAPHY
+      // ==========================================
+      const textX = 140;
+
+      // Category Pill
+      rr(g, textX, 180, 340, 52, 10);
+      g.fillStyle = 'rgba(255, 255, 255, 0.08)';
+      g.fill();
+      g.strokeStyle = 'rgba(255, 170, 0, 0.4)';
+      g.lineWidth = 1.5;
+      g.stroke();
+
+      circle(g, textX + 26, 206, 7, '#ffaa00');
+      text(g, 'MUTATED SCN9A GENE', textX + 48, 206, {
+        size: 15, font: FONTS.ui, weight: 900, color: '#ffc68a', align: 'left'
+      });
+
+      // Main Hook Title
+      text(g, 'FEEL ZERO', textX, 320, {
+        size: 112, font: FONTS.title, weight: 700, color: '#ffffff', align: 'left',
+        glow: 25, glowColor: 'rgba(0, 0, 0, 0.9)'
+      });
+
+      text(g, 'PHYSICAL', textX, 445, {
+        size: 112, font: FONTS.title, weight: 700, color: '#f59e0b', align: 'left',
+        glow: 35, glowColor: 'rgba(245, 158, 11, 0.4)'
+      });
+
+      text(g, 'PAIN?', textX, 580, {
+        size: 128, font: FONTS.title, weight: 700, color: '#ef4444', align: 'left',
+        glow: 45, glowColor: 'rgba(239, 68, 68, 0.5)'
+      });
+
+      // Feature telemetry card
+      rr(g, textX, 680, 540, 110, 16);
+      g.fillStyle = 'rgba(15, 23, 42, 0.88)';
+      g.fill();
+      g.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      g.lineWidth = 1.5;
+      g.stroke();
+
+      text(g, 'BLESSING OR CURSE?', textX + 35, 718, {
+        size: 16, font: FONTS.ui, weight: 900, color: '#94a3b8', align: 'left', spacing: 2
+      });
+      text(g, 'THE DEADLIEST SUPERPOWER ON EARTH', textX + 35, 755, {
+        size: 21, font: FONTS.title, weight: 700, color: '#ffffff', align: 'left'
+      });
+
+      // ==========================================
+      // RIGHT SIDE: CHARACTER & BLAZING FLAME HOOK
+      // ==========================================
+      const charX = 1420;
+
+      // Contact shadow beneath character
+      circle(g, charX, GY + 2, 65, 'rgba(0,0,0,0.5)');
+
+      // Custom pose: Right arm relaxed, Left arm outstretched holding hand in flame
+      // Local IK coordinates
+      const firePose = {
+        ...POSES.stand,
+        head: [2, -210],
+        sh: [0, -174],
+        eF: [-38, -145], // Outstretched forward toward the flame
+        hF: [-95, -145], // Hand directly inside flame center
+        eB: [14, -136],
+        hB: [20, -100]
+      };
+
+      // Draw Hero Rig
+      drawFigure(g, {
+        x: charX,
+        y: GY,
+        s: 2.55,
+        facing: 1,
+        outfit: HERO,
+        pose: firePose,
+        expr: 'smile',
+        rim: { color: '#ffaa00', dir: [0.9, -0.4], w: 5.5 },
+        shadow: false
+      });
+
+      // ==========================================
+      // BLAZING FIRE ASSEMBLY (Engulfing Left Hand)
+      // ==========================================
+      const flameX = charX - 245; // Local [-95] * 2.55 ≈ -242px! Exact hand coordinate!
+      const flameY = GY - (145 * 2.55); // Hand height ≈ 510px
+
+      // Grounding fire burner / pedestal
+      rr(g, flameX - 60, GY - 40, 120, 40, 8);
+      g.fillStyle = '#261b2c';
+      g.fill();
+      seg(g, [[flameX - 50, GY - 40], [flameX + 50, GY - 40]], 4, '#ff9900');
+
+      // Giant Fire Glow Core
+      glow(g, flameX, flameY, 320, '#ff6600', 0.6);
+      glow(g, flameX, flameY, 160, '#ffcc00', 0.8);
+
+      // Layered Flame Tongues
+      // Outer Orange Flames
+      g.fillStyle = 'rgba(239, 68, 68, 0.85)';
+      g.beginPath();
+      g.moveTo(flameX - 80, flameY + 120);
+      g.quadraticCurveTo(flameX - 110, flameY - 40, flameX - 50, flameY - 140);
+      g.quadraticCurveTo(flameX - 10, flameY - 40, flameX, flameY - 180);
+      g.quadraticCurveTo(flameX + 30, flameY - 50, flameX + 80, flameY - 110);
+      g.quadraticCurveTo(flameX + 110, flameY + 40, flameX + 80, flameY + 120);
+      g.closePath();
+      g.fill();
+
+      // Mid Vibrant Amber/Orange Flames
+      g.fillStyle = 'rgba(245, 158, 11, 0.9)';
+      g.beginPath();
+      g.moveTo(flameX - 55, flameY + 100);
+      g.quadraticCurveTo(flameX - 70, flameY - 20, flameX - 25, flameY - 110);
+      g.quadraticCurveTo(flameX, flameY - 30, flameX + 15, flameY - 140);
+      g.quadraticCurveTo(flameX + 45, flameY - 30, flameX + 55, flameY + 100);
+      g.closePath();
+      g.fill();
+
+      // Inner White-Hot Flame Core
+      g.fillStyle = '#fef08a';
+      g.beginPath();
+      g.moveTo(flameX - 30, flameY + 80);
+      g.quadraticCurveTo(flameX - 40, flameY, flameX - 5, flameY - 70);
+      g.quadraticCurveTo(flameX + 10, flameY - 10, flameX + 30, flameY + 80);
+      g.closePath();
+      g.fill();
+
+      // Hand inside the flame: Solid black fist with glowing red/amber heat contour
+      circle(g, flameX, flameY, 24, '#0e0b12');
+      ring(g, flameX, flameY, 25, 4, '#ffaa00');
+
+      // Holographic Cyan HUD Readout (Floating right above hand)
+      const hudX = flameX + 10, hudY = flameY - 160;
+      rr(g, hudX - 100, hudY - 30, 200, 60, 12);
+      g.fillStyle = 'rgba(15, 23, 42, 0.92)';
+      g.fill();
+      g.strokeStyle = '#38bdf8';
+      g.lineWidth = 2.5;
+      g.stroke();
+
+      circle(g, hudX - 65, hudY, 7, '#38bdf8');
+      text(g, 'PAIN: 0.0%', hudX + 15, hudY, {
+        size: 24, font: FONTS.title, weight: 700, color: '#38bdf8'
+      });
+
+      // Leader pointer line from HUD to hand
+      seg(g, [[hudX, hudY + 30], [hudX - 10, flameY - 35]], 2, 'rgba(56, 189, 248, 0.7)');
+
+      // Vignette
+      const vig = g.createRadialGradient(W / 2, H / 2, W * 0.38, W / 2, H / 2, W * 0.78);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(0,0,0,0.6)');
+      g.fillStyle = vig;
+      g.fillRect(0, 0, W, H);
+
+      window.THUMB_COMPLETE = true;
+    }
+
+    render().catch(err => {
+      console.error('Thumb render error:', err);
+      window.THUMB_ERROR = err.message;
+    });
+  </script>
+</body>
+</html>
