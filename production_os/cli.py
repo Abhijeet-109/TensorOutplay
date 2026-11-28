@@ -29,7 +29,9 @@ def main():
     run_parser.add_argument("--project", required=True, help="Project slug (e.g. safe-test-01)")
     run_parser.add_argument("--topic", required=True, help="Video topic")
     run_parser.add_argument("--format", default="short", choices=["short", "longform"], help="Video format")
-    run_parser.add_argument("--duration", type=float, default=42.0, help="Target duration in seconds")
+    run_parser.add_argument("--duration", type=float, default=None, help="Target duration in seconds (defaults: 42s for Shorts, 480s for Long-Form)")
+    run_parser.add_argument("--mock", action="store_true", help="Explicitly enable offline mock mode for testing (defaults to live authorized API)")
+    run_parser.add_argument("--dry-run", action="store_true", help="Execute studio rendering in dry-run mode without GPU render")
 
     # Resume Gate command
     resume_parser = subparsers.add_parser("resume-run", help="Resume run after approving a gate")
@@ -41,6 +43,8 @@ def main():
     resume_parser.add_argument("--approve-sheet", action="store_true", help="Approve contact sheet (Gate 3)")
     resume_parser.add_argument("--reject-sheet", action="store_true", help="Reject contact sheet (Gate 3)")
     resume_parser.add_argument("--approve-video", action="store_true", help="Approve final video (Gate 4)")
+    resume_parser.add_argument("--mock", action="store_true", help="Explicitly enable offline mock mode for testing")
+    resume_parser.add_argument("--dry-run", action="store_true", help="Execute studio rendering in dry-run mode")
 
     # Costs command
     cost_parser = subparsers.add_parser("costs", help="Check API token usage and costs for a run")
@@ -111,18 +115,26 @@ def main():
             print(f"   Current Default: {item.get('default') or item.get('current')}\n")
 
     elif args.command == "start-run":
-        router = ModelRouter(allow_live_calls=False)
+        # Default to live authorized API calls in production; mock mode is only enabled via explicit flag
+        allow_live_calls = not getattr(args, "mock", False)
+        router = ModelRouter(allow_live_calls=allow_live_calls)
         engine = ProductionWorkflowEngine(db, router)
         run_id = f"run_{args.project}"
         config = {"configurable": {"thread_id": run_id}}
         
+        # Format-appropriate default duration
+        target_dur = args.duration
+        if target_dur is None:
+            target_dur = 480.0 if args.format == "longform" else 42.0
+
         state = ProductionState(
             run_id=run_id,
             project_id=args.project,
             raw_topic=args.topic,
             video_format=args.format,
-            target_duration_sec=args.duration,
+            target_duration_sec=target_dur,
             stage="init",
+            dry_run=getattr(args, "dry_run", False),
             evaluated_topic=None,
             script_package=None,
             facts_verified=False,
@@ -142,14 +154,17 @@ def main():
         )
         
         out = engine.graph.invoke(state, config=config)
-        print(f"\n[OK] Run '{run_id}' initiated and checkpointed to SQLite!")
+        mode_label = "OFFLINE MOCK" if getattr(args, "mock", False) else "LIVE AUTHORIZED RUNTIME"
+        print(f"\n[OK] Run '{run_id}' initiated in {mode_label} mode and checkpointed to SQLite!")
+        print(f"Format: {args.format.upper()} ({int(target_dur)}s target)")
         print(f"Current State: {out['stage']}")
         print(f"Hook Line: {out.get('script_package', {}).get('hook_line')}")
-        print("\n[PAUSED AT GATE 1] Awaiting human approval for script before proceeding.")
+        print("\n[PAUSED AT GATE 1] Awaiting human approval for script and storyboard before proceeding.")
         print(f"Run this to approve: python production_os/cli.py resume-run --run-id {run_id} --project {args.project} --approve-script\n")
 
     elif args.command == "resume-run":
-        router = ModelRouter(allow_live_calls=False)
+        allow_live_calls = not getattr(args, "mock", False)
+        router = ModelRouter(allow_live_calls=allow_live_calls)
         engine = ProductionWorkflowEngine(db, router)
         config = {"configurable": {"thread_id": args.run_id}}
 
@@ -159,6 +174,8 @@ def main():
             return
 
         current_state = dict(checkpoint.values)
+        if hasattr(args, "dry_run") and args.dry_run:
+            current_state["dry_run"] = True
 
         if args.reject_script:
             current_state["human_approved_script"] = False

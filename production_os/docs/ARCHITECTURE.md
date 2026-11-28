@@ -171,8 +171,11 @@ python production_os/cli.py check
 # 2. Conversational Production Intake
 python production_os/cli.py intake --topic "What If The Moon Vanished"
 
-# 3. Start a New Production Run (halts at Gate 1)
+# 3. Start a New Production Run (Defaults to Live Authorized API runtime; halts at Gate 1)
 python production_os/cli.py start-run --project moon-vanish --topic "What If The Moon Vanished" --format short --duration 42
+
+# 3A. Start a Test Run in Explicit Offline Mock Mode (0 API spend)
+python production_os/cli.py start-run --project test-mock --topic "What If Gravity Stopped" --format short --mock
 
 # 4. Resume After Approving Script (Gate 1)
 python production_os/cli.py resume-run --run-id run_moon-vanish --project moon-vanish --approve-script
@@ -191,4 +194,9 @@ python production_os/cli.py costs --run-id run_moon-vanish
 
 # 9. View Active Production Learnings
 python production_os/cli.py learnings
+
+# 10. Run Automated Verification Suites
+python production_os/tests/test_defect_corrections.py
+python production_os/tests/test_offline_regression.py
+python production_os/tests/test_integrity.py
 ```

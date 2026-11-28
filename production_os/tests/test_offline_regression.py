@@ -116,6 +116,7 @@ def run_tests():
         video_format="short",
         target_duration_sec=42.0,
         stage="init",
+        dry_run=True,
         evaluated_topic=None,
         script_package=None,
         facts_verified=False,

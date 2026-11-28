@@ -18,6 +18,7 @@ class ProductionState(TypedDict):
     video_format: str           # "short" or "longform"
     target_duration_sec: float
     stage: str
+    dry_run: bool               # Controls dry-run simulation vs real GPU/ffmpeg execution
     
     # Director Outputs
     evaluated_topic: Optional[Dict[str, Any]]
@@ -79,17 +80,32 @@ class ProductionWorkflowEngine:
         evaluated = state.get("evaluated_topic") or {}
         angle = evaluated.get("angle", "Sensory contrast")
         hook = evaluated.get("hook", f"{state['raw_topic']}. You still have seconds to act.")
-        dur = state.get("target_duration_sec") or 42.0
+        
+        # Format-appropriate validation and duration assignment
+        raw_fmt = state.get("video_format", "short").lower()
+        is_long = raw_fmt in ["longform", "16:9", "documentary"]
+        fmt = "longform" if is_long else "short"
+
+        dur = state.get("target_duration_sec")
+        if not dur or dur <= 0:
+            dur = 480.0 if is_long else 42.0
+        elif is_long and dur < 180.0:
+            dur = 480.0  # Do not apply Shorts duration to Long-Form!
+        elif not is_long and dur > 90.0:
+            dur = 42.0   # Do not apply Long-Form duration to Shorts!
 
         script = self.director.draft_copyable_script(
             topic=state["raw_topic"],
             angle=angle,
             hook=hook,
+            video_format=fmt,
             duration_sec=dur
         )
         self.db.record_run(state["run_id"], state["project_id"], "script_authored")
         return {
             "stage": "script_authored",
+            "video_format": fmt,
+            "target_duration_sec": dur,
             "script_package": script.model_dump(),
             "facts_verified": len(script.unverified_claims) == 0
         }
@@ -128,25 +144,63 @@ class ProductionWorkflowEngine:
         pipeline = self.studio.route_pipeline(fmt)
         self.studio.verify_assets_and_rigs(pipeline)
         proj_path = f"projects/{state['project_id']}"
-        sheet_res = self.studio.render_contact_sheet(proj_path, video_format=fmt, dry_run=True)
+        dry_run = state.get("dry_run", False)
+        
+        sheet_res = self.studio.render_contact_sheet(proj_path, video_format=fmt, dry_run=dry_run)
+        
+        # Real execution must physically verify file presence
+        if not dry_run and not sheet_res.get("verified", False):
+            target_p = Path(sheet_res["target"])
+            if not target_p.exists() or target_p.stat().st_size == 0:
+                raise FileNotFoundError(f"Contact sheet failed to render at: {target_p}")
+
         self.db.record_run(state["run_id"], state["project_id"], "contact_sheet_generated", status="paused_approval")
         return {
             "stage": "contact_sheet_generated",
-            "contact_sheet_path": sheet_res["target"]
+            "contact_sheet_path": sheet_res["target"] if (sheet_res.get("verified") or not dry_run) else None
         }
 
     def _node_studio_full_render(self, state: ProductionState) -> Dict[str, Any]:
         fmt = state.get("video_format", "short")
         proj_path = f"projects/{state['project_id']}"
-        render_res = self.studio.render_full_video(proj_path, video_format=fmt, dry_run=True)
-        mix_res = self.studio.mix_audio(proj_path, video_format=fmt, dry_run=True)
-        
-        faded_mp4 = self.studio.apply_audio_tail_fade(
-            mix_res["target_wav"],
-            duration_sec=state.get("target_duration_sec") or 42.0,
-            dry_run=True
-        )
+        dry_run = state.get("dry_run", False)
 
+        render_res = self.studio.render_full_video(proj_path, video_format=fmt, dry_run=dry_run)
+        mix_res = self.studio.mix_audio(proj_path, video_format=fmt, dry_run=dry_run)
+
+        # In dry run mode: NEVER report completed render or successful artifact paths
+        if dry_run:
+            self.db.record_run(state["run_id"], state["project_id"], "dry_run_render_inspected")
+            return {
+                "stage": "dry_run_render_inspected",
+                "full_render_completed": False,
+                "final_video_path": None,
+                "thumbnail_path": None
+            }
+
+        # Real execution: independently verify audio and video physical artifacts
+        mix_p = Path(mix_res["target_wav"])
+        if not mix_p.exists() or mix_p.stat().st_size == 0:
+            raise FileNotFoundError(f"Audio mix output missing or empty: {mix_p}")
+
+        render_p = Path(render_res["target_mp4"])
+        if not render_p.exists() or render_p.stat().st_size == 0:
+            raise FileNotFoundError(f"Video render output missing or empty: {render_p}")
+
+        dur = state.get("target_duration_sec") or (480.0 if fmt in ["longform", "16:9"] else 42.0)
+        faded_mp4 = self.studio.apply_audio_tail_fade(
+            str(render_p),
+            duration_sec=dur,
+            dry_run=False
+        )
+        if not Path(faded_mp4).exists() or Path(faded_mp4).stat().st_size == 0:
+            raise FileNotFoundError(f"Faded master video missing or empty: {faded_mp4}")
+
+        thumb_out = (
+            f"03_Content/Long_Form/Exported_Videos/{state['project_id']}/thumb_1920x1080.png"
+            if fmt in ["longform", "16:9"] else
+            f"03_Content/Short_Form/Exported_Videos/{state['project_id']}/thumb_1080x1920.png"
+        )
         thumb_res = self.studio.generate_master_thumbnail(
             video_path=faded_mp4,
             scene_t=7.0,
@@ -154,16 +208,17 @@ class ProductionWorkflowEngine:
             line1=state["raw_topic"].upper()[:16],
             line2="JUST HAPPENED.",
             accent="#38bdf8",
-            out_path=f"03_Content/Short_Form/Exported_Videos/{state['project_id']}/thumb_1080x1920.png",
+            out_path=thumb_out,
             video_format=fmt,
-            dry_run=True
+            dry_run=False
         )
+
         self.db.record_run(state["run_id"], state["project_id"], "rendered_and_muxed")
         return {
             "stage": "rendered_and_muxed",
             "full_render_completed": True,
             "final_video_path": faded_mp4,
-            "thumbnail_path": thumb_res["thumbnail_path"]
+            "thumbnail_path": thumb_res.get("thumbnail_path")
         }
 
     def _node_growth_packaging(self, state: ProductionState) -> Dict[str, Any]:

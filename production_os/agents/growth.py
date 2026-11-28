@@ -93,26 +93,61 @@ class GrowthAgent:
         }
 
     def analyze_performance(self) -> Dict[str, Any]:
-        """Compares live telemetry against channel baseline and extracts actionable insights without fabricating numbers."""
+        """Derives performance telemetry from valid loaded data only.
+        Distinguishes missing, malformed, insufficient, and valid telemetry without hardcoded defaults.
+        """
         telemetry = self.load_live_telemetry()
         yt_data = telemetry.get("youtube")
         
         if yt_data is None:
             return {
-                "status": "no_telemetry_file",
+                "status": "missing_telemetry",
                 "message": "yt_analytics_28d.json not present on disk. Real telemetry must be fetched via yt_analytics.py first.",
-                "total_views": None,
-                "top_videos": []
+                "channel_total_views": None,
+                "top_videos_count": 0,
+                "insights": []
             }
             
-        # Parse actual fields
-        total_views = yt_data.get("views") or yt_data.get("total_views")
-        top_videos = yt_data.get("top_videos", [])
+        if not isinstance(yt_data, dict):
+            return {
+                "status": "malformed_telemetry",
+                "message": "yt_analytics_28d.json is malformed or not a valid JSON dictionary.",
+                "channel_total_views": None,
+                "top_videos_count": 0,
+                "insights": []
+            }
+
+        summary = yt_data.get("analytics_28d_summary") or {}
+        top_videos = yt_data.get("analytics_28d_top_10") or yt_data.get("top_videos") or []
+        channel_info = yt_data.get("channel") or {}
         
+        # Check if actual views or video telemetry are present
+        window_views = summary.get("views")
+        lifetime_views = channel_info.get("lifetime_views")
+        
+        if window_views is None and lifetime_views is None and not top_videos:
+            return {
+                "status": "insufficient_data",
+                "message": "Telemetry file contains no views, summary, or video records to derive performance insights.",
+                "channel_total_views": None,
+                "top_videos_count": 0,
+                "insights": []
+            }
+
+        insights = []
+        if window_views is not None:
+            insights.append(f"Recorded 28-day window views: {window_views:,}.")
+        if summary.get("average_view_duration_sec") is not None:
+            insights.append(f"Average view duration across tracked videos: {summary['average_view_duration_sec']} seconds.")
+        if top_videos:
+            top_vid = top_videos[0]
+            insights.append(f"Top recorded video: '{top_vid.get('title')}' with {top_vid.get('views', 0):,} views.")
+
+        total_views = window_views if window_views is not None else lifetime_views
+
         return {
             "status": "analyzed",
             "channel_total_views": total_views,
             "top_videos_count": len(top_videos),
-            "proven_posting_window": "01:00 UTC (6:30 AM IST)",
-            "key_learning": "Shorts without # in title and under 50s duration outperform long unoptimized uploads."
+            "insights": insights
         }

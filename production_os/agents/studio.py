@@ -90,8 +90,8 @@ class StudioAgent:
         proj_dir = self.workspace_root / project_path
 
         if pipeline == "tensor-longform-studio":
-            sheet_path = proj_dir / "build/sheets/chapter_act_01.png"
-            cmd = f"cd \"{self.workspace_root / 'aitrends-2d-studio'}\" ; node render.mjs --project \"{project_path}\" --chapter act_01_hook --sheet"
+            sheet_path = proj_dir / "build/sheets/act_01_hook/sheet_01.png"
+            cmd = f"cd \"{self.workspace_root / 'aitrends-2d-studio'}\" ; node render.mjs --project \"{project_path}\" --chapter act_01_hook --sheet --scale 0.5"
         else:
             sheet_path = proj_dir / "build/sheets/sheet_01.png"
             cmd = f"cd \"{self.workspace_root / 'aitrends-2d-studio'}\" ; node render.mjs --project \"{project_path}\" --sheet"
@@ -161,6 +161,7 @@ class StudioAgent:
         pipeline = self.route_pipeline(video_format)
         proj_dir = self.workspace_root / project_path
         mix_wav = proj_dir / "build/mix.wav"
+        chapters_txt = proj_dir / "build/chapters.txt"
         cmd = f"& \"C:\\Program Files\\Python312\\python.exe\" \"{self.workspace_root / 'aitrends-2d-studio/audio/mix.py'}\" --project \"{proj_dir}\""
 
         if dry_run:
@@ -169,6 +170,7 @@ class StudioAgent:
                 "pipeline": pipeline,
                 "command": cmd,
                 "target_wav": str(mix_wav),
+                "chapters_file": str(chapters_txt) if pipeline == "tensor-longform-studio" else None,
                 "dry_run": True,
                 "size_bytes": 0,
                 "verified": False
@@ -177,12 +179,15 @@ class StudioAgent:
         self.execute_command_safely(cmd, timeout_sec=180)
         if not mix_wav.exists() or mix_wav.stat().st_size == 0:
             raise FileNotFoundError(f"Audio mix failed to write at expected path: {mix_wav}")
+        if pipeline == "tensor-longform-studio" and not chapters_txt.exists():
+            raise FileNotFoundError(f"Long-Form YouTube chapters file failed to write at: {chapters_txt}")
 
         return {
             "task": "audio_mix",
             "pipeline": pipeline,
             "command": cmd,
             "target_wav": str(mix_wav),
+            "chapters_file": str(chapters_txt) if pipeline == "tensor-longform-studio" else None,
             "dry_run": False,
             "size_bytes": mix_wav.stat().st_size,
             "verified": True
@@ -195,9 +200,15 @@ class StudioAgent:
         fade_start = max(0.0, duration_sec - fade_dur)
         cmd = f"ffmpeg -y -i \"{in_p}\" -af \"afade=t=out:st={fade_start:.2f}:d={fade_dur:.2f}\" -c:v copy -c:a aac -b:a 192k \"{out_p}\""
         
-        if not dry_run and in_p.exists():
-            self.execute_command_safely(cmd, timeout_sec=90)
+        if dry_run:
             return str(out_p)
+
+        if not in_p.exists() or in_p.stat().st_size == 0:
+            raise FileNotFoundError(f"Input video for tail fade missing or empty: {in_p}")
+
+        self.execute_command_safely(cmd, timeout_sec=90)
+        if not out_p.exists() or out_p.stat().st_size == 0:
+            raise FileNotFoundError(f"Faded video output failed to write at expected path: {out_p}")
         return str(out_p)
 
     def generate_master_thumbnail(self, video_path: str, scene_t: float, mascot_t: float, line1: str, line2: str, accent: str, out_path: str, video_format: str = "short", dry_run: bool = False) -> Dict[str, Any]:
@@ -223,8 +234,12 @@ class StudioAgent:
                 "verified": False
             }
 
-        if Path(video_path).exists():
-            self.execute_command_safely(cmd, timeout_sec=60)
+        if not Path(video_path).exists() or Path(video_path).stat().st_size == 0:
+            raise FileNotFoundError(f"Source video for master thumbnail missing or empty: {video_path}")
+
+        self.execute_command_safely(cmd, timeout_sec=60)
+        if not out_file.exists() or out_file.stat().st_size == 0:
+            raise FileNotFoundError(f"Master thumbnail failed to write at expected path: {out_file}")
 
         return {
             "task": "master_thumbnail",
@@ -232,5 +247,5 @@ class StudioAgent:
             "command": cmd,
             "thumbnail_path": out_path,
             "dry_run": False,
-            "verified": out_file.exists()
+            "verified": True
         }
