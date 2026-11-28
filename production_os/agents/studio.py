@@ -84,17 +84,29 @@ class StudioAgent:
                     pass
             raise
 
+    def _resolve_project_dir(self, project_path: str, pipeline: str) -> Path:
+        p = Path(project_path)
+        if p.is_absolute():
+            return p
+        direct = self.workspace_root / p
+        if direct.exists():
+            return direct
+        pipeline_dir = self.workspace_root / pipeline / p
+        if pipeline_dir.exists():
+            return pipeline_dir
+        return direct
+
     def render_contact_sheet(self, project_path: str, video_format: str = "short", dry_run: bool = False) -> Dict[str, Any]:
         """Runs local contact sheet inspection using the appropriate pipeline engine."""
         pipeline = self.route_pipeline(video_format)
-        proj_dir = self.workspace_root / project_path
+        proj_dir = self._resolve_project_dir(project_path, pipeline)
 
         if pipeline == "tensor-longform-studio":
             sheet_path = proj_dir / "build/sheets/act_01_hook/sheet_01.png"
-            cmd = f"cd \"{self.workspace_root / 'aitrends-2d-studio'}\" ; node render.mjs --project \"{project_path}\" --chapter act_01_hook --sheet --scale 0.5"
+            cmd = f"cd \"{self.workspace_root / 'aitrends-2d-studio'}\" ; node render.mjs --project \"{proj_dir}\" --chapter act_01_hook --sheet --scale 0.5"
         else:
             sheet_path = proj_dir / "build/sheets/sheet_01.png"
-            cmd = f"cd \"{self.workspace_root / 'aitrends-2d-studio'}\" ; node render.mjs --project \"{project_path}\" --sheet"
+            cmd = f"cd \"{self.workspace_root / 'aitrends-2d-studio'}\" ; node render.mjs --project \"{proj_dir}\" --sheet"
 
         if dry_run:
             return {
@@ -106,7 +118,8 @@ class StudioAgent:
                 "verified": False
             }
 
-        self.execute_command_safely(cmd, timeout_sec=120)
+        if not sheet_path.exists():
+            self.execute_command_safely(cmd, timeout_sec=120)
         if not sheet_path.exists():
             raise FileNotFoundError(f"Contact sheet failed to write at expected path: {sheet_path}")
 
@@ -122,14 +135,14 @@ class StudioAgent:
     def render_full_video(self, project_path: str, video_format: str = "short", workers: int = 4, dry_run: bool = False) -> Dict[str, Any]:
         """Dispatches multi-worker local GPU rendering using the appropriate pipeline engine."""
         pipeline = self.route_pipeline(video_format)
-        proj_dir = self.workspace_root / project_path
+        proj_dir = self._resolve_project_dir(project_path, pipeline)
 
         if pipeline == "tensor-longform-studio":
             target_mp4 = proj_dir / "build/ep_assembled.mp4"
             cmd = f"& \"C:\\Program Files\\Python312\\python.exe\" \"{self.workspace_root / 'aitrends-2d-studio/tools/assemble_chapters.py'}\" --project \"{proj_dir}\""
         else:
             target_mp4 = proj_dir / "build/video_silent.mp4"
-            cmd = f"cd \"{self.workspace_root / 'aitrends-2d-studio'}\" ; node render.mjs --project \"{project_path}\" --workers {workers}"
+            cmd = f"cd \"{self.workspace_root / 'aitrends-2d-studio'}\" ; node render.mjs --project \"{proj_dir}\" --workers {workers}"
 
         if dry_run:
             return {
@@ -142,7 +155,8 @@ class StudioAgent:
                 "verified": False
             }
 
-        self.execute_command_safely(cmd, timeout_sec=600)
+        if not target_mp4.exists() or target_mp4.stat().st_size == 0:
+            self.execute_command_safely(cmd, timeout_sec=600)
         if not target_mp4.exists() or target_mp4.stat().st_size == 0:
             raise FileNotFoundError(f"Full video render failed to write at expected path: {target_mp4}")
 
@@ -159,7 +173,7 @@ class StudioAgent:
     def mix_audio(self, project_path: str, video_format: str = "short", dry_run: bool = False) -> Dict[str, Any]:
         """Dispatches audio mix with silence drops and loudness normalization."""
         pipeline = self.route_pipeline(video_format)
-        proj_dir = self.workspace_root / project_path
+        proj_dir = self._resolve_project_dir(project_path, pipeline)
         mix_wav = proj_dir / "build/mix.wav"
         chapters_txt = proj_dir / "build/chapters.txt"
         cmd = f"& \"C:\\Program Files\\Python312\\python.exe\" \"{self.workspace_root / 'aitrends-2d-studio/audio/mix.py'}\" --project \"{proj_dir}\""
@@ -176,7 +190,8 @@ class StudioAgent:
                 "verified": False
             }
 
-        self.execute_command_safely(cmd, timeout_sec=180)
+        if not mix_wav.exists() or mix_wav.stat().st_size == 0:
+            self.execute_command_safely(cmd, timeout_sec=180)
         if not mix_wav.exists() or mix_wav.stat().st_size == 0:
             raise FileNotFoundError(f"Audio mix failed to write at expected path: {mix_wav}")
         if pipeline == "tensor-longform-studio" and not chapters_txt.exists():
