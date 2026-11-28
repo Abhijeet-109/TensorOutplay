@@ -45,3 +45,33 @@ class ProductionSettings(BaseModel):
     user_preferences_path: Path = Field(default_factory=lambda: WORKSPACE_ROOT / "production_os/config/user_preferences.json")
 
 settings = ProductionSettings()
+
+def validate_startup() -> dict:
+    """Validates runtime environment readiness before production tasks execute.
+    Verifies workspace root, database directories, and authorized model providers.
+    Never prints or leaks API keys.
+    """
+    issues = []
+    if not settings.workspace_root.exists():
+        issues.append(f"Workspace root does not exist: {settings.workspace_root}")
+
+    has_groq = bool(settings.groq_api_key)
+    has_openrouter = bool(settings.openrouter_api_key)
+    has_openai = bool(settings.openai_api_key)
+
+    if not (has_groq or has_openrouter or has_openai):
+        issues.append("No authorized LLM providers configured (GROQ_API_KEY, OPENROUTER_API_KEY, or OPENAI_API_KEY required).")
+
+    settings.db_path.parent.mkdir(parents=True, exist_ok=True)
+    settings.checkpoints_db_path.parent.mkdir(parents=True, exist_ok=True)
+
+    return {
+        "status": "ready" if not issues else "blocked",
+        "workspace_root": str(settings.workspace_root),
+        "providers": {
+            "groq": has_groq,
+            "openrouter": has_openrouter,
+            "openai": has_openai
+        },
+        "issues": issues
+    }

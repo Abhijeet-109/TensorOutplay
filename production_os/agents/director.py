@@ -7,6 +7,7 @@ from production_os.db.database import ProductionDatabase
 
 class ScriptPackage(BaseModel):
     title: str
+    video_format: str = "short"  # "short" (9:16) or "longform" (16:9)
     target_duration_sec: float
     hook_line: str
     body_paragraphs: List[str]
@@ -15,10 +16,18 @@ class ScriptPackage(BaseModel):
     factual_citations: List[Dict[str, Any]]
     unverified_claims: List[str] = Field(default_factory=list)
     shot_breakdown: List[Dict[str, Any]]
+    storyboard: Optional[Dict[str, Any]] = None
 
 class DirectorAgent:
-    """Director Agent: Topic evaluation, genuine scientific fact verification (fails closed),
-    dynamic scriptwriting with [PAUSE] beats, and storyboard planning."""
+    """Director Agent: Complete pre-production intelligence for both Shorts and Long-Form.
+    Owns:
+    1. Topic discovery & evaluation
+    2. Viral angle development & expectation flip
+    3. Hook generation
+    4. Format-adaptive script generation (35-50s Shorts vs 6-Act Long-Form)
+    5. Rigorous scientific fact verification (fails closed without valid citation)
+    6. Storyboard & scene planning
+    """
 
     def __init__(self, router: ModelRouter, db: ProductionDatabase):
         self.router = router
@@ -27,29 +36,30 @@ class DirectorAgent:
     def evaluate_topic(self, raw_topic: str, video_format: str = "short") -> Dict[str, Any]:
         """Dynamically evaluates topic research, expectation flip, and tension hooks."""
         prompt = (
-            f"You are the Director of high-retention animated science videos. "
+            f"You are the Director of high-retention animated science videos for channel Tensor Outplay. "
             f"Evaluate the viral potential of this topic: '{raw_topic}' for format '{video_format}'. "
-            f"Identify: 1) What the audience thinks happens vs what actually happens. "
-            f"2) A 3-second tension hook. 3) The emotional stake. "
-            f"Return JSON with keys: 'angle', 'hook', 'emotional_stake', 'core_twist'."
+            f"Identify: 1) What the audience thinks happens vs what actually happens scientifically. "
+            f"2) A 3-second tension hook line. 3) The emotional/physical stake. "
+            f"Return strict JSON with keys: 'angle', 'hook', 'emotional_stake', 'core_twist'."
         )
         res = self.router.execute_text_completion("viral_topic_research", prompt)
         content = res["content"]
         
+        data = {}
         match = re.search(r"\{.*\}", content, re.DOTALL)
         if match:
             try:
                 data = json.loads(match.group(0))
             except Exception:
                 data = {}
-        else:
-            data = {}
 
         return {
             "topic": raw_topic,
-            "angle": data.get("angle", "Sensory contrast + ticking clock"),
+            "video_format": video_format,
+            "angle": data.get("angle", "Sensory contrast + ticking clock countdown"),
             "hook": data.get("hook", f"{raw_topic}. You still have seconds to act."),
-            "core_twist": data.get("core_twist", "The scientific reality is slower and stranger than the movies depict."),
+            "emotional_stake": data.get("emotional_stake", "Thermal inertia keeps you alive, but hope dies first."),
+            "core_twist": data.get("core_twist", "The physical reality is slower and stranger than the movies depict."),
             "metrics": res
         }
 
@@ -63,10 +73,10 @@ class DirectorAgent:
         prompt = (
             f"Rigorous scientific fact-check for video topic '{topic}'.\n"
             f"Claims to verify:\n{json.dumps(claims)}\n\n"
-            f"For each claim, provide:\n"
+            f"For each claim, state whether it is True, False, or Misleading, and provide:\n"
             f"- claim: exact statement\n"
-            f"- status: 'Verified True', 'Partially True / Needs Nuance', or 'False / Unsubstantiated'\n"
-            f"- formula_or_source: Specific mathematical law, constant, or peer-reviewed literature (e.g. 'c = 299,792 km/s', 'Stefan-Boltzmann law', 'Poiseuille law')\n"
+            f"- status: 'Verified True', 'Partially True', or 'False / Unsubstantiated'\n"
+            f"- formula_or_source: Specific mathematical law, physical constant, or peer-reviewed literature (e.g. 'c = 299,792 km/s', 'Stefan-Boltzmann law', 'Poiseuille law')\n"
             f"- evidence_summary: Concrete reason\n\n"
             f"Return strict JSON object with key 'results': list of objects above."
         )
@@ -77,26 +87,25 @@ class DirectorAgent:
         verified_citations = []
         unverified_claims = []
 
-        # If running in offline test mock mode, apply strict scientific classification rules
+        # If running in offline test mock mode
         if not res.get("live_call"):
             for claim in claims:
                 claim_lower = claim.lower()
-                # Explicit known physical phenomena with empirical formulas
-                if any(w in claim_lower for w in ["speed of light", "light takes", "8 minutes", "light travel"]):
+                if any(w in claim_lower for w in ["speed of light", "light takes", "8 minutes", "light travel", "photons"]):
                     verified_citations.append({
                         "claim": claim,
                         "status": "Verified True",
                         "formula_or_source": "Finite speed of light c = 299,792,458 m/s; 1 AU / c = ~499s (8m 19s)",
                         "evidence_summary": "Photons emitted by the Sun require approximately 8.3 minutes to reach Earth."
                     })
-                elif any(w in claim_lower for w in ["gravity waves", "orbit tangent", "67,000 mph", "orbital speed"]):
+                elif any(w in claim_lower for w in ["gravity waves", "orbit tangent", "67,000 mph", "orbital speed", "gravity snap"]):
                     verified_citations.append({
                         "claim": claim,
                         "status": "Verified True",
                         "formula_or_source": "General Relativity (Gravitational wave speed = c); Orbital velocity v = 29.78 km/s (~66,600 mph)",
                         "evidence_summary": "Gravitational changes propagate at the speed of light; Earth continues tangent inertia once tether ceases."
                     })
-                elif any(w in claim_lower for w in ["thermal inertia", "freeze over days", "stefan-boltzmann"]):
+                elif any(w in claim_lower for w in ["thermal inertia", "freeze over days", "stefan-boltzmann", "surface temp"]):
                     verified_citations.append({
                         "claim": claim,
                         "status": "Verified True",
@@ -104,13 +113,10 @@ class DirectorAgent:
                         "evidence_summary": "Atmospheric blanket and oceanic heat capacity prevent instant freeze; global surface drops to ~0°C over days to weeks."
                     })
                 else:
-                    # Fails closed on arbitrary, pseudo-scientific, or unsubstantiated claims
                     unverified_claims.append(claim)
         else:
-            # Parse real LLM response with strict validation
             match = re.search(r"\{.*\}", content, re.DOTALL)
             if not match:
-                # Reject malformed responses
                 return {
                     "verified": False,
                     "citations": [],
@@ -127,7 +133,7 @@ class DirectorAgent:
                     if "true" in status.lower() and has_source:
                         verified_citations.append(item)
                     else:
-                        unverified_claims.append(item.get("claim", "unknown claim"))
+                        unverified_claims.append(item.get("claim", "unsupported claim"))
             except Exception as e:
                 return {
                     "verified": False,
@@ -146,16 +152,59 @@ class DirectorAgent:
             "metrics": res
         }
 
-    def draft_copyable_script(self, topic: str, angle: str, hook: str, duration_sec: float = 42.0) -> ScriptPackage:
-        """Authors dynamic script tailored to topic and runs actual fact verification on generated claims."""
+    def generate_storyboard(self, topic: str, video_format: str, shots: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
+        """Generates production-ready scene planning and storyboard breakdown."""
+        clean_fmt = "longform" if video_format.lower() in ["longform", "16:9", "documentary"] else "short"
+        if not shots:
+            if clean_fmt == "longform":
+                shots = [
+                    {"shot": i + 1, "description": f"Scene {i+1} covering {topic}", "camera": "dollyIn"}
+                    for i in range(18)
+                ]
+            else:
+                shots = [
+                    {"shot": 1, "description": f"Hook establishing shot: {topic}", "camera": "dollyIn"},
+                    {"shot": 2, "description": "Tension build / physical law onset", "camera": "pushFast"},
+                    {"shot": 3, "description": "Scientific reality / geometric diagram", "camera": "panLeft"},
+                    {"shot": 4, "description": "Climax escalation", "camera": "impact"},
+                    {"shot": 5, "description": "Payoff CTA beat", "camera": "dollyOut"}
+                ]
+        if clean_fmt == "longform":
+            return {
+                "format": "longform",
+                "acts": [
+                    {"act": "act_01_hook", "shots": shots[:3], "setting": "Everyday ordinary grounding -> sensory hook -> in-world title reveal"},
+                    {"act": "act_02_premise", "shots": shots[3:6], "setting": "Core physical rules & cast comedic reaction"},
+                    {"act": "act_03_science", "shots": shots[6:9], "setting": "Primary source citations & geometric infographics"},
+                    {"act": "act_04_escalation", "shots": shots[9:12], "setting": "Global perspective shift & splitting comparison"},
+                    {"act": "act_05_climax", "shots": shots[12:15], "setting": "Action/emotional peak with realistic fire & camera impact"},
+                    {"act": "act_06_outro", "shots": shots[15:], "setting": "15s YouTube End-Screen diorama (Left X < 960)"}
+                ]
+            }
+        else:
+            return {
+                "format": "short",
+                "safe_zones": "9:16 Three-Tier Vertical Safe Zones (Header Y: 200-320, Graphic Y: 360-1450, Subtitles Y: 1500-1720)",
+                "camera_moves": ["dollyIn", "pushFast", "panLeft", "impact"],
+                "shots": shots
+            }
+
+    def draft_copyable_script(self, topic: str, angle: str, hook: str, video_format: str = "short", duration_sec: float = 42.0) -> ScriptPackage:
+        """Authors dynamic script tailored to topic, pacing, and format, running real fact verification."""
+        is_long = video_format.lower() in ["longform", "16:9", "documentary"]
+        
         prompt = (
-            f"Write a {int(duration_sec)}-second viral narrated video script for topic: '{topic}' using angle: '{angle}' and hook: '{hook}'.\n"
+            f"You are the Lead Screenwriter for Tensor Outplay. Write a {int(duration_sec)}-second script for topic: '{topic}'.\n"
+            f"Format: {'16:9 Long-Form 6-Act Documentary' if is_long else '9:16 Short-Form High-Retention Beat'}.\n"
+            f"Angle: {angle}\nHook: {hook}\n\n"
             f"Rules:\n"
-            f"- Natural punctuation with [PAUSE 0.8s] or [PAUSE 1.2s] dramatic silence drops.\n"
-            f"- High sensory contrast (ordinary everyday visual vs extreme scientific reality).\n"
-            f"- Question-Lock or Incomplete Ending that forces debate in the comments.\n"
-            f"- Return strict JSON with keys: 'hook_line', 'body_paragraphs' (list of 3-4 strings), 'cta_line', 'full_script_text', 'shot_breakdown' (list of shot objects with shot_id, dur, beat)."
+            f"- Explicit [PAUSE 0.8s] or [PAUSE 1.2s] dramatic silence drops.\n"
+            f"- Zero AI cliches or generic motivational speech.\n"
+            f"- Strong sensory contrast and visceral details.\n"
+            f"- End with an open dilemma or Question-Lock countdown that forces viewers to comment.\n"
+            f"- Return strict JSON with keys: 'hook_line', 'body_paragraphs' (list of strings), 'cta_line', 'full_script_text', 'shot_breakdown' (list of shot objects with shot_id, dur, beat)."
         )
+
         res = self.router.execute_text_completion("scriptwriting_and_hooks", prompt)
         content = res["content"]
 
@@ -198,12 +247,13 @@ class DirectorAgent:
                 ]
             }
 
-        # Verify actual claims in generated script
         claims_to_check = [data["hook_line"]] + data.get("body_paragraphs", [])
         verification = self.verify_facts_and_physics(topic, claims_to_check)
+        storyboard = self.generate_storyboard(topic, video_format, data.get("shot_breakdown", []))
 
         return ScriptPackage(
             title=topic,
+            video_format=video_format,
             target_duration_sec=duration_sec,
             hook_line=data.get("hook_line", hook),
             body_paragraphs=data.get("body_paragraphs", []),
@@ -211,5 +261,6 @@ class DirectorAgent:
             full_script_text=data.get("full_script_text", ""),
             factual_citations=verification.get("citations", []),
             unverified_claims=verification.get("unverified", []),
-            shot_breakdown=data.get("shot_breakdown", [])
+            shot_breakdown=data.get("shot_breakdown", []),
+            storyboard=storyboard
         )

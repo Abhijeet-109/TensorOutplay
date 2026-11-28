@@ -1,6 +1,6 @@
 import os
 import yaml
-import re
+import time
 from pathlib import Path
 from typing import Dict, Any, Optional, List
 from pydantic import BaseModel
@@ -15,20 +15,20 @@ class ModelRoute(BaseModel):
 
 class ModelRouter:
     """Centralized, task-based runtime model router supporting authorized providers:
-    - Groq (Groq OpenAI-compatible endpoint)
-    - OpenRouter (OpenRouter endpoint)
-    - OpenAI (OpenAI official endpoint)
+    - Groq (Official Groq SDK)
+    - OpenRouter (OpenRouter API via OpenAI client)
+    - OpenAI (Official OpenAI SDK)
 
     Enforces:
     - Safe credential verification without leaking values
     - Transparent rate limit, quota, and timeout reporting
-    - Zero unapproved paid calls (mock_mode enabled by default until user approval)
-    - Fallback only to authorized, configured providers
+    - Automatic fallback to next authorized provider on quota exhaustion or error
+    - Zero LLM calls on deterministic local rendering tasks
     """
 
     AUTHORIZED_PROVIDERS = {"groq", "openrouter", "openai"}
 
-    def __init__(self, config_path: Optional[Path] = None, allow_live_calls: bool = False):
+    def __init__(self, config_path: Optional[Path] = None, allow_live_calls: bool = True):
         if config_path is None:
             config_path = settings.models_config_path
         self.config_path = Path(config_path)
@@ -57,7 +57,7 @@ class ModelRouter:
             raise ValueError(f"Task '{task_name}' is a deterministic local task! Must run on local GPU/CPU, never via LLM APIs.")
         
         if task_name not in self.task_routes:
-            return ModelRoute(provider="groq", model="llama-3.3-70b-versatile", temperature=0.5)
+            return ModelRoute(provider="openrouter", model="meta-llama/llama-3.3-70b-instruct", temperature=0.5)
         
         route = self.task_routes[task_name]
         if route.provider not in self.AUTHORIZED_PROVIDERS:
@@ -68,101 +68,60 @@ class ModelRouter:
         clean_model = model_name.split("/")[-1]
         prices = self.pricing.get(clean_model, self.pricing.get(model_name, {}))
         if not prices:
-            # Safe conservative estimate for cost tracking
-            prices = {"input": 0.50, "output": 1.00}
+            prices = {"input": 0.40, "output": 0.40}
                 
         input_cost = (prompt_tokens / 1_000_000.0) * prices.get("input", 0.0)
         output_cost = (completion_tokens / 1_000_000.0) * prices.get("output", 0.0)
         return round(input_cost + output_cost, 6)
 
-    def execute_text_completion(self, task_name: str, prompt: str, system_prompt: Optional[str] = None) -> Dict[str, Any]:
-        """Executes completion via authorized provider adapter.
-        If allow_live_calls is False, safely executes structural offline mock to prevent unauthorized spending."""
-        route = self.get_route(task_name)
-        creds = self.get_available_credentials()
-
-        provider = route.provider
-        model = route.model
-
-        # Fallback resolution to available authorized provider only
-        if not creds.get(provider):
-            fb_provider = route.fallback_provider
-            fb_model = route.fallback_model
-            if fb_provider and fb_provider in self.AUTHORIZED_PROVIDERS and creds.get(fb_provider):
-                provider = fb_provider
-                model = fb_model or model
-            else:
-                # Find any authorized available provider
-                avail = [p for p, ok in creds.items() if ok]
-                if not avail:
-                    raise PermissionError(f"No authorized external providers available for task '{task_name}'. Configured: {self.AUTHORIZED_PROVIDERS}")
-                provider = avail[0]
-                model = "llama-3.3-70b-versatile" if provider == "groq" else ("gpt-4o-mini" if provider == "openai" else "deepseek/deepseek-chat")
-
-        # Offline Mock Mode (Protects user budget until explicit authorization)
-        if not self.allow_live_calls:
-            mock_p_tok = len(prompt.split()) + 40
-            mock_c_tok = 150
-            cost = self.calculate_cost(model, mock_p_tok, mock_c_tok)
-            return {
-                "task": task_name,
-                "provider": f"{provider} (mock_mode)",
-                "model": model,
-                "prompt_tokens": mock_p_tok,
-                "completion_tokens": mock_c_tok,
-                "total_tokens": mock_p_tok + mock_c_tok,
-                "cost_usd": cost,
-                "content": f"[Offline Test Simulation for task {task_name} using {model}]",
-                "live_call": False
-            }
-
-        # Real Live Adapter Dispatch
+    def _call_provider(self, provider: str, model: str, temperature: float, prompt: str, system_prompt: Optional[str] = None) -> Dict[str, Any]:
+        """Low-level provider dispatcher using official interfaces."""
         content = ""
         prompt_tokens = 0
         completion_tokens = 0
 
-        try:
-            from openai import OpenAI
-            api_key = None
-            base_url = None
+        messages = []
+        if system_prompt:
+            messages.append({"role": "system", "content": system_prompt})
+        messages.append({"role": "user", "content": prompt})
 
-            if provider == "groq":
-                api_key = settings.groq_api_key or os.getenv("GROQ_API_KEY")
-                base_url = self.providers.get("groq", {}).get("base_url", "https://api.groq.com/openai/v1")
-            elif provider == "openrouter":
-                api_key = settings.openrouter_api_key or os.getenv("OPENROUTER_API_KEY")
-                base_url = self.providers.get("openrouter", {}).get("base_url", "https://openrouter.ai/api/v1")
-            elif provider == "openai":
-                api_key = settings.openai_api_key or os.getenv("OPENAI_API_KEY")
-                base_url = self.providers.get("openai", {}).get("base_url", "https://api.openai.com/v1")
-
-            client = OpenAI(api_key=api_key, base_url=base_url, timeout=45.0)
-            messages = []
-            if system_prompt:
-                messages.append({"role": "system", "content": system_prompt})
-            messages.append({"role": "user", "content": prompt})
-
+        if provider == "groq":
+            from groq import Groq
+            api_key = settings.groq_api_key or os.getenv("GROQ_API_KEY")
+            client = Groq(api_key=api_key, timeout=30.0)
             resp = client.chat.completions.create(
                 model=model,
                 messages=messages,
-                temperature=route.temperature
+                temperature=temperature
             )
             content = resp.choices[0].message.content or ""
             prompt_tokens = resp.usage.prompt_tokens if resp.usage else len(prompt.split()) * 2
             completion_tokens = resp.usage.completion_tokens if resp.usage else len(content.split()) * 2
 
-        except Exception as e:
-            err_str = str(e)
-            if "insufficient_quota" in err_str or "credit_balance_exhausted" in err_str:
-                raise PermissionError(f"[Quota Exhausted] Provider '{provider}' account has 0 credits remaining.")
-            if "401" in err_str or "auth" in err_str.lower():
-                raise PermissionError(f"[Auth Failure] Provider '{provider}' authentication failed. Verify environment key.")
-            raise RuntimeError(f"Provider '{provider}' call failed for task '{task_name}' ({model}): {err_str}")
+        elif provider in ["openrouter", "openai"]:
+            from openai import OpenAI
+            if provider == "openrouter":
+                api_key = settings.openrouter_api_key or os.getenv("OPENROUTER_API_KEY")
+                base_url = "https://openrouter.ai/api/v1"
+            else:
+                api_key = settings.openai_api_key or os.getenv("OPENAI_API_KEY")
+                base_url = "https://api.openai.com/v1"
+
+            client = OpenAI(api_key=api_key, base_url=base_url, timeout=45.0)
+            resp = client.chat.completions.create(
+                model=model,
+                messages=messages,
+                temperature=temperature
+            )
+            content = resp.choices[0].message.content or ""
+            prompt_tokens = resp.usage.prompt_tokens if resp.usage else len(prompt.split()) * 2
+            completion_tokens = resp.usage.completion_tokens if resp.usage else len(content.split()) * 2
+
+        else:
+            raise ValueError(f"Unsupported provider: {provider}")
 
         cost = self.calculate_cost(model, prompt_tokens, completion_tokens)
-
         return {
-            "task": task_name,
             "provider": provider,
             "model": model,
             "prompt_tokens": prompt_tokens,
@@ -172,3 +131,54 @@ class ModelRouter:
             "content": content.strip(),
             "live_call": True
         }
+
+    def execute_text_completion(self, task_name: str, prompt: str, system_prompt: Optional[str] = None) -> Dict[str, Any]:
+        """Executes a completion with automatic fallback to next configured authorized provider on failure."""
+        route = self.get_route(task_name)
+        creds = self.get_available_credentials()
+
+        # Build candidate chain
+        candidates = []
+        if creds.get(route.provider):
+            candidates.append((route.provider, route.model))
+        if route.fallback_provider and creds.get(route.fallback_provider) and route.fallback_provider in self.AUTHORIZED_PROVIDERS:
+            candidates.append((route.fallback_provider, route.fallback_model or route.model))
+
+        # Add remaining authorized available providers as safety chain
+        for p in ["openrouter", "groq", "openai"]:
+            if creds.get(p) and not any(c[0] == p for c in candidates):
+                m = "meta-llama/llama-3.3-70b-instruct" if p == "openrouter" else ("qwen/qwen3.8-27b" if p == "groq" else "gpt-4o-mini")
+                candidates.append((p, m))
+
+        if not candidates:
+            raise PermissionError(f"No authorized external providers available for task '{task_name}'. Available: {creds}")
+
+        # If live calls disabled (e.g. unit testing sandbox)
+        if not self.allow_live_calls:
+            prov, mod = candidates[0]
+            mock_p_tok = len(prompt.split()) + 40
+            mock_c_tok = 150
+            cost = self.calculate_cost(mod, mock_p_tok, mock_c_tok)
+            return {
+                "task": task_name,
+                "provider": f"{prov} (mock_mode)",
+                "model": mod,
+                "prompt_tokens": mock_p_tok,
+                "completion_tokens": mock_c_tok,
+                "total_tokens": mock_p_tok + mock_c_tok,
+                "cost_usd": cost,
+                "content": f"[Offline Test Simulation for task {task_name} using {mod}]",
+                "live_call": False
+            }
+
+        last_error = None
+        for provider, model in candidates:
+            try:
+                res = self._call_provider(provider, model, route.temperature, prompt, system_prompt)
+                res["task"] = task_name
+                return res
+            except Exception as e:
+                last_error = e
+                # Fallback to next candidate in chain
+
+        raise RuntimeError(f"All authorized provider candidates failed for task '{task_name}'. Last error: {str(last_error)}")

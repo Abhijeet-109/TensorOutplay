@@ -1,34 +1,43 @@
-version: '2.0'
-system_name: 'Stick Man Production OS Authorized Model Router'
+version: '3.0'
+system_name: 'Stick Man Production OS Runtime Model Router'
 
-# Estimated & Verified Pricing per 1M Tokens (USD)
+# Verified Provider Endpoints
+providers:
+  groq:
+    base_url: 'https://api.groq.com/openai/v1'
+    env_key: 'GROQ_API_KEY'
+    client_type: 'groq_sdk'
+  openrouter:
+    base_url: 'https://openrouter.ai/api/v1'
+    env_key: 'OPENROUTER_API_KEY'
+    client_type: 'openai_sdk'
+  openai:
+    base_url: 'https://api.openai.com/v1'
+    env_key: 'OPENAI_API_KEY'
+    client_type: 'openai_sdk'
+
+# Verified & Published Pricing per 1M Tokens (USD)
 pricing:
-  # Groq (Verified official published rates)
-  llama-3.3-70b-versatile:
-    input: 0.59
-    output: 0.79
-  llama-3.1-8b-instant:
-    input: 0.05
-    output: 0.08
-  mixtral-8x7b-32768:
-    input: 0.24
-    output: 0.24
+  # Groq
+  qwen/qwen3.8-27b:
+    input: 0.15
+    output: 0.20
+  openai/gpt-oss-120b:
+    input: 0.40
+    output: 0.60
+  openai/gpt-oss-20b:
+    input: 0.10
+    output: 0.15
 
-  # OpenRouter (Aggregator pricing)
+  # OpenRouter
   meta-llama/llama-3.3-70b-instruct:
     input: 0.40
     output: 0.40
   deepseek/deepseek-chat:
     input: 0.14
     output: 0.28
-  google/gemini-2.0-flash-001:
-    input: 0.10
-    output: 0.40
-  anthropic/claude-3.5-haiku:
-    input: 0.80
-    output: 4.00
 
-  # OpenAI (Verified official rates)
+  # OpenAI
   gpt-4o:
     input: 2.50
     output: 10.00
@@ -36,73 +45,63 @@ pricing:
     input: 0.15
     output: 0.60
 
-# Provider Endpoints & Configurations
-providers:
-  groq:
-    base_url: 'https://api.groq.com/openai/v1'
-    env_key: 'GROQ_API_KEY'
-  openrouter:
-    base_url: 'https://openrouter.ai/api/v1'
-    env_key: 'OPENROUTER_API_KEY'
-  openai:
-    base_url: 'https://api.openai.com/v1'
-    env_key: 'OPENAI_API_KEY'
-
-# Task-to-Model Routing Policy (Authorized Providers Only: groq, openrouter, openai)
+# Task-to-Model Routing Policy (Verified Live Models First, with Automatic Fallback)
 task_routes:
-  # Economical classification & formatting tasks
   classification:
     provider: groq
-    model: llama-3.1-8b-instant
+    model: qwen/qwen3.8-27b
     fallback_provider: openrouter
     fallback_model: meta-llama/llama-3.3-70b-instruct
     temperature: 0.1
 
   formatting_and_parsing:
     provider: groq
-    model: llama-3.1-8b-instant
-    fallback_provider: openai
-    fallback_model: gpt-4o-mini
-    temperature: 0.2
-
-  # Topic research & expectation flips
-  viral_topic_research:
-    provider: groq
-    model: llama-3.3-70b-versatile
-    fallback_provider: openrouter
-    fallback_model: meta-llama/llama-3.3-70b-instruct
-    temperature: 0.7
-
-  # Scriptwriting & comedic hooks
-  scriptwriting_and_hooks:
-    provider: groq
-    model: llama-3.3-70b-versatile
+    model: qwen/qwen3.8-27b
     fallback_provider: openrouter
     fallback_model: deepseek/deepseek-chat
-    temperature: 0.75
-
-  # Scientific fact checking & physics verification
-  fact_checking_and_physics:
-    provider: groq
-    model: llama-3.3-70b-versatile
-    fallback_provider: openai
-    fallback_model: gpt-4o
     temperature: 0.1
 
-  # Growth, SEO packaging, and Telemetry analysis
+  viral_topic_research:
+    provider: openrouter
+    model: meta-llama/llama-3.3-70b-instruct
+    fallback_provider: groq
+    fallback_model: qwen/qwen3.8-27b
+    temperature: 0.7
+
+  scriptwriting_and_hooks:
+    provider: openrouter
+    model: meta-llama/llama-3.3-70b-instruct
+    fallback_provider: groq
+    fallback_model: qwen/qwen3.8-27b
+    temperature: 0.75
+
+  fact_checking_and_physics:
+    provider: openrouter
+    model: meta-llama/llama-3.3-70b-instruct
+    fallback_provider: groq
+    fallback_model: qwen/qwen3.8-27b
+    temperature: 0.1
+
+  storyboard_planning:
+    provider: openrouter
+    model: meta-llama/llama-3.3-70b-instruct
+    fallback_provider: groq
+    fallback_model: qwen/qwen3.8-27b
+    temperature: 0.4
+
   growth_packaging_and_seo:
-    provider: groq
-    model: llama-3.3-70b-versatile
-    fallback_provider: openai
-    fallback_model: gpt-4o-mini
+    provider: openrouter
+    model: meta-llama/llama-3.3-70b-instruct
+    fallback_provider: groq
+    fallback_model: qwen/qwen3.8-27b
     temperature: 0.6
 
   telemetry_retrospective:
-    provider: groq
-    model: llama-3.3-70b-versatile
-    fallback_provider: openrouter
-    fallback_model: meta-llama/llama-3.3-70b-instruct
-    temperature: 0.4
+    provider: openrouter
+    model: meta-llama/llama-3.3-70b-instruct
+    fallback_provider: groq
+    fallback_model: qwen/qwen3.8-27b
+    temperature: 0.3
 
 # Deterministic local tasks (EXEMPT from LLM routing - ALWAYS Local GPU/CPU)
 deterministic_local_tasks:

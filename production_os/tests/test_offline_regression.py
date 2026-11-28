@@ -119,6 +119,7 @@ def run_tests():
         evaluated_topic=None,
         script_package=None,
         facts_verified=False,
+        storyboard=None,
         voiceover_path=None,
         voiceover_approved=False,
         contact_sheet_path=None,
@@ -133,10 +134,11 @@ def run_tests():
         rejection_reason=None
     )
 
-    # 8A: Initiation pauses at Gate 1
+    # 8A: Initiation pauses at Gate 1 (Script & Storyboard Approval)
     out1 = engine.graph.invoke(state, config=config)
-    assert out1["stage"] == "script_authored"
-    print("  [PASS] Step 8A: Pauses safely at Gate 1 (Script Approval).")
+    assert out1["stage"] == "storyboard_authored"
+    assert out1.get("storyboard") is not None
+    print("  [PASS] Step 8A: Pauses safely at Gate 1 (Script & Storyboard Approval).")
 
     # 8B: Simulate human REJECTION at Gate 1
     current = dict(engine.graph.get_state(config).values)
@@ -145,7 +147,7 @@ def run_tests():
     engine.graph.update_state(config, current)
     # Re-invoke should halt and not advance to voiceover
     out_rejected = engine.graph.invoke(None, config=config)
-    assert out_rejected["stage"] == "script_authored"
+    assert out_rejected["stage"] == "storyboard_authored"
     assert out_rejected.get("human_approved_script") is False
     print("  [PASS] Step 8B: Rejection gate correctly blocks progression.")
 

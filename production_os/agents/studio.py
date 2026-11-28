@@ -1,4 +1,5 @@
 import os
+import time
 import subprocess
 from pathlib import Path
 from typing import Dict, Any, Optional, List
@@ -52,19 +53,36 @@ class StudioAgent:
             "reusable_assets_verified": ["drawOrbitalEarth", "drawHumanAnatomyLayer", "bigFace", "brassKettle"]
         }
 
-    def execute_command_safely(self, cmd: str, timeout_sec: int = 300) -> subprocess.CompletedProcess:
-        """Executes a real PowerShell command on the local machine and verifies zero exit code."""
+    def execute_command_safely(self, cmd: str, timeout_sec: int = 300, stage: str = "studio_command", run_id: Optional[str] = None) -> subprocess.CompletedProcess:
+        """Executes a real PowerShell command on the local machine, logs metrics to DB, and verifies zero exit code."""
         ps_cmd = ["powershell", "-NoProfile", "-NonInteractive", "-Command", cmd]
-        result = subprocess.run(
-            ps_cmd,
-            cwd=str(self.workspace_root),
-            capture_output=True,
-            text=True,
-            timeout=timeout_sec
-        )
-        if result.returncode != 0:
-            raise RuntimeError(f"Production command failed (Exit {result.returncode}):\n{result.stderr or result.stdout}")
-        return result
+        start_t = time.time()
+        try:
+            result = subprocess.run(
+                ps_cmd,
+                cwd=str(self.workspace_root),
+                capture_output=True,
+                text=True,
+                timeout=timeout_sec
+            )
+            duration_ms = int((time.time() - start_t) * 1000)
+            summary = (result.stdout or result.stderr or "")[:1000]
+            if self.db:
+                try:
+                    self.db.record_execution(run_id=run_id, stage=stage, command=cmd, exit_code=result.returncode, duration_ms=duration_ms, stdout_summary=summary)
+                except Exception:
+                    pass
+            if result.returncode != 0:
+                raise RuntimeError(f"Production command failed (Exit {result.returncode}):\n{result.stderr or result.stdout}")
+            return result
+        except Exception as e:
+            duration_ms = int((time.time() - start_t) * 1000)
+            if self.db and not isinstance(e, RuntimeError):
+                try:
+                    self.db.record_execution(run_id=run_id, stage=stage, command=cmd, exit_code=-1, duration_ms=duration_ms, stdout_summary=str(e)[:1000])
+                except Exception:
+                    pass
+            raise
 
     def render_contact_sheet(self, project_path: str, video_format: str = "short", dry_run: bool = False) -> Dict[str, Any]:
         """Runs local contact sheet inspection using the appropriate pipeline engine."""

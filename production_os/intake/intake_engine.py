@@ -13,6 +13,16 @@ class IntakePreferences(BaseModel):
     voiceover_source: str = "elevenlabs"        # "elevenlabs" or "local_clone"
     captions_enabled: bool = False              # clean editorial documentary style
 
+class ProductionConfig(BaseModel):
+    project_id: str
+    raw_topic: str
+    video_format: str = "short"
+    target_duration_sec: float = 42.0
+    style_preset: str = "dusk"
+    language: str = "en"
+    voiceover_source: str = "elevenlabs"
+    captions_enabled: bool = False
+
 class ProductionIntakeEngine:
     """Conversational intake module that captures user requirements, preserves learned preferences,
     and constructs validated launch configurations."""
@@ -93,3 +103,32 @@ class ProductionIntakeEngine:
             "target_duration_sec": duration_sec,
             "style_preset": style.lower()
         }
+
+    def validate_config(self, config: Dict[str, Any]) -> ProductionConfig:
+        """Validates production configuration fields, enforcing non-empty topic, positive duration, and valid format."""
+        raw_topic = (config.get("raw_topic") or "").strip()
+        if not raw_topic:
+            raise ValueError("Validation Error: 'raw_topic' must not be empty.")
+
+        fmt = str(config.get("video_format", "short")).lower()
+        clean_format = "longform" if ("16:9" in fmt or "long" in fmt) else "short"
+
+        duration = float(config.get("target_duration_sec", 42.0))
+        if duration <= 0:
+            raise ValueError(f"Validation Error: 'target_duration_sec' must be positive, got {duration}.")
+
+        project_id = config.get("project_id")
+        if not project_id:
+            slug = "".join(c if c.isalnum() else "-" for c in raw_topic.lower()).strip("-")[:32]
+            project_id = slug or "prod-video"
+
+        return ProductionConfig(
+            project_id=project_id,
+            raw_topic=raw_topic,
+            video_format=clean_format,
+            target_duration_sec=duration,
+            style_preset=config.get("style_preset", self.prefs.style_preset),
+            language=config.get("language", self.prefs.language),
+            voiceover_source=config.get("voiceover_source", self.prefs.voiceover_source),
+            captions_enabled=bool(config.get("captions_enabled", self.prefs.captions_enabled))
+        )

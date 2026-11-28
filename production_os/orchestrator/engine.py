@@ -23,6 +23,7 @@ class ProductionState(TypedDict):
     evaluated_topic: Optional[Dict[str, Any]]
     script_package: Optional[Dict[str, Any]]
     facts_verified: bool
+    storyboard: Optional[Dict[str, Any]]
     
     # Studio & Audio Outputs
     voiceover_path: Optional[str]
@@ -86,11 +87,24 @@ class ProductionWorkflowEngine:
             hook=hook,
             duration_sec=dur
         )
-        self.db.record_run(state["run_id"], state["project_id"], "script_authored", status="paused_approval")
+        self.db.record_run(state["run_id"], state["project_id"], "script_authored")
         return {
             "stage": "script_authored",
             "script_package": script.model_dump(),
             "facts_verified": len(script.unverified_claims) == 0
+        }
+
+    def _node_author_storyboard(self, state: ProductionState) -> Dict[str, Any]:
+        """Generates dynamic storyboard breakdown (shots for Shorts, acts for Long-Form) and persists to DB."""
+        script_pkg = state.get("script_package") or {}
+        fmt = state.get("video_format", "short")
+        shots = script_pkg.get("shot_breakdown")
+        storyboard = self.director.generate_storyboard(state["raw_topic"], fmt, shots=shots)
+        self.db.record_storyboard(state["run_id"], storyboard)
+        self.db.record_run(state["run_id"], state["project_id"], "storyboard_authored", status="paused_approval")
+        return {
+            "stage": "storyboard_authored",
+            "storyboard": storyboard
         }
 
     def _node_voiceover_ingestion(self, state: ProductionState) -> Dict[str, Any]:
@@ -192,6 +206,7 @@ class ProductionWorkflowEngine:
 
         workflow.add_node("research_and_facts", self._node_research_and_facts)
         workflow.add_node("author_script", self._node_author_script)
+        workflow.add_node("author_storyboard", self._node_author_storyboard)
         workflow.add_node("voiceover_ingestion", self._node_voiceover_ingestion)
         workflow.add_node("studio_build_and_sheet", self._node_studio_build_and_sheet)
         workflow.add_node("studio_full_render", self._node_studio_full_render)
@@ -199,10 +214,11 @@ class ProductionWorkflowEngine:
 
         workflow.set_entry_point("research_and_facts")
         workflow.add_edge("research_and_facts", "author_script")
+        workflow.add_edge("author_script", "author_storyboard")
 
         # Routing with Explicit Approval Gates
         workflow.add_conditional_edges(
-            "author_script",
+            "author_storyboard",
             self._gate_script_approved,
             {
                 "voiceover_ingestion": "voiceover_ingestion",

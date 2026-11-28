@@ -10,6 +10,8 @@ from production_os.db.database import ProductionDatabase
 from production_os.router.model_router import ModelRouter
 from production_os.orchestrator.engine import ProductionWorkflowEngine, ProductionState
 from production_os.intake.intake_engine import ProductionIntakeEngine
+from production_os.learning.learning_engine import LearningEngine
+from production_os.config.env import validate_startup
 
 def main():
     parser = argparse.ArgumentParser(description="Stick Man Production OS CLI")
@@ -44,8 +46,51 @@ def main():
     cost_parser = subparsers.add_parser("costs", help="Check API token usage and costs for a run")
     cost_parser.add_argument("--run-id", required=True, help="Run ID")
 
+    # Proposals command
+    prop_parser = subparsers.add_parser("proposals", help="Manage learning proposals")
+    prop_parser.add_argument("--list", action="store_true", help="List pending proposals")
+    prop_parser.add_argument("--approve", type=int, default=None, help="Approve proposal ID")
+    prop_parser.add_argument("--reject", type=int, default=None, help="Reject proposal ID")
+
+    # Check command
+    subparsers.add_parser("check", help="Validate runtime environment and provider credentials")
+
     args = parser.parse_args()
     db = ProductionDatabase()
+
+    if args.command == "check":
+        status = validate_startup()
+        print(f"\n{'='*60}\n  PRODUCTION OS RUNTIME VALIDATION\n{'='*60}")
+        print(f"Status: {status['status'].upper()}")
+        print(f"Workspace: {status['workspace_root']}")
+        print(f"Configured Providers: Groq={status['providers']['groq']}, OpenRouter={status['providers']['openrouter']}, OpenAI={status['providers']['openai']}")
+        if status["issues"]:
+            print("Issues:")
+            for issue in status["issues"]:
+                print(f"  • {issue}")
+        else:
+            print("All core paths and providers ready for execution.")
+        print()
+        return
+
+    if args.command == "proposals":
+        le = LearningEngine(db)
+        if args.approve is not None:
+            ok = le.review_proposal(args.approve, "approved")
+            print(f"Proposal {args.approve}: {'Approved and saved to production rules' if ok else 'Failed to update'}")
+        elif args.reject is not None:
+            ok = le.review_proposal(args.reject, "rejected")
+            print(f"Proposal {args.reject}: {'Rejected' if ok else 'Failed to update'}")
+        else:
+            props = le.list_pending_proposals()
+            print(f"\n{'='*60}\n  PENDING LEARNING PROPOSALS ({len(props)})\n{'='*60}")
+            for p in props:
+                print(f"ID: {p['id']} | Category: {p['category']} | Rule: {p['rule_name']}")
+                print(f"  Proposed: {p['proposed_change']}")
+                if p.get('evidence'):
+                    print(f"  Evidence: {p['evidence']}")
+                print()
+        return
 
     if args.command == "learnings":
         learnings = db.get_learnings()
@@ -81,6 +126,7 @@ def main():
             evaluated_topic=None,
             script_package=None,
             facts_verified=False,
+            storyboard=None,
             voiceover_path=None,
             voiceover_approved=False,
             contact_sheet_path=None,
