@@ -465,7 +465,8 @@ class GenericSceneCompiler:
         lines.append(f"    layer(g, cam, {depth}, gg => {{")
         lines.append(f"      const cx = {CX}, cy = {CY};")
 
-        if cat == "environment" and "Earth" in fn_name:
+        # Concrete verified 1:1 renderer calls based on actual JS signatures in engine/*.js
+        if cat == "environment" and ("Earth" in fn_name or fn_name in ("drawOrbitalEarth", "drawDetailedEarth")):
             spin = earth_cfg.get("spinSpeed", 12)
             if is_stop_event:
                 lines.append(f"      const isHalted = lt > (info.dur * {earth_cfg.get('stop_at_t', 0.35)});")
@@ -478,23 +479,32 @@ class GenericSceneCompiler:
             else:
                 lines.append(f"      {fn_name}(gg, cx, cy, 275, lt, {{ spinSpeed: {spin}, stopped: false }});")
 
-        elif cat == "anatomy":
-            layer_name = anim.get("anatomy_layer", "skin")
-            lines.append(f"      {fn_name}(gg, '{layer_name}', cx, cy - 60, 1.4, lt, {{}});")
+        elif fn_name == "drawHumanAnatomyLayer":
+            layer_name = anim.get("anatomy_layer", "bones")
+            lines.append(f"      drawHumanAnatomyLayer(gg, '{layer_name}', cx, cy, 1.0, lt, {{}});")
 
-        elif cat == "vehicle":
+        elif fn_name in ("drawRealisticLungs", "drawAnatomicalHeart", "drawAnatomicalKidneys", "drawAnatomicalStomach", "drawRealisticEar", "drawWorldMap"):
+            lines.append(f"      {fn_name}(gg, lt, {{ cx, cy, scale: 1.0 }});")
+
+        elif fn_name == "drawAerodynamicCar":
             direction = 1 if "right" not in shot.get("beat", "").lower() else -1
-            lines.append(f"      {fn_name}(gg, cx, cy + 80, 1.2, lt, {{ direction: {direction} }});")
+            lines.append(f"      drawAerodynamicCar(gg, cx, cy + 80, 1.0, {{ direction: {direction} }});")
 
-        elif cat == "effect":
-            lines.append(f"      {fn_name}(gg, cx, cy, 180, lt, {{}});")
+        elif fn_name == "drawWidebodyJetliner":
+            lines.append(f"      drawWidebodyJetliner(gg, cx, cy - 40, 1.0, 0, lt, {{}});")
 
-        elif cat in ("science", "world", "prop", "ui"):
-            lines.append(f"      {fn_name}(gg, cx, cy, 1.0, lt, {{}});")
+        elif fn_name == "drawBeverageCan":
+            lines.append(f"      drawBeverageCan(gg, cx, cy, 1.2, 0, {{}});")
+
+        elif fn_name == "drawMolecularSphere":
+            lines.append(f"      drawMolecularSphere(gg, cx, cy, 80, '#ef4444', 'O2', '#ffffff');")
+
+        elif fn_name in ("realisticFire", "ecgMonitor"):
+            lines.append(f"      {fn_name}(gg, lt, {{ cx, cy }});")
 
         else:
-            warnings.append(f"WARNING: Unknown category '{cat}' for {fn_name} — using generic call.")
-            lines.append(f"      {fn_name}(gg, cx, cy, 1.0, lt, {{}});")
+            warnings.append(f"WARNING: Unknown asset function '{fn_name}' — compiling safe (gg, lt, opts) signature.")
+            lines.append(f"      {fn_name}(gg, lt, {{ cx, cy }});")
 
         lines.append(f"    }});")
         return lines

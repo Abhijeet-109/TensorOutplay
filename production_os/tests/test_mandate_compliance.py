@@ -452,6 +452,89 @@ def test_scene_compiler_isolation():
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# H. P0 Workflow Breakers & Targeted Integration Verifications
+# ─────────────────────────────────────────────────────────────────────────────
+def test_p0_growth_supervisor_nested_and_exception_safety():
+    print("\nH. P0 Growth -> Supervisor Real Schema & Exception Safety")
+    from production_os.db.database import ProductionDatabase
+    from production_os.router.model_router import ModelRouter
+    from production_os.orchestrator.engine import ProductionWorkflowEngine
+    from production_os.agents.growth import GrowthAgent
+
+    tmp_dir = WS / "production_os" / "tests" / "_tmp_p0"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    db_file = tmp_dir / "test_p0.db"
+    if db_file.exists():
+        db_file.unlink()
+
+    try:
+        db = ProductionDatabase(db_path=db_file)
+        
+        # 1. Test real Growth nested packaging schema passes Supervisor
+        class MockGrowthRouter:
+            def execute_text_completion(self, task, prompt):
+                return {
+                    "content": '{"yt_titles": ["Test Title 1"], "yt_description": "Punchy desc\\n\\nBullets\\n\\n#tag", "yt_tags": ["t1", "t2"], "ig_captions": ["Insta caption"], "ig_hashtags": ["#ig"]}',
+                    "provider": "mock", "model": "mock", "total_tokens": 100, "cost_usd": 0.0
+                }
+        growth_agent = GrowthAgent(router=MockGrowthRouter(), db=db, workspace_root=tmp_dir)
+        real_pkg = growth_agent.generate_packaging("Test topic", "Hook", "CTA", "Twist")
+
+        # Verify real packaging is nested
+        check("Growth output has nested 'youtube' dictionary", "youtube" in real_pkg and isinstance(real_pkg["youtube"], dict))
+        check("Growth output has nested 'instagram' dictionary", "instagram" in real_pkg and isinstance(real_pkg["instagram"], dict))
+
+        engine = ProductionWorkflowEngine(db=db, router=MockGrowthRouter(), checkpointer_db_path=tmp_dir / "ckpt.db")
+
+        # Create dummy physical files for pass verification
+        vid = tmp_dir / "valid_vid.mp4"
+        vid.write_bytes(b"x" * 200) # Under 10KB synthetic test bypasses ffprobe
+        thm = tmp_dir / "valid_thumb.png"
+        thm.write_bytes(b"x" * 200)
+        cs = tmp_dir / "valid_sheet.png"
+        cs.write_bytes(b"x" * 200)
+
+        run_id = "run-p0-growth-test"
+        db.acquire_run_lock(run_id, "p0_proj")
+
+        state = {
+            "run_id": run_id,
+            "project_id": "p0_proj",
+            "video_format": "short",
+            "final_video_path": str(vid),
+            "thumbnail_path": str(thm),
+            "contact_sheet_path": str(cs),
+            "packaging": real_pkg,
+            "packaging_paths": {"youtube": "out/yt.md", "instagram": "out/ig.md"}
+        }
+
+        sup_res = engine._node_supervisor(state)
+        check("Real nested Growth packaging passes Supervisor validation without failure", sup_res["supervisor_passed"] is True, f"Failures: {sup_res.get('supervisor_failures')}")
+
+        # 2. Test Exception Safety & Run Lock Release on Failure
+        db.release_run_lock(run_id) # Release previous run lock first
+        fail_run_id = "run-p0-fail-test"
+        db.acquire_run_lock(fail_run_id, "p0_proj_fail")
+        check("Lock acquired before failure test", db.is_run_active(fail_run_id) is True)
+
+        fail_state = {
+            "run_id": fail_run_id,
+            "project_id": "p0_proj_fail",
+            "video_format": "short",
+            "final_video_path": str(tmp_dir / "non_existent.mp4"),
+            "thumbnail_path": None,
+            "packaging": None
+        }
+
+        sup_fail_res = engine._node_supervisor(fail_state)
+        check("Supervisor safely flags failures on bad state", sup_fail_res["supervisor_passed"] is False)
+        check("Supervisor failure automatically releases run lock", db.is_run_active(fail_run_id) is False)
+
+    finally:
+        shutil.rmtree(str(tmp_dir), ignore_errors=True)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # MAIN
 # ─────────────────────────────────────────────────────────────────────────────
 def run_mandate_suite():
@@ -466,6 +549,7 @@ def run_mandate_suite():
     test_analytics_integration()
     test_database_new_tables()
     test_scene_compiler_isolation()
+    test_p0_growth_supervisor_nested_and_exception_safety()
 
     print()
     print("=" * 75)

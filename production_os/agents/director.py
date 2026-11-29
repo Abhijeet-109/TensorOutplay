@@ -88,18 +88,26 @@ class DirectorAgent:
         """
         metrics_context = ""
         if channel_metrics and isinstance(channel_metrics, dict):
-            avd = channel_metrics.get("avg_view_duration_sec")
-            top_topics = channel_metrics.get("top_performing_topics", [])
+            # Normalize live telemetry schema from GrowthAgent.load_live_telemetry()
+            yt = channel_metrics.get("youtube") if isinstance(channel_metrics.get("youtube"), dict) else channel_metrics
+            summary = yt.get("analytics_28d_summary") or {}
+            top_list = yt.get("analytics_28d_top_10") or yt.get("live_all_videos") or []
+            
+            avd = channel_metrics.get("avg_view_duration_sec") or summary.get("average_view_duration_sec")
+            top_topics = channel_metrics.get("top_performing_topics") or [v.get("title") for v in top_list if isinstance(v, dict) and v.get("title")]
             ctr = channel_metrics.get("ctr_percent")
+            sub_count = (yt.get("channel") or {}).get("subscribers") or channel_metrics.get("subscriber_count")
             best_fmt = channel_metrics.get("best_performing_format", video_format)
-            metrics_context = (
-                f"\n\nChannel Performance Context (use this to sharpen your evaluation):\n"
-                f"- Average view duration: {avd:.1f}s\n" if avd else ""
-            )
+            
+            metrics_context = "\n\nChannel Performance Context (use this to sharpen your evaluation):\n"
+            if avd:
+                metrics_context += f"- Average view duration: {float(avd):.1f}s\n"
+            if sub_count:
+                metrics_context += f"- Total channel subscribers: {sub_count}\n"
             if top_topics:
                 metrics_context += f"- Top performing topics: {', '.join(str(t) for t in top_topics[:5])}\n"
             if ctr:
-                metrics_context += f"- Current CTR: {ctr:.2f}%\n"
+                metrics_context += f"- Current CTR: {float(ctr):.2f}%\n"
             if best_fmt:
                 metrics_context += f"- Best performing format: {best_fmt}\n"
             metrics_context += (

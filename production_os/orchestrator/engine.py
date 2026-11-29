@@ -478,16 +478,12 @@ class ProductionWorkflowEngine:
                             warnings.append(f"WARNING: Expected horizontal (16:9) but got {w}x{h}.")
 
                     if not audio_streams:
-                        failures.append("FAIL: No audio stream — final video is silent.")
+                        failures.append("FAIL: No audio stream found in media file — video is silent.")
                     else:
                         as_ = audio_streams[0]
-                        dur_a = float(as_.get("duration", 0))
+                        dur_a = float(as_.get("duration", 0) or probe.get("format", {}).get("duration", 0))
                         if dur_a < 1.0:
                             failures.append(f"FAIL: Audio stream duration is only {dur_a:.1f}s.")
-                    as_ = audio_streams[0]
-                    dur_a = float(as_.get("duration", 0))
-                    if dur_a < 1.0:
-                        failures.append(f"FAIL: Audio stream duration is only {dur_a:.1f}s.")
 
         # 2. Thumbnail check
         thumb_path = state.get("thumbnail_path")
@@ -505,15 +501,28 @@ class ProductionWorkflowEngine:
         if not sheet_path or not Path(sheet_path).exists():
             warnings.append("WARNING: Contact sheet not found.")
 
-        # 4. Packaging
+        # 4. Packaging validation (supports both nested GrowthAgent output and legacy structure)
         pkg = state.get("packaging")
         pkg_paths = state.get("packaging_paths") or {}
         if not pkg and not pkg_paths:
             failures.append("FAIL: No growth packaging generated.")
         elif pkg:
-            for key in ["youtube_title", "description", "tags"]:
-                if not pkg.get(key):
-                    failures.append(f"FAIL: Growth packaging missing '{key}'.")
+            yt_pkg = pkg.get("youtube") if isinstance(pkg.get("youtube"), dict) else pkg
+            yt_title = yt_pkg.get("title") or yt_pkg.get("youtube_title")
+            yt_desc = yt_pkg.get("description")
+            yt_tags = yt_pkg.get("tags")
+
+            if not yt_title:
+                failures.append("FAIL: Growth packaging missing YouTube title.")
+            if not yt_desc:
+                failures.append("FAIL: Growth packaging missing YouTube description.")
+            if not yt_tags:
+                failures.append("FAIL: Growth packaging missing YouTube tags.")
+
+            ig_pkg = pkg.get("instagram")
+            if ig_pkg and isinstance(ig_pkg, dict):
+                if not ig_pkg.get("caption_primary") and not ig_pkg.get("caption_variations"):
+                    warnings.append("WARNING: Growth packaging missing Instagram caption.")
 
         passed = len(failures) == 0
         self.db.record_run(
@@ -521,6 +530,8 @@ class ProductionWorkflowEngine:
             "supervisor_passed" if passed else "supervisor_failed",
             status="in_progress" if passed else "failed"
         )
+        if not passed:
+            self.db.release_run_lock(run_id)
 
         return {
             "stage": "supervisor_complete",
