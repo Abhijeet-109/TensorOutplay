@@ -20,6 +20,10 @@ def main():
     # Learnings command
     subparsers.add_parser("learnings", help="Display verified production rules & learnings")
 
+    # Lock release command
+    unlock_parser = subparsers.add_parser("unlock", help="Release active run lock manually if a process crashed")
+    unlock_parser.add_argument("--run-id", required=True, help="Run ID to unlock")
+
     # Intake command
     intake_parser = subparsers.add_parser("intake", help="Generate conversational intake questionnaire")
     intake_parser.add_argument("--topic", default=None, help="Optional topic proposal")
@@ -61,6 +65,11 @@ def main():
 
     args = parser.parse_args()
     db = ProductionDatabase()
+
+    if args.command == "unlock":
+        db.release_run_lock(args.run_id)
+        print(f"[OK] Released lock for run '{args.run_id}'.")
+        return
 
     if args.command == "check":
         status = validate_startup()
@@ -193,7 +202,8 @@ def main():
         if args.reject_script:
             current_state["human_approved_script"] = False
             current_state["rejection_reason"] = "Script rejected by human producer"
-            print("[Gate 1 REJECTED] Script rejected. Workflow halted.")
+            db.release_run_lock(args.run_id)
+            print("[Gate 1 REJECTED] Script rejected. Workflow halted and run lock released.")
             engine.graph.update_state(config, current_state)
             return
 
@@ -208,7 +218,8 @@ def main():
         if args.reject_sheet:
             current_state["contact_sheet_approved"] = False
             current_state["rejection_reason"] = "Contact sheet rejected by visual QC"
-            print("[Gate 3 REJECTED] Contact sheet rejected. GPU render halted.")
+            db.release_run_lock(args.run_id)
+            print("[Gate 3 REJECTED] Contact sheet rejected. GPU render halted and run lock released.")
             engine.graph.update_state(config, current_state)
             return
 

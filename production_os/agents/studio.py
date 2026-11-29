@@ -96,7 +96,7 @@ class StudioAgent:
             return pipeline_dir
         return direct
 
-    def render_contact_sheet(self, project_path: str, video_format: str = "short", dry_run: bool = False) -> Dict[str, Any]:
+    def render_contact_sheet(self, project_path: str, video_format: str = "short", dry_run: bool = False, force: bool = False) -> Dict[str, Any]:
         """Runs local contact sheet inspection using the appropriate pipeline engine."""
         pipeline = self.route_pipeline(video_format)
         proj_dir = self._resolve_project_dir(project_path, pipeline)
@@ -118,6 +118,10 @@ class StudioAgent:
                 "verified": False
             }
 
+        # Stale output safety: remove old sheet when re-rendering
+        if force and sheet_path.exists():
+            sheet_path.unlink()
+
         if not sheet_path.exists():
             self.execute_command_safely(cmd, timeout_sec=120)
         if not sheet_path.exists():
@@ -132,7 +136,7 @@ class StudioAgent:
             "verified": sheet_path.exists()
         }
 
-    def render_full_video(self, project_path: str, video_format: str = "short", workers: int = 4, dry_run: bool = False) -> Dict[str, Any]:
+    def render_full_video(self, project_path: str, video_format: str = "short", workers: int = 4, dry_run: bool = False, force: bool = False) -> Dict[str, Any]:
         """Dispatches multi-worker local GPU rendering using the appropriate pipeline engine."""
         pipeline = self.route_pipeline(video_format)
         proj_dir = self._resolve_project_dir(project_path, pipeline)
@@ -154,6 +158,10 @@ class StudioAgent:
                 "size_bytes": 0,
                 "verified": False
             }
+
+        # Stale output safety: force re-render must clean previous build output
+        if force and target_mp4.exists():
+            target_mp4.unlink()
 
         if not target_mp4.exists() or target_mp4.stat().st_size == 0:
             self.execute_command_safely(cmd, timeout_sec=600)

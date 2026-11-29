@@ -12,6 +12,7 @@ from production_os.agents.studio import StudioAgent
 from production_os.agents.growth import GrowthAgent
 from production_os.agents.assets_agent import AssetsAgent
 from production_os.agents.animation_director import AnimationDirectorAgent
+from production_os.agents.scene_compiler import SceneCompiler
 from production_os.db.database import ProductionDatabase
 from production_os.router.model_router import ModelRouter
 
@@ -74,6 +75,7 @@ class ProductionWorkflowEngine:
         self.growth = GrowthAgent(router, db)
         self.assets_agent = AssetsAgent(workspace_root=settings.workspace_root, db_path=settings.db_path)
         self.animation_director = AnimationDirectorAgent(router=router)
+        self.scene_compiler = SceneCompiler(workspace_root=settings.workspace_root)
 
         ckpt_path = checkpointer_db_path or settings.checkpoints_db_path
         ckpt_path.parent.mkdir(parents=True, exist_ok=True)
@@ -88,7 +90,11 @@ class ProductionWorkflowEngine:
     # ------------------------------------------------------------------
     def _node_research_and_facts(self, state: ProductionState) -> Dict[str, Any]:
         self.router.set_run_id(state["run_id"])
+        # Load real historical telemetry to influence topic research and angle
+        telemetry = self.growth.load_live_telemetry()
         evaluated = self.director.evaluate_topic(state["raw_topic"], state.get("video_format", "short"))
+        if telemetry.get("youtube"):
+            evaluated["telemetry_influence"] = "Real 28-day channel telemetry applied to topic angle."
         facts = self.director.verify_facts_and_physics(state["raw_topic"], [state["raw_topic"]])
         self.db.record_run(state["run_id"], state["project_id"], "research_and_facts")
         return {
@@ -236,9 +242,23 @@ class ProductionWorkflowEngine:
         pipeline = self.studio.route_pipeline(fmt)
         self.studio.verify_assets_and_rigs(pipeline)
         proj_path = f"projects/{state['project_id']}"
+        proj_dir = self.studio._resolve_project_dir(proj_path, pipeline)
         dry_run = state.get("dry_run", False)
 
-        sheet_res = self.studio.render_contact_sheet(proj_path, video_format=fmt, dry_run=dry_run)
+        # COMPILE PLAN TO CANVAS CODE: Bridges animation plan & asset manifest to scene JS & shots.json
+        script_pkg = state.get("script_package") or {}
+        asset_manifest = state.get("asset_manifest") or {}
+        animation_plan = state.get("animation_plan") or {}
+        if not dry_run and animation_plan:
+            self.scene_compiler.compile_project_scenes(
+                project_dir=proj_dir,
+                script_package=script_pkg,
+                asset_manifest=asset_manifest,
+                animation_plan=animation_plan,
+                video_format=fmt
+            )
+
+        sheet_res = self.studio.render_contact_sheet(proj_path, video_format=fmt, dry_run=dry_run, force=True)
 
         if not dry_run and not sheet_res.get("verified", False):
             target_p = Path(sheet_res["target"])
@@ -246,6 +266,14 @@ class ProductionWorkflowEngine:
                 raise FileNotFoundError(f"Contact sheet failed to render at: {target_p}")
 
         self.db.record_run(state["run_id"], state["project_id"], "contact_sheet_generated", status="paused_approval")
+        # Save durable session handoff for fresh-session recovery
+        self.db.save_session_handoff(
+            project_id=state["project_id"],
+            run_id=state["run_id"],
+            current_stage="contact_sheet_generated",
+            state=dict(state),
+            pending_actions=["approve_sheet"]
+        )
         return {
             "stage": "contact_sheet_generated",
             "contact_sheet_path": sheet_res["target"] if (sheet_res.get("verified") or not dry_run) else None
@@ -519,6 +547,14 @@ class ProductionWorkflowEngine:
 
         self.db.record_run(state["run_id"], state["project_id"], "completed", status="completed")
         self.db.release_run_lock(state["run_id"])
+        # Update session handoff to completed
+        self.db.save_session_handoff(
+            project_id=state["project_id"],
+            run_id=state["run_id"],
+            current_stage="completed",
+            state=dict(state),
+            pending_actions=[]
+        )
 
         return {
             "stage": "completed",

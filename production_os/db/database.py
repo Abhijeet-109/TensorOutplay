@@ -143,7 +143,62 @@ class ProductionDatabase:
                 status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending', 'approved', 'rejected')),
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
+
+            CREATE TABLE IF NOT EXISTS skill_versions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                skill_name TEXT NOT NULL,
+                version INTEGER NOT NULL,
+                agent_domain TEXT NOT NULL,
+                content_markdown TEXT NOT NULL,
+                change_reason TEXT NOT NULL,
+                evidence_json TEXT DEFAULT '{}',
+                status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active', 'superseded', 'rolled_back')),
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            );
+
+            CREATE TABLE IF NOT EXISTS session_handoffs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id TEXT NOT NULL,
+                run_id TEXT,
+                current_stage TEXT NOT NULL,
+                state_json TEXT NOT NULL,
+                pending_actions_json TEXT DEFAULT '[]',
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            );
             """)
+
+            # Safe automated schema migration for pre-existing databases
+            self._migrate_columns(conn)
+
+    def _migrate_columns(self, conn: sqlite3.Connection):
+        """Inspects existing tables and safely adds any newly introduced columns without data loss."""
+        # Migrate api_usage table
+        cur = conn.execute("PRAGMA table_info(api_usage);")
+        existing_cols = {row[1] for row in cur.fetchall()}
+        api_usage_needed = {
+            "prompt_tokens": "INTEGER",
+            "completion_tokens": "INTEGER",
+            "total_tokens": "INTEGER",
+            "cached_tokens": "INTEGER",
+            "estimated_cost_usd": "REAL",
+            "cost_is_estimate": "INTEGER DEFAULT 0",
+            "usage_data_available": "INTEGER DEFAULT 0",
+            "request_duration_ms": "INTEGER DEFAULT 0",
+            "success": "INTEGER DEFAULT 1",
+            "retry_count": "INTEGER DEFAULT 0",
+            "is_live_call": "INTEGER DEFAULT 1"
+        }
+        for col_name, col_type in api_usage_needed.items():
+            if col_name not in existing_cols:
+                conn.execute(f"ALTER TABLE api_usage ADD COLUMN {col_name} {col_type};")
+
+        # Migrate projects table
+        cur = conn.execute("PRAGMA table_info(projects);")
+        proj_cols = {row[1] for row in cur.fetchall()}
+        if "metadata_json" not in proj_cols:
+            conn.execute("ALTER TABLE projects ADD COLUMN metadata_json TEXT DEFAULT '{}';")
+
+        conn.commit()
 
     def record_project(self, project_id: str, title: str, ptype: str, metadata: Dict[str, Any] = None):
         with self.get_connection() as conn:
@@ -320,3 +375,106 @@ class ProductionDatabase:
                 (status, proposal_id)
             )
             return cur.rowcount > 0
+
+    # ------------------------------------------------------------------
+    # Skill Versioning & Rollback Management
+    # ------------------------------------------------------------------
+    def record_skill_version(self, skill_name: str, agent_domain: str, content_markdown: str,
+                             change_reason: str, evidence: Dict[str, Any] = None) -> int:
+        """Records a new immutable version of an agent skill and marks previous versions superseded."""
+        with self.get_connection() as conn:
+            row = conn.execute(
+                "SELECT COALESCE(MAX(version), 0) + 1 as next_ver FROM skill_versions WHERE skill_name = ?",
+                (skill_name,)
+            ).fetchone()
+            next_version = row["next_ver"]
+
+            conn.execute(
+                "UPDATE skill_versions SET status = 'superseded' WHERE skill_name = ? AND status = 'active'",
+                (skill_name,)
+            )
+            conn.execute(
+                """INSERT INTO skill_versions (skill_name, version, agent_domain, content_markdown, change_reason, evidence_json, status)
+                   VALUES (?, ?, ?, ?, ?, ?, 'active')""",
+                (skill_name, next_version, agent_domain, content_markdown, change_reason, json.dumps(evidence or {}))
+            )
+            return next_version
+
+    def get_active_skill_version(self, skill_name: str) -> Optional[Dict[str, Any]]:
+        """Retrieves current active version of a skill."""
+        with self.get_connection() as conn:
+            row = conn.execute(
+                "SELECT * FROM skill_versions WHERE skill_name = ? AND status = 'active' ORDER BY version DESC LIMIT 1",
+                (skill_name,)
+            ).fetchone()
+            return dict(row) if row else None
+
+    def list_skill_versions(self, skill_name: str) -> List[Dict[str, Any]]:
+        """Returns version audit history for a skill."""
+        with self.get_connection() as conn:
+            rows = conn.execute(
+                "SELECT * FROM skill_versions WHERE skill_name = ? ORDER BY version DESC",
+                (skill_name,)
+            ).fetchall()
+            return [dict(r) for r in rows]
+
+    def rollback_skill_version(self, skill_name: str, target_version: int) -> bool:
+        """Rolls back a skill to a previous version, recording the action."""
+        with self.get_connection() as conn:
+            target = conn.execute(
+                "SELECT * FROM skill_versions WHERE skill_name = ? AND version = ?",
+                (skill_name, target_version)
+            ).fetchone()
+            if not target:
+                return False
+
+            conn.execute(
+                "UPDATE skill_versions SET status = 'superseded' WHERE skill_name = ? AND status = 'active'",
+                (skill_name,)
+            )
+            # Create a new version that restores target content
+            row = conn.execute(
+                "SELECT COALESCE(MAX(version), 0) + 1 as next_ver FROM skill_versions WHERE skill_name = ?",
+                (skill_name,)
+            ).fetchone()
+            next_v = row["next_ver"]
+
+            conn.execute(
+                """INSERT INTO skill_versions (skill_name, version, agent_domain, content_markdown, change_reason, evidence_json, status)
+                   VALUES (?, ?, ?, ?, ?, ?, 'active')""",
+                (skill_name, next_v, target["agent_domain"], target["content_markdown"],
+                 f"Rollback to version {target_version}", json.dumps({"rolled_back_from": target_version}))
+            )
+            return True
+
+    # ------------------------------------------------------------------
+    # Durable Session Handoff & State Persistence
+    # ------------------------------------------------------------------
+    def save_session_handoff(self, project_id: str, run_id: str, current_stage: str, state: Dict[str, Any], pending_actions: List[str] = None):
+        """Persists authoritative production state to SQLite for fresh-session recovery."""
+        with self.get_connection() as conn:
+            conn.execute(
+                """INSERT INTO session_handoffs (project_id, run_id, current_stage, state_json, pending_actions_json, updated_at)
+                   VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)""",
+                (project_id, run_id, current_stage, json.dumps(state, default=str), json.dumps(pending_actions or []))
+            )
+
+    def get_latest_session_handoff(self, project_id: str = None) -> Optional[Dict[str, Any]]:
+        """Recovers the most recent authoritative production session."""
+        with self.get_connection() as conn:
+            if project_id:
+                row = conn.execute(
+                    "SELECT * FROM session_handoffs WHERE project_id = ? ORDER BY id DESC LIMIT 1",
+                    (project_id,)
+                ).fetchone()
+            else:
+                row = conn.execute(
+                    "SELECT * FROM session_handoffs ORDER BY id DESC LIMIT 1"
+                ).fetchone()
+
+            if not row:
+                return None
+            data = dict(row)
+            data["state"] = json.loads(data["state_json"])
+            data["pending_actions"] = json.loads(data["pending_actions_json"])
+            return data
