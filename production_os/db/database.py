@@ -63,11 +63,26 @@ class ProductionDatabase:
                 task_name TEXT NOT NULL,
                 provider TEXT NOT NULL,
                 model TEXT NOT NULL,
-                prompt_tokens INTEGER DEFAULT 0,
-                completion_tokens INTEGER DEFAULT 0,
-                total_tokens INTEGER DEFAULT 0,
-                estimated_cost_usd REAL DEFAULT 0.0,
+                prompt_tokens INTEGER,
+                completion_tokens INTEGER,
+                total_tokens INTEGER,
+                cached_tokens INTEGER,
+                estimated_cost_usd REAL,
+                cost_is_estimate INTEGER DEFAULT 0,
+                usage_data_available INTEGER DEFAULT 0,
+                request_duration_ms INTEGER DEFAULT 0,
+                success INTEGER DEFAULT 1,
+                retry_count INTEGER DEFAULT 0,
+                is_live_call INTEGER DEFAULT 1,
                 timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            );
+
+            CREATE TABLE IF NOT EXISTS active_runs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                run_id TEXT NOT NULL UNIQUE,
+                project_id TEXT NOT NULL,
+                started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                locked INTEGER DEFAULT 1
             );
 
             CREATE TABLE IF NOT EXISTS production_learnings (
@@ -154,12 +169,60 @@ class ProductionDatabase:
             )
 
     def log_api_usage(self, run_id: str, task: str, provider: str, model: str, prompt_tok: int, comp_tok: int, cost_usd: float):
+        """Legacy compatibility wrapper — calls log_api_usage_full."""
+        self.log_api_usage_full(
+            run_id=run_id, task=task, provider=provider, model=model,
+            prompt_tokens=prompt_tok, completion_tokens=comp_tok,
+            total_tokens=(prompt_tok or 0) + (comp_tok or 0),
+            cached_tokens=None, cost_usd=cost_usd, cost_is_estimate=True,
+            request_duration_ms=0, success=True, retry_count=0, is_live_call=True
+        )
+
+    def log_api_usage_full(self, run_id: str, task: str, provider: str, model: str,
+                            prompt_tokens, completion_tokens, total_tokens,
+                            cached_tokens=None, cost_usd=None, cost_is_estimate=False,
+                            request_duration_ms=0, success=True, retry_count=0, is_live_call=True):
+        """Full usage ledger entry. Records None for unavailable data — never silently reports zero."""
         with self.get_connection() as conn:
             conn.execute(
-                """INSERT INTO api_usage (run_id, task_name, provider, model, prompt_tokens, completion_tokens, total_tokens, estimated_cost_usd)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-                (run_id, task, provider, model, prompt_tok, comp_tok, prompt_tok + comp_tok, cost_usd)
+                """INSERT INTO api_usage (
+                    run_id, task_name, provider, model,
+                    prompt_tokens, completion_tokens, total_tokens, cached_tokens,
+                    estimated_cost_usd, cost_is_estimate, usage_data_available,
+                    request_duration_ms, success, retry_count, is_live_call
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    run_id, task, provider, model,
+                    prompt_tokens, completion_tokens, total_tokens, cached_tokens,
+                    cost_usd, 1 if cost_is_estimate else 0,
+                    1 if (prompt_tokens is not None) else 0,
+                    request_duration_ms, 1 if success else 0,
+                    retry_count, 1 if is_live_call else 0,
+                )
             )
+
+    def acquire_run_lock(self, run_id: str, project_id: str) -> bool:
+        """Acquires an active-run lock. Returns False if another run is already active."""
+        with self.get_connection() as conn:
+            existing = conn.execute("SELECT run_id FROM active_runs WHERE locked = 1").fetchone()
+            if existing and existing["run_id"] != run_id:
+                return False
+            conn.execute(
+                "INSERT OR REPLACE INTO active_runs (run_id, project_id, locked) VALUES (?, ?, 1)",
+                (run_id, project_id)
+            )
+        return True
+
+    def release_run_lock(self, run_id: str):
+        """Releases the active-run lock when a production completes."""
+        with self.get_connection() as conn:
+            conn.execute("UPDATE active_runs SET locked = 0 WHERE run_id = ?", (run_id,))
+
+    def is_run_active(self, run_id: str) -> bool:
+        """Returns True if the given run holds the active lock."""
+        with self.get_connection() as conn:
+            row = conn.execute("SELECT locked FROM active_runs WHERE run_id = ?", (run_id,)).fetchone()
+            return bool(row and row["locked"])
 
     def record_learning(self, category: str, rule: str, desc: str, fix: str, severity: str = 'critical'):
         with self.get_connection() as conn:
@@ -178,12 +241,22 @@ class ProductionDatabase:
     def get_run_costs(self, run_id: str) -> Dict[str, Any]:
         with self.get_connection() as conn:
             row = conn.execute(
-                "SELECT SUM(total_tokens) as total_tokens, SUM(estimated_cost_usd) as total_cost FROM api_usage WHERE run_id = ?",
+                """SELECT
+                    SUM(total_tokens) as total_tokens,
+                    SUM(estimated_cost_usd) as total_cost,
+                    SUM(CASE WHEN is_live_call=1 AND success=1 THEN 1 ELSE 0 END) as live_calls,
+                    SUM(CASE WHEN success=0 THEN 1 ELSE 0 END) as failed_calls
+                   FROM api_usage WHERE run_id = ?""",
                 (run_id,)
             ).fetchone()
+            if not row or row["total_tokens"] is None:
+                return {"total_tokens": 0, "total_cost_usd": 0.0, "live_calls": 0, "note": "No usage recorded for this run."}
             return {
                 "total_tokens": row["total_tokens"] or 0,
-                "total_cost_usd": round(row["total_cost"] or 0.0, 5)
+                "total_cost_usd": round(row["total_cost"] or 0.0, 6),
+                "live_calls": row["live_calls"] or 0,
+                "failed_calls": row["failed_calls"] or 0,
+                "note": "Estimated costs where pricing data is available.",
             }
 
     def record_storyboard(self, run_id: str, content: Dict[str, Any]):

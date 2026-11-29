@@ -381,20 +381,31 @@ class DirectorAgent:
         is_long = video_format.lower() in ["longform", "16:9", "documentary"]
         target_dur = duration_sec if duration_sec > 0 else (480.0 if is_long else 42.0)
         
+        pause_rule = (
+            "- For 9:16 Shorts ONLY: DO NOT insert [PAUSE Xs] tags anywhere in the script. "
+            "Pacing is driven by narration cadence and visual timing. No forced silence drops.\n"
+            if not is_long else
+            "- Long-Form only: natural dramatic pauses may appear as brief beats in direction notes, not as [PAUSE Xs] script tags.\n"
+        )
         prompt = (
             f"You are the Lead Screenwriter for Tensor Outplay. Write a {int(target_dur)}-second script for topic: '{topic}'.\n"
             f"Format: {'16:9 Long-Form 6-Act Documentary' if is_long else '9:16 Short-Form High-Retention Beat'}.\n"
             f"Angle: {angle}\nHook: {hook}\n\n"
             f"Rules:\n"
-            f"- Explicit [PAUSE 0.8s] or [PAUSE 1.2s] dramatic silence drops.\n"
+            f"{pause_rule}"
             f"- Zero AI cliches or generic motivational speech.\n"
             f"- Strong sensory contrast and visceral details.\n"
             f"- End with an open dilemma or Question-Lock countdown that forces viewers to comment.\n"
+            f"- Shorts: target {int(target_dur / 2.5)} or more distinct beat lines (1 per 2.5s max).\n"
             f"- Return strict JSON with keys: 'hook_line', 'body_paragraphs' (list of strings), 'cta_line', 'full_script_text', 'shot_breakdown' (list of shot objects with shot_id, dur, beat)."
         )
 
         res = self.router.execute_text_completion("scriptwriting_and_hooks", prompt)
         content = res["content"]
+
+        # Strip any [PAUSE Xs] tags that the LLM inserted against instructions (Shorts)
+        if not is_long:
+            content = re.sub(r"\[PAUSE\s+[\d.]+s?\]", "", content)
 
         data = {}
         match = re.search(r"\{.*\}", content, re.DOTALL)
@@ -403,6 +414,17 @@ class DirectorAgent:
                 data = json.loads(match.group(0))
             except Exception:
                 pass
+
+        # Strip PAUSE tags from parsed fields too (Shorts)
+        if not is_long and data:
+            def strip_pauses(text: str) -> str:
+                return re.sub(r"\[PAUSE\s+[\d.]+s?\]", "", text).strip()
+            if "full_script_text" in data:
+                data["full_script_text"] = strip_pauses(data["full_script_text"])
+            if "hook_line" in data:
+                data["hook_line"] = strip_pauses(data["hook_line"])
+            if "body_paragraphs" in data:
+                data["body_paragraphs"] = [strip_pauses(p) for p in data["body_paragraphs"]]
 
         if not data.get("full_script_text"):
             hook_line = hook or f"{topic}. You still have seconds to act."
@@ -416,7 +438,8 @@ class DirectorAgent:
                     f"Act 5: The Climax — Survival is not determined by panic, but by the physics of heat retention and altitude.",
                     f"Act 6: The Long Winter — The surface stabilizes into a new equilibrium, leaving humanity with a permanent cosmic choice."
                 ]
-                full_text = "\n\n".join([f"{hook_line} [PAUSE 0.8s]"] + [f"{b} [PAUSE 1.2s]" for b in body] + [f"{cta_line}\n\nThree... [PAUSE 0.6s] two... [PAUSE 0.6s] one..."])
+                # Long-Form: preserve natural dramatic pacing, NO Shorts-style forced pauses
+                full_text = "\n\n".join([hook_line] + body + [cta_line])
                 shots = [
                     {"shot_id": f"s{i+1:02d}", "dur": target_dur / 18, "beat": f"Scene {i+1} covering {topic}"}
                     for i in range(18)
@@ -427,21 +450,20 @@ class DirectorAgent:
                     f"Then every instrument on Earth picks up the signal. The physical threshold is crossed.",
                     f"It doesn't happen like in movies. There is no explosion. You just slowly run out of time."
                 ]
-                full_text = (
-                    f"{hook_line} [PAUSE 0.8s]\n\n"
-                    f"{body[0]} [PAUSE 1.2s]\n\n"
-                    f"{body[1]}\n\n"
-                    f"{body[2]}\n\n"
-                    f"{cta_line}\n\n"
-                    f"Three... [PAUSE 0.6s] two... [PAUSE 0.6s] one..."
-                )
+                # Shorts: NO [PAUSE Xs] tags — pacing is driven by narration and visual timing only
+                full_text = "\n\n".join([hook_line] + body + [cta_line])
+                # 8 shots minimum for a ~40s Short; at least 1 beat per 3.5s
                 shots = [
-                    {"shot_id": "s001", "dur": 3.0, "beat": "Hook setup and visual contrast"},
-                    {"shot_id": "s002", "dur": 4.5, "beat": "Sensory delay explanation"},
-                    {"shot_id": "s003", "dur": 5.0, "beat": "Threshold alert trigger"},
-                    {"shot_id": "s004", "dur": 5.5, "beat": "Scientific mechanics revealed"},
-                    {"shot_id": "s005", "dur": 4.0, "beat": "Intimate human reaction close-up"},
-                    {"shot_id": "s006", "dur": 5.0, "beat": "Question-Lock ending countdown freeze"}
+                    {"shot_id": "s001", "dur": 2.5, "beat": "Hook — MC morning routine interrupted"},
+                    {"shot_id": "s002", "dur": 2.5, "beat": "Panic reaction — handsOnHead, dual rim, speedLines"},
+                    {"shot_id": "s003", "dur": 3.0, "beat": "Earth rotating in space — drawOrbitalEarth active spinSpeed"},
+                    {"shot_id": "s004", "dur": 3.0, "beat": "Earth STOPS — stopped=true at 35% of shot, inertia vector"},
+                    {"shot_id": "s005", "dur": 3.0, "beat": "Jake & Maya crouching shock — panLeft camera, shockwave dust"},
+                    {"shot_id": "s006", "dur": 3.0, "beat": "Kinetic debris shrapnel — impact cam, Lichtenberg particles"},
+                    {"shot_id": "s007", "dur": 3.5, "beat": "Earth tsunami surge — drawOrbitalEarth tsunamiSurge overlay"},
+                    {"shot_id": "s008", "dur": 2.5, "beat": "Countdown clock — MC standing, rem.toFixed(1)s display"},
+                    {"shot_id": "s009", "dur": 3.0, "beat": "Momentum reversal — reverse speedLines, impact cam"},
+                    {"shot_id": "s010", "dur": 3.5, "beat": "bigFace CTA — reaction close-up, orbital hairline rings, Zero-Box editorial CTA"}
                 ]
 
             data = {

@@ -1,4 +1,4 @@
-version: '3.0'
+version: '3.1'
 system_name: 'Stick Man Production OS Runtime Model Router'
 
 # Verified Provider Endpoints
@@ -18,10 +18,13 @@ providers:
 
 # Verified & Published Pricing per 1M Tokens (USD)
 pricing:
-  # Groq
-  qwen/qwen3.8-27b:
-    input: 0.15
-    output: 0.20
+  # Groq — verified live model IDs
+  llama-3.3-70b-versatile:
+    input: 0.59
+    output: 0.79
+  llama-3.1-8b-instant:
+    input: 0.05
+    output: 0.08
   openai/gpt-oss-120b:
     input: 0.40
     output: 0.60
@@ -29,13 +32,16 @@ pricing:
     input: 0.10
     output: 0.15
 
-  # OpenRouter
+  # OpenRouter — verified
   meta-llama/llama-3.3-70b-instruct:
-    input: 0.40
-    output: 0.40
+    input: 0.12
+    output: 0.30
   deepseek/deepseek-chat:
     input: 0.14
     output: 0.28
+  google/gemini-flash-1.5:
+    input: 0.075
+    output: 0.30
 
   # OpenAI
   gpt-4o:
@@ -45,65 +51,65 @@ pricing:
     input: 0.15
     output: 0.60
 
-# Task-to-Model Routing Policy (Verified Live Models First, with Automatic Fallback)
+# Task-to-Model Routing Policy
 task_routes:
   classification:
     provider: groq
-    model: qwen/qwen3.8-27b
+    model: llama-3.3-70b-versatile
     fallback_provider: openrouter
     fallback_model: meta-llama/llama-3.3-70b-instruct
     temperature: 0.1
 
   formatting_and_parsing:
     provider: groq
-    model: qwen/qwen3.8-27b
+    model: llama-3.1-8b-instant
     fallback_provider: openrouter
-    fallback_model: deepseek/deepseek-chat
+    fallback_model: meta-llama/llama-3.3-70b-instruct
     temperature: 0.1
 
   viral_topic_research:
     provider: openrouter
     model: meta-llama/llama-3.3-70b-instruct
     fallback_provider: groq
-    fallback_model: qwen/qwen3.8-27b
+    fallback_model: llama-3.3-70b-versatile
     temperature: 0.7
 
   scriptwriting_and_hooks:
     provider: openrouter
     model: meta-llama/llama-3.3-70b-instruct
     fallback_provider: groq
-    fallback_model: qwen/qwen3.8-27b
+    fallback_model: llama-3.3-70b-versatile
     temperature: 0.75
 
   fact_checking_and_physics:
     provider: openrouter
     model: meta-llama/llama-3.3-70b-instruct
     fallback_provider: groq
-    fallback_model: qwen/qwen3.8-27b
+    fallback_model: llama-3.3-70b-versatile
     temperature: 0.1
 
   storyboard_planning:
-    provider: openrouter
-    model: meta-llama/llama-3.3-70b-instruct
-    fallback_provider: groq
-    fallback_model: qwen/qwen3.8-27b
+    provider: groq
+    model: llama-3.3-70b-versatile
+    fallback_provider: openrouter
+    fallback_model: meta-llama/llama-3.3-70b-instruct
     temperature: 0.4
 
   growth_packaging_and_seo:
     provider: openrouter
     model: meta-llama/llama-3.3-70b-instruct
     fallback_provider: groq
-    fallback_model: qwen/qwen3.8-27b
+    fallback_model: llama-3.3-70b-versatile
     temperature: 0.6
 
   telemetry_retrospective:
-    provider: openrouter
-    model: meta-llama/llama-3.3-70b-instruct
-    fallback_provider: groq
-    fallback_model: qwen/qwen3.8-27b
+    provider: groq
+    model: llama-3.3-70b-versatile
+    fallback_provider: openrouter
+    fallback_model: meta-llama/llama-3.3-70b-instruct
     temperature: 0.3
 
-# Deterministic local tasks (EXEMPT from LLM routing - ALWAYS Local GPU/CPU)
+# Deterministic local tasks — STRICTLY FORBIDDEN from LLM routing
 deterministic_local_tasks:
   - headless_canvas_rendering
   - audio_voice_cloning_pocket_tts
@@ -111,3 +117,10 @@ deterministic_local_tasks:
   - video_mux_ffmpeg
   - thumbnail_compositor_anton
   - whisper_timestamp_extraction
+  - asset_filesystem_scan
+  - asset_database_indexing
+  - contact_sheet_generation
+  - video_metadata_extraction
+  - file_existence_check
+  - render_progress_monitoring
+  - ffprobe_validation

@@ -170,12 +170,55 @@ class StudioAgent:
             "verified": True
         }
 
+    def _find_muxed_mp4(self, proj_dir: Path, pipeline: str) -> Optional[Path]:
+        """Finds the actual muxed MP4 in out/ (never returns build/video_silent.mp4)."""
+        out_dir = proj_dir / "out"
+        if out_dir.exists():
+            mp4s = [p for p in sorted(out_dir.glob("*.mp4")) if p.stat().st_size > 0]
+            if mp4s:
+                return mp4s[0]
+        return None
+
+    def validate_media_streams(self, video_path: str) -> Dict[str, Any]:
+        """Validates via ffprobe that a video file has BOTH video and audio streams and non-zero duration."""
+        import json as _json
+        p = Path(video_path)
+        if not p.exists() or p.stat().st_size == 0:
+            raise FileNotFoundError(f"Media file missing or empty: {video_path}")
+        cmd = [
+            "ffprobe", "-v", "quiet", "-print_format", "json",
+            "-show_streams", "-show_format", str(p)
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=15)
+        if res.returncode != 0:
+            raise RuntimeError(f"ffprobe failed on {video_path}: {res.stderr}")
+        info = _json.loads(res.stdout or "{}")
+        streams = info.get("streams", [])
+        has_video = any(s.get("codec_type") == "video" for s in streams)
+        has_audio = any(s.get("codec_type") == "audio" for s in streams)
+        duration = float(info.get("format", {}).get("duration", 0.0) or 0.0)
+        if not has_video:
+            raise RuntimeError(f"Video stream missing in {video_path}")
+        if not has_audio:
+            raise RuntimeError(f"Audio stream missing in {video_path} (silent video rejected)")
+        if duration <= 0.0:
+            raise RuntimeError(f"Invalid zero duration in {video_path}")
+        return {
+            "path": str(p),
+            "has_video": has_video,
+            "has_audio": has_audio,
+            "duration_sec": duration,
+            "size_bytes": p.stat().st_size,
+            "valid": True,
+        }
+
     def mix_audio(self, project_path: str, video_format: str = "short", dry_run: bool = False) -> Dict[str, Any]:
-        """Dispatches audio mix with silence drops and loudness normalization."""
+        """Dispatches audio mix with silence drops and loudness normalization, and returns BOTH target_wav AND muxed_mp4."""
         pipeline = self.route_pipeline(video_format)
         proj_dir = self._resolve_project_dir(project_path, pipeline)
         mix_wav = proj_dir / "build/mix.wav"
         chapters_txt = proj_dir / "build/chapters.txt"
+        default_muxed = proj_dir / "out/final_muxed.mp4"
         cmd = f"& \"C:\\Program Files\\Python312\\python.exe\" \"{self.workspace_root / 'aitrends-2d-studio/audio/mix.py'}\" --project \"{proj_dir}\""
 
         if dry_run:
@@ -184,6 +227,7 @@ class StudioAgent:
                 "pipeline": pipeline,
                 "command": cmd,
                 "target_wav": str(mix_wav),
+                "muxed_mp4": str(default_muxed),
                 "chapters_file": str(chapters_txt) if pipeline == "tensor-longform-studio" else None,
                 "dry_run": True,
                 "size_bytes": 0,
@@ -197,11 +241,25 @@ class StudioAgent:
         if pipeline == "tensor-longform-studio" and not chapters_txt.exists():
             raise FileNotFoundError(f"Long-Form YouTube chapters file failed to write at: {chapters_txt}")
 
+        muxed_mp4 = self._find_muxed_mp4(proj_dir, pipeline)
+        if muxed_mp4 is None:
+            # Fallback explicit mux if mix.py only wrote build/mix.wav without out/*.mp4
+            silent_mp4 = proj_dir / ("build/ep_assembled.mp4" if pipeline == "tensor-longform-studio" else "build/video_silent.mp4")
+            if silent_mp4.exists() and silent_mp4.stat().st_size > 0:
+                default_muxed.parent.mkdir(parents=True, exist_ok=True)
+                mux_cmd = f"ffmpeg -y -i \"{silent_mp4}\" -i \"{mix_wav}\" -c:v copy -c:a aac -b:a 192k -shortest \"{default_muxed}\""
+                self.execute_command_safely(mux_cmd, timeout_sec=120)
+                muxed_mp4 = default_muxed
+
+        if muxed_mp4 is None or not muxed_mp4.exists() or muxed_mp4.stat().st_size == 0:
+            raise FileNotFoundError(f"Muxed MP4 with audio missing in {proj_dir / 'out'}")
+
         return {
             "task": "audio_mix",
             "pipeline": pipeline,
             "command": cmd,
             "target_wav": str(mix_wav),
+            "muxed_mp4": str(muxed_mp4),
             "chapters_file": str(chapters_txt) if pipeline == "tensor-longform-studio" else None,
             "dry_run": False,
             "size_bytes": mix_wav.stat().st_size,

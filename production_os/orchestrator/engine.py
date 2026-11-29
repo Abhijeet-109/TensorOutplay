@@ -1,4 +1,6 @@
+import json
 import sqlite3
+import subprocess
 from pathlib import Path
 from typing import Dict, Any, List, Optional, TypedDict
 from langgraph.graph import StateGraph, END
@@ -8,6 +10,8 @@ from production_os.config.env import settings
 from production_os.agents.director import DirectorAgent, ScriptPackage
 from production_os.agents.studio import StudioAgent
 from production_os.agents.growth import GrowthAgent
+from production_os.agents.assets_agent import AssetsAgent
+from production_os.agents.animation_director import AnimationDirectorAgent
 from production_os.db.database import ProductionDatabase
 from production_os.router.model_router import ModelRouter
 
@@ -18,14 +22,18 @@ class ProductionState(TypedDict):
     video_format: str           # "short" or "longform"
     target_duration_sec: float
     stage: str
-    dry_run: bool               # Controls dry-run simulation vs real GPU/ffmpeg execution
-    
+    dry_run: bool
+
     # Director Outputs
     evaluated_topic: Optional[Dict[str, Any]]
     script_package: Optional[Dict[str, Any]]
     facts_verified: bool
     storyboard: Optional[Dict[str, Any]]
-    
+
+    # Assets & Animation Plan (new)
+    asset_manifest: Optional[Dict[str, Any]]
+    animation_plan: Optional[Dict[str, Any]]
+
     # Studio & Audio Outputs
     voiceover_path: Optional[str]
     voiceover_approved: bool
@@ -34,21 +42,29 @@ class ProductionState(TypedDict):
     full_render_completed: bool
     final_video_path: Optional[str]
     thumbnail_path: Optional[str]
-    
+
     # Growth Outputs
     packaging: Optional[Dict[str, Any]]
-    
-    # Human Approval Gates (Explicit boolean flags)
+    packaging_paths: Optional[Dict[str, str]]
+
+    # Final Report & Supervisor
+    final_report: Optional[Dict[str, Any]]
+    supervisor_passed: Optional[bool]
+    supervisor_failures: Optional[List[str]]
+    supervisor_warnings: Optional[List[str]]
+
+    # Human Approval Gates
     human_approved_script: Optional[bool]
     human_approved_video: Optional[bool]
-    human_approved_packaging: Optional[bool]
-    
+
     # Error & Rejection audit trail
     rejection_reason: Optional[str]
 
+
 class ProductionWorkflowEngine:
-    """LangGraph deterministic state machine with SqliteSaver persistent checkpointing across process restarts,
-    dynamic multi-format routing, explicit rejection barriers, and strict human approval gates."""
+    """LangGraph deterministic state machine with SqliteSaver persistent checkpointing,
+    dynamic multi-format routing, Assets Agent, Animation Director, Supervisor,
+    and verified final report with clickable file paths."""
 
     def __init__(self, db: ProductionDatabase, router: ModelRouter, checkpointer_db_path: Optional[Path] = None):
         self.db = db
@@ -56,8 +72,9 @@ class ProductionWorkflowEngine:
         self.director = DirectorAgent(router, db)
         self.studio = StudioAgent(router, db)
         self.growth = GrowthAgent(router, db)
-        
-        # Checkpointer SQLite connection resolved dynamically inside workspace
+        self.assets_agent = AssetsAgent(workspace_root=settings.workspace_root, db_path=settings.db_path)
+        self.animation_director = AnimationDirectorAgent(router=router)
+
         ckpt_path = checkpointer_db_path or settings.checkpoints_db_path
         ckpt_path.parent.mkdir(parents=True, exist_ok=True)
         self.ckpt_conn = sqlite3.connect(str(ckpt_path), check_same_thread=False)
@@ -66,7 +83,11 @@ class ProductionWorkflowEngine:
 
         self.graph = self._build_graph()
 
+    # ------------------------------------------------------------------
+    # NODE: Research & Facts
+    # ------------------------------------------------------------------
     def _node_research_and_facts(self, state: ProductionState) -> Dict[str, Any]:
+        self.router.set_run_id(state["run_id"])
         evaluated = self.director.evaluate_topic(state["raw_topic"], state.get("video_format", "short"))
         facts = self.director.verify_facts_and_physics(state["raw_topic"], [state["raw_topic"]])
         self.db.record_run(state["run_id"], state["project_id"], "research_and_facts")
@@ -76,12 +97,14 @@ class ProductionWorkflowEngine:
             "facts_verified": facts.get("verified", False)
         }
 
+    # ------------------------------------------------------------------
+    # NODE: Author Script
+    # ------------------------------------------------------------------
     def _node_author_script(self, state: ProductionState) -> Dict[str, Any]:
         evaluated = state.get("evaluated_topic") or {}
         angle = evaluated.get("angle", "Sensory contrast")
         hook = evaluated.get("hook", f"{state['raw_topic']}. You still have seconds to act.")
-        
-        # Format-appropriate validation and duration assignment
+
         raw_fmt = state.get("video_format", "short").lower()
         is_long = raw_fmt in ["longform", "16:9", "documentary"]
         fmt = "longform" if is_long else "short"
@@ -90,9 +113,9 @@ class ProductionWorkflowEngine:
         if not dur or dur <= 0:
             dur = 480.0 if is_long else 42.0
         elif is_long and dur < 180.0:
-            dur = 480.0  # Do not apply Shorts duration to Long-Form!
+            dur = 480.0
         elif not is_long and dur > 90.0:
-            dur = 42.0   # Do not apply Long-Form duration to Shorts!
+            dur = 42.0
 
         script = self.director.draft_copyable_script(
             topic=state["raw_topic"],
@@ -110,8 +133,73 @@ class ProductionWorkflowEngine:
             "facts_verified": len(script.unverified_claims) == 0
         }
 
+    # ------------------------------------------------------------------
+    # NODE: Assets Agent (deterministic — no LLM)
+    # ------------------------------------------------------------------
+    def _node_assets_audit(self, state: ProductionState) -> Dict[str, Any]:
+        """
+        Deterministic asset scan and scene manifest generation.
+        Identifies which engine functions to reuse for each shot.
+        Zero LLM calls.
+        """
+        script_pkg = state.get("script_package") or {}
+        shot_breakdown = script_pkg.get("shot_breakdown") or []
+        topic = state["raw_topic"]
+        project_id = state["project_id"]
+
+        audit_result = self.assets_agent.run_full_audit(
+            project_id=project_id,
+            topic=topic,
+            shot_breakdown=shot_breakdown,
+        )
+        self.db.record_run(state["run_id"], project_id, "assets_audited")
+        return {
+            "stage": "assets_audited",
+            "asset_manifest": audit_result,
+        }
+
+    # ------------------------------------------------------------------
+    # NODE: Animation Director (mostly deterministic, one optional LLM call)
+    # ------------------------------------------------------------------
+    def _node_animation_plan(self, state: ProductionState) -> Dict[str, Any]:
+        """
+        Builds the explicit per-shot animation plan.
+        Enforces motion density rules, Earth rotation config, camera presets.
+        """
+        script_pkg = state.get("script_package") or {}
+        shot_breakdown = script_pkg.get("shot_breakdown") or []
+        topic = state["raw_topic"]
+        fmt = state.get("video_format", "short")
+        dur = state.get("target_duration_sec", 42.0)
+        scene_manifest = (state.get("asset_manifest") or {}).get("scene_manifest")
+
+        plan = self.animation_director.plan(
+            shot_breakdown=shot_breakdown,
+            topic=topic,
+            video_format=fmt,
+            total_duration_sec=dur,
+            scene_manifest=scene_manifest,
+        )
+
+        # Validate Earth rotation
+        earth_errors = self.animation_director.validate_earth_animation(plan)
+        static_violations = self.animation_director.detect_static_holds(plan)
+
+        self.db.record_run(state["run_id"], state["project_id"], "animation_planned")
+        return {
+            "stage": "animation_planned",
+            "animation_plan": {
+                **plan,
+                "earth_validation_errors": earth_errors,
+                "static_hold_violations": static_violations,
+                "is_valid": len(earth_errors) == 0 and len(static_violations) == 0,
+            }
+        }
+
+    # ------------------------------------------------------------------
+    # NODE: Storyboard
+    # ------------------------------------------------------------------
     def _node_author_storyboard(self, state: ProductionState) -> Dict[str, Any]:
-        """Generates dynamic storyboard breakdown (shots for Shorts, acts for Long-Form) and persists to DB."""
         script_pkg = state.get("script_package") or {}
         fmt = state.get("video_format", "short")
         shots = script_pkg.get("shot_breakdown")
@@ -123,13 +211,14 @@ class ProductionWorkflowEngine:
             "storyboard": storyboard
         }
 
+    # ------------------------------------------------------------------
+    # NODE: Voiceover Ingestion
+    # ------------------------------------------------------------------
     def _node_voiceover_ingestion(self, state: ProductionState) -> Dict[str, Any]:
-        """Validates that audio file physically exists on disk and is not 0 bytes before approving Gate 2."""
         vo_path = state.get("voiceover_path")
         valid_vo = False
         if vo_path:
             p = Path(vo_path)
-            # Support relative workspace paths or absolute
             resolved_p = p if p.is_absolute() else settings.workspace_root / p
             valid_vo = resolved_p.exists() and resolved_p.stat().st_size > 1024
 
@@ -139,16 +228,18 @@ class ProductionWorkflowEngine:
             "rejection_reason": None if valid_vo else "Audio file missing or empty"
         }
 
+    # ------------------------------------------------------------------
+    # NODE: Studio Build & Contact Sheet
+    # ------------------------------------------------------------------
     def _node_studio_build_and_sheet(self, state: ProductionState) -> Dict[str, Any]:
         fmt = state.get("video_format", "short")
         pipeline = self.studio.route_pipeline(fmt)
         self.studio.verify_assets_and_rigs(pipeline)
         proj_path = f"projects/{state['project_id']}"
         dry_run = state.get("dry_run", False)
-        
+
         sheet_res = self.studio.render_contact_sheet(proj_path, video_format=fmt, dry_run=dry_run)
-        
-        # Real execution must physically verify file presence
+
         if not dry_run and not sheet_res.get("verified", False):
             target_p = Path(sheet_res["target"])
             if not target_p.exists() or target_p.stat().st_size == 0:
@@ -160,6 +251,9 @@ class ProductionWorkflowEngine:
             "contact_sheet_path": sheet_res["target"] if (sheet_res.get("verified") or not dry_run) else None
         }
 
+    # ------------------------------------------------------------------
+    # NODE: Studio Full Render
+    # ------------------------------------------------------------------
     def _node_studio_full_render(self, state: ProductionState) -> Dict[str, Any]:
         fmt = state.get("video_format", "short")
         proj_path = f"projects/{state['project_id']}"
@@ -168,7 +262,6 @@ class ProductionWorkflowEngine:
         render_res = self.studio.render_full_video(proj_path, video_format=fmt, dry_run=dry_run)
         mix_res = self.studio.mix_audio(proj_path, video_format=fmt, dry_run=dry_run)
 
-        # In dry run mode: NEVER report completed render or successful artifact paths
         if dry_run:
             self.db.record_run(state["run_id"], state["project_id"], "dry_run_render_inspected")
             return {
@@ -178,7 +271,7 @@ class ProductionWorkflowEngine:
                 "thumbnail_path": None
             }
 
-        # Real execution: independently verify audio and video physical artifacts
+        # Independently verify audio and video physical artifacts
         mix_p = Path(mix_res["target_wav"])
         if not mix_p.exists() or mix_p.stat().st_size == 0:
             raise FileNotFoundError(f"Audio mix output missing or empty: {mix_p}")
@@ -187,14 +280,26 @@ class ProductionWorkflowEngine:
         if not render_p.exists() or render_p.stat().st_size == 0:
             raise FileNotFoundError(f"Video render output missing or empty: {render_p}")
 
+        muxed_p = Path(mix_res["muxed_mp4"])
+        if not muxed_p.exists() or muxed_p.stat().st_size == 0:
+            raise FileNotFoundError(f"Muxed video with audio missing or empty: {muxed_p}")
+
         dur = state.get("target_duration_sec") or (480.0 if fmt in ["longform", "16:9"] else 42.0)
-        faded_mp4 = self.studio.apply_audio_tail_fade(
-            str(render_p),
-            duration_sec=dur,
-            dry_run=False
-        )
+        faded_mp4 = self.studio.apply_audio_tail_fade(str(muxed_p), duration_sec=dur, dry_run=False)
         if not Path(faded_mp4).exists() or Path(faded_mp4).stat().st_size == 0:
             raise FileNotFoundError(f"Faded master video missing or empty: {faded_mp4}")
+
+        # Validate both video and audio streams exist on the final MP4
+        stream_info = self.studio.validate_media_streams(faded_mp4)
+        real_dur = stream_info.get("duration_sec", dur)
+
+        scene_t = round(real_dur * 0.20, 1)
+        mascot_t = round(real_dur * 0.88, 1)
+
+        # Title lines from topic (not truncated junk like topic[:16])
+        topic_words = state["raw_topic"].upper().split()
+        line1 = " ".join(topic_words[:3]) if len(topic_words) >= 3 else state["raw_topic"].upper()
+        line2 = " ".join(topic_words[3:6]) if len(topic_words) > 3 else "WHAT HAPPENS NEXT"
 
         thumb_out = (
             f"03_Content/Long_Form/Exported_Videos/{state['project_id']}/thumb_1920x1080.png"
@@ -203,11 +308,11 @@ class ProductionWorkflowEngine:
         )
         thumb_res = self.studio.generate_master_thumbnail(
             video_path=faded_mp4,
-            scene_t=7.0,
-            mascot_t=3.0,
-            line1=state["raw_topic"].upper()[:16],
-            line2="JUST HAPPENED.",
-            accent="#38bdf8",
+            scene_t=scene_t,
+            mascot_t=mascot_t,
+            line1=line1,
+            line2=line2,
+            accent="#ef4444",
             out_path=thumb_out,
             video_format=fmt,
             dry_run=False
@@ -221,21 +326,209 @@ class ProductionWorkflowEngine:
             "thumbnail_path": thumb_res.get("thumbnail_path")
         }
 
+    # ------------------------------------------------------------------
+    # NODE: Growth Packaging (with separate file persistence)
+    # ------------------------------------------------------------------
     def _node_growth_packaging(self, state: ProductionState) -> Dict[str, Any]:
         topic = state["raw_topic"]
         script_pkg = state.get("script_package") or {}
         hook = script_pkg.get("hook_line", f"{topic}.")
         cta = script_pkg.get("cta_line", "What do you do?")
-        twist = state.get("evaluated_topic", {}).get("core_twist", "")
+        twist = (state.get("evaluated_topic") or {}).get("core_twist", "")
 
         pkg = self.growth.generate_packaging(topic, hook, cta, twist)
-        self.db.record_run(state["run_id"], state["project_id"], "completed", status="completed")
+
+        # Persist to project directory (separate YT and IG files)
+        pipeline = self.studio.route_pipeline(state.get("video_format", "short"))
+        project_dir = self.studio._resolve_project_dir(f"projects/{state['project_id']}", pipeline)
+        packaging_paths = self.growth.persist_packaging(pkg, project_dir, run_id=state["run_id"])
+
         return {
-            "stage": "completed",
-            "packaging": pkg
+            "stage": "packaging_complete",
+            "packaging": pkg,
+            "packaging_paths": packaging_paths,
         }
 
-    # Strict Gate Conditionals (Fails closed on False or None; halts on Rejection)
+    # ------------------------------------------------------------------
+    # NODE: Supervisor — validates all mandatory deliverables
+    # ------------------------------------------------------------------
+    def _node_supervisor(self, state: ProductionState) -> Dict[str, Any]:
+        """
+        Validates that all mandatory deliverables exist on disk with non-zero size.
+        Blocks completion if any are missing or invalid.
+        """
+        failures = []
+        warnings = []
+
+        def verify_file(label: str, path_str: Optional[str], mandatory: bool = True):
+            if not path_str:
+                (failures if mandatory else warnings).append(f"MISSING path: {label}")
+                return False
+            p = Path(path_str)
+            if not p.exists():
+                (failures if mandatory else warnings).append(f"FILE NOT FOUND: {label} → {path_str}")
+                return False
+            if p.stat().st_size == 0:
+                (failures if mandatory else warnings).append(f"EMPTY FILE: {label} → {path_str}")
+                return False
+            return True
+
+        video_ok = verify_file("Final Video", state.get("final_video_path"), mandatory=True)
+        thumb_ok = verify_file("Thumbnail", state.get("thumbnail_path"), mandatory=True)
+        sheet_ok = verify_file("Contact Sheet", state.get("contact_sheet_path"), mandatory=False)
+        
+        pkg_paths = state.get("packaging_paths") or {}
+        verify_file("YouTube Packaging", pkg_paths.get("youtube"), mandatory=True)
+        verify_file("Instagram Packaging", pkg_paths.get("instagram"), mandatory=True)
+
+        # Storyboard
+        sb = state.get("storyboard")
+        if not sb:
+            warnings.append("Storyboard not found in state.")
+
+        # Animation plan
+        anim = state.get("animation_plan") or {}
+        if anim.get("earth_validation_errors"):
+            failures.append(f"Earth animation errors: {anim['earth_validation_errors']}")
+        if anim.get("static_hold_violations"):
+            warnings.append(f"Static hold violations: {anim['static_hold_violations']}")
+
+        # Script
+        sp = state.get("script_package") or {}
+        if sp.get("unverified_claims"):
+            warnings.append(f"Unverified claims in script: {sp['unverified_claims']}")
+
+        supervisor_passed = len(failures) == 0
+        if not supervisor_passed:
+            self.db.record_run(state["run_id"], state["project_id"], "supervisor_failed", status="failed")
+
+        return {
+            "stage": "supervisor_complete" if supervisor_passed else "supervisor_failed",
+            "supervisor_passed": supervisor_passed,
+            "supervisor_failures": failures,
+            "supervisor_warnings": warnings,
+        }
+
+    # ------------------------------------------------------------------
+    # NODE: Final Report (verified paths, agent activity summary)
+    # ------------------------------------------------------------------
+    def _node_final_report(self, state: ProductionState) -> Dict[str, Any]:
+        """
+        Assembles the complete production report.
+        Every path is verified on disk before being included.
+        No invented links.
+        """
+        def verified_path(path_str: Optional[str]) -> Optional[str]:
+            if not path_str:
+                return None
+            p = Path(path_str)
+            if p.exists() and p.stat().st_size > 0:
+                return str(p)
+            return f"[NOT FOUND: {path_str}]"
+
+        pkg_paths = state.get("packaging_paths") or {}
+        script_pkg = state.get("script_package") or {}
+        anim_plan = state.get("animation_plan") or {}
+        asset_manifest = state.get("asset_manifest") or {}
+
+        # API usage summary
+        costs = self.db.get_run_costs(state["run_id"])
+
+        # Build verified deliverables list
+        deliverables = {
+            "final_video": verified_path(state.get("final_video_path")),
+            "thumbnail": verified_path(state.get("thumbnail_path")),
+            "contact_sheet": verified_path(state.get("contact_sheet_path")),
+            "youtube_packaging": verified_path(pkg_paths.get("youtube")),
+            "instagram_packaging": verified_path(pkg_paths.get("instagram")),
+            "combined_seo": verified_path(pkg_paths.get("combined")),
+        }
+
+        # Check for incomplete deliverables
+        missing = [k for k, v in deliverables.items() if not v or "[NOT FOUND" in str(v)]
+
+        report = {
+            "run_id": state["run_id"],
+            "project_id": state["project_id"],
+            "topic": state["raw_topic"],
+            "video_format": state.get("video_format"),
+            "target_duration_sec": state.get("target_duration_sec"),
+
+            # 1. Deliverables with verified paths
+            "deliverables": deliverables,
+            "missing_deliverables": missing,
+            "completion_status": "complete" if not missing else "incomplete",
+
+            # 2. Agent activity summary
+            "agent_activity": {
+                "director": {
+                    "topic_evaluated": bool(state.get("evaluated_topic")),
+                    "script_authored": bool(script_pkg),
+                    "facts_verified": state.get("facts_verified"),
+                    "unverified_claims": script_pkg.get("unverified_claims", []),
+                    "factual_citations": script_pkg.get("factual_citations", []),
+                },
+                "assets_agent": {
+                    "ran": bool(asset_manifest),
+                    "engine_functions_available": asset_manifest.get("engine_functions", {}).get("available_on_disk", 0),
+                    "scene_manifest_shots": len((asset_manifest.get("scene_manifest") or {}).get("manifest", {})),
+                    "duplicate_topic_warning": asset_manifest.get("duplicate_topic_warning", []),
+                },
+                "animation_director": {
+                    "ran": bool(anim_plan),
+                    "total_shots_planned": anim_plan.get("total_shots", 0),
+                    "earth_validation_errors": anim_plan.get("earth_validation_errors", []),
+                    "static_hold_violations": anim_plan.get("static_hold_violations", []),
+                    "density_report": anim_plan.get("density_report", {}),
+                },
+                "studio": {
+                    "pipeline": self.studio.route_pipeline(state.get("video_format", "short")),
+                    "render_completed": state.get("full_render_completed"),
+                    "voiceover_path": state.get("voiceover_path"),
+                },
+                "growth": {
+                    "packaging_generated": bool(state.get("packaging")),
+                    "youtube_title": (state.get("packaging") or {}).get("youtube", {}).get("title"),
+                    "ig_caption_primary": (state.get("packaging") or {}).get("instagram", {}).get("caption_primary"),
+                    "packaging_persisted": bool(pkg_paths),
+                },
+                "supervisor": {
+                    "passed": state.get("supervisor_passed"),
+                    "failures": state.get("supervisor_failures", []),
+                    "warnings": state.get("supervisor_warnings", []),
+                },
+            },
+
+            # 3. API usage (external only, never Antigravity credits)
+            "api_usage": {
+                **costs,
+                "note": "External provider API usage only (Groq/OpenRouter/OpenAI). Antigravity native model usage is not tracked here.",
+            },
+        }
+
+        # Persist report to project dir
+        try:
+            pipeline = self.studio.route_pipeline(state.get("video_format", "short"))
+            project_dir = self.studio._resolve_project_dir(f"projects/{state['project_id']}", pipeline)
+            report_path = project_dir / "out" / "final_report.json"
+            report_path.parent.mkdir(parents=True, exist_ok=True)
+            report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+            report["report_path"] = str(report_path)
+        except Exception as e:
+            report["report_path"] = f"[FAILED TO WRITE: {e}]"
+
+        self.db.record_run(state["run_id"], state["project_id"], "completed", status="completed")
+        self.db.release_run_lock(state["run_id"])
+
+        return {
+            "stage": "completed",
+            "final_report": report,
+            "packaging": state.get("packaging"),
+        }
+
+    # ------------------------------------------------------------------
+    # Gate Conditionals
+    # ------------------------------------------------------------------
     def _gate_script_approved(self, state: ProductionState) -> str:
         if state.get("human_approved_script") is True:
             return "voiceover_ingestion"
@@ -256,57 +549,73 @@ class ProductionWorkflowEngine:
             return "growth_packaging"
         return "pause_for_video_approval"
 
+    def _gate_supervisor(self, state: ProductionState) -> str:
+        if state.get("supervisor_passed") is True:
+            return "final_report"
+        return "supervisor_failed_end"
+
+    # ------------------------------------------------------------------
+    # Graph Construction
+    # ------------------------------------------------------------------
     def _build_graph(self) -> Any:
         workflow = StateGraph(ProductionState)
 
         workflow.add_node("research_and_facts", self._node_research_and_facts)
         workflow.add_node("author_script", self._node_author_script)
+        workflow.add_node("assets_audit", self._node_assets_audit)          # NEW
+        workflow.add_node("animation_plan", self._node_animation_plan)      # NEW
         workflow.add_node("author_storyboard", self._node_author_storyboard)
         workflow.add_node("voiceover_ingestion", self._node_voiceover_ingestion)
         workflow.add_node("studio_build_and_sheet", self._node_studio_build_and_sheet)
         workflow.add_node("studio_full_render", self._node_studio_full_render)
         workflow.add_node("growth_packaging", self._node_growth_packaging)
+        workflow.add_node("supervisor", self._node_supervisor)              # NEW
+        workflow.add_node("final_report", self._node_final_report)          # NEW
 
         workflow.set_entry_point("research_and_facts")
         workflow.add_edge("research_and_facts", "author_script")
-        workflow.add_edge("author_script", "author_storyboard")
+        workflow.add_edge("author_script", "assets_audit")        # Script → Assets (deterministic)
+        workflow.add_edge("assets_audit", "animation_plan")        # Assets → Animation plan
+        workflow.add_edge("animation_plan", "author_storyboard")   # Then storyboard for user review
 
-        # Routing with Explicit Approval Gates
+        # Gate 1: Script + storyboard approval
         workflow.add_conditional_edges(
             "author_storyboard",
             self._gate_script_approved,
-            {
-                "voiceover_ingestion": "voiceover_ingestion",
-                "pause_for_script_approval": END
-            }
+            {"voiceover_ingestion": "voiceover_ingestion", "pause_for_script_approval": END}
         )
 
+        # Gate 2: Voiceover
         workflow.add_conditional_edges(
             "voiceover_ingestion",
             self._gate_voiceover_provided,
-            {
-                "studio_build_and_sheet": "studio_build_and_sheet",
-                "pause_for_voiceover": END
-            }
+            {"studio_build_and_sheet": "studio_build_and_sheet", "pause_for_voiceover": END}
         )
 
+        # Gate 3: Contact sheet
         workflow.add_conditional_edges(
             "studio_build_and_sheet",
             self._gate_sheet_approved,
-            {
-                "studio_full_render": "studio_full_render",
-                "pause_for_sheet_approval": END
-            }
+            {"studio_full_render": "studio_full_render", "pause_for_sheet_approval": END}
         )
 
+        # Gate 4: Final video
         workflow.add_conditional_edges(
             "studio_full_render",
             self._gate_video_approved,
-            {
-                "growth_packaging": "growth_packaging",
-                "pause_for_video_approval": END
-            }
+            {"growth_packaging": "growth_packaging", "pause_for_video_approval": END}
         )
 
-        workflow.add_edge("growth_packaging", END)
+        # After growth packaging: supervisor validates everything
+        workflow.add_edge("growth_packaging", "supervisor")
+
+        # Supervisor gate: final report or failure
+        workflow.add_conditional_edges(
+            "supervisor",
+            self._gate_supervisor,
+            {"final_report": "final_report", "supervisor_failed_end": END}
+        )
+
+        workflow.add_edge("final_report", END)
         return workflow.compile(checkpointer=self.checkpointer)
+

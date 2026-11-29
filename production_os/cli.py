@@ -117,9 +117,15 @@ def main():
     elif args.command == "start-run":
         # Default to live authorized API calls in production; mock mode is only enabled via explicit flag
         allow_live_calls = not getattr(args, "mock", False)
-        router = ModelRouter(allow_live_calls=allow_live_calls)
+        router = ModelRouter(allow_live_calls=allow_live_calls, db=db)
         engine = ProductionWorkflowEngine(db, router)
         run_id = f"run_{args.project}"
+
+        # Enforce active-run lock so overlapping productions are blocked
+        if not db.acquire_run_lock(run_id, args.project):
+            print(f"[BLOCKED] Another production run is currently active. Complete or release the active lock before starting '{run_id}'.")
+            return
+
         config = {"configurable": {"thread_id": run_id}}
         
         # Format-appropriate default duration
@@ -139,6 +145,8 @@ def main():
             script_package=None,
             facts_verified=False,
             storyboard=None,
+            asset_manifest=None,
+            animation_plan=None,
             voiceover_path=None,
             voiceover_approved=False,
             contact_sheet_path=None,
@@ -147,9 +155,13 @@ def main():
             final_video_path=None,
             thumbnail_path=None,
             packaging=None,
+            packaging_paths=None,
+            final_report=None,
+            supervisor_passed=None,
+            supervisor_failures=None,
+            supervisor_warnings=None,
             human_approved_script=None,
             human_approved_video=None,
-            human_approved_packaging=None,
             rejection_reason=None
         )
         
@@ -164,7 +176,8 @@ def main():
 
     elif args.command == "resume-run":
         allow_live_calls = not getattr(args, "mock", False)
-        router = ModelRouter(allow_live_calls=allow_live_calls)
+        router = ModelRouter(allow_live_calls=allow_live_calls, db=db)
+        router.set_run_id(args.run_id)
         engine = ProductionWorkflowEngine(db, router)
         config = {"configurable": {"thread_id": args.run_id}}
 
@@ -214,6 +227,11 @@ def main():
             print(f"[STATUS] {out['rejection_reason']}")
         if out.get("packaging"):
             print("[Packaging Generated]:", out["packaging"]["youtube"]["title"])
+        if out.get("final_report"):
+            rep = out["final_report"]
+            print(f"[Final Report]: status={rep.get('completion_status')} | report={rep.get('report_path')}")
+            for k, v in (rep.get("deliverables") or {}).items():
+                print(f"  - {k}: {v}")
 
     elif args.command == "costs":
         costs = db.get_run_costs(args.run_id)
