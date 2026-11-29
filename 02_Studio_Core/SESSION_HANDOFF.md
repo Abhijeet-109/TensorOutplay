@@ -101,3 +101,34 @@
 - Audio tail fade: always run afade=t=out:st=(duration-1.5):d=1.5 post-mix
 - make_thumbnail.py requires: --scene-t --mascot-t --line1 --line2 (all required)
 - music mood "none" is invalid → use "tension" at intensity: 0
+
+
+---
+
+## PRODUCTION POST-MORTEM UPDATE — 2026-11-29
+
+### ✅ Completed Video: `earth-stops-5s-v2`
+- **Final video:** `E:\Youtube\Stick Man Story Generation\03_Content\Short_Form\Exported_Videos\10_Earth_Stopped_Spinning_5s\What_If_Earth_Stopped_Spinning_for_5_Seconds.mp4`
+- **Thumbnail:** Same folder, `thumb_earth-stops-5s-v2_1080x1920.png`
+- **Status:** Uploaded to YouTube + Instagram ✅
+
+### 🔴 CRITICAL LESSONS LEARNED (Never Repeat)
+1. **Black screen frames** = audience retention killer. All 8 black frame incidents in this video came from missing `crossFade` declarations at shot boundaries.
+2. **Half-cut MC character** appeared 3+ times. Always compute `GY = H - 160` for 9:16 canvas.
+3. **Earth reversed instead of stopping** — deceleration curve not applied. Always use `lerp(speed, 0, prog(t, 0, stopDuration, ease.power4Out))`.
+4. **Minimum 20 shots / 2100 frames** for 40–45s Shorts. Reference: `hold-sneeze` = 2300 frames, viral.
+5. **Text overflow** in pill chips — always `measure(g, label, size) + 32` before drawing `rr()`.
+6. **Canonical Earth asset** moved to: `aitrends-2d-studio/shared_assets/earth/earth_detailed_CANONICAL.js`
+
+### 📂 Canonical Asset Locations
+- **Earth (d3-geo, finest):** `aitrends-2d-studio/shared_assets/earth/earth_detailed_CANONICAL.js`
+- **Human Anatomy:** `engine/anatomy.js` → `drawHumanAnatomyLayer()`
+- **Voiceover (Mike - 2D & 3D POV):** `03_Content/Short_Form/Audio_Inputs/`
+
+### 📋 AGENTS.md Updated
+- Rules §13 A–N added permanently to `aitrends-2d-studio/rules/AGENTS.md`
+- Covers: transitions, character grounding, physics accuracy, text sizing, vector arrows, comparison bars, scene density, fire realism, prop grounding, Earth single source, frame count minimums, thumbnail MC head, 2026 Instagram NLP algorithm, summary deliverable table.
+
+### 🎯 Next Video Prep
+- Voice Studio Phase 2–4 UI build pending (ElevenLabs replacement pipeline)
+- User will notify agents when new TTS tool is ready on GitHub

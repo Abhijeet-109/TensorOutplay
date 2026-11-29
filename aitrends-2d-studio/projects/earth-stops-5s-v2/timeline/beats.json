@@ -1,0 +1,98 @@
+[
+ {
+  "i": 0,
+  "start": 0.0,
+  "speechStart": 0.0,
+  "speechEnd": 0.74,
+  "text": "Five seconds.",
+  "end": 1.21
+ },
+ {
+  "i": 1,
+  "start": 1.21,
+  "speechStart": 1.36,
+  "speechEnd": 6.38,
+  "text": "If Earth stops spinning for just five seconds, you'd think you'd barely feel it. Wrong!",
+  "end": 6.69
+ },
+ {
+  "i": 2,
+  "start": 6.69,
+  "speechStart": 6.84,
+  "speechEnd": 10.82,
+  "text": "Right now, you're moving east at 1670 kilometers an hour.",
+  "end": 11.05
+ },
+ {
+  "i": 3,
+  "start": 11.05,
+  "speechStart": 11.2,
+  "speechEnd": 15.26,
+  "text": "The second Earth hits the brakes, the planet stops, but you don't.",
+  "end": 15.41
+ },
+ {
+  "i": 4,
+  "start": 15.41,
+  "speechStart": 15.56,
+  "speechEnd": 19.88,
+  "text": "You, your house, and the air itself launch sideways, faster than the speed of sound.",
+  "end": 20.21
+ },
+ {
+  "i": 5,
+  "start": 20.21,
+  "speechStart": 20.36,
+  "speechEnd": 27.04,
+  "text": "Supersonic winds shred cities off the bedrock, while the oceans unbulge and slam into continents. Survive those five seconds?",
+  "end": 27.41
+ },
+ {
+  "i": 6,
+  "start": 27.41,
+  "speechStart": 27.56,
+  "speechEnd": 27.94,
+  "text": "Congrats!",
+  "end": 28.25
+ },
+ {
+  "i": 7,
+  "start": 28.25,
+  "speechStart": 28.4,
+  "speechEnd": 29.68,
+  "text": "Now Earth starts spinning again.",
+  "end": 29.93
+ },
+ {
+  "i": 8,
+  "start": 29.93,
+  "speechStart": 30.08,
+  "speechEnd": 33.42,
+  "text": "Everything left standing gets violently whipped backward at full speed.",
+  "end": 33.67
+ },
+ {
+  "i": 9,
+  "start": 33.67,
+  "speechStart": 33.82,
+  "speechEnd": 35.92,
+  "text": "There's only one spot on Earth where you'd survive.",
+  "end": 36.19
+ },
+ {
+  "i": 10,
+  "start": 36.19,
+  "speechStart": 36.34,
+  "speechEnd": 37.68,
+  "text": "The North or South Pole.",
+  "end": 38.11
+ },
+ {
+  "i": 11,
+  "start": 38.11,
+  "speechStart": 38.26,
+  "speechEnd": 41.26,
+  "text": "Wait, how fast are you moving right now? Drop your city below.",
+  "end": 42.76
+ }
+]

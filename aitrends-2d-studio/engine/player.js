@@ -100,20 +100,28 @@ window.renderFrame = function (f) {
     else if (tr.type === 'zoom') { mg.drawImage(bufB, 0, 0); const s = 1.15 - 0.15 * k; mg.globalAlpha = k; mg.translate(W / 2, H / 2); mg.scale(s, s); mg.drawImage(bufA, -W / 2, -H / 2); mg.setTransform(1, 0, 0, 1, 0, 0); }
     else if (tr.type === 'cutCurve') {
       const p = clamp(lt / tdur), ax = tr.axis === 'y' ? 'y' : 'x', dir = tr.dir ?? -1, dist = (ax === 'x' ? W : H) * 0.12 * dir;
-      mg.fillStyle = '#000'; mg.fillRect(0, 0, W, H);
-      if (p < 0.44) { const e = ease.power4In(p / 0.44); mg.globalAlpha = clamp(1 - p / 0.28); mg.drawImage(bufB, ax === 'x' ? dist * e : 0, ax === 'y' ? dist * e : 0); }
-      else { const e = ease.power4Out((p - 0.44) / 0.56); mg.globalAlpha = lerp(0.35, 1, e); mg.drawImage(bufA, ax === 'x' ? -dist * (1 - e) : 0, ax === 'y' ? -dist * (1 - e) : 0); }
+      if (p < 0.44) {
+        const e = ease.power4In(p / 0.44);
+        mg.drawImage(bufA, 0, 0);
+        mg.globalAlpha = clamp(1 - e * 0.65, 0.35, 1);
+        mg.drawImage(bufB, ax === 'x' ? dist * e : 0, ax === 'y' ? dist * e : 0);
+      } else {
+        const e = ease.power4Out((p - 0.44) / 0.56);
+        mg.drawImage(bufB, ax === 'x' ? dist : 0, ax === 'y' ? dist : 0);
+        mg.globalAlpha = lerp(0.45, 1, e);
+        mg.drawImage(bufA, ax === 'x' ? -dist * (1 - e) : 0, ax === 'y' ? -dist * (1 - e) : 0);
+      }
     }
     else if (tr.type === 'zoomThrough' || tr.type === 'inverseZoom') {
       const p = clamp(lt / tdur), inv = tr.type === 'inverseZoom', cut = 0.32;
-      mg.fillStyle = '#000'; mg.fillRect(0, 0, W, H);
+      mg.drawImage(p < cut ? bufA : bufB, 0, 0);
       if (p < cut) {
         const u = p / cut, s = lerp(1, inv ? 0.8 : 1.2, ease.power3In(u)), bl = 10 * E.PX * u;
-        mg.filter = `blur(${bl.toFixed(1)}px)`; mg.globalAlpha = lerp(1, 0.15, u);
+        mg.filter = `blur(${bl.toFixed(1)}px)`; mg.globalAlpha = lerp(1, 0.4, u);
         mg.translate(W / 2, H / 2); mg.scale(s, s); mg.drawImage(bufB, -W / 2, -H / 2);
       } else {
         const u = (p - cut) / (1 - cut), e = ease.expoOut(u), s = lerp(inv ? 1.25 : 0.75, 1, e), bl = 10 * E.PX * (1 - e);
-        mg.filter = `blur(${bl.toFixed(1)}px)`; mg.globalAlpha = lerp(0.15, 1, e);
+        mg.filter = `blur(${bl.toFixed(1)}px)`; mg.globalAlpha = lerp(0.4, 1, e);
         mg.translate(W / 2, H / 2); mg.scale(s, s); mg.drawImage(bufA, -W / 2, -H / 2);
       }
       mg.setTransform(1, 0, 0, 1, 0, 0); mg.filter = 'none';

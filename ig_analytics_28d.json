@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T13:34:20",
+  "generated_at": "2026-11-29T20:26:24",
   "graph_api_version": "v27.0",
   "auth_source": "ACCESS_TOKEN_FOR_IG",
   "facebook_page": {
@@ -10,23 +10,74 @@
     "id": "17841428340097502",
     "username": "tensoroutplay",
     "name": "Tensor Outplay | Science & What If Animations",
-    "followers_count": 3,
+    "followers_count": 5,
     "follows_count": 0,
-    "media_count": 5
+    "media_count": 8
   },
   "insights_28d": {
     "window_28d": {
-      "since_utc": "2026-10-31T08:04:09Z",
-      "until_utc": "2026-11-28T08:04:09Z"
+      "since_utc": "2026-11-01T14:56:06Z",
+      "until_utc": "2026-11-29T14:56:06Z"
     },
     "metrics": {
-      "reach": 1756,
-      "accounts_engaged": 60,
-      "profile_views": 16
+      "reach": 3642,
+      "accounts_engaged": 85,
+      "profile_views": 31
     },
     "errors": {}
   },
   "recent_media": [
+    {
+      "id": "18119907773090855",
+      "timestamp": "2026-11-29T12:29:24+0000",
+      "media_type": "VIDEO",
+      "media_product_type": "REELS",
+      "permalink": "https://www.instagram.com/reel/DgU09KyoEOG/",
+      "caption": "5 seconds. That's all it takes. \ud83c\udf0d\n\nIf Earth stopped spinning for JUST 5 seconds \u2014 you, the air, and every ocean would keep flying east at 1,670 km/h. \n\nThen Earth snaps back. Westward whiplash. The equator becomes a wind tunnel of death.\n\nOnly the poles survive. \ud83e\uddca\n\nWhich city are you in? Drop it below \ud83d\udc47\n\n#whatif #earthscience #sciencefact #mindblowingfacts #physicsfacts",
+      "views": 502,
+      "reach": 377,
+      "likes": 10,
+      "comments": 1,
+      "saved": 2,
+      "shares": 0,
+      "total_interactions": 14,
+      "avg_watch_time_sec": 17.31,
+      "insight_notes": null
+    },
+    {
+      "id": "18122646991993418",
+      "timestamp": "2026-11-29T00:31:18+0000",
+      "media_type": "VIDEO",
+      "media_product_type": "REELS",
+      "permalink": "https://www.instagram.com/reel/DgTi_0lgoGg/",
+      "caption": "Your brain is deleting your nose right now. Here's what happens when its filters shut off for 10 seconds \ud83e\udde0\n\nEvery second your brain hides things from you:\n\ud83d\udc43 your own nose\n\ud83d\udc41 every blink (15\u201320 a minute)\n\u26a1 the blur when your eyes snap\n\ud83e\udec3 the noise your organs make\n\nTurn the filters off and reality gets LOUD.\n\nWhich breaks you first: Nose, Eyes or Guts? \ud83d\udc47\n\ud83d\udce9 Send this to someone who just blinked manually\n\ud83d\udcbe Save it for the next time you stare at your nose\n\nFollow tensoroutplay for new \"What If\" scenarios.\n\n#brainfacts #neuroscience #psychologyfacts #whatif #sciencefacts",
+      "views": 317,
+      "reach": 234,
+      "likes": 6,
+      "comments": 3,
+      "saved": 3,
+      "shares": 6,
+      "total_interactions": 18,
+      "avg_watch_time_sec": 13.9,
+      "insight_notes": null
+    },
+    {
+      "id": "17918880735518832",
+      "timestamp": "2026-11-28T12:56:39+0000",
+      "media_type": "VIDEO",
+      "media_product_type": "REELS",
+      "permalink": "https://www.instagram.com/reel/DgSTfv4jCwT/",
+      "caption": "30 mph air + 24\u00d7 pressure has nowhere to go \ud83d\udc47\n\nHere's the 36-second chain reaction inside your body when you pinch a sneeze shut:\n\u23f1\ufe0f 0\u201311s: Lungs fire air at up to 30 mph (~13.4 m/s) \u2014 seal your nose & mouth and airway pressure spikes 24\u00d7 higher (~36 kPa).\n\u23f1\ufe0f 11\u201319s: The shockwave slams backward, tearing the soft throat wall (BMJ case report) and forcing air bubbles into your neck and chest.\n\u23f1\ufe0f 19\u201329s: Pressure rockets up your Eustachian tubes to blow out an eardrum, snaps eye capillaries crimson, spikes brain arteries & can even crack a rib.\n\u23f1\ufe0f 29\u201336s: Grab your elbow next time.\n\n\ud83d\udcac Where were you when you held one in \u2014 exam hall, elevator, or a silent meeting?\n\ud83d\udce9 Send this to someone who always pinches their nose to sneeze \ud83d\udc80\n\ud83d\udd16 Save this so you never forget the elbow rule.\n\n#ScienceFacts  #HumanAnatomy  #MedicalScience  #BodyFacts  #AnimatedScience",
+      "views": 1505,
+      "reach": 1356,
+      "likes": 14,
+      "comments": 2,
+      "saved": 5,
+      "shares": 10,
+      "total_interactions": 31,
+      "avg_watch_time_sec": 11.25,
+      "insight_notes": null
+    },
     {
       "id": "18122252858051386",
       "timestamp": "2026-11-28T00:31:44+0000",
@@ -34,14 +85,14 @@
       "media_product_type": "REELS",
       "permalink": "https://www.instagram.com/reel/DgQ-Gy6oDYr/",
       "caption": "5 seconds without oxygen would level human civilization \ud83c\udf0d\ud83d\udc80\n\nOxygen doesn\u2019t just keep you breathing\u2014it is the literal chemical glue holding our physical world together:\n\n\u2022 0.0s \u2014 Instant daytime darkness. Without oxygen molecules to scatter blue light, the sky turns pitch black.\n\u2022 1.5s \u2014 Severe sunburn. Earth\u2019s ozone layer (O\u2083) disappears, exposing all living tissue to raw UV radiation.\n\u2022 3.0s \u2014 Concrete structures crumble to dust. Oxygen accounts for ~46% of Earth\u2019s crust and binds all silicate concrete.\n\u2022 4.5s \u2014 Internal ear blast. The sudden 21% air pressure drop instantly ruptures eardrums across the planet.\n\u2022 5.0s \u2014 Oxygen snaps back... but the planet is already changed forever.\n\nSend this to someone who thinks 5 seconds is nothing \ud83d\udc80\n\nWould you survive inside a building or in the ocean? Debate below \ud83d\udc47\n\n#earthscience #spacefacts #sciencefacts #whatif #physicsfacts",
-      "views": 189,
-      "reach": 162,
-      "likes": 3,
-      "comments": 2,
+      "views": 226,
+      "reach": 186,
+      "likes": 5,
+      "comments": 3,
       "saved": 2,
-      "shares": 12,
-      "total_interactions": 19,
-      "avg_watch_time_sec": 50.08,
+      "shares": 18,
+      "total_interactions": 28,
+      "avg_watch_time_sec": 45.34,
       "insight_notes": null
     },
     {
@@ -51,14 +102,14 @@
       "media_product_type": "REELS",
       "permalink": "https://www.instagram.com/reel/DgP2KW7lN_T/",
       "caption": "At -20.6 dB, silence becomes a psychological nightmare \ud83e\udec0\ud83d\udd0a\n\nInside the world\u2019s quietest room, 99.99% of sound is absorbed. When zero noise bounces back from the walls, your brain enters survival mode:\n\n\u2022 Minute 5 \u2014 Your ears crank internal gain to 100x.\n\u2022 Minute 15 \u2014 Your heartbeat sounds like a bass drum.\n\u2022 Minute 30 \u2014 You can hear the roar of blood surging through your carotid artery.\n\u2022 Minute 45 \u2014 Loss of sensory feedback destroys your balance, causing severe disorientation.\n\nMost people can't last 45 minutes before begging to leave. \n\nSend this to a friend and ask: How long would YOU survive in here? \ud83d\udc47\n\n#anechoicchamber #quietestroom #humanbody #neuroscience #sciencefacts #psychologyfacts",
-      "views": 1264,
-      "reach": 1084,
-      "likes": 50,
+      "views": 1306,
+      "reach": 1117,
+      "likes": 53,
       "comments": 1,
       "saved": 3,
       "shares": 6,
-      "total_interactions": 61,
-      "avg_watch_time_sec": 22.05,
+      "total_interactions": 64,
+      "avg_watch_time_sec": 21.79,
       "insight_notes": null
     },
     {
@@ -68,14 +119,14 @@
       "media_product_type": "REELS",
       "permalink": "https://www.instagram.com/reel/DgOjtm2jSRe/",
       "caption": "Day 1 feels like god mode. Day 30 pushes your organs to the brink \u26a1\ud83e\udec0\n\nWhat happens if you replace every single drop of water with energy drinks for 30 straight days?\n\n\u2022 Day 1 \u2014 Dopamine and adenosine blockers make you feel invincible.\n\u2022 Day 7 \u2014 Severe cellular dehydration sets in; kidneys struggle to filter excess taurine and synthetic caffeine.\n\u2022 Day 15 \u2014 Blood pressure surges as arteries constrict; chronic heart palpitations begin.\n\u2022 Day 30 \u2014 Extreme adrenal fatigue, calcium leaching, and kidney stone formation.\n\nTag someone who drinks energy drinks like water \u2615\u26a0\ufe0f\n\nBe honest: How many days would you last without real water? Drop your guess below \ud83d\udc47\n\n#energydrinks #humananatomy #healthscience #scienceanimation #whatif #didyouknow",
-      "views": 158,
-      "reach": 139,
+      "views": 159,
+      "reach": 140,
       "likes": 3,
       "comments": 2,
       "saved": 1,
       "shares": 0,
       "total_interactions": 6,
-      "avg_watch_time_sec": 18.18,
+      "avg_watch_time_sec": 18.09,
       "insight_notes": null
     },
     {
@@ -85,14 +136,14 @@
       "media_product_type": "REELS",
       "permalink": "https://www.instagram.com/reel/DgNYNFQGfTR/",
       "caption": "Day 1 gives you superpowers. Day 11 shuts down your nervous system \ud83e\udde0\u26a0\ufe0f\n\nHere is the exact biological breakdown of zero sleep:\n\n\u2022 24 Hours \u2014 Dopamine flood mimics mania and high energy.\n\u2022 72 Hours \u2014 Toxic beta-amyloid proteins accumulate; vivid waking hallucinations begin.\n\u2022 Day 7 \u2014 Cortisol spikes 4x; the brain forces 5-second microsleep blackouts with eyes wide open.\n\u2022 Day 11 \u2014 Severe immune collapse, loss of speech motor control, and complete cognitive breakdown.\n\nSend this to someone who says \"I'll sleep when I'm dead\" \ud83d\udc80\n\nWhat is the longest you've ever stayed awake? Drop your record below \ud83d\udc47\n\n#sleepdeprivation #neuroscience #brainfacts #sciencefacts #medicalanimation #whatif",
-      "views": 159,
-      "reach": 121,
+      "views": 160,
+      "reach": 122,
       "likes": 3,
       "comments": 0,
       "saved": 1,
       "shares": 0,
       "total_interactions": 5,
-      "avg_watch_time_sec": 18.7,
+      "avg_watch_time_sec": 18.72,
       "insight_notes": null
     },
     {
@@ -102,14 +153,14 @@
       "media_product_type": "REELS",
       "permalink": "https://www.instagram.com/reel/DgMCUb9jbz3/",
       "caption": "You Wouldn't Float... You'd Fly at 1,000 MPH \ud83c\udf0d #shorts \n\nSend this to someone who thinks zero gravity means floating peacefully \ud83d\udc80\ud83c\udf0d\n\nEarth spins at 1,000 mph right now. Cut gravity for 5 seconds and:\n0.0s \u2014 Everything launches sideways at Mach 1.35.\n2.0s \u2014 Earth's atmosphere explodes into space.\n3.5s \u2014 Pressure hits zero and your blood starts boiling.\n5.0s \u2014 Gravity snaps back on and levels the planet.\n\nWould you survive inside a building or a plane? Debate in the comments \ud83d\udc47\n\ud83d\udcbe Save this & follow for daily mind-bending science!\n\n#whatif #gravity #sciencefacts #physicsfacts #spacefacts #earthscience #scienceanimation #reelsviral #mindblown #didyouknowscience #astrophysics #educationalreels",
-      "views": 118,
-      "reach": 105,
+      "views": 119,
+      "reach": 106,
       "likes": 4,
       "comments": 0,
       "saved": 0,
       "shares": 0,
       "total_interactions": 5,
-      "avg_watch_time_sec": 17.69,
+      "avg_watch_time_sec": 17.62,
       "insight_notes": null
     }
   ]

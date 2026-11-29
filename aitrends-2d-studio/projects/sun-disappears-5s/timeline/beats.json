@@ -1,0 +1,114 @@
+[
+ {
+  "i": 0,
+  "start": 0.0,
+  "speechStart": 0.0,
+  "speechEnd": 4.18,
+  "text": "If the sun vanished for just 5 seconds, you wouldn't even notice.",
+  "end": 4.73
+ },
+ {
+  "i": 1,
+  "start": 4.73,
+  "speechStart": 4.88,
+  "speechEnd": 9.46,
+  "text": "Right now, you're looking at sunlight that left the sun 8 minutes and 19 seconds ago.",
+  "end": 9.73
+ },
+ {
+  "i": 2,
+  "start": 9.73,
+  "speechStart": 9.88,
+  "speechEnd": 15.72,
+  "text": "So at second one, the sky stays bright blue. Birds keep singing. Your coffee stays warm.",
+  "end": 16.33
+ },
+ {
+  "i": 3,
+  "start": 16.33,
+  "speechStart": 16.48,
+  "speechEnd": 17.9,
+  "text": "Until minute 8 hits.",
+  "end": 18.31
+ },
+ {
+  "i": 4,
+  "start": 18.31,
+  "speechStart": 18.46,
+  "speechEnd": 21.32,
+  "text": "Instantly, noon turns into pitch -black midnight.",
+  "end": 21.99
+ },
+ {
+  "i": 5,
+  "start": 21.99,
+  "speechStart": 22.14,
+  "speechEnd": 23.7,
+  "text": "Stars snap on across the sky.",
+  "end": 23.95
+ },
+ {
+  "i": 6,
+  "start": 23.95,
+  "speechStart": 24.1,
+  "speechEnd": 28.08,
+  "text": "Every solar panel on Earth flatlines at once. And it gets worse.",
+  "end": 28.45
+ },
+ {
+  "i": 7,
+  "start": 28.45,
+  "speechStart": 28.6,
+  "speechEnd": 30.6,
+  "text": "Gravity travels at the speed of light too.",
+  "end": 30.91
+ },
+ {
+  "i": 8,
+  "start": 30.91,
+  "speechStart": 31.06,
+  "speechEnd": 34.62,
+  "text": "The moment that last light wave passes, Earth loses its leash,",
+  "end": 34.75
+ },
+ {
+  "i": 9,
+  "start": 34.75,
+  "speechStart": 34.9,
+  "speechEnd": 39.46,
+  "text": "flying straight into deep space at 107 ,000 kilometers per hour.",
+  "end": 39.87
+ },
+ {
+  "i": 10,
+  "start": 39.87,
+  "speechStart": 40.02,
+  "speechEnd": 42.4,
+  "text": "Five seconds later, the sun snaps back,",
+  "end": 42.53
+ },
+ {
+  "i": 11,
+  "start": 42.53,
+  "speechStart": 42.68,
+  "speechEnd": 47.58,
+  "text": "unleashing a violent magnetic shockwave across the sky and permanently shifting Earth's orbit.",
+  "end": 48.01
+ },
+ {
+  "i": 12,
+  "start": 48.01,
+  "speechStart": 48.16,
+  "speechEnd": 51.26,
+  "text": "So what breaks civilization first in those five seconds?",
+  "end": 51.11
+ },
+ {
+  "i": 13,
+  "start": 51.11,
+  "speechStart": 51.26,
+  "speechEnd": 54.92,
+  "text": "The darkness, the orbit shift, or pure human panic?",
+  "end": 56.42
+ }
+]

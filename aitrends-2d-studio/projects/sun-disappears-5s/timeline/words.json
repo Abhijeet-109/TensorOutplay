@@ -1,0 +1,710 @@
+{
+ "source": "whisper:small.en",
+ "words": [
+  {
+   "word": "If",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "word": "the",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "word": "sun",
+   "start": 0.32,
+   "end": 0.6
+  },
+  {
+   "word": "vanished",
+   "start": 0.6,
+   "end": 1.08
+  },
+  {
+   "word": "for",
+   "start": 1.08,
+   "end": 1.34
+  },
+  {
+   "word": "just",
+   "start": 1.34,
+   "end": 1.56
+  },
+  {
+   "word": "5",
+   "start": 1.56,
+   "end": 1.96
+  },
+  {
+   "word": "seconds,",
+   "start": 1.96,
+   "end": 2.46
+  },
+  {
+   "word": "you",
+   "start": 3.08,
+   "end": 3.34
+  },
+  {
+   "word": "wouldn't",
+   "start": 3.34,
+   "end": 3.62
+  },
+  {
+   "word": "even",
+   "start": 3.62,
+   "end": 3.88
+  },
+  {
+   "word": "notice.",
+   "start": 3.88,
+   "end": 4.18
+  },
+  {
+   "word": "Right",
+   "start": 4.88,
+   "end": 5.04
+  },
+  {
+   "word": "now,",
+   "start": 5.04,
+   "end": 5.34
+  },
+  {
+   "word": "you're",
+   "start": 5.56,
+   "end": 5.74
+  },
+  {
+   "word": "looking",
+   "start": 5.74,
+   "end": 5.92
+  },
+  {
+   "word": "at",
+   "start": 5.92,
+   "end": 6.14
+  },
+  {
+   "word": "sunlight",
+   "start": 6.14,
+   "end": 6.52
+  },
+  {
+   "word": "that",
+   "start": 6.52,
+   "end": 6.76
+  },
+  {
+   "word": "left",
+   "start": 6.76,
+   "end": 6.96
+  },
+  {
+   "word": "the",
+   "start": 6.96,
+   "end": 7.16
+  },
+  {
+   "word": "sun",
+   "start": 7.16,
+   "end": 7.4
+  },
+  {
+   "word": "8",
+   "start": 7.4,
+   "end": 7.68
+  },
+  {
+   "word": "minutes",
+   "start": 7.68,
+   "end": 8.0
+  },
+  {
+   "word": "and",
+   "start": 8.0,
+   "end": 8.3
+  },
+  {
+   "word": "19",
+   "start": 8.3,
+   "end": 8.72
+  },
+  {
+   "word": "seconds",
+   "start": 8.72,
+   "end": 9.16
+  },
+  {
+   "word": "ago.",
+   "start": 9.16,
+   "end": 9.46
+  },
+  {
+   "word": "So",
+   "start": 9.88,
+   "end": 10.08
+  },
+  {
+   "word": "at",
+   "start": 10.08,
+   "end": 10.4
+  },
+  {
+   "word": "second",
+   "start": 10.4,
+   "end": 10.68
+  },
+  {
+   "word": "one,",
+   "start": 10.68,
+   "end": 11.08
+  },
+  {
+   "word": "the",
+   "start": 11.42,
+   "end": 11.5
+  },
+  {
+   "word": "sky",
+   "start": 11.5,
+   "end": 11.8
+  },
+  {
+   "word": "stays",
+   "start": 11.8,
+   "end": 12.14
+  },
+  {
+   "word": "bright",
+   "start": 12.14,
+   "end": 12.5
+  },
+  {
+   "word": "blue.",
+   "start": 12.5,
+   "end": 12.82
+  },
+  {
+   "word": "Birds",
+   "start": 13.58,
+   "end": 13.58
+  },
+  {
+   "word": "keep",
+   "start": 13.58,
+   "end": 13.8
+  },
+  {
+   "word": "singing.",
+   "start": 13.8,
+   "end": 14.22
+  },
+  {
+   "word": "Your",
+   "start": 14.6,
+   "end": 14.74
+  },
+  {
+   "word": "coffee",
+   "start": 14.74,
+   "end": 15.04
+  },
+  {
+   "word": "stays",
+   "start": 15.04,
+   "end": 15.34
+  },
+  {
+   "word": "warm.",
+   "start": 15.34,
+   "end": 15.72
+  },
+  {
+   "word": "Until",
+   "start": 16.48,
+   "end": 16.86
+  },
+  {
+   "word": "minute",
+   "start": 16.86,
+   "end": 17.14
+  },
+  {
+   "word": "8",
+   "start": 17.14,
+   "end": 17.52
+  },
+  {
+   "word": "hits.",
+   "start": 17.52,
+   "end": 17.9
+  },
+  {
+   "word": "Instantly,",
+   "start": 18.46,
+   "end": 18.98
+  },
+  {
+   "word": "noon",
+   "start": 19.46,
+   "end": 19.58
+  },
+  {
+   "word": "turns",
+   "start": 19.58,
+   "end": 19.88
+  },
+  {
+   "word": "into",
+   "start": 19.88,
+   "end": 20.18
+  },
+  {
+   "word": "pitch",
+   "start": 20.18,
+   "end": 20.5
+  },
+  {
+   "word": "-black",
+   "start": 20.5,
+   "end": 20.82
+  },
+  {
+   "word": "midnight.",
+   "start": 20.82,
+   "end": 21.32
+  },
+  {
+   "word": "Stars",
+   "start": 22.14,
+   "end": 22.14
+  },
+  {
+   "word": "snap",
+   "start": 22.14,
+   "end": 22.58
+  },
+  {
+   "word": "on",
+   "start": 22.58,
+   "end": 22.88
+  },
+  {
+   "word": "across",
+   "start": 22.88,
+   "end": 23.16
+  },
+  {
+   "word": "the",
+   "start": 23.16,
+   "end": 23.42
+  },
+  {
+   "word": "sky.",
+   "start": 23.42,
+   "end": 23.7
+  },
+  {
+   "word": "Every",
+   "start": 24.1,
+   "end": 24.4
+  },
+  {
+   "word": "solar",
+   "start": 24.4,
+   "end": 24.7
+  },
+  {
+   "word": "panel",
+   "start": 24.7,
+   "end": 25.02
+  },
+  {
+   "word": "on",
+   "start": 25.02,
+   "end": 25.26
+  },
+  {
+   "word": "Earth",
+   "start": 25.26,
+   "end": 25.5
+  },
+  {
+   "word": "flatlines",
+   "start": 25.5,
+   "end": 26.2
+  },
+  {
+   "word": "at",
+   "start": 26.2,
+   "end": 26.44
+  },
+  {
+   "word": "once.",
+   "start": 26.44,
+   "end": 26.82
+  },
+  {
+   "word": "And",
+   "start": 27.38,
+   "end": 27.48
+  },
+  {
+   "word": "it",
+   "start": 27.48,
+   "end": 27.6
+  },
+  {
+   "word": "gets",
+   "start": 27.6,
+   "end": 27.78
+  },
+  {
+   "word": "worse.",
+   "start": 27.78,
+   "end": 28.08
+  },
+  {
+   "word": "Gravity",
+   "start": 28.6,
+   "end": 28.94
+  },
+  {
+   "word": "travels",
+   "start": 28.94,
+   "end": 29.36
+  },
+  {
+   "word": "at",
+   "start": 29.36,
+   "end": 29.62
+  },
+  {
+   "word": "the",
+   "start": 29.62,
+   "end": 29.72
+  },
+  {
+   "word": "speed",
+   "start": 29.72,
+   "end": 29.92
+  },
+  {
+   "word": "of",
+   "start": 29.92,
+   "end": 30.04
+  },
+  {
+   "word": "light",
+   "start": 30.04,
+   "end": 30.24
+  },
+  {
+   "word": "too.",
+   "start": 30.24,
+   "end": 30.6
+  },
+  {
+   "word": "The",
+   "start": 31.06,
+   "end": 31.14
+  },
+  {
+   "word": "moment",
+   "start": 31.14,
+   "end": 31.38
+  },
+  {
+   "word": "that",
+   "start": 31.38,
+   "end": 31.66
+  },
+  {
+   "word": "last",
+   "start": 31.66,
+   "end": 32.04
+  },
+  {
+   "word": "light",
+   "start": 32.04,
+   "end": 32.3
+  },
+  {
+   "word": "wave",
+   "start": 32.3,
+   "end": 32.5
+  },
+  {
+   "word": "passes,",
+   "start": 32.5,
+   "end": 32.94
+  },
+  {
+   "word": "Earth",
+   "start": 33.38,
+   "end": 33.54
+  },
+  {
+   "word": "loses",
+   "start": 33.54,
+   "end": 33.98
+  },
+  {
+   "word": "its",
+   "start": 33.98,
+   "end": 34.28
+  },
+  {
+   "word": "leash,",
+   "start": 34.28,
+   "end": 34.62
+  },
+  {
+   "word": "flying",
+   "start": 34.9,
+   "end": 35.22
+  },
+  {
+   "word": "straight",
+   "start": 35.22,
+   "end": 35.64
+  },
+  {
+   "word": "into",
+   "start": 35.64,
+   "end": 35.9
+  },
+  {
+   "word": "deep",
+   "start": 35.9,
+   "end": 36.16
+  },
+  {
+   "word": "space",
+   "start": 36.16,
+   "end": 36.58
+  },
+  {
+   "word": "at",
+   "start": 36.58,
+   "end": 36.82
+  },
+  {
+   "word": "107",
+   "start": 36.82,
+   "end": 37.46
+  },
+  {
+   "word": ",000",
+   "start": 37.46,
+   "end": 38.44
+  },
+  {
+   "word": "kilometers",
+   "start": 38.44,
+   "end": 38.72
+  },
+  {
+   "word": "per",
+   "start": 38.72,
+   "end": 39.16
+  },
+  {
+   "word": "hour.",
+   "start": 39.16,
+   "end": 39.46
+  },
+  {
+   "word": "Five",
+   "start": 40.02,
+   "end": 40.16
+  },
+  {
+   "word": "seconds",
+   "start": 40.16,
+   "end": 40.42
+  },
+  {
+   "word": "later,",
+   "start": 40.42,
+   "end": 40.8
+  },
+  {
+   "word": "the",
+   "start": 41.12,
+   "end": 41.24
+  },
+  {
+   "word": "sun",
+   "start": 41.24,
+   "end": 41.48
+  },
+  {
+   "word": "snaps",
+   "start": 41.48,
+   "end": 41.94
+  },
+  {
+   "word": "back,",
+   "start": 41.94,
+   "end": 42.4
+  },
+  {
+   "word": "unleashing",
+   "start": 42.68,
+   "end": 43.1
+  },
+  {
+   "word": "a",
+   "start": 43.1,
+   "end": 43.28
+  },
+  {
+   "word": "violent",
+   "start": 43.28,
+   "end": 43.7
+  },
+  {
+   "word": "magnetic",
+   "start": 43.7,
+   "end": 44.18
+  },
+  {
+   "word": "shockwave",
+   "start": 44.18,
+   "end": 44.78
+  },
+  {
+   "word": "across",
+   "start": 44.78,
+   "end": 45.12
+  },
+  {
+   "word": "the",
+   "start": 45.12,
+   "end": 45.34
+  },
+  {
+   "word": "sky",
+   "start": 45.34,
+   "end": 45.64
+  },
+  {
+   "word": "and",
+   "start": 45.64,
+   "end": 45.98
+  },
+  {
+   "word": "permanently",
+   "start": 45.98,
+   "end": 46.48
+  },
+  {
+   "word": "shifting",
+   "start": 46.48,
+   "end": 46.94
+  },
+  {
+   "word": "Earth's",
+   "start": 46.94,
+   "end": 47.34
+  },
+  {
+   "word": "orbit.",
+   "start": 47.34,
+   "end": 47.58
+  },
+  {
+   "word": "So",
+   "start": 48.16,
+   "end": 48.36
+  },
+  {
+   "word": "what",
+   "start": 48.36,
+   "end": 48.92
+  },
+  {
+   "word": "breaks",
+   "start": 48.92,
+   "end": 49.2
+  },
+  {
+   "word": "civilization",
+   "start": 49.2,
+   "end": 49.68
+  },
+  {
+   "word": "first",
+   "start": 49.68,
+   "end": 50.2
+  },
+  {
+   "word": "in",
+   "start": 50.2,
+   "end": 50.44
+  },
+  {
+   "word": "those",
+   "start": 50.44,
+   "end": 50.6
+  },
+  {
+   "word": "five",
+   "start": 50.6,
+   "end": 50.82
+  },
+  {
+   "word": "seconds?",
+   "start": 50.82,
+   "end": 51.26
+  },
+  {
+   "word": "The",
+   "start": 51.26,
+   "end": 51.8
+  },
+  {
+   "word": "darkness,",
+   "start": 51.8,
+   "end": 52.2
+  },
+  {
+   "word": "the",
+   "start": 52.7,
+   "end": 52.76
+  },
+  {
+   "word": "orbit",
+   "start": 52.76,
+   "end": 53.04
+  },
+  {
+   "word": "shift,",
+   "start": 53.04,
+   "end": 53.36
+  },
+  {
+   "word": "or",
+   "start": 53.76,
+   "end": 53.84
+  },
+  {
+   "word": "pure",
+   "start": 53.84,
+   "end": 54.16
+  },
+  {
+   "word": "human",
+   "start": 54.16,
+   "end": 54.5
+  },
+  {
+   "word": "panic?",
+   "start": 54.5,
+   "end": 54.92
+  }
+ ]
+}

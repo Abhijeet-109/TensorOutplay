@@ -1,0 +1,24 @@
+{
+  "title": "What If Earth Stopped Spinning for 5 Seconds?",
+  "duration": 42.0,
+  "shots": [
+    { "id": "s01_five_seconds",    "start": 0.00,  "end": 1.30,  "scene": "01_hook",   "in": { "type": "cut" },                       "music": { "mood": "mystery", "intensity": 0.5 }, "sfx": [{ "at": 0.05, "name": "clock" }] },
+    { "id": "s02_think_feel",      "start": 1.30,  "end": 4.20,  "scene": "01_hook",   "in": { "type": "cutCurve", "dir": "left" },   "music": { "mood": "mystery", "intensity": 0.6 }, "sfx": [{ "at": 1.35, "name": "whoosh" }] },
+    { "id": "s03_barely_feel",     "start": 4.20,  "end": 6.10,  "scene": "01_hook",   "in": { "type": "zoomThrough" },               "music": { "mood": "mystery", "intensity": 0.5 }, "sfx": [] },
+    { "id": "s04_wrong",           "start": 6.10,  "end": 6.85,  "scene": "02_launch", "in": { "type": "cut" },                       "music": { "mood": "tension", "intensity": 0.8 }, "sfx": [{ "at": 6.12, "name": "impact" }] },
+    { "id": "s05_east_1670",       "start": 6.85,  "end": 11.15, "scene": "02_launch", "in": { "type": "cutCurve", "dir": "left" },   "music": { "mood": "tension", "intensity": 0.8 }, "sfx": [{ "at": 8.40, "name": "riser" }] },
+    { "id": "s06_hits_brakes",     "start": 11.15, "end": 13.30, "scene": "02_launch", "in": { "type": "zoomThrough" },               "music": { "mood": "action",  "intensity": 0.9 }, "sfx": [{ "at": 12.20, "name": "crash" }] },
+    { "id": "s07_planet_stops",    "start": 13.30, "end": 15.45, "scene": "03_storm",  "in": { "type": "cutCurve", "dir": "left" },   "music": { "mood": "action",  "intensity": 0.9 }, "sfx": [{ "at": 13.40, "name": "whoosh" }] },
+    { "id": "s08_house_launches",  "start": 15.45, "end": 18.10, "scene": "03_storm",  "in": { "type": "cutCurve", "dir": "left" },   "music": { "mood": "action",  "intensity": 1.0 }, "sfx": [{ "at": 15.55, "name": "crash" }, { "at": 16.0, "name": "wind" }] },
+    { "id": "s09_speed_of_sound",  "start": 18.10, "end": 20.25, "scene": "03_storm",  "in": { "type": "zoomThrough" },               "music": { "mood": "action",  "intensity": 1.0 }, "sfx": [{ "at": 18.25, "name": "thunder" }] },
+    { "id": "s10_shred_cities",    "start": 20.25, "end": 22.85, "scene": "04_oceans", "in": { "type": "cutCurve", "dir": "left" },   "music": { "mood": "epic",    "intensity": 1.0 }, "sfx": [{ "at": 20.40, "name": "crash" }] },
+    { "id": "s11_oceans_unbulge",  "start": 22.85, "end": 25.85, "scene": "04_oceans", "in": { "type": "inverseZoom" },               "music": { "mood": "epic",    "intensity": 0.9 }, "sfx": [{ "at": 23.40, "name": "thunder" }] },
+    { "id": "s12_survive_five",    "start": 25.85, "end": 27.45, "scene": "05_twist",  "in": { "type": "rackFocus" },                 "music": { "mood": "tension", "intensity": 0.6 }, "sfx": [{ "at": 25.95, "name": "tick" }] },
+    { "id": "s13_congrats",        "start": 27.45, "end": 28.35, "scene": "05_twist",  "in": { "type": "cut" },                       "music": { "mood": "tension", "intensity": 0.6 }, "sfx": [{ "at": 27.55, "name": "pop" }] },
+    { "id": "s14_starts_spinning", "start": 28.35, "end": 30.00, "scene": "05_twist",  "in": { "type": "zoomThrough" },               "music": { "mood": "action",  "intensity": 0.9 }, "sfx": [{ "at": 28.45, "name": "impact" }] },
+    { "id": "s15_whipped_backward","start": 30.00, "end": 33.65, "scene": "05_twist",  "in": { "type": "cutCurve", "dir": "right" },  "music": { "mood": "action",  "intensity": 1.0 }, "sfx": [{ "at": 30.15, "name": "crash" }, { "at": 30.5, "name": "swish" }] },
+    { "id": "s16_one_spot",        "start": 33.65, "end": 36.25, "scene": "06_cta",    "in": { "type": "inverseZoom" },               "music": { "mood": "wonder",  "intensity": 0.6 }, "sfx": [{ "at": 33.75, "name": "whoosh" }] },
+    { "id": "s17_north_south_pole","start": 36.25, "end": 38.20, "scene": "06_cta",    "in": { "type": "cutCurve", "dir": "left" },   "music": { "mood": "wonder",  "intensity": 0.5 }, "sfx": [{ "at": 36.30, "name": "ding" }] },
+    { "id": "s18_cta_city",        "start": 38.20, "end": 42.00, "scene": "06_cta",    "in": { "type": "rackFocus" },                 "music": { "mood": "wonder",  "intensity": 0.5 }, "sfx": [{ "at": 39.80, "name": "pop" }] }
+  ]
+}

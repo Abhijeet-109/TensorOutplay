@@ -242,3 +242,240 @@ Codified from full production audits & `tensor-outplay-micro-detail/references/s
 
 
 
+
+
+---
+
+## 13. POST-MORTEM LEARNED RULES — Earth Stops 5s (2026-11-29)
+
+> These rules were extracted from a 25-issue frame-by-frame audit of `earth-stops-5s-v2`. They are PERMANENT and NON-NEGOTIABLE from this point forward.
+
+### A. Zero Black-Frame Transitions (THE #1 RETENTION KILLER)
+- **FORBIDDEN:** Any shot boundary that produces 1 or more black frames.
+- **MANDATORY:** Every shot MUST start at full opacity (`alpha = 1`) from frame 0 of its local timeline. Use `crossFade(0.08)` overlap or explicit `"transition": "cutCurve"` in every shot's `shots.json` entry.
+- Every shot file MUST end with the scene at full opacity on its last frame — never fade to black unless explicitly directed by the script as a narrative blackout.
+- Root cause prevention: `g.clearRect` with background repaint must happen EVERY frame, not just frame 0. Never allow a shot to inherit a black state from the previous shot's cleanup.
+
+### B. Character Ground Clipping — Absolute Rule
+- **FORBIDDEN:** Any MC or secondary character visible with their body clipped by canvas edge (the "half-cut" problem).
+- **MANDATORY:** Always compute `GY = canvasHeight - 160` for 9:16 (H=1920 → GY=1760). For 16:9 (H=1080 → GY=920).
+- Always clamp character scale: `const s = Math.min(desiredScale, (canvasHeight - GY - 20) / 174)`.
+- Run a geometry sanity check: `feet_y = GY`, `head_y = GY - 174 * s`. Both must be within `[0, canvasHeight]`.
+- If the scene requires a large character and a 9:16 frame, use `bigFace` close-up shot instead of a standing figure that clips.
+
+### C. Physics-Accurate "Stop" / "Freeze" Animations
+- When the script narrates something **stopping, freezing, or slamming to a halt**, the visual MUST show:
+  1. A deceleration curve (`lerp(speed, 0, prog(t, 0, 1.2, ease.power4Out))`)
+  2. A hard freeze at exactly the right timestamp (`stopped = t > stopTime`)
+  3. A visual shock response: expanding ripple rings, equatorial crack lines, screen-shake (`cameraRig 'impact'`), freeze SFX
+- **NEVER** show the opposite direction (reversal instead of stop). Check `spinSpeed` polarity.
+
+### D. Text Chip Sizing — Always Measure First
+- **FORBIDDEN:** Hardcoded `w` values in `rr(g, x - w/2, y - 18, w, 36, 8)` pill backgrounds.
+- **MANDATORY:** Always measure text first:
+  ```js
+  const w = measure(g, label, fontSize) + 32;
+  rr(g, x - w/2, y - 18, w, 36, 8);
+  text(g, label, x, y, { ... });
+  ```
+- Minimum font size on 9:16: **30px for sublabels, 44px for primary values, 54px for headers**.
+- Minimum contrast: dark chip `#0f172a` behind ALL text that sits on a non-black background.
+
+### E. Vector/Arrow Physics Visualization
+- **FORBIDDEN:** Straight horizontal `lineTo()` arrows to represent orbital or rotational velocity.
+- **MANDATORY:** Arrows that represent motion around a sphere MUST follow the sphere's curvature using quadratic Bezier arcs.
+  ```js
+  g.beginPath();
+  g.moveTo(startX, startY);
+  g.quadraticCurveTo(cpX, cpY, endX, endY); // arc following equator curve
+  ```
+- Use animated `dashOffset` to show motion direction. Never pan/move the Earth itself to fake motion.
+
+### F. Comparison Bar Animations — Mandatory Completion
+- Any speed, temperature, or metric comparison bar MUST complete its fill animation WITHIN the shot duration.
+- Compute: `endT = shotDuration - 0.3s`. Set `prog(t, 0.3, endT)` to guarantee full fill.
+- Always draw both bars (reference + subject) side by side so the comparison is visually clear.
+- Add a pop badge (`anticipationPop`) when the subject bar overtakes the reference bar.
+
+### G. Scene Density Minimum Requirements
+- **9:16 Shorts (45s or less):** Minimum **20 shots** (not 18). Target **23–26 shots** for maximum retention.
+- **Never reuse the same background across consecutive shots** without a dramatic camera angle change.
+- Every shot MUST have at least **3 visible layered elements** (foreground + midground + background). Single-object shots in void are banned.
+- Every 2.5s within a shot must deliver a staged reveal locked to `wordTime()`.
+
+### H. Fire — Always `realisticFire()`, Never Geometric
+- **FORBIDDEN:** `g.fillStyle = 'orange'; g.arc(...)` or any flat oval/circle fire.
+- **MANDATORY:** Use `realisticFire(g, x, y, width, height, t)` from `fx2d.js` with layered ember tongues + sparks + smoke haze for every fire element, no exceptions.
+
+### I. Props Must Be Grounded
+- **FORBIDDEN:** Props (mugs, kettles, cans, books) floating in black void.
+- **MANDATORY:** Every prop MUST sit on a visible surface: desk, table, shelf, floor, grass, Polaroid frame, monitor bezel. Add contact shadow ellipse beneath every grounded prop.
+
+### J. Canonical Earth Asset — Single Source of Truth
+- **THE CANONICAL EARTH:** `aitrends-2d-studio/shared_assets/earth/earth_detailed_CANONICAL.js`
+- This is `drawDetailedEarth` with d3-geo biomes, real country borders, city lights (golden dots), cloud shells, terminator shadow, equatorial bulge, tsunami surge parameter.
+- **ALL projects** must import from this shared path. NEVER duplicate or create a second Earth file.
+- **Asset Agent:** When evaluating Earth-related scenes, there is ONLY ONE Earth asset. Refer exclusively to `earth_detailed_CANONICAL.js`. Never select `drawOrbitalEarth` for a topic that requires geographic realism.
+
+### K. Frame Count Minimum
+- **FORBIDDEN:** Rendering a 40–45s Short with fewer than 2000 frames at 30fps.
+- **MANDATORY minimum:** 2100 frames for 40–45s content. Target 2300+ frames for physics/science topics.
+- Reference benchmark: `hold-sneeze` = 2300+ frames, 23 shots → viral performance.
+- Never "hold back" on frame count. The GPU can handle it. Cheap frame count = cheap output.
+
+### L. Thumbnail — No Glow Bleed on MC Head
+- **FORBIDDEN:** Applying `shadowBlur` to the entire MC group in thumbnails — it bleeds into the background and distorts the circular head silhouette.
+- **MANDATORY:** Draw in this exact order:
+  1. Dark background gradient
+  2. MC head: `g.beginPath(); g.arc(x, y, R, 0, Math.PI*2); g.clip();` → draw face inside clip
+  3. Release clip: draw rim stroke `g.arc(x, y, R, 0, Math.PI*2); g.stroke()` — rim is OUTSIDE clip, never inside
+  4. Typography drawn last, always Anton-Regular, min `fontSize = H * 0.14` per line
+
+### M. YouTube/Instagram SEO — 2026 Algorithm Rules
+**YouTube:**
+- Deliver **ONE optimal title only** (≤50 chars, front-load the scariest consequence in first 4 words, no hashtags in title, no Alt title clutter).
+- Description MUST follow the **Earth Spinning** structure: 2-line hook + keyword-rich summary + comment CTA (`🔴 ...`) + `⏱ TIMESTAMPS` + `🧠 SOURCES & SCIENCE/PHYSICS` + **strictly lowercase `#hashtags`** (never CamelCase/mixed-case on YouTube, e.g. `#shorts #sciencefacts #physics #mindblowing`).
+- Backend Tags: 20 comma-separated lowercase keywords.
+
+**Instagram 2026 (Algorithm Changed):**
+- Instagram is NLP keyword-based, NOT hashtag-based. **Exact 5 hashtags max** (lowercase, web-verified high-reach + niche blend).
+- Caption must contain the core topic keywords naturally in the first 2 lines (NLP indexing reads full caption).
+- Front-load the tension/question in first sentence. Second sentence delivers the hook twist.
+- Do NOT write 15+ hashtags — it signals spam to the 2026 Meta algorithm.
+
+### N. Summary Agent Deliverable Standard
+- Final deliverable report MUST include a **clickable file table** with links to: final video, thumbnail, youtube.md, instagram.md — WITHOUT requiring the user to ask twice.
+- Format:
+  ```
+  | File | Link |
+  |---|---|
+  | 🎥 Final Video | [filename.mp4](file:///path) |
+  | 🖼️ Thumbnail | [thumb.png](file:///path) |
+  | 📄 YouTube SEO | [youtube.md](file:///path) |
+  | 📄 Instagram SEO | [instagram.md](file:///path) |
+  ```
+
+
+---
+
+## 14. POST-MORTEM LEARNED RULES — Sun Disappears 5s (2026-11-29)
+
+> Extracted from a full frame-by-frame + timestamp audit of the sun-disappears-5s video. PERMANENT. NON-NEGOTIABLE.
+
+### A. CHARACTER EMOTION & BODY LANGUAGE — The #1 Engagement Failure
+
+- **FORBIDDEN:** Using `EXPR.smile` or `EXPR.neutral` during tension, horror, disaster, or science-reveal scenes.
+- **MANDATORY expression matching by scene type:**
+  - Calm intro / normal-life scenes → `EXPR.happy`, `EXPR.smile`
+  - Worrying build-up / approaching threat → `EXPR.worried`, `EXPR.nervous`
+  - Shocking event hits → `EXPR.shocked` (never `shock` — that key is invalid)
+  - Horror / gravity loss / disaster → `EXPR.scared`, `EXPR.panic`
+  - Realization / narrator direct address → `EXPR.realization`
+  - **Valid EXPR keys ONLY:** `neutral, happy, joy, smile, surprised, shocked, scared, worried, nervous, angry, determined, sad, cry, smirk, sleepy, thinking, confused, awe, realization, panic` — no others exist.
+
+### B. CHARACTER MOUTH / TALK ANIMATION — Non-Negotiable
+
+- **FORBIDDEN:** Any character who is a narrator or speaker having `talk: 0` or no `talk:` key during their speaking beat.
+- **MANDATORY:** Every speaking character MUST have `talk: 0.5 + Math.sin(t * 4.5) * 0.25` (or similar pulse) for active lip movement. Reserve `talk: 0` ONLY for silent reaction shots.
+- Body sway during speech: `x: baseX + Math.sin(t * 2.2) * 8` — characters must feel alive.
+
+### C. CHARACTER POSE MUST MATCH EMOTION
+
+- **FORBIDDEN:** Static `POSES.relaxed` or `POSES.stand` on a character who is supposed to be shocked, scared, or panicking.
+- **MANDATORY pose matching:**
+  - Shocked / scared → `POSES.handsOnHead`
+  - Narrating / explaining → `POSES.talk`, `POSES.explain`, `POSES.wave`
+  - Panic / terror → `POSES.handsOnHead`, `POSES.shrug`, `POSES.reach`
+  - Direct audience address → `POSES.point` or `POSES.pointUp`
+  - Seated drinking → `POSES.phone` (arm raised to face), not `POSES.sit` (stationary)
+
+### D. SEATED FIGURE & PROP SIZING — Never Clip, Never Giant Props
+
+- **FORBIDDEN:** `drawSeatedFigure` without a visible chair drawn FIRST that spans from seat to floor.
+- **MANDATORY chair construction order:**
+  1. Draw grounded shadow ellipse beneath chair
+  2. Draw chair backrest posts (tall enough: `seatY - 220` to `GY`)
+  3. Draw horizontal slats on backrest
+  4. Draw front legs (`seatY` to `GY`)
+  5. Draw seat cushion
+  6. THEN call `drawSeatedFigure(g, { ..., clipY: seatY })`
+- **FORBIDDEN:** Oversized props: coffee mug scale `> 1.0` when character scale is `~1.7`. Mug at scale `1.85` fills the entire frame.
+- **MANDATORY:** Any café table prop scale must be `≤ 1.0` when the character seated next to it is at scale `1.7–1.85`.
+
+### E. SFX MUST MATCH EMOTIONAL TONE — Zero Happy SFX in Horror Scenes
+
+- **FORBIDDEN:** `ding`, `pop`, `swish` SFX on horror / science-tension / disaster shots.
+- **SFX mapping by scene mood:**
+  - Build-up → `riser`, `tick`, `freeze`
+  - Disaster / blackout → `thunder`, `impact`, `crash`
+  - Electrical failure → `buzz`, `glitch`
+  - Tension hold → `heartbeat`, `wind`
+  - Normal-life → `wind`, `shimmer`, `whoosh`
+  - Sun re-ignition → `impact`, `thunder`
+  - CTA → `tick`, `riser`
+- Never use `ding` or `pop` on any shot with `mood: tension`, `dark`, `epic`, or `action`.
+
+### F. TELEMETRY BARS MUST NOT COVER KEY SCENE ELEMENTS
+
+- **FORBIDDEN:** Comparison bar HUD box placed at `y < 1500` in a 9:16 (H=1920) frame if the shot contains solar panels, planets, or character actions in `y: 800–1400`.
+- **MANDATORY:** Data bars in solar-farm / space / action scenes start at `y ≥ 1500` minimum.
+
+### G. GRAVITY/SHOCKWAVE VISUALIZATION — Circular Rings, Not Vertical Stripes
+
+- **FORBIDDEN:** Rendering a gravity wave, spacetime ripple, or light wavefront as a vertical colored stripe (`g.fillRect`). This looks like a cheap PowerPoint slide.
+- **MANDATORY:** Gravity waves and light fronts MUST be rendered as **radial expanding circular rings**:
+  ```js
+  const ripR = lerp(startR, maxR, prog(t, start, end, ease.power2Out));
+  g.strokeStyle = `rgba(253,224,71,${clamp(1 - p * 0.65)})`;
+  g.lineWidth = 12; g.shadowBlur = 28; g.shadowColor = '#fde047';
+  g.beginPath(); g.arc(cx, cy, ripR, 0, Math.PI * 2); g.stroke();
+  ```
+  Add secondary + tertiary rings at `0.78x` and `0.55x` radius for depth.
+
+### H. ORBITAL VELOCITY ARROWS — Must Coil Around the Planet
+
+- **FORBIDDEN:** A straight Bezier arc that only passes over the front face of Earth.
+- **MANDATORY:** Orbital velocity arrows MUST use a two-pass clip technique:
+  1. **Rear arc:** clip to outside Earth → draw dashed arc behind planet
+  2. **Front arc:** unclipped → draw solid arc over planet surface
+  3. **Arrowhead** at arc terminus, rotated to tangent direction
+
+### I. bigFace — SHOCKED Expression for Horror Topics, Never Smile
+
+- **FORBIDDEN:** `bigFace` with `expr: EXPR.smile` or `EXPR.happy` during any horror / disaster scene.
+- **MANDATORY:** Horror `bigFace` → `expr: EXPR.shocked`, `rimColor: '#ef4444'`, `rim2: { color: '#7ee8ff', side: 1 }`, `talk: 0.6`, Y-axis bob `Math.sin(t * 3.5) * 8`.
+
+### J. CTA FINAL SHOT — Large Readable Options, No Tiny Single-Line Text
+
+- **FORBIDDEN:** Rendering 3 vote options as a single compact line like `'Darkness · Orbit · Panic'` at 34px.
+- **MANDATORY 3-chip CTA pattern:** Each option gets its own full-width chip with `size: 48px`, staggered `globalAlpha` fade-in. Hook question above: `size: 84px`, weight 900.
+
+### K. ORBIT SHIFT — Old vs New Orbit Must Be Labeled
+
+- **FORBIDDEN:** Showing two orbital ellipses without text labels.
+- **MANDATORY:** Always add `text(g, 'OLD ORBIT', ...)` on original path and `text(g, 'NEW ORBIT +XXX KM', ...)` on shifted path, faded in with `globalAlpha` as shift progresses.
+
+### L. THUMBNAIL — MC Must Show TERRIFIED Expression for Horror Topics
+
+- **FORBIDDEN:** MC showing `smile` or `neutral` on any horror/disaster/science-shock thumbnail.
+- **MANDATORY:** Horror topic thumbnail MC must show: large white circle eyes (`R ≈ 36–40px`), slanted sorrowful brows `/ \`, flat horizontal dash mouth (width `≈ 85px, height ≈ 18px`). Match `--mascot-t` to a shocked/scared bigFace frame from the rendered video for authenticity.
+
+
+### M. CRITICAL ENGINE BUG FIX — `expr` MUST BE A STRING, NEVER `EXPR.xxx` OBJECT
+- **ROOT CAUSE OF "SMILING" & "BOWLING BALL" BUGS:** In `engine/rig2d.js`, `face()` resolves expressions via `EXPR[o.expr]`.
+- **FORBIDDEN:** Passing `expr: EXPR.shocked`, `expr: EXPR.scared`, `expr: EXPR.worried`, etc. Passing an object makes `EXPR[object]` evaluate to `undefined` and silently fall back to `EXPR.neutral` (**dot eyes, NO eyebrows, small smile** — which turns `bigFace` with `talk` into a 3-dot bowling ball!).
+- **MANDATORY:** ALWAYS pass `expr` as a **lowercase string**:
+  - `expr: 'scared'`, `expr: 'terrified'`, `expr: 'shocked'`, `expr: 'panic'`, `expr: 'realization'`, `expr: 'worried'`, `expr: 'happy'`, `expr: 'smile'`, `expr: 'angry'`.
+- **TERRIFIED / SHOCKED CLOSE-UP RECIPE (`bigFace`):** To get the expressive wide eyes with pupils + slanted worried eyebrows (`/ \`) + open O mouth (never 3 dots):
+  - Use `expr: 'realization'` (wide eyes w/ pupils + worried brows + O mouth) or `expr: 'scared'` with `face: { eyes: 'wide', brows: 'worried', mouth: 'o' }` — and NEVER pass `talk` on a silent shocked freeze-frame!
+
+### N. MANDATORY HUMAN APPROVAL GATE AFTER QC CONTACT SHEET
+- **PERMANENT WORKFLOW RULE:** After running `--sheet` contact sheet QC (`node render.mjs --project <proj> --sheet --scale 0.5`) and inspecting it with `read_file`:
+  1. **STOP before running the full MP4 render.**
+  2. Present the QC contact sheet to the user and explicitly ask for **human approval** to proceed to full render OR feedback on any frame/reaction/layout issues.
+  3. If the user points out issues, fix them and re-render ONLY `--sheet` until the user explicitly approves.
+  4. **NEVER burn GPU/time on a full MP4 render without user approval of the QC contact sheet.**
+
+### O. HUD / TELEMETRY BAR PLACEMENT & 3D ORBITAL COIL
+- **Telemetry / Progress Bars:** Always place progress bars in **empty negative space** (e.g., open sky above solar panels at `y = 480–820`), NEVER overlapping the subject (solar panels, characters, props).
+- **3D Orbital / Velocity Arrow:** Must pass **behind** the planet (tilted ellipse rear arc clipped outside planet) and sweep **across the front face** of the planet — never trace the outer circumference.
