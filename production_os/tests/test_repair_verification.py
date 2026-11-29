@@ -576,7 +576,10 @@ class TestWorkflowGraph:
 
             # Now create real non-empty synthetic files
             vid = tmp_p / "vid.mp4"; vid.write_bytes(b"mp4bytes")
-            thm = tmp_p / "thm.png"; thm.write_bytes(b"pngbytes")
+            thm = tmp_p / "thm.png"
+            from PIL import Image as _PILImg
+            _timg = _PILImg.new("RGB", (1080, 1920), color=(18, 14, 24))
+            _timg.save(str(thm), format="PNG")
             yt = tmp_p / "yt.md"; yt.write_text("yt", encoding="utf-8")
             ig = tmp_p / "ig.md"; ig.write_text("ig", encoding="utf-8")
             good_state = {

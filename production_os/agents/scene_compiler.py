@@ -484,7 +484,7 @@ class GenericSceneCompiler:
             lines.append(f"      drawHumanAnatomyLayer(gg, '{layer_name}', cx, cy, 1.0, lt, {{}});")
 
         elif fn_name in ("drawRealisticLungs", "drawAnatomicalHeart", "drawAnatomicalKidneys", "drawAnatomicalStomach", "drawRealisticEar", "drawWorldMap"):
-            lines.append(f"      {fn_name}(gg, lt, {{ cx, cy, scale: 1.0 }});")
+            lines.append(f"      {fn_name}(gg, lt, {{ x: cx, y: cy, s: 1.0 }});")
 
         elif fn_name == "drawAerodynamicCar":
             direction = 1 if "right" not in shot.get("beat", "").lower() else -1

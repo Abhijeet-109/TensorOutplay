@@ -416,15 +416,17 @@ class ProductionWorkflowEngine:
         Checks:
         1. Run provenance — all artifacts registered to this run_id
         2. ffprobe stream validation — real video+audio streams
-        3. Thumbnail dimensions and readability
+        3. Thumbnail dimensions and readability (with real image decoding)
         4. All required artifacts present
         5. No stale outputs from prior runs
         """
         import subprocess, json as _json
-        run_id = state["run_id"]
+        run_id = state.get("run_id", "unknown")
+        project_id = state.get("project_id", "unknown")
         fmt = state.get("video_format", "short")
         failures = []
         warnings = []
+        passed = False
 
         def probe_media(path_str):
             try:
@@ -437,117 +439,142 @@ class ProductionWorkflowEngine:
             except Exception:
                 return {}
 
-        # 1. Final video check
-        video_path = state.get("final_video_path")
-        dry_run = state.get("dry_run", False)
-        if not video_path:
-            failures.append("FAIL: final_video_path is None — render did not complete.")
-        else:
-            vp = Path(video_path)
-            if not vp.exists():
-                failures.append(f"FAIL: Final video not found at {video_path}")
-            elif vp.stat().st_size == 0:
-                failures.append(f"FAIL: Final video is empty (0 bytes)")
+        try:
+            # 1. Final video check
+            video_path = state.get("final_video_path")
+            dry_run = state.get("dry_run", False)
+            if not video_path:
+                failures.append("FAIL: final_video_path is None — render did not complete.")
             else:
-                # If artifact is registered in DB, verify provenance
-                has_artifacts = bool(self.db.get_artifacts_for_run(run_id))
-                if has_artifacts and not self.db.is_artifact_from_run(video_path, run_id):
-                    failures.append(
-                        f"FAIL: {vp.name} is NOT registered to run {run_id}. "
-                        f"This may be a stale output from a previous run."
+                vp = Path(video_path)
+                if not vp.exists():
+                    failures.append(f"FAIL: Final video not found at {video_path}")
+                elif vp.stat().st_size == 0:
+                    failures.append(f"FAIL: Final video is empty (0 bytes)")
+                else:
+                    # If artifact is registered in DB, verify provenance
+                    has_artifacts = bool(self.db.get_artifacts_for_run(run_id))
+                    if has_artifacts and not self.db.is_artifact_from_run(video_path, run_id):
+                        failures.append(
+                            f"FAIL: {vp.name} is NOT registered to run {run_id}. "
+                            f"This may be a stale output from a previous run."
+                        )
+                    # ffprobe stream validation (for real renders >= 10KB)
+                    if vp.stat().st_size >= 10000:
+                        probe = probe_media(str(vp))
+                        streams = probe.get("streams", [])
+                        video_streams = [s for s in streams if s.get("codec_type") == "video"]
+                        audio_streams = [s for s in streams if s.get("codec_type") == "audio"]
+
+                        if not video_streams:
+                            failures.append("FAIL: No video stream found in final MP4.")
+                        else:
+                            vs = video_streams[0]
+                            dur_v = float(vs.get("duration", 0) or probe.get("format", {}).get("duration", 0))
+                            if dur_v < 1.0:
+                                failures.append(f"FAIL: Video stream duration is only {dur_v:.1f}s — incomplete render.")
+                            w, h = int(vs.get("width", 0)), int(vs.get("height", 0))
+                            expected_vertical = fmt in ("short", "9:16")
+                            if expected_vertical and w > h:
+                                warnings.append(f"WARNING: Expected vertical (9:16) but got {w}x{h}.")
+                            elif not expected_vertical and w < h:
+                                warnings.append(f"WARNING: Expected horizontal (16:9) but got {w}x{h}.")
+
+                        if not audio_streams:
+                            failures.append("FAIL: No audio stream found in media file — video is silent.")
+                        else:
+                            as_ = audio_streams[0]
+                            dur_a = float(as_.get("duration", 0) or probe.get("format", {}).get("duration", 0))
+                            if dur_a < 1.0:
+                                failures.append(f"FAIL: Audio stream duration is only {dur_a:.1f}s.")
+
+            # 2. Thumbnail check with real image decoding and dimension validation
+            thumb_path = state.get("thumbnail_path")
+            if not thumb_path:
+                failures.append("FAIL: No thumbnail generated — thumbnail_path is None.")
+            else:
+                tp = Path(thumb_path)
+                if not tp.exists():
+                    failures.append(f"FAIL: Thumbnail not found at {thumb_path}")
+                elif tp.stat().st_size == 0:
+                    failures.append(f"FAIL: Thumbnail is empty (0 bytes)")
+                else:
+                    try:
+                        from PIL import Image
+                        with Image.open(str(tp)) as img:
+                            img.verify()
+                        with Image.open(str(tp)) as img:
+                            tw, th = img.size
+                            if tw < 10 or th < 10:
+                                failures.append(f"FAIL: Thumbnail dimensions too small: {tw}x{th}")
+                            expected_vertical = fmt in ("short", "9:16")
+                            if expected_vertical and tw > th:
+                                warnings.append(f"WARNING: Thumbnail expected vertical but got {tw}x{th}")
+                            elif not expected_vertical and tw < th:
+                                warnings.append(f"WARNING: Thumbnail expected horizontal but got {tw}x{th}")
+                    except Exception as decode_err:
+                        failures.append(f"FAIL: Thumbnail image corrupted or failed decoding: {decode_err}")
+
+            # 3. Contact sheet
+            sheet_path = state.get("contact_sheet_path")
+            if not sheet_path or not Path(sheet_path).exists():
+                warnings.append("WARNING: Contact sheet not found.")
+
+            # 4. Packaging validation (supports both nested GrowthAgent output and legacy structure)
+            pkg = state.get("packaging")
+            pkg_paths = state.get("packaging_paths") or {}
+            if not pkg and not pkg_paths:
+                failures.append("FAIL: No growth packaging generated.")
+            elif pkg:
+                yt_pkg = pkg.get("youtube") if isinstance(pkg.get("youtube"), dict) else pkg
+                yt_title = yt_pkg.get("title") or yt_pkg.get("youtube_title")
+                yt_desc = yt_pkg.get("description")
+                yt_tags = yt_pkg.get("tags")
+
+                if not yt_title:
+                    failures.append("FAIL: Growth packaging missing YouTube title.")
+                if not yt_desc:
+                    failures.append("FAIL: Growth packaging missing YouTube description.")
+                if not yt_tags:
+                    failures.append("FAIL: Growth packaging missing YouTube tags.")
+
+                ig_pkg = pkg.get("instagram")
+                if ig_pkg and isinstance(ig_pkg, dict):
+                    if not ig_pkg.get("caption_primary") and not ig_pkg.get("caption_variations"):
+                        warnings.append("WARNING: Growth packaging missing Instagram caption.")
+
+            passed = len(failures) == 0
+
+        except Exception as unhandled_err:
+            failures.append(f"FAIL: Unexpected supervisor exception: {unhandled_err}")
+            passed = False
+
+        finally:
+            self.db.record_run(
+                run_id, project_id,
+                "supervisor_passed" if passed else "supervisor_failed",
+                status="in_progress" if passed else "failed"
+            )
+            if not passed:
+                try:
+                    self.db.save_session_handoff(
+                        project_id=project_id,
+                        run_id=run_id,
+                        current_stage="supervisor_failed",
+                        state={
+                            **{k: v for k, v in state.items() if isinstance(v, (str, int, float, bool, list, dict, type(None)))},
+                            "supervisor_failures": failures,
+                            "supervisor_warnings": warnings,
+                        },
+                        pending_actions=["review_failures", "manual_recovery"],
                     )
-                # ffprobe stream validation (for real renders >= 10KB)
-                if vp.stat().st_size >= 10000:
-                    probe = probe_media(str(vp))
-                    streams = probe.get("streams", [])
-                    video_streams = [s for s in streams if s.get("codec_type") == "video"]
-                    audio_streams = [s for s in streams if s.get("codec_type") == "audio"]
-
-                    if not video_streams:
-                        failures.append("FAIL: No video stream found in final MP4.")
-                    else:
-                        vs = video_streams[0]
-                        dur_v = float(vs.get("duration", 0) or probe.get("format", {}).get("duration", 0))
-                        if dur_v < 1.0:
-                            failures.append(f"FAIL: Video stream duration is only {dur_v:.1f}s — incomplete render.")
-                        w, h = int(vs.get("width", 0)), int(vs.get("height", 0))
-                        expected_vertical = fmt in ("short", "9:16")
-                        if expected_vertical and w > h:
-                            warnings.append(f"WARNING: Expected vertical (9:16) but got {w}x{h}.")
-                        elif not expected_vertical and w < h:
-                            warnings.append(f"WARNING: Expected horizontal (16:9) but got {w}x{h}.")
-
-                    if not audio_streams:
-                        failures.append("FAIL: No audio stream found in media file — video is silent.")
-                    else:
-                        as_ = audio_streams[0]
-                        dur_a = float(as_.get("duration", 0) or probe.get("format", {}).get("duration", 0))
-                        if dur_a < 1.0:
-                            failures.append(f"FAIL: Audio stream duration is only {dur_a:.1f}s.")
-
-        # 2. Thumbnail check
-        thumb_path = state.get("thumbnail_path")
-        if not thumb_path:
-            failures.append("FAIL: No thumbnail generated — thumbnail_path is None.")
-        else:
-            tp = Path(thumb_path)
-            if not tp.exists():
-                failures.append(f"FAIL: Thumbnail not found at {thumb_path}")
-            elif tp.stat().st_size == 0:
-                failures.append(f"FAIL: Thumbnail is empty (0 bytes)")
-
-        # 3. Contact sheet
-        sheet_path = state.get("contact_sheet_path")
-        if not sheet_path or not Path(sheet_path).exists():
-            warnings.append("WARNING: Contact sheet not found.")
-
-        # 4. Packaging validation (supports both nested GrowthAgent output and legacy structure)
-        pkg = state.get("packaging")
-        pkg_paths = state.get("packaging_paths") or {}
-        if not pkg and not pkg_paths:
-            failures.append("FAIL: No growth packaging generated.")
-        elif pkg:
-            yt_pkg = pkg.get("youtube") if isinstance(pkg.get("youtube"), dict) else pkg
-            yt_title = yt_pkg.get("title") or yt_pkg.get("youtube_title")
-            yt_desc = yt_pkg.get("description")
-            yt_tags = yt_pkg.get("tags")
-
-            if not yt_title:
-                failures.append("FAIL: Growth packaging missing YouTube title.")
-            if not yt_desc:
-                failures.append("FAIL: Growth packaging missing YouTube description.")
-            if not yt_tags:
-                failures.append("FAIL: Growth packaging missing YouTube tags.")
-
-            ig_pkg = pkg.get("instagram")
-            if ig_pkg and isinstance(ig_pkg, dict):
-                if not ig_pkg.get("caption_primary") and not ig_pkg.get("caption_variations"):
-                    warnings.append("WARNING: Growth packaging missing Instagram caption.")
-
-        passed = len(failures) == 0
-        self.db.record_run(
-            run_id, state["project_id"],
-            "supervisor_passed" if passed else "supervisor_failed",
-            status="in_progress" if passed else "failed"
-        )
-        if not passed:
-            # Persist durable failure handoff BEFORE releasing lock so recovery
-            # can read it even after lock is gone.
-            try:
-                self.db.save_session_handoff(
-                    project_id=state.get("project_id", ""),
-                    run_id=run_id,
-                    current_stage="supervisor_failed",
-                    state={
-                        **{k: v for k, v in state.items() if isinstance(v, (str, int, float, bool, list, dict, type(None)))},
-                        "supervisor_failures": failures,
-                        "supervisor_warnings": warnings,
-                    },
-                    pending_actions=["review_failures", "manual_recovery"],
-                )
-            except Exception:
-                pass  # Never let handoff persistence block lock release
-            self.db.release_run_lock(run_id)
+                except Exception as handoff_err:
+                    failures.append(f"FAIL: Failed to persist failure handoff: {handoff_err}")
+                finally:
+                    try:
+                        self.db.release_run_lock(run_id)
+                    except Exception:
+                        pass
 
         return {
             "stage": "supervisor_complete",
@@ -558,8 +585,9 @@ class ProductionWorkflowEngine:
 
     def _node_supervisor_failure_report(self, state: ProductionState) -> Dict[str, Any]:
         """
-        Dedicated failure-report node.  Always executed on supervisor failure so:
+        Dedicated failure-report node. Always executed on supervisor failure so:
         - a durable failure report lands in the DB / handoff record
+        - persistence is verified (does not silently swallow errors)
         - the run lock is confirmed released
         - the graph still terminates through a named node (not a silent END)
         """
@@ -567,6 +595,8 @@ class ProductionWorkflowEngine:
         project_id = state.get("project_id", "unknown")
         failures = state.get("supervisor_failures") or []
         warnings = state.get("supervisor_warnings") or []
+        persistence_verified = False
+        persistence_error = None
 
         failure_report = {
             "type": "supervisor_failure_report",
@@ -592,14 +622,28 @@ class ProductionWorkflowEngine:
                 },
                 pending_actions=["review_failures", "manual_recovery"],
             )
-        except Exception:
-            pass
-        # Guarantee lock is released even if already released by _node_supervisor
-        try:
-            self.db.release_run_lock(run_id)
-        except Exception:
-            pass
-        return {"final_report": failure_report}
+            # Verify persistence by reading back from database
+            saved = self.db.get_latest_session_handoff(project_id)
+            if not saved or saved.get("run_id") != run_id or saved.get("current_stage") != "supervisor_failure_report":
+                raise RuntimeError(f"Session handoff verification failed for run {run_id}: record missing or mismatch")
+            persistence_verified = True
+        except Exception as e:
+            persistence_verified = False
+            persistence_error = str(e)
+            failures.append(f"FAIL: Failure report persistence failed: {e}")
+        finally:
+            try:
+                self.db.release_run_lock(run_id)
+            except Exception:
+                pass
+
+        failure_report["persistence_verified"] = persistence_verified
+        if persistence_error:
+            failure_report["persistence_error"] = persistence_error
+            # Non-negotiable: do not silently swallow database failures and report success
+            raise RuntimeError(f"Verified persistence failure for run {run_id}: {persistence_error}")
+
+        return {"final_report": failure_report, "persistence_verified": True}
 
     def _node_final_report(self, state: ProductionState) -> Dict[str, Any]:
         """

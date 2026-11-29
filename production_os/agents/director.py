@@ -135,6 +135,7 @@ class DirectorAgent:
             except Exception:
                 data = {}
 
+        channel_fit = data.get("channel_fit_score")
         return {
             "topic": raw_topic,
             "video_format": video_format,
@@ -142,6 +143,8 @@ class DirectorAgent:
             "hook": data.get("hook", f"{raw_topic}. You still have seconds to act."),
             "emotional_stake": data.get("emotional_stake", "Thermal inertia keeps you alive, but hope dies first."),
             "core_twist": data.get("core_twist", "The physical reality is slower and stranger than the movies depict."),
+            "channel_fit_score": channel_fit,
+            "channel_fit_notes": data.get("channel_fit_notes", data.get("notes", "")),
             "metrics": res
         }
 
