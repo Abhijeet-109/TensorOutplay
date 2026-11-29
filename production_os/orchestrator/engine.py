@@ -531,6 +531,22 @@ class ProductionWorkflowEngine:
             status="in_progress" if passed else "failed"
         )
         if not passed:
+            # Persist durable failure handoff BEFORE releasing lock so recovery
+            # can read it even after lock is gone.
+            try:
+                self.db.save_session_handoff(
+                    project_id=state.get("project_id", ""),
+                    run_id=run_id,
+                    current_stage="supervisor_failed",
+                    state={
+                        **{k: v for k, v in state.items() if isinstance(v, (str, int, float, bool, list, dict, type(None)))},
+                        "supervisor_failures": failures,
+                        "supervisor_warnings": warnings,
+                    },
+                    pending_actions=["review_failures", "manual_recovery"],
+                )
+            except Exception:
+                pass  # Never let handoff persistence block lock release
             self.db.release_run_lock(run_id)
 
         return {
@@ -539,6 +555,51 @@ class ProductionWorkflowEngine:
             "supervisor_failures": failures,
             "supervisor_warnings": warnings,
         }
+
+    def _node_supervisor_failure_report(self, state: ProductionState) -> Dict[str, Any]:
+        """
+        Dedicated failure-report node.  Always executed on supervisor failure so:
+        - a durable failure report lands in the DB / handoff record
+        - the run lock is confirmed released
+        - the graph still terminates through a named node (not a silent END)
+        """
+        run_id = state.get("run_id", "unknown")
+        project_id = state.get("project_id", "unknown")
+        failures = state.get("supervisor_failures") or []
+        warnings = state.get("supervisor_warnings") or []
+
+        failure_report = {
+            "type": "supervisor_failure_report",
+            "run_id": run_id,
+            "project_id": project_id,
+            "supervisor_failures": failures,
+            "supervisor_warnings": warnings,
+            "recovery_instructions": [
+                "Review supervisor_failures for root causes.",
+                "Check final video, thumbnail, and packaging completeness.",
+                "Re-run from the failed stage after fixing the reported issue.",
+            ],
+        }
+        try:
+            self.db.record_run(run_id, project_id, "failure_report_saved", status="failed")
+            self.db.save_session_handoff(
+                project_id=project_id,
+                run_id=run_id,
+                current_stage="supervisor_failure_report",
+                state={
+                    **{k: v for k, v in state.items() if isinstance(v, (str, int, float, bool, list, dict, type(None)))},
+                    "failure_report": failure_report,
+                },
+                pending_actions=["review_failures", "manual_recovery"],
+            )
+        except Exception:
+            pass
+        # Guarantee lock is released even if already released by _node_supervisor
+        try:
+            self.db.release_run_lock(run_id)
+        except Exception:
+            pass
+        return {"final_report": failure_report}
 
     def _node_final_report(self, state: ProductionState) -> Dict[str, Any]:
         """
@@ -688,7 +749,7 @@ class ProductionWorkflowEngine:
     def _gate_supervisor(self, state: ProductionState) -> str:
         if state.get("supervisor_passed") is True:
             return "final_report"
-        return "supervisor_failed_end"
+        return "supervisor_failure_report"
 
     # ------------------------------------------------------------------
     # Graph Construction
@@ -706,6 +767,7 @@ class ProductionWorkflowEngine:
         workflow.add_node("studio_full_render", self._node_studio_full_render)
         workflow.add_node("growth_packaging", self._node_growth_packaging)
         workflow.add_node("supervisor", self._node_supervisor)              # NEW
+        workflow.add_node("supervisor_failure_report", self._node_supervisor_failure_report)  # NEW
         workflow.add_node("final_report", self._node_final_report)          # NEW
 
         workflow.set_entry_point("research_and_facts")
@@ -745,13 +807,14 @@ class ProductionWorkflowEngine:
         # After growth packaging: supervisor validates everything
         workflow.add_edge("growth_packaging", "supervisor")
 
-        # Supervisor gate: final report or failure
+        # Supervisor gate: final report or failure-report node (never silent END)
         workflow.add_conditional_edges(
             "supervisor",
             self._gate_supervisor,
-            {"final_report": "final_report", "supervisor_failed_end": END}
+            {"final_report": "final_report", "supervisor_failure_report": "supervisor_failure_report"}
         )
 
+        workflow.add_edge("supervisor_failure_report", END)
         workflow.add_edge("final_report", END)
         return workflow.compile(checkpointer=self.checkpointer)
 
