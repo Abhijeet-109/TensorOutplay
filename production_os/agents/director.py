@@ -75,14 +75,46 @@ class DirectorAgent:
         self.router = router
         self.db = db
 
-    def evaluate_topic(self, raw_topic: str, video_format: str = "short") -> Dict[str, Any]:
-        """Dynamically evaluates topic research, expectation flip, and tension hooks."""
+    def evaluate_topic(self, raw_topic: str, video_format: str = "short",
+                       channel_metrics: Dict[str, Any] = None) -> Dict[str, Any]:
+        """Dynamically evaluates topic research, expectation flip, and tension hooks.
+
+        Args:
+            raw_topic: The proposed video topic.
+            video_format: "short" or "longform".
+            channel_metrics: Optional structured channel performance data from analytics.
+                Expected keys: avg_view_duration_sec, top_performing_topics, ctr_percent,
+                subscriber_count, comments_per_view_ratio, best_performing_format.
+        """
+        metrics_context = ""
+        if channel_metrics and isinstance(channel_metrics, dict):
+            avd = channel_metrics.get("avg_view_duration_sec")
+            top_topics = channel_metrics.get("top_performing_topics", [])
+            ctr = channel_metrics.get("ctr_percent")
+            best_fmt = channel_metrics.get("best_performing_format", video_format)
+            metrics_context = (
+                f"\n\nChannel Performance Context (use this to sharpen your evaluation):\n"
+                f"- Average view duration: {avd:.1f}s\n" if avd else ""
+            )
+            if top_topics:
+                metrics_context += f"- Top performing topics: {', '.join(str(t) for t in top_topics[:5])}\n"
+            if ctr:
+                metrics_context += f"- Current CTR: {ctr:.2f}%\n"
+            if best_fmt:
+                metrics_context += f"- Best performing format: {best_fmt}\n"
+            metrics_context += (
+                "Use this data to assess whether this topic aligns with proven audience behavior "
+                "or represents a calculated departure. Flag any tension with the existing data."
+            )
+
         prompt = (
             f"You are the Director of high-retention animated science videos for channel Tensor Outplay. "
             f"Evaluate the viral potential of this topic: '{raw_topic}' for format '{video_format}'. "
             f"Identify: 1) What the audience thinks happens vs what actually happens scientifically. "
             f"2) A 3-second tension hook line. 3) The emotional/physical stake. "
-            f"Return strict JSON with keys: 'angle', 'hook', 'emotional_stake', 'core_twist'."
+            f"4) Why this topic is or isn't a good bet based on channel data provided."
+            f"{metrics_context}"
+            f"\nReturn strict JSON with keys: 'angle', 'hook', 'emotional_stake', 'core_twist', 'channel_fit_score' (0-10)."
         )
         res = self.router.execute_text_completion("viral_topic_research", prompt)
         content = res["content"]

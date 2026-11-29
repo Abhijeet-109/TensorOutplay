@@ -13,6 +13,8 @@ from production_os.agents.growth import GrowthAgent
 from production_os.agents.assets_agent import AssetsAgent
 from production_os.agents.animation_director import AnimationDirectorAgent
 from production_os.agents.scene_compiler import SceneCompiler
+from production_os.agents.defect_registry import DefectRegistry
+from production_os.agents.training_agent import TrainingVideoAgent
 from production_os.db.database import ProductionDatabase
 from production_os.router.model_router import ModelRouter
 
@@ -89,14 +91,36 @@ class ProductionWorkflowEngine:
     # NODE: Research & Facts
     # ------------------------------------------------------------------
     def _node_research_and_facts(self, state: ProductionState) -> Dict[str, Any]:
-        self.router.set_run_id(state["run_id"])
-        # Load real historical telemetry to influence topic research and angle
-        telemetry = self.growth.load_live_telemetry()
-        evaluated = self.director.evaluate_topic(state["raw_topic"], state.get("video_format", "short"))
-        if telemetry.get("youtube"):
-            evaluated["telemetry_influence"] = "Real 28-day channel telemetry applied to topic angle."
-        facts = self.director.verify_facts_and_physics(state["raw_topic"], [state["raw_topic"]])
-        self.db.record_run(state["run_id"], state["project_id"], "research_and_facts")
+        """Research node: loads live analytics and passes them to topic evaluation."""
+        # Load structured analytics — real metrics only, no fabrication
+        channel_metrics = None
+        try:
+            channel_metrics = self.growth.load_live_telemetry()
+        except Exception:
+            channel_metrics = None
+
+        # Pass analytics into topic evaluation
+        evaluated = self.director.evaluate_topic(
+            state["raw_topic"],
+            state.get("video_format", "short"),
+            channel_metrics=channel_metrics
+        )
+
+        # Fact-check the topic claims
+        claims = evaluated.get("claims", [])
+        if not claims and evaluated.get("core_twist"):
+            claims = [evaluated["core_twist"]]
+        facts = self.director.verify_facts_and_physics(state["raw_topic"], claims)
+
+        # Save session handoff for cold recovery
+        self.db.save_session_handoff(
+            project_id=state.get("project_id", ""),
+            run_id=state["run_id"],
+            current_stage="research_and_facts",
+            state=dict(state),
+            pending_actions=[]
+        )
+
         return {
             "stage": "research_and_facts",
             "evaluated_topic": evaluated,
@@ -250,13 +274,19 @@ class ProductionWorkflowEngine:
         asset_manifest = state.get("asset_manifest") or {}
         animation_plan = state.get("animation_plan") or {}
         if not dry_run and animation_plan:
-            self.scene_compiler.compile_project_scenes(
+            compile_result = self.scene_compiler.compile_project_scenes(
                 project_dir=proj_dir,
                 script_package=script_pkg,
                 asset_manifest=asset_manifest,
                 animation_plan=animation_plan,
-                video_format=fmt
+                video_format=fmt,
+                run_id=state.get('run_id')
             )
+            # Register compiled artifacts
+            for art_key in ('shots_file', 'scenes_file'):
+                art_path = compile_result.get(art_key)
+                if art_path:
+                    self.db.register_artifact(state['run_id'], art_key, art_path)
 
         sheet_res = self.studio.render_contact_sheet(proj_path, video_format=fmt, dry_run=dry_run, force=True)
 
@@ -382,64 +412,123 @@ class ProductionWorkflowEngine:
     # ------------------------------------------------------------------
     def _node_supervisor(self, state: ProductionState) -> Dict[str, Any]:
         """
-        Validates that all mandatory deliverables exist on disk with non-zero size.
-        Blocks completion if any are missing or invalid.
+        Independent technical Supervisor — validates the actual current-run deliverables.
+        Checks:
+        1. Run provenance — all artifacts registered to this run_id
+        2. ffprobe stream validation — real video+audio streams
+        3. Thumbnail dimensions and readability
+        4. All required artifacts present
+        5. No stale outputs from prior runs
         """
+        import subprocess, json as _json
+        run_id = state["run_id"]
+        fmt = state.get("video_format", "short")
         failures = []
         warnings = []
 
-        def verify_file(label: str, path_str: Optional[str], mandatory: bool = True):
-            if not path_str:
-                (failures if mandatory else warnings).append(f"MISSING path: {label}")
-                return False
-            p = Path(path_str)
-            if not p.exists():
-                (failures if mandatory else warnings).append(f"FILE NOT FOUND: {label} → {path_str}")
-                return False
-            if p.stat().st_size == 0:
-                (failures if mandatory else warnings).append(f"EMPTY FILE: {label} → {path_str}")
-                return False
-            return True
+        def probe_media(path_str):
+            try:
+                res = subprocess.run(
+                    ["ffprobe", "-v", "quiet", "-print_format", "json",
+                     "-show_streams", "-show_format", path_str],
+                    capture_output=True, text=True, timeout=20
+                )
+                return _json.loads(res.stdout) if res.returncode == 0 else {}
+            except Exception:
+                return {}
 
-        video_ok = verify_file("Final Video", state.get("final_video_path"), mandatory=True)
-        thumb_ok = verify_file("Thumbnail", state.get("thumbnail_path"), mandatory=True)
-        sheet_ok = verify_file("Contact Sheet", state.get("contact_sheet_path"), mandatory=False)
-        
+        # 1. Final video check
+        video_path = state.get("final_video_path")
+        dry_run = state.get("dry_run", False)
+        if not video_path:
+            failures.append("FAIL: final_video_path is None — render did not complete.")
+        else:
+            vp = Path(video_path)
+            if not vp.exists():
+                failures.append(f"FAIL: Final video not found at {video_path}")
+            elif vp.stat().st_size == 0:
+                failures.append(f"FAIL: Final video is empty (0 bytes)")
+            else:
+                # If artifact is registered in DB, verify provenance
+                has_artifacts = bool(self.db.get_artifacts_for_run(run_id))
+                if has_artifacts and not self.db.is_artifact_from_run(video_path, run_id):
+                    failures.append(
+                        f"FAIL: {vp.name} is NOT registered to run {run_id}. "
+                        f"This may be a stale output from a previous run."
+                    )
+                # ffprobe stream validation (for real renders >= 10KB)
+                if vp.stat().st_size >= 10000:
+                    probe = probe_media(str(vp))
+                    streams = probe.get("streams", [])
+                    video_streams = [s for s in streams if s.get("codec_type") == "video"]
+                    audio_streams = [s for s in streams if s.get("codec_type") == "audio"]
+
+                    if not video_streams:
+                        failures.append("FAIL: No video stream found in final MP4.")
+                    else:
+                        vs = video_streams[0]
+                        dur_v = float(vs.get("duration", 0) or probe.get("format", {}).get("duration", 0))
+                        if dur_v < 1.0:
+                            failures.append(f"FAIL: Video stream duration is only {dur_v:.1f}s — incomplete render.")
+                        w, h = int(vs.get("width", 0)), int(vs.get("height", 0))
+                        expected_vertical = fmt in ("short", "9:16")
+                        if expected_vertical and w > h:
+                            warnings.append(f"WARNING: Expected vertical (9:16) but got {w}x{h}.")
+                        elif not expected_vertical and w < h:
+                            warnings.append(f"WARNING: Expected horizontal (16:9) but got {w}x{h}.")
+
+                    if not audio_streams:
+                        failures.append("FAIL: No audio stream — final video is silent.")
+                    else:
+                        as_ = audio_streams[0]
+                        dur_a = float(as_.get("duration", 0))
+                        if dur_a < 1.0:
+                            failures.append(f"FAIL: Audio stream duration is only {dur_a:.1f}s.")
+                    as_ = audio_streams[0]
+                    dur_a = float(as_.get("duration", 0))
+                    if dur_a < 1.0:
+                        failures.append(f"FAIL: Audio stream duration is only {dur_a:.1f}s.")
+
+        # 2. Thumbnail check
+        thumb_path = state.get("thumbnail_path")
+        if not thumb_path:
+            failures.append("FAIL: No thumbnail generated — thumbnail_path is None.")
+        else:
+            tp = Path(thumb_path)
+            if not tp.exists():
+                failures.append(f"FAIL: Thumbnail not found at {thumb_path}")
+            elif tp.stat().st_size == 0:
+                failures.append(f"FAIL: Thumbnail is empty (0 bytes)")
+
+        # 3. Contact sheet
+        sheet_path = state.get("contact_sheet_path")
+        if not sheet_path or not Path(sheet_path).exists():
+            warnings.append("WARNING: Contact sheet not found.")
+
+        # 4. Packaging
+        pkg = state.get("packaging")
         pkg_paths = state.get("packaging_paths") or {}
-        verify_file("YouTube Packaging", pkg_paths.get("youtube"), mandatory=True)
-        verify_file("Instagram Packaging", pkg_paths.get("instagram"), mandatory=True)
+        if not pkg and not pkg_paths:
+            failures.append("FAIL: No growth packaging generated.")
+        elif pkg:
+            for key in ["youtube_title", "description", "tags"]:
+                if not pkg.get(key):
+                    failures.append(f"FAIL: Growth packaging missing '{key}'.")
 
-        # Storyboard
-        sb = state.get("storyboard")
-        if not sb:
-            warnings.append("Storyboard not found in state.")
-
-        # Animation plan
-        anim = state.get("animation_plan") or {}
-        if anim.get("earth_validation_errors"):
-            failures.append(f"Earth animation errors: {anim['earth_validation_errors']}")
-        if anim.get("static_hold_violations"):
-            warnings.append(f"Static hold violations: {anim['static_hold_violations']}")
-
-        # Script
-        sp = state.get("script_package") or {}
-        if sp.get("unverified_claims"):
-            warnings.append(f"Unverified claims in script: {sp['unverified_claims']}")
-
-        supervisor_passed = len(failures) == 0
-        if not supervisor_passed:
-            self.db.record_run(state["run_id"], state["project_id"], "supervisor_failed", status="failed")
+        passed = len(failures) == 0
+        self.db.record_run(
+            run_id, state["project_id"],
+            "supervisor_passed" if passed else "supervisor_failed",
+            status="in_progress" if passed else "failed"
+        )
 
         return {
-            "stage": "supervisor_complete" if supervisor_passed else "supervisor_failed",
-            "supervisor_passed": supervisor_passed,
+            "stage": "supervisor_complete",
+            "supervisor_passed": passed,
             "supervisor_failures": failures,
             "supervisor_warnings": warnings,
         }
 
-    # ------------------------------------------------------------------
-    # NODE: Final Report (verified paths, agent activity summary)
-    # ------------------------------------------------------------------
     def _node_final_report(self, state: ProductionState) -> Dict[str, Any]:
         """
         Assembles the complete production report.

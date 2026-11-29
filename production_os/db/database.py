@@ -165,6 +165,50 @@ class ProductionDatabase:
                 pending_actions_json TEXT DEFAULT '[]',
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
+
+            CREATE TABLE IF NOT EXISTS run_artifacts (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                run_id TEXT NOT NULL,
+                artifact_type TEXT NOT NULL,
+                artifact_path TEXT NOT NULL,
+                file_hash TEXT,
+                file_size_bytes INTEGER,
+                registered_at TEXT DEFAULT (datetime('now')),
+                metadata TEXT
+            );
+
+            CREATE TABLE IF NOT EXISTS defects (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                defect_id TEXT UNIQUE NOT NULL,
+                run_id TEXT,
+                agent_id TEXT,
+                category TEXT,
+                description TEXT NOT NULL,
+                evidence TEXT,
+                root_cause TEXT,
+                severity TEXT DEFAULT 'medium',
+                affected_components TEXT,
+                regression_test_id TEXT,
+                status TEXT DEFAULT 'open',
+                resolution_version TEXT,
+                reported_at TEXT DEFAULT (datetime('now')),
+                resolved_at TEXT
+            );
+
+            CREATE TABLE IF NOT EXISTS training_videos (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                training_id TEXT UNIQUE NOT NULL,
+                source_path TEXT NOT NULL,
+                file_hash TEXT,
+                analysis_status TEXT DEFAULT 'pending',
+                analysis_version INTEGER DEFAULT 0,
+                frame_count INTEGER,
+                duration_sec REAL,
+                knowledge_json TEXT,
+                recommended_agents TEXT,
+                registered_at TEXT DEFAULT (datetime('now')),
+                analyzed_at TEXT
+            );
             """)
 
             # Safe automated schema migration for pre-existing databases
@@ -478,3 +522,116 @@ class ProductionDatabase:
             data["state"] = json.loads(data["state_json"])
             data["pending_actions"] = json.loads(data["pending_actions_json"])
             return data
+
+
+    # ── Run Artifact Registry ──────────────────────────────────────────────
+    def register_artifact(self, run_id: str, artifact_type: str, artifact_path: str,
+                          file_hash: str = None, file_size: int = None, metadata: dict = None):
+        """Register a production artifact against a run_id for provenance tracking."""
+        import hashlib
+        p = Path(artifact_path)
+        if file_hash is None and p.exists():
+            try:
+                file_hash = hashlib.md5(p.read_bytes()).hexdigest()
+            except Exception:
+                file_hash = None
+        if file_size is None and p.exists():
+            try:
+                file_size = p.stat().st_size
+            except Exception:
+                file_size = None
+        with self.get_connection() as conn:
+            conn.execute(
+                "INSERT OR REPLACE INTO run_artifacts (run_id, artifact_type, artifact_path, file_hash, file_size_bytes, metadata) VALUES (?,?,?,?,?,?)",
+                (run_id, artifact_type, str(artifact_path), file_hash, file_size,
+                 json.dumps(metadata or {}))
+            )
+
+    def get_artifacts_for_run(self, run_id: str):
+        with self.get_connection() as conn:
+            cur = conn.execute(
+                "SELECT * FROM run_artifacts WHERE run_id=? ORDER BY registered_at", (run_id,))
+            cols = [d[0] for d in cur.description]
+            return [dict(zip(cols, row)) for row in cur.fetchall()]
+
+    def is_artifact_from_run(self, artifact_path: str, run_id: str) -> bool:
+        """Returns True only if this artifact path is registered to this run_id."""
+        with self.get_connection() as conn:
+            cur = conn.execute(
+                "SELECT COUNT(*) FROM run_artifacts WHERE run_id=? AND artifact_path=?",
+                (run_id, str(artifact_path))
+            )
+            return cur.fetchone()[0] > 0
+
+    # ── Defect Registry ────────────────────────────────────────────────────
+    def record_defect(self, defect_id: str, description: str, run_id: str = None,
+                      agent_id: str = None, category: str = "general",
+                      severity: str = "medium", evidence: list = None,
+                      affected_components: list = None) -> str:
+        import uuid
+        if not defect_id:
+            defect_id = f"DEF-{uuid.uuid4().hex[:6].upper()}"
+        with self.get_connection() as conn:
+            conn.execute(
+                """INSERT OR IGNORE INTO defects
+                   (defect_id, run_id, agent_id, category, description, severity, evidence, affected_components)
+                   VALUES (?,?,?,?,?,?,?,?)""",
+                (defect_id, run_id, agent_id, category, description, severity,
+                 json.dumps(evidence or []), json.dumps(affected_components or []))
+            )
+        return defect_id
+
+    def update_defect(self, defect_id: str, **kwargs):
+        allowed = {"root_cause", "regression_test_id", "status", "resolution_version", "resolved_at"}
+        updates = {k: v for k, v in kwargs.items() if k in allowed}
+        if not updates:
+            return
+        set_clause = ", ".join(f"{k}=?" for k in updates)
+        vals = list(updates.values()) + [defect_id]
+        with self.get_connection() as conn:
+            conn.execute(f"UPDATE defects SET {set_clause} WHERE defect_id=?", vals)
+
+    def get_open_defects(self):
+        with self.get_connection() as conn:
+            cur = conn.execute("SELECT * FROM defects WHERE status='open' ORDER BY reported_at DESC")
+            cols = [d[0] for d in cur.description]
+            return [dict(zip(cols, row)) for row in cur.fetchall()]
+
+    # ── Training Video Registry ────────────────────────────────────────────
+    def register_training_video(self, training_id: str, source_path: str, file_hash: str = None) -> bool:
+        """Register a training video. Returns True if new, False if already exists."""
+        with self.get_connection() as conn:
+            existing = conn.execute(
+                "SELECT id FROM training_videos WHERE training_id=?", (training_id,)).fetchone()
+            if existing:
+                return False
+            conn.execute(
+                "INSERT INTO training_videos (training_id, source_path, file_hash) VALUES (?,?,?)",
+                (training_id, str(source_path), file_hash)
+            )
+        return True
+
+    def update_training_analysis(self, training_id: str, analysis_status: str,
+                                  knowledge_json: dict = None, recommended_agents: list = None,
+                                  frame_count: int = None, duration_sec: float = None):
+        import datetime
+        with self.get_connection() as conn:
+            conn.execute(
+                """UPDATE training_videos SET
+                   analysis_status=?, knowledge_json=?, recommended_agents=?,
+                   frame_count=?, duration_sec=?, analyzed_at=?, analysis_version=analysis_version+1
+                   WHERE training_id=?""",
+                (analysis_status, json.dumps(knowledge_json or {}),
+                 json.dumps(recommended_agents or []),
+                 frame_count, duration_sec,
+                 datetime.datetime.utcnow().isoformat(), training_id)
+            )
+
+    def get_training_video(self, training_id: str):
+        with self.get_connection() as conn:
+            cur = conn.execute("SELECT * FROM training_videos WHERE training_id=?", (training_id,))
+            row = cur.fetchone()
+            if not row:
+                return None
+            cols = [d[0] for d in cur.description]
+            return dict(zip(cols, row))

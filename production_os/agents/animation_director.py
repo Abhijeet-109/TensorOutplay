@@ -136,21 +136,29 @@ def build_animation_plan(
         beat = (shot.get("beat") or shot.get("description") or "").lower()
         dur = float(shot.get("dur", shot.get("duration_sec", 3.0)))
 
-        # Camera preset heuristic
+        # Camera preset heuristic — generic, topic-adaptive
         if i == 0:
-            cam = "dollyIn"  # Hook shot always pulls in
+            cam = "dollyIn"  # Hook always pulls in
         elif "cta" in beat or "ending" in beat or "question" in beat or "what do you" in beat:
-            cam = "holdFront"  # CTA holds for deliberate effect
-        elif "impact" in beat or "crash" in beat or "explosion" in beat or "shock" in beat:
+            cam = "holdFront"
+        elif "impact" in beat or "crash" in beat or "explosion" in beat or "shock" in beat or "smash" in beat:
             cam = "impact"
-        elif "reveal" in beat or "close" in beat or "bigface" in beat or "reaction" in beat:
+        elif "reveal" in beat or "close" in beat or "bigface" in beat or "reaction" in beat or "zoom" in beat:
             cam = "dollyIn"
-        elif "pull" in beat or "earth" in beat or "global" in beat or "world" in beat:
+        elif any(kw in beat for kw in ["space", "earth", "globe", "planet", "world", "sky", "outdoor", "wide", "pull back"]):
             cam = "dollyOut"
-        elif i % 3 == 0:
+        elif any(kw in beat for kw in ["scan", "pan", "move", "travel", "journey", "spread", "across"]):
             cam = "panLeft"
-        elif i % 3 == 1:
+        elif any(kw in beat for kw in ["shake", "quake", "unstable", "chaos", "turbulence"]):
             cam = "handheld"
+        elif any(kw in beat for kw in ["push", "rush", "fast", "speed", "launch", "blast"]):
+            cam = "pushFast"
+        elif i % 4 == 0:
+            cam = "panLeft"
+        elif i % 4 == 1:
+            cam = "handheld"
+        elif i % 4 == 2:
+            cam = "dollyOut"
         else:
             cam = "dollyIn"
 
@@ -166,25 +174,40 @@ def build_animation_plan(
         else:
             transition = "cutCurve"
 
-        # Mid-shot events
+        # Mid-shot events — generic topic-adaptive
         events = []
-        if dur > 2.0:
+        if dur > 1.8:
             events.append("blinkAt(lt)")
-        if dur > 2.5 and any(kw in beat for kw in ["character", "hero", "mc", "figure", "person"]):
+        if dur > 2.5:
             events.append("breathe()")
-        if any(kw in beat for kw in ["panic", "shock", "fear", "recoil"]):
+        # Character acting
+        if any(kw in beat for kw in ["panic", "shock", "fear", "recoil", "terrified", "horrified"]):
             events.append("POSES.handsOnHead")
             events.append("expr: 'terrified'")
-        if any(kw in beat for kw in ["realization", "understanding", "reveal"]):
+        elif any(kw in beat for kw in ["realization", "understanding", "reveal", "truth"]):
             events.append("expr: 'realization'")
-        if any(kw in beat for kw in ["countdown", "timer", "clock"]):
-            events.append("countdown_clock(rem)")
-        if any(kw in beat for kw in ["speed", "supersonic", "vector", "inertia", "arrow"]):
-            events.append("speedLines() + velocity_vector()")
-        if any(kw in beat for kw in ["fire", "flame", "burning", "lava"]):
-            events.append("realisticFire() — multi-layer ember + sparks")
-        if any(kw in beat for kw in ["shake", "quake", "earthquake", "rumble"]):
-            events.append("floorRumble() + screenShake()")
+        elif any(kw in beat for kw in ["explain", "point", "show", "demonstrate"]):
+            events.append("expr: 'determined'")
+        elif any(kw in beat for kw in ["confused", "skeptical", "doubt"]):
+            events.append("expr: 'skeptical'")
+        # Physics / motion events
+        if any(kw in beat for kw in ["speed", "supersonic", "vector", "inertia", "rush", "fast", "arrow"]):
+            events.append("speedLines()")
+        if any(kw in beat for kw in ["fire", "flame", "burning", "lava", "heat", "combustion"]):
+            events.append("realisticFire()")
+        if any(kw in beat for kw in ["shake", "quake", "earthquake", "rumble", "vibrate", "shatter"]):
+            events.append("screenShake()")
+        if any(kw in beat for kw in ["countdown", "timer", "clock", "seconds", "minutes left"]):
+            events.append("countdown_clock()")
+        # Medical events
+        if any(kw in beat for kw in ["heart", "cardiac", "pulse", "beat", "rhythm"]):
+            events.append("ecgMonitor()")
+        # Screen/tech events
+        if any(kw in beat for kw in ["monitor", "hologram", "portal", "screen", "computer", "scan", "data"]):
+            events.append("dual_rim_light()")
+        # Dust / impact
+        if any(kw in beat for kw in ["land", "hit", "strike", "impact", "crush", "fall"]):
+            events.append("dust() + cameraMotionBlur()")
 
         # Earth animation config
         requires_earth = any(kw in beat or kw in topic_lower for kw in ["earth", "globe", "planet", "spin", "rotation"])
@@ -217,6 +240,7 @@ def build_animation_plan(
             "shot_id": shot_id,
             "duration_sec": dur,
             "beat": shot.get("beat") or shot.get("description", ""),
+            "is_last_shot": (i == len(shot_breakdown) - 1),
             "animation": {
                 "camera_preset": cam,
                 "layer_depth": layer_depth,
@@ -225,6 +249,7 @@ def build_animation_plan(
                 "has_mid_shot_event": len(events) > 0,
                 "dual_rim": dual_rim,
                 "earth_config": earth_cfg,
+                "anatomy_layer": "skin",  # default; overridden by manifest
             },
             "requires_earth": requires_earth,
             "is_earth_stop_event": is_stop_event,
