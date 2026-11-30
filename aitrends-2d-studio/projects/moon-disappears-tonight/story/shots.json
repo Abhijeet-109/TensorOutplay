@@ -1,0 +1,142 @@
+{
+  "title": "What If The Moon Disappeared Tonight?",
+  "duration": 42.50,
+  "shots": [
+    {
+      "id": "s01", "start": 0.00, "end": 2.18,
+      "line": "If the Moon vanished right now,",
+      "scene": "01_vanish",
+      "in": { "type": "cut" },
+      "music": { "mood": "mystery", "intensity": 0.72 },
+      "sfx": [{ "at": 0.56, "name": "freeze" }, { "at": 1.36, "name": "tick" }]
+    },
+    {
+      "id": "s02", "start": 2.18, "end": 5.50,
+      "line": "you wouldn't know for 1.28 seconds,",
+      "scene": "01_vanish",
+      "in": { "type": "zoomThrough", "dur": 0.26 },
+      "music": { "mood": "tension", "intensity": 0.78 },
+      "sfx": [{ "at": 0.15, "name": "clock", "dur": 2.8 }, { "at": 1.60, "name": "riser", "dur": 1.7 }]
+    },
+    {
+      "id": "s03", "start": 5.50, "end": 8.05,
+      "line": "then the sky snaps black.",
+      "scene": "01_vanish",
+      "in": { "type": "cut" },
+      "music": { "mood": "dark", "intensity": 0.90 },
+      "sfx": [{ "at": 0.04, "name": "impact" }, { "at": 0.90, "name": "thunder", "dur": 2.2 }]
+    },
+    {
+      "id": "s04", "start": 8.05, "end": 10.60,
+      "line": "A full moon outshines every star combined,",
+      "scene": "02_darkness",
+      "in": { "type": "rackFocus", "dur": 0.24 },
+      "music": { "mood": "mystery", "intensity": 0.80 },
+      "sfx": [{ "at": 0.12, "name": "wind", "dur": 2.4 }]
+    },
+    {
+      "id": "s05", "start": 10.60, "end": 13.70,
+      "line": "so nights instantly turn five times darker.",
+      "scene": "02_darkness",
+      "in": { "type": "cutCurve", "dur": 0.24, "dir": -1 },
+      "music": { "mood": "dark", "intensity": 0.88 },
+      "sfx": [{ "at": 0.45, "name": "glitch" }, { "at": 1.20, "name": "heartbeat" }]
+    },
+    {
+      "id": "s06", "start": 13.70, "end": 16.30,
+      "line": "Jake thinks that just means calmer beaches.",
+      "scene": "03_tides",
+      "in": { "type": "cutCurve", "dur": 0.26, "dir": -1 },
+      "music": { "mood": "calm", "intensity": 0.42 },
+      "sfx": [{ "at": 0.10, "name": "whoosh" }]
+    },
+    {
+      "id": "s07", "start": 16.30, "end": 17.40,
+      "line": "Wrong!",
+      "scene": "03_tides",
+      "in": { "type": "cut" },
+      "music": { "mood": "tension", "intensity": 0.95 },
+      "sfx": [{ "at": 0.02, "name": "impact" }, { "at": 0.15, "name": "stinger", "dur": 1.2 }]
+    },
+    {
+      "id": "s08", "start": 17.40, "end": 20.25,
+      "line": "The Moon drives 70% of Earth's tides.",
+      "scene": "03_tides",
+      "in": { "type": "inverseZoom", "dur": 0.26 },
+      "music": { "mood": "tension", "intensity": 0.86 },
+      "sfx": [{ "at": 0.15, "name": "riser", "dur": 2.4 }]
+    },
+    {
+      "id": "s09", "start": 20.25, "end": 22.85,
+      "line": "Cut that gravity and suspended ocean bulges collapse,",
+      "scene": "03_tides",
+      "in": { "type": "zoomThrough", "dur": 0.24 },
+      "music": { "mood": "dark", "intensity": 0.95 },
+      "sfx": [{ "at": 0.10, "name": "thunder", "dur": 2.5 }, { "at": 1.40, "name": "impact" }]
+    },
+    {
+      "id": "s10", "start": 22.85, "end": 25.60,
+      "line": "slamming coastlines within hours.",
+      "scene": "03_tides",
+      "in": { "type": "cutCurve", "dur": 0.22, "dir": 1 },
+      "music": { "mood": "dark", "intensity": 0.96 },
+      "sfx": [{ "at": 0.08, "name": "crash", "dur": 1.8 }, { "at": 0.80, "name": "wind", "dur": 2.0 }]
+    },
+    {
+      "id": "s11", "start": 25.60, "end": 29.00,
+      "line": "Within days, turtles and coral reefs lose their spawning clock.",
+      "scene": "04_wildlife",
+      "in": { "type": "rackFocus", "dur": 0.26 },
+      "music": { "mood": "sad", "intensity": 0.78 },
+      "sfx": [{ "at": 0.20, "name": "heartbeat" }, { "at": 1.80, "name": "clock", "dur": 1.6 }]
+    },
+    {
+      "id": "s12", "start": 29.00, "end": 30.15,
+      "line": "Worse.",
+      "scene": "05_climate",
+      "in": { "type": "zoomThrough", "dur": 0.20 },
+      "music": { "mood": "tension", "intensity": 0.92 },
+      "sfx": [{ "at": 0.02, "name": "stinger", "dur": 1.5 }]
+    },
+    {
+      "id": "s13", "start": 30.15, "end": 33.15,
+      "line": "Without lunar torque, Earth's tilt destabilizes,",
+      "scene": "05_climate",
+      "in": { "type": "inverseZoom", "dur": 0.26 },
+      "music": { "mood": "dark", "intensity": 0.90 },
+      "sfx": [{ "at": 0.15, "name": "riser", "dur": 2.6 }, { "at": 1.20, "name": "glitch" }]
+    },
+    {
+      "id": "s14", "start": 33.15, "end": 36.85,
+      "line": "swinging wildly toward extreme ice ages and scorched equators.",
+      "scene": "05_climate",
+      "in": { "type": "cutCurve", "dur": 0.24, "dir": -1 },
+      "music": { "mood": "dark", "intensity": 0.95 },
+      "sfx": [{ "at": 0.30, "name": "thunder", "dur": 3.0 }, { "at": 1.90, "name": "wind", "dur": 2.2 }]
+    },
+    {
+      "id": "s15", "start": 36.85, "end": 38.40,
+      "line": "Which breaks us first?",
+      "scene": "06_cta",
+      "in": { "type": "zoomThrough", "dur": 0.24 },
+      "music": { "mood": "tension", "intensity": 0.94 },
+      "sfx": [{ "at": 0.05, "name": "heartbeat" }, { "at": 0.70, "name": "tick" }]
+    },
+    {
+      "id": "s16", "start": 38.40, "end": 40.05,
+      "line": "The floods? The darkness?",
+      "scene": "06_cta",
+      "in": { "type": "cut" },
+      "music": { "mood": "tension", "intensity": 0.96 },
+      "sfx": [{ "at": 0.12, "name": "impact" }, { "at": 0.88, "name": "impact" }]
+    },
+    {
+      "id": "s17", "start": 40.05, "end": 42.50,
+      "line": "Or the climate?",
+      "scene": "06_cta",
+      "in": { "type": "cut" },
+      "music": { "mood": "tension", "intensity": 0.98 },
+      "sfx": [{ "at": 0.25, "name": "impact" }, { "at": 0.60, "name": "clock", "dur": 1.8 }]
+    }
+  ]
+}

@@ -132,3 +132,15 @@
 ### 🎯 Next Video Prep
 - Voice Studio Phase 2–4 UI build pending (ElevenLabs replacement pipeline)
 - User will notify agents when new TTS tool is ready on GitHub
+
+---
+
+## DESC & SEO MAKER AGENT (`desc-seo-packager`) — PERMANENT RULES (2026-11-30)
+
+1. **Two Separate Files Only:** Always output `<export_dir>/youtube.md` and `<export_dir>/instagram.md` (NEVER `seo_packaging.md`).
+2. **Exact Optimal Format (Match `11_Sun_Disappeared_5s/youtube.md` & `instagram.md`):**
+   - Pure copy-pasteable code blocks ONLY — zero extra prose paragraphs, zero telemetry tables, zero multi-option title lists.
+   - `youtube.md`: `TITLE` (single optimal title `<= 50 chars`, zero `#`, never `"What If..."`, no `|`), `DESCRIPTION` (hook + summary + debate CTA + `⏱ TIMESTAMPS` + `🧠 SOURCES & PHYSICS/SCIENCE` + bottom hashtags), `BACKEND TAGS` (`<= 500 chars`), `PINNED COMMENT` (numbered/lettered voting options), `UPLOAD TIMING` (`01:00 UTC / 6:30 AM IST` primary).
+   - `instagram.md`: `REEL CAPTION` (2026 NLP keyword-optimized hook + breakdown + CTA + **strictly max 5 hashtags**), `FIRST COMMENT SEED`, `POSTING TIMING`.
+3. **Never Copy-Paste Content From Other Videos:** Match the **FORMAT**, write 100% original copy grounded in the target video's `Script.txt` / `story/shots.json` / `FACTS.md`.
+4. **Never Trust Stale Cached Analytics:** Always run `yt_analytics.py` / `ig_analytics.py` (and check `generated_at`) before citing live metrics.

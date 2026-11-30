@@ -1,0 +1,27 @@
+[
+  {
+    "level": "INFO",
+    "check": "format",
+    "detail": "1080x1920 @ 45/1, 42.50s, audio=yes"
+  },
+  {
+    "level": "PASS",
+    "check": "opening",
+    "detail": "frame 0 has content (luminance 42/255)"
+  },
+  {
+    "level": "PASS",
+    "check": "ending frame",
+    "detail": "last frame has content (luminance 23/255)"
+  },
+  {
+    "level": "INFO",
+    "check": "ending hold",
+    "detail": "picture is still moving at the final frame (typical of a cut-off; confirm it is intentional)"
+  },
+  {
+    "level": "PASS",
+    "check": "audio tail",
+    "detail": "audio resolves before the end. reference level -20 dB, last 120ms -47 dB, last 1.5s windows [-30, -31, -35, -36, -40, -40]"
+  }
+]

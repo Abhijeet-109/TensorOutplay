@@ -1,0 +1,490 @@
+{
+ "source": "whisper:small",
+ "words": [
+  {
+   "word": "If",
+   "start": 0.0,
+   "end": 0.2
+  },
+  {
+   "word": "the",
+   "start": 0.2,
+   "end": 0.36
+  },
+  {
+   "word": "moon",
+   "start": 0.36,
+   "end": 0.56
+  },
+  {
+   "word": "vanished",
+   "start": 0.56,
+   "end": 0.94
+  },
+  {
+   "word": "right",
+   "start": 0.94,
+   "end": 1.36
+  },
+  {
+   "word": "now,",
+   "start": 1.36,
+   "end": 1.74
+  },
+  {
+   "word": "you",
+   "start": 2.18,
+   "end": 2.96
+  },
+  {
+   "word": "wouldn't",
+   "start": 2.96,
+   "end": 3.22
+  },
+  {
+   "word": "know",
+   "start": 3.22,
+   "end": 3.46
+  },
+  {
+   "word": "for",
+   "start": 3.46,
+   "end": 3.68
+  },
+  {
+   "word": "1",
+   "start": 3.68,
+   "end": 3.96
+  },
+  {
+   "word": ".28",
+   "start": 3.96,
+   "end": 4.6
+  },
+  {
+   "word": "seconds,",
+   "start": 4.6,
+   "end": 5.18
+  },
+  {
+   "word": "then",
+   "start": 5.8,
+   "end": 5.98
+  },
+  {
+   "word": "the",
+   "start": 5.98,
+   "end": 6.2
+  },
+  {
+   "word": "sky",
+   "start": 6.2,
+   "end": 6.5
+  },
+  {
+   "word": "snaps",
+   "start": 6.5,
+   "end": 6.98
+  },
+  {
+   "word": "black.",
+   "start": 6.98,
+   "end": 7.42
+  },
+  {
+   "word": "A",
+   "start": 8.12,
+   "end": 8.18
+  },
+  {
+   "word": "full",
+   "start": 8.18,
+   "end": 8.46
+  },
+  {
+   "word": "moon",
+   "start": 8.46,
+   "end": 8.76
+  },
+  {
+   "word": "outshines",
+   "start": 8.76,
+   "end": 9.28
+  },
+  {
+   "word": "every",
+   "start": 9.28,
+   "end": 9.74
+  },
+  {
+   "word": "star",
+   "start": 9.74,
+   "end": 10.04
+  },
+  {
+   "word": "combined,",
+   "start": 10.04,
+   "end": 10.52
+  },
+  {
+   "word": "so",
+   "start": 10.88,
+   "end": 11.18
+  },
+  {
+   "word": "nights",
+   "start": 11.18,
+   "end": 11.38
+  },
+  {
+   "word": "instantly",
+   "start": 11.38,
+   "end": 11.96
+  },
+  {
+   "word": "turn",
+   "start": 11.96,
+   "end": 12.3
+  },
+  {
+   "word": "five",
+   "start": 12.3,
+   "end": 12.62
+  },
+  {
+   "word": "times",
+   "start": 12.62,
+   "end": 12.92
+  },
+  {
+   "word": "darker.",
+   "start": 12.92,
+   "end": 13.32
+  },
+  {
+   "word": "Jake",
+   "start": 13.8,
+   "end": 14.06
+  },
+  {
+   "word": "thinks",
+   "start": 14.06,
+   "end": 14.34
+  },
+  {
+   "word": "that",
+   "start": 14.34,
+   "end": 14.6
+  },
+  {
+   "word": "just",
+   "start": 14.6,
+   "end": 14.8
+  },
+  {
+   "word": "means",
+   "start": 14.8,
+   "end": 15.0
+  },
+  {
+   "word": "calmer",
+   "start": 15.0,
+   "end": 15.44
+  },
+  {
+   "word": "beaches.",
+   "start": 15.44,
+   "end": 15.74
+  },
+  {
+   "word": "Wrong!",
+   "start": 16.42,
+   "end": 16.82
+  },
+  {
+   "word": "The",
+   "start": 17.46,
+   "end": 17.52
+  },
+  {
+   "word": "moon",
+   "start": 17.52,
+   "end": 17.76
+  },
+  {
+   "word": "drives",
+   "start": 17.76,
+   "end": 18.02
+  },
+  {
+   "word": "70",
+   "start": 18.02,
+   "end": 18.5
+  },
+  {
+   "word": "%",
+   "start": 18.5,
+   "end": 18.98
+  },
+  {
+   "word": "of",
+   "start": 18.98,
+   "end": 19.22
+  },
+  {
+   "word": "Earth's",
+   "start": 19.22,
+   "end": 19.58
+  },
+  {
+   "word": "tides.",
+   "start": 19.58,
+   "end": 19.98
+  },
+  {
+   "word": "Cut",
+   "start": 20.32,
+   "end": 20.46
+  },
+  {
+   "word": "that",
+   "start": 20.46,
+   "end": 20.64
+  },
+  {
+   "word": "gravity",
+   "start": 20.64,
+   "end": 21.0
+  },
+  {
+   "word": "and",
+   "start": 21.0,
+   "end": 21.36
+  },
+  {
+   "word": "suspended",
+   "start": 21.36,
+   "end": 21.74
+  },
+  {
+   "word": "ocean",
+   "start": 21.74,
+   "end": 22.22
+  },
+  {
+   "word": "bulges",
+   "start": 22.22,
+   "end": 22.58
+  },
+  {
+   "word": "collapse,",
+   "start": 22.58,
+   "end": 23.12
+  },
+  {
+   "word": "slamming",
+   "start": 23.62,
+   "end": 24.08
+  },
+  {
+   "word": "coastlines",
+   "start": 24.08,
+   "end": 24.56
+  },
+  {
+   "word": "within",
+   "start": 24.56,
+   "end": 24.84
+  },
+  {
+   "word": "hours.",
+   "start": 24.84,
+   "end": 25.24
+  },
+  {
+   "word": "Within",
+   "start": 25.68,
+   "end": 25.92
+  },
+  {
+   "word": "days,",
+   "start": 25.92,
+   "end": 26.32
+  },
+  {
+   "word": "turtles",
+   "start": 26.72,
+   "end": 26.88
+  },
+  {
+   "word": "and",
+   "start": 26.88,
+   "end": 27.16
+  },
+  {
+   "word": "coral",
+   "start": 27.16,
+   "end": 27.44
+  },
+  {
+   "word": "reefs",
+   "start": 27.44,
+   "end": 27.8
+  },
+  {
+   "word": "lose",
+   "start": 27.8,
+   "end": 28.12
+  },
+  {
+   "word": "their",
+   "start": 28.12,
+   "end": 28.34
+  },
+  {
+   "word": "spawning",
+   "start": 28.34,
+   "end": 28.7
+  },
+  {
+   "word": "clock.",
+   "start": 28.7,
+   "end": 29.02
+  },
+  {
+   "word": "Worse.",
+   "start": 29.02,
+   "end": 29.88
+  },
+  {
+   "word": "Without",
+   "start": 30.18,
+   "end": 30.44
+  },
+  {
+   "word": "lunar",
+   "start": 30.44,
+   "end": 30.72
+  },
+  {
+   "word": "torque,",
+   "start": 30.72,
+   "end": 31.2
+  },
+  {
+   "word": "Earth's",
+   "start": 31.4,
+   "end": 31.76
+  },
+  {
+   "word": "tilt",
+   "start": 31.76,
+   "end": 31.98
+  },
+  {
+   "word": "destabilizes,",
+   "start": 31.98,
+   "end": 32.9
+  },
+  {
+   "word": "swinging",
+   "start": 33.16,
+   "end": 33.44
+  },
+  {
+   "word": "wildly",
+   "start": 33.44,
+   "end": 33.96
+  },
+  {
+   "word": "toward",
+   "start": 33.96,
+   "end": 34.26
+  },
+  {
+   "word": "extreme",
+   "start": 34.26,
+   "end": 34.7
+  },
+  {
+   "word": "ice",
+   "start": 34.7,
+   "end": 35.02
+  },
+  {
+   "word": "ages",
+   "start": 35.02,
+   "end": 35.34
+  },
+  {
+   "word": "and",
+   "start": 35.34,
+   "end": 35.58
+  },
+  {
+   "word": "scorched",
+   "start": 35.58,
+   "end": 36.1
+  },
+  {
+   "word": "equators.",
+   "start": 36.1,
+   "end": 36.58
+  },
+  {
+   "word": "Which",
+   "start": 36.96,
+   "end": 37.16
+  },
+  {
+   "word": "breaks",
+   "start": 37.16,
+   "end": 37.42
+  },
+  {
+   "word": "us",
+   "start": 37.42,
+   "end": 37.66
+  },
+  {
+   "word": "first?",
+   "start": 37.66,
+   "end": 37.96
+  },
+  {
+   "word": "The",
+   "start": 38.44,
+   "end": 38.54
+  },
+  {
+   "word": "floods?",
+   "start": 38.54,
+   "end": 38.84
+  },
+  {
+   "word": "The",
+   "start": 39.28,
+   "end": 39.38
+  },
+  {
+   "word": "darkness?",
+   "start": 39.38,
+   "end": 39.72
+  },
+  {
+   "word": "Or",
+   "start": 40.08,
+   "end": 40.24
+  },
+  {
+   "word": "the",
+   "start": 40.24,
+   "end": 40.34
+  },
+  {
+   "word": "climate?",
+   "start": 40.34,
+   "end": 40.68
+  }
+ ]
+}

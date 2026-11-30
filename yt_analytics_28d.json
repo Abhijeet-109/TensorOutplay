@@ -1,37 +1,61 @@
 {
-  "generated_at": "2026-11-29T20:25:45",
+  "generated_at": "2026-12-01T00:17:22",
   "channel": {
     "id": "UCoc-UMxk1upRhCG1DyzD9Lw",
     "title": "Tensor Outplay",
-    "subscribers": 14,
-    "lifetime_views": 7011,
-    "video_count": 9
+    "subscribers": 19,
+    "lifetime_views": 11197,
+    "video_count": 11
   },
   "window_28d": {
-    "start": "2026-11-01",
-    "end": "2026-11-29"
+    "start": "2026-11-03",
+    "end": "2026-12-01"
   },
   "analytics_28d_summary": {
-    "views": 109,
-    "estimated_minutes_watched": 36,
-    "average_view_duration_sec": 37,
-    "subscribers_gained": 2
+    "views": 5408,
+    "estimated_minutes_watched": 1891,
+    "average_view_duration_sec": 32,
+    "subscribers_gained": 12
   },
   "analytics_28d_top_10": [
     {
+      "video_id": "k_6ktM4747A",
+      "title": "I replaced all water with energy drinks for 30 days",
+      "views": 1421,
+      "estimated_minutes_watched": 483,
+      "average_view_duration_sec": 31,
+      "subscribers_gained": 3
+    },
+    {
       "video_id": "fLLD7iJ_4Dg",
       "title": "Earth without gravity for 5 seconds \ud83d\ude28",
-      "views": 54,
-      "estimated_minutes_watched": 18,
-      "average_view_duration_sec": 37,
+      "views": 1372,
+      "estimated_minutes_watched": 530,
+      "average_view_duration_sec": 35,
+      "subscribers_gained": 3
+    },
+    {
+      "video_id": "ukal9a-Mfgo",
+      "title": "Day 11 without sleep \u2014 your brain starts eating itself",
+      "views": 1225,
+      "estimated_minutes_watched": 425,
+      "average_view_duration_sec": 31,
       "subscribers_gained": 1
     },
     {
-      "video_id": "k_6ktM4747A",
-      "title": "I replaced all water with energy drinks for 30 days",
-      "views": 43,
-      "estimated_minutes_watched": 9,
-      "average_view_duration_sec": 25,
+      "video_id": "1PFHve0Pec4",
+      "title": "This room is so quiet you can hear your blood",
+      "views": 1105,
+      "estimated_minutes_watched": 354,
+      "average_view_duration_sec": 30,
+      "subscribers_gained": 4
+    },
+    {
+      "video_id": "z3BDxXe8i9Y",
+      "title": "5 seconds without oxygen \u2014 concrete turns to dust",
+      "views": 280,
+      "estimated_minutes_watched": 89,
+      "average_view_duration_sec": 29,
       "subscribers_gained": 0
     },
     {
@@ -41,14 +65,6 @@
       "estimated_minutes_watched": 6,
       "average_view_duration_sec": 94,
       "subscribers_gained": 1
-    },
-    {
-      "video_id": "ukal9a-Mfgo",
-      "title": "Day 11 without sleep \u2014 your brain starts eating itself",
-      "views": 6,
-      "estimated_minutes_watched": 3,
-      "average_view_duration_sec": 46,
-      "subscribers_gained": 0
     }
   ],
   "live_all_videos": [
@@ -57,8 +73,19 @@
       "title": "I replaced all water with energy drinks for 30 days",
       "published_at": "2026-11-27T01:00:39Z",
       "duration": "PT1M5S",
-      "views": 1439,
+      "views": 1456,
       "likes": 42,
+      "comments": 6,
+      "privacy_status": "public",
+      "status": "public"
+    },
+    {
+      "video_id": "1PFHve0Pec4",
+      "title": "This room is so quiet you can hear your blood",
+      "published_at": "2026-11-27T13:30:31Z",
+      "duration": "PT1M1S",
+      "views": 1381,
+      "likes": 31,
       "comments": 6,
       "privacy_status": "public",
       "status": "public"
@@ -68,20 +95,31 @@
       "title": "Earth without gravity for 5 seconds \ud83d\ude28",
       "published_at": "2026-11-26T01:00:33Z",
       "duration": "PT1M7S",
-      "views": 1377,
+      "views": 1380,
       "likes": 32,
       "comments": 0,
       "privacy_status": "public",
       "status": "public"
     },
     {
-      "video_id": "1PFHve0Pec4",
-      "title": "This room is so quiet you can hear your blood",
-      "published_at": "2026-11-27T13:30:31Z",
-      "duration": "PT1M1S",
+      "video_id": "YiK8sKRI_-c",
+      "title": "Your Brain Is Deleting Your Nose Right Now",
+      "published_at": "2026-11-29T00:30:28Z",
+      "duration": "PT40S",
       "views": 1364,
-      "likes": 31,
-      "comments": 6,
+      "likes": 18,
+      "comments": 2,
+      "privacy_status": "public",
+      "status": "public"
+    },
+    {
+      "video_id": "YadssQQBkzY",
+      "title": "Your Throat Can Rip Open If You Hold a Sneeze \ud83d\udc80",
+      "published_at": "2026-11-28T13:30:14Z",
+      "duration": "PT36S",
+      "views": 1339,
+      "likes": 19,
+      "comments": 2,
       "privacy_status": "public",
       "status": "public"
     },
@@ -101,20 +139,20 @@
       "title": "Day 11 without sleep \u2014 your brain starts eating itself",
       "published_at": "2026-11-26T14:00:15Z",
       "duration": "PT59S",
-      "views": 1236,
-      "likes": 34,
+      "views": 1244,
+      "likes": 33,
       "comments": 1,
       "privacy_status": "public",
       "status": "public"
     },
     {
-      "video_id": "YadssQQBkzY",
-      "title": "Never hold in a sneeze \u2014 your throat can rip open",
-      "published_at": "2026-11-28T13:30:14Z",
-      "duration": "PT36S",
-      "views": 949,
-      "likes": 17,
-      "comments": 2,
+      "video_id": "TzT_4MigEis",
+      "title": "Moon Vanishes Tonight \u2014 Oceans Collapse",
+      "published_at": "2026-11-30T12:30:34Z",
+      "duration": "PT43S",
+      "views": 1206,
+      "likes": 20,
+      "comments": 0,
       "privacy_status": "public",
       "status": "public"
     },
@@ -123,20 +161,20 @@
       "title": "Earth Stops 5 Seconds \u2014 Everyone Dies?",
       "published_at": "2026-11-29T12:30:00Z",
       "duration": "PT43S",
-      "views": 802,
-      "likes": 28,
+      "views": 1194,
+      "likes": 26,
       "comments": 1,
       "privacy_status": "public",
       "status": "public"
     },
     {
-      "video_id": "YiK8sKRI_-c",
-      "title": "Why You Can't See Your Own Nose?",
-      "published_at": "2026-11-29T00:30:28Z",
-      "duration": "PT40S",
-      "views": 496,
-      "likes": 9,
-      "comments": 2,
+      "video_id": "b9IP7xIN0vQ",
+      "title": "If the Sun Vanished for 5 Seconds\u2026",
+      "published_at": "2026-11-30T00:30:12Z",
+      "duration": "PT57S",
+      "views": 850,
+      "likes": 26,
+      "comments": 1,
       "privacy_status": "public",
       "status": "public"
     },

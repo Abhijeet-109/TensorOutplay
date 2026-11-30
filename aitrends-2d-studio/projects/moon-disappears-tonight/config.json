@@ -1,0 +1,15 @@
+{
+  "title": "What If The Moon Disappeared Tonight?",
+  "aspect": "9:16",
+  "resolution": "1080p",
+  "fps": 45,
+  "style": "midnight",
+  "voiceover": "input/voiceover.mp3",
+  "script": null,
+  "captions": false,
+  "fadeIn": 0,
+  "fadeOut": 0,
+  "music": { "enabled": true, "gainDb": -18 },
+  "sfx": { "enabled": true, "gainDb": -6 },
+  "loudness": -14
+}
