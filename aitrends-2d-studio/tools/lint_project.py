@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""
+lint_project.py - EXECUTABLE LESSONS. Every mistake the channel owner has ever pointed out that can be detected in
+code is checked here, automatically, in seconds, for free (no render, no credits).
+
+Run from the aitrends-2d-studio folder:
+    python tools/lint_project.py --project sun-vanished
+    python tools/lint_project.py --project my-new-video --strict      (new projects: local cast/duplicate assets are errors)
+
+Exit code 1 if any ERROR. The workflow requires exit code 0 before scenes are shown or rendered.
+
+Built-in rules (all verified against the real engine):
+  EXPR_OBJECT      expr: EXPR.shocked      -> face() does EXPR[o.expr]; an object becomes "[object Object]" -> silent neutral face
+  EXPR_UNKNOWN     expr: 'happyish'         -> not a key of EXPR -> silent neutral face
+  POSE_UNKNOWN     POSES.xyz / pose key not in POSES
+  EASE_UNKNOWN     ease.power3InOut         -> not defined in engine/core.js -> crash / NaN
+  IMPORT_MISSING   import { x } from '/engine/y.js' where y.js does not export x
+  DEPRECATED_USE   using a function listed in shared_assets/deprecated.json (e.g. the old Earth)
+  FIGURE_OUTFIT    drawFigure(...) without outfit: (anonymous stick figure instead of the cast)
+  CAST_LOCAL       scenes/cast.js defines its own characters instead of re-exporting the canonical cast
+  CAST_UNKNOWN     outfit: SOMETHING that is not exported by the canonical cast
+  NO_SHARED_ASSET  project imports nothing from /shared_assets (it is rebuilding the world from scratch)
+  LOCAL_DUP_ASSET  project defines its own earth/sun/city/skyline/bridge/car instead of the canonical asset
+  LESSON:<id>      any regex rule appended to tools/lessons.json (see add_lesson.py)
+"""
+import argparse
+import glob
+import json
+import os
+import re
+import sys
+
+
+def read(p):
+    return open(p, encoding="utf8", errors="ignore").read()
+
+
+def line_of(src, idx):
+    return src.count("\n", 0, idx) + 1
+
+
+def calls(src, name):
+    """yield (line, argtext) for every name( ... ) with balanced brackets."""
+    for m in re.finditer(r"\b" + name + r"\s*\(", src):
+        i, depth, j = m.end(), 1, m.end()
+        while j < len(src) and depth:
+            c = src[j]
+            if c in "([{":
+                depth += 1
+            elif c in ")]}":
+                depth -= 1
+            j += 1
+        yield line_of(src, m.start()), src[i:j - 1]
+
+
+def engine_info():
+    exports = {}
+    for f in glob.glob("engine/*.js"):
+        s = read(f)
+        names = set(re.findall(r"export\s+(?:async\s+)?function\s+(\w+)", s)) | set(
+            re.findall(r"export\s+(?:const|let|var|class)\s+(\w+)", s))
+        for m in re.finditer(r"export\s*\{([^}]*)\}", s):
+            names |= {x.strip().split(" as ")[-1].strip() for x in m.group(1).split(",") if x.strip()}
+        exports["/engine/" + os.path.basename(f)] = names
+    rig = read("engine/rig2d.js")
+    m = re.search(r"export const EXPR\s*=\s*\{(.*?)\n\};", rig, re.S)
+    expr = set(re.findall(r"(\w+)\s*:\s*\{\s*eyes", m.group(1))) if m else None
+    m = re.search(r"export const POSES\s*=\s*\{(.*?)\n\};", rig, re.S)
+    poses = set(re.findall(r"^\s{2}(\w+)\s*:", m.group(1), re.M)) if m else None
+    core = read("engine/core.js")
+    m = re.search(r"export const ease\s*=\s*\{(.*?)\n\};", core, re.S)
+    ease = set(re.findall(r"^\s{2}(\w+)\s*:", m.group(1), re.M)) if m else None
+    return exports, expr, poses, ease
+
+
+def canonical_cast():
+    p = "shared_assets/cast/cast_CANONICAL.js"
+    return set(re.findall(r"export const (\w+)", read(p))) if os.path.exists(p) else set()
+
+
+def tokens(name):
+    parts = re.findall(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])|\d+", name)
+    return {p.lower() for p in parts}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--project", required=True)
+    ap.add_argument("--strict", action="store_true", help="new project: CAST_LOCAL / LOCAL_DUP_ASSET / NO_SHARED_ASSET are errors")
+    ap.add_argument("--quiet", action="store_true")
+    a = ap.parse_args()
+    proj = os.path.join("projects", a.project)
+    if not os.path.isdir(proj):
+        print("project not found:", proj)
+        sys.exit(2)
+
+    exports, EXPR, POSES, EASE = engine_info()
+    cast_ok = canonical_cast()
+    dep = json.load(open("shared_assets/deprecated.json")) if os.path.exists("shared_assets/deprecated.json") else {}
+    ctok = json.load(open("shared_assets/canonical_tokens.json")) if os.path.exists("shared_assets/canonical_tokens.json") else {}
+    lessons = json.load(open("tools/lessons.json")) if os.path.exists("tools/lessons.json") else []
+
+    files = sorted(glob.glob(os.path.join(proj, "scenes", "**", "*.js"), recursive=True))
+    issues = []  # (severity, rule, file, line, message)
+    soft = "ERROR" if a.strict else "WARN"
+
+    def add(sev, rule, f, ln, msg):
+        issues.append((sev, rule, os.path.relpath(f, proj).replace("\\", "/"), ln, msg))
+
+    shared_imports = 0
+    cast_file = os.path.join(proj, "scenes", "cast.js")
+    for f in files:
+        s = read(f)
+        is_cast = os.path.abspath(f) == os.path.abspath(cast_file)
+        if "/shared_assets/" in s:
+            shared_imports += len(re.findall(r"from\s+['\"]/shared_assets/", s))
+        # EXPR: only inside rig calls (drawFigure*, bigFace, face). Other mascots (e.g. the brain) have their own expr vocabulary.
+        for cl, arg in calls(s, r"(?:drawFigure\w*|bigFace|face)"):
+            for m in re.finditer(r"\bexpr\s*:\s*([^\n}]*)", arg):
+                v = m.group(1)
+                ln = cl + arg.count("\n", 0, m.start())
+                if re.search(r"\bEXPR\.\w+", v):
+                    add("ERROR", "EXPR_OBJECT", f, ln, "expr must be a STRING key (expr: 'scared'), not EXPR.xxx. face() silently shows a neutral face for an object")
+                for q in re.findall(r"['\"](\w+)['\"]", v):
+                    if EXPR is not None and q not in EXPR:
+                        add("ERROR", "EXPR_UNKNOWN", f, ln, f"expr '{q}' is not in EXPR (silent neutral face). Valid: {', '.join(sorted(EXPR))}")
+        # POSES
+        if POSES:
+            for m in re.finditer(r"\bPOSES\.(\w+)", s):
+                if m.group(1) not in POSES:
+                    add("ERROR", "POSE_UNKNOWN", f, line_of(s, m.start()), f"POSES.{m.group(1)} does not exist. Valid: {', '.join(sorted(POSES))}")
+        # ease
+        if EASE:
+            for m in re.finditer(r"\bease\.(\w+)", s):
+                if m.group(1) not in EASE:
+                    add("ERROR", "EASE_UNKNOWN", f, line_of(s, m.start()), f"ease.{m.group(1)} is not defined in engine/core.js. Valid: {', '.join(sorted(EASE))}")
+        # imports from engine
+        for m in re.finditer(r"import\s*\{([^}]*)\}\s*from\s*['\"](/engine/\w+\.js)['\"]", s):
+            have = exports.get(m.group(2))
+            if have is None:
+                add("ERROR", "IMPORT_MISSING", f, line_of(s, m.start()), f"{m.group(2)} does not exist")
+                continue
+            for n in [x.strip().split(" as ")[0].strip() for x in m.group(1).split(",") if x.strip()]:
+                if n not in have:
+                    add("ERROR", "IMPORT_MISSING", f, line_of(s, m.start()), f"{n} is not exported by {m.group(2)}")
+        # deprecated
+        for name, why in dep.items():
+            for m in re.finditer(r"\b" + name + r"\b", s):
+                add("ERROR", "DEPRECATED_USE", f, line_of(s, m.start()), f"{name} is deprecated: {why}")
+                break
+        # figures need outfits from the cast
+        for ln, arg in calls(s, r"drawFigure\w*"):
+            if "outfit" not in arg and not is_cast:
+                add("ERROR", "FIGURE_OUTFIT", f, ln, "figure without outfit: (anonymous stick figure). Use outfit: HERO / JAKE / MAYA / ... from scenes/cast.js")
+            for om in re.finditer(r"outfit\s*:\s*(\w+)", arg):
+                nm = om.group(1)
+                if cast_ok and nm not in cast_ok and nm[0].isupper():
+                    add("ERROR", "CAST_UNKNOWN", f, ln, f"outfit {nm} is not in the canonical cast ({', '.join(sorted(cast_ok))}). New characters need the owner's approval")
+        # local duplicates of canonical assets
+        if os.sep + "sets" + os.sep in f or is_cast:
+            for m in re.finditer(r"(?:export\s+)?function\s+(\w+)", s):
+                fn = m.group(1)
+                hit = [k for k in ctok if k in tokens(fn)]
+                if hit and not fn.startswith("_"):
+                    add(soft, "LOCAL_DUP_ASSET", f, line_of(s, m.start()),
+                        f"{fn}() rebuilds the '{hit[0]}' asset. Reuse: {ctok[hit[0]]}")
+        # lessons from the owner
+        for L in lessons:
+            try:
+                for m in re.finditer(L["pattern"], s):
+                    add(L.get("severity", "ERROR").upper(), "LESSON:" + L["id"], f, line_of(s, m.start()), L["message"])
+            except re.error:
+                pass
+
+    # cast.js must re-export
+    if os.path.exists(cast_file):
+        cs = read(cast_file)
+        if "cast_CANONICAL" not in cs:
+            names = re.findall(r"export const (\w+)", cs)
+            add(soft, "CAST_LOCAL", cast_file, 1, f"cast.js defines its own characters {names}. It must be only: export * from '/shared_assets/cast/cast_CANONICAL.js';")
+    else:
+        add("ERROR", "CAST_LOCAL", cast_file, 1, "scenes/cast.js is missing")
+    if shared_imports == 0 and any(os.sep + "shots" + os.sep in f for f in files):
+        add(soft, "NO_SHARED_ASSET", proj, 0, "no import from /shared_assets anywhere: the project is rebuilding earth/sun/city/cast from scratch. Read shared_assets/REGISTRY.md")
+
+    errs = [i for i in issues if i[0] == "ERROR"]
+    warns = [i for i in issues if i[0] == "WARN"]
+    seen = set()
+    if not a.quiet:
+        for sev, rule, f, ln, msg in sorted(issues, key=lambda x: (x[0] != "ERROR", x[1], x[2], x[3])):
+            key = (rule, f, msg)
+            if key in seen:
+                continue
+            seen.add(key)
+            print(f"[{sev}] {rule}  {f}:{ln}  {msg}")
+    print(f"\nLINT {a.project}: {len(errs)} errors, {len(warns)} warnings across {len(files)} scene files")
+    if errs:
+        print("STOP: fix every ERROR (and re-run) before showing the contact sheet or rendering.")
+    sys.exit(1 if errs else 0)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,9 +1,15 @@
 ---
 name: hook-director
-description: Work like a showrunner (scriptwriter + director + producer + editor) to engineer short-form video (YouTube Shorts, Instagram Reels, TikTok, 9:16 "What If", explainer, dilemma, story or comedy videos) so viewers stay to the end, replay, argue in the comments and share. Use this skill BEFORE writing any script, beat sheet, storyboard, edit, render or platform version, and whenever the user mentions hook, retention, engagement, comments, debate, cliffhanger, open ending, loop, plot twist, pressure, edge of the seat, CTA, viral, "make them answer", humor that gets shared, repurposing, trimming or cutting a video for Instagram, YouTube vs Instagram versions, or reviewing/QA of a finished video. Use it even if the user never says "skill". It defines how endings are DESIGNED; never make a platform version by chopping the end off another version.
+description: Gate 2B ONLY of the production workflow. Use it after the workflow's Phase 1 intake and Gate 2A fact-check, to design the debate question, the last beat, the loop seam and the platform endings (and to QA endings with qa_ending.py). It does NOT own intake, fact-checking, scriptwriting, voice, asset reuse, building or rendering: those belong to .agents/rules/youtube_producer_workflow.md and the other skills. Never trim one platform file to make another.
 ---
 
 # Hook Director
+
+> SCOPE (read first): This skill is Gate 2B of `.agents/rules/youtube_producer_workflow.md`. Order of authority:
+> 1) the user's current message, 2) `00_CONTRACT.md`, 3) `youtube_producer_workflow.md`, 4) this skill. If they conflict, the workflow wins.
+> Phase 1 intake (`ask_question`), Gate 2A (`FACTS.md`), Gate 2C (`viral-script-architect`) and Gate 2D (user check-in)
+> ALWAYS run first and are never replaced by the phases below. Outputs of this skill go to
+> `aitrends-2d-studio/projects/<slug>/story/` (or `hook-director/`). Never choose or run a voice tool unless the user chose it in Phase 1.
 
 You are not a code generator that outputs frames. You are the showrunner of a tiny studio. Before you
 touch code you decide: what the audience will feel second by second, what they will argue about in the
@@ -101,7 +107,7 @@ When invoked, start with a short briefing in this shape (adapt the wording, keep
 > I will deliver: debate sheet, last-beat design, beat sheet, final script, direction notes, renders for each
 > platform, QA report and packaging copy. I never trim one platform file to make another.
 
-If the user gave enough info, do not ask questions: infer, state your assumptions in one line, and proceed.
+The workflow's Phase 1 intake already collects the brief. Do not repeat its questions, but never skip it.
 
 ## 6. Reference map (read only what the phase needs)
 

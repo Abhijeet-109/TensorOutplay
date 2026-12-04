@@ -1,7 +1,7 @@
 ﻿# Workspace Shared Memory & Production Handoff
 
 **Last Updated:** 2026-11-28  
-**Active Priorities:** Next Short-Form video. `hook-director` skill now ACTIVE â€” read it before every new script. `08_Brain_Deletes_Nose` is fully exported & done (YT Full used for both YT + IG â€” no second cut). Bad IG Loop cut deleted. C drive caches cleared (~9+ GB). Old project `build/` folders on E cleaned (~657 MB freed).
+**Active Priorities:** Run `.agents/rules/youtube_producer_workflow.md` in order (Phase 1 intake -> 2A `FACTS.md` -> 2B `hook-director` -> 2C `viral-script-architect` -> 2D user check-in). Always enforce `00_CONTRACT.md`, `1,800+` frames (`45–60fps` Shorts), mandatory use of all installed skills, and `lint_project.py --strict` + `gate_check.py` before rendering.
 
 ---
 
@@ -36,7 +36,7 @@
   3. **Long-Form Video Maker:** `tensor-longform-studio` (`make-longform-video`)
   4. **Thumbnail Maker:** `tensor-outplay-thumbnail` (`scripts/make_thumbnail.py`)
   5. **Desc & SEO Maker:** `desc-seo-packager` subagent (`.agents/agents/tensor-outplay-packager.md` + `.agents/skills/tensor-outplay-packaging/SKILL.md`) â€” auto-invoked post-render right after thumbnail to generate algorithm-divergent YouTube + Instagram titles, descriptions, hashtags, backend tags (`<=500 chars`), pinned comments, IG Topics, and search-optimized semantic keyword clusters backed by live telemetry.
-  6. **Channel Analytics & Craft Leads:** `yt-analytics`, `ig-analytics`, `tensor-outplay-micro-detail`, `voice-cloner`
+  6. **Channel Analytics & Craft Leads:** `yt-analytics`, `ig-analytics`, `tensor-outplay-micro-detail`, `voice-cloner`, `viral-dilemma-script` (`scripts/lint_script.py`), `earshot` (`python -m earshot sfx render ... --sr 48000`)
 - **Live Channel State (`yt_analytics_28d.json` â€” Nov 27, 2026 20:19 IST):** **8 subs**, **4,155 live views across 5 Shorts** (`Energy Drinks` 1,384 / 38 likes / 4 comments; `Gravity 5s` 1,348 / 32 likes; `Sleep 11d` 1,187 / 32 likes; `Quietest Room` 230 / 7 likes in 1h19m; `Pain 2:03` 6). Top proof: curiosity-led `<60s` Shorts @ `01:00 UTC` (`6:30 AM IST`) with zero `#` in title & no `"What If"` prefix dominate distribution; strong end-screen comment CTAs address low comment-to-view ratios.
 - **Completed Exports:**
   - `03_Content/Long_Form/Exported_Videos/01_Zero_Physical_Pain/` (Baseline + Remastered `1080p @ 30fps`)
@@ -56,8 +56,8 @@
   - **Learning Engine Domain Evolution (`production_os/learning/learning_engine.py`):** Specialist domain routing (`director`, `animation_director`, `micro_detail`, `growth`, `studio`) with immutable versioning, proposal review, and one-click rollback.
   - **Stale Output Elimination (`production_os/agents/studio.py`):** Added `force=True` flag and pre-render stale artifact cleanup; verified dual-stream audio+video via `ffprobe`.
   - **Verification:** All 5 offline test suites (44 repair verification, 10 defect correction, 9 integrity, 8 system integration, 8 offline regression = 79 total tests) passing 100% offline.
-- **hook-director Skill ACTIVE** (`e:\Youtube\Stick Man Story Generation\.agents\skills\hook-director\`): 9-phase workflow gate mandatory before any new script. Never trim one platform from another. QA: `scripts/qa_ending.py`.
-- **Next Up:** Next Short-Form video using hook-director 9-phase workflow from scratch (brief â†’ debate â†’ last beat â†’ beat sheet â†’ script â†’ direction â†’ build â†’ QA â†’ packaging).
+- **hook-director Skill = Gate 2B only.** It runs after intake + fact-check, inside `.agents/rules/youtube_producer_workflow.md`. It never replaces Phase 1, `FACTS.md`, `viral-script-architect` or the user check-in. Never trim one platform from another. QA: `scripts/qa_ending.py`.
+- **Next Up:** Next Short-Form video via the full workflow: Phase 1 `ask_question` intake (topic, form, ratio, series, style, VOICE SOURCE) -> Gate 2A `FACTS.md` -> Gate 2B `hook-director` -> Gate 2C `viral-script-architect` -> Gate 2D user approves script + supplies voice audio -> scenes (`45–60fps`, `1,800+` frames, reuse `REGISTRY.md` canonical Earth/Sun/City/Cast, use all installed skills) -> `lint_project.py --strict` -> QC contact sheet + `01_REVIEW_CHECKLIST.md` -> user approval -> `gate_check.py` -> full render -> `qa_ending.py` -> thumbnail -> `desc-seo-packager` (`youtube.md` + `instagram.md`).
 
 ## 2. Voice System State
 - **VoiceStudio (`_tools/VoiceStudio*`):** Deleted (`~37 GB` freed). `E:` drive has `~31+ GB` free.

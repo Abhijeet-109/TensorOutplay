@@ -226,7 +226,7 @@ Codified from full production audits & `tensor-outplay-micro-detail/references/s
 
 1. **Mandatory Pre-Scene `STYLE_LOCK.md` + `FACTS.md` Audit:**
    - Recompute every on-screen number, altitude, percentage, pressure, or chemical ratio against primary equations (Dalton's Law, ISA atmosphere curve, ideal gas $v \propto \sqrt{T}$, kinematics $y = \frac{1}{2}gt^2$). Report discrepancies and never ship misleading timers (e.g., `"~15 SECONDS LEFT"` inside a `"5 Seconds"` Short).
-2. **Real World Geography (`drawOrbitalEarth` in `longform.js`):**
+2. **Real World Geography (`drawDetailedEarth` from `/shared_assets/earth/earth_detailed_CANONICAL.js`; `drawOrbitalEarth` is DEPRECATED):**
    - Never fake Earth with flat ovals/footballs. Use `d3-geo` (`countries-110m.json`) biomes, coastal turquoise shelf, sun-night terminator, dark-hemisphere golden city lights, two drifting cloud layers, and kinetic diatomic gas molecules (`O₂` red escaping vs `N₂` blue staying).
 3. **True Molecular & Crystal Geometry (`drawMolecularSphere` in `longform.js`):**
    - Draw shaded 3D spheres with relative atomic radii (`Ca > Si > O`).

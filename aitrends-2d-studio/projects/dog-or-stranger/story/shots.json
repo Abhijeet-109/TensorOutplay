@@ -1,0 +1,33 @@
+{
+  "title": "Dog or Stranger",
+  "duration": 32.92,
+  "music": [
+    { "start": 0.00, "end": 32.92, "mood": "tension", "intensity": 0.72 }
+  ],
+  "shots": [
+    { "id": "s001", "start": 0.00, "end": 1.52, "in": { "type": "cut" }, "line": "Whose life would you save?", "amb": { "name": "hum", "gain": -25 }, "sfx": [] },
+    { "id": "s002", "start": 1.52, "end": 2.52, "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.14 }, "line": "Your dog?", "amb": { "name": "hum", "gain": -25 }, "sfx": [{ "name": "audio/heartbeat_sub.wav", "at": 0.08, "gain": -6 }] },
+    { "id": "s003", "start": 2.52, "end": 4.28, "in": { "type": "rackFocus", "dur": 0.16 }, "line": "Or one stranger?", "amb": { "name": "hum", "gain": -25 }, "sfx": [] },
+    { "id": "s004", "start": 4.28, "end": 5.40, "in": { "type": "zoomThrough", "dur": 0.14 }, "line": "Runaway train.", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "audio/train_horn.wav", "at": 0.04, "gain": -7 }] },
+    { "id": "s005", "start": 5.40, "end": 7.68, "in": { "type": "cutCurve", "axis": "y", "dir": 1, "dur": 0.16 }, "line": "Brake's gone. It's heading for your dog.", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "audio/brake_screech.wav", "at": 0.10, "gain": -8 }, { "name": "audio/rail_rumble.wav", "at": 0.60, "gain": -7 }] },
+    { "id": "s006", "start": 7.68, "end": 9.20, "in": { "type": "zoomThrough", "dur": 0.18 }, "line": "Eight years of waiting", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "audio/clock_tick.wav", "at": 0.25, "gain": -7 }] },
+    { "id": "s007", "start": 9.20, "end": 10.20, "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.14 }, "line": "at that door every single night.", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "audio/heartbeat_sub.wav", "at": 0.10, "gain": -6 }] },
+    { "id": "s008", "start": 10.20, "end": 10.92, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.14 }, "line": "Heading for your dog.", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "audio/rail_rumble.wav", "at": 0.02, "gain": -7 }] },
+    { "id": "s009", "start": 10.92, "end": 12.30, "in": { "type": "rackFocus", "dur": 0.16 }, "line": "There's a lever.", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "audio/lever_creak.wav", "at": 0.15, "gain": -6 }] },
+    { "id": "s010", "start": 12.30, "end": 13.56, "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.16 }, "line": "Pull it and the train switches tracks.", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "whoosh", "at": 0.10, "gain": -8 }] },
+    { "id": "s011", "start": 13.56, "end": 15.20, "in": { "type": "zoomThrough", "dur": 0.16 }, "line": "One person is standing there. A stranger.", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "hit", "at": 0.08, "gain": -6 }] },
+    { "id": "s012", "start": 15.20, "end": 17.00, "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.14 }, "line": "You don't know his name.", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "audio/heartbeat_sub.wav", "at": 0.25, "gain": -6 }] },
+    { "id": "s013", "start": 17.00, "end": 18.10, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.14 }, "line": "You don't know if he's good or bad.", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "whoosh", "at": 0.05, "gain": -8 }] },
+    { "id": "s014", "start": 18.10, "end": 19.12, "in": { "type": "cutCurve", "axis": "y", "dir": -1, "dur": 0.14 }, "line": "Good or bad.", "amb": { "name": "hum", "gain": -24 }, "sfx": [] },
+    { "id": "s015", "start": 19.12, "end": 20.80, "in": { "type": "zoomThrough", "dur": 0.16 }, "line": "Online, everybody says", "amb": { "name": "hum", "gain": -25 }, "sfx": [{ "name": "pop", "at": 0.15, "gain": -9 }, { "name": "pop", "at": 0.55, "gain": -9 }] },
+    { "id": "s016", "start": 20.80, "end": 22.52, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.14 }, "line": "the human, obviously.", "amb": { "name": "hum", "gain": -25 }, "sfx": [] },
+    { "id": "s017", "start": 22.52, "end": 23.70, "in": { "type": "cutCurve", "axis": "y", "dir": -1, "dur": 0.16 }, "line": "Until it's their dog", "amb": { "name": "hum", "gain": -26 }, "sfx": [{ "name": "audio/heartbeat_sub.wav", "at": 0.20, "gain": -5 }] },
+    { "id": "s018", "start": 23.70, "end": 24.84, "in": { "type": "rackFocus", "dur": 0.16 }, "line": "looking back at them.", "amb": { "name": "hum", "gain": -25 }, "sfx": [] },
+    { "id": "s019", "start": 24.84, "end": 26.76, "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.14 }, "line": "Do nothing and your best friend dies.", "amb": { "name": "hum", "gain": -23 }, "sfx": [{ "name": "audio/brake_screech.wav", "at": 0.10, "gain": -7 }] },
+    { "id": "s020", "start": 26.76, "end": 28.20, "in": { "type": "cutCurve", "axis": "y", "dir": 1, "dur": 0.16 }, "line": "Pull it and somebody else's family", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "audio/heartbeat_sub.wav", "at": 0.10, "gain": -5 }] },
+    { "id": "s021", "start": 28.20, "end": 29.50, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.14 }, "line": "waits at a door", "amb": { "name": "hum", "gain": -25 }, "sfx": [{ "name": "buzz", "at": 0.35, "gain": -9 }] },
+    { "id": "s022", "start": 29.50, "end": 30.88, "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.14 }, "line": "that never opens.", "amb": { "name": "hum", "gain": -23 }, "sfx": [{ "name": "audio/rail_rumble.wav", "at": 0.05, "gain": -6 }] },
+    { "id": "s023", "start": 30.88, "end": 32.00, "in": { "type": "zoomThrough", "dur": 0.14 }, "line": "You get one second.", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "audio/clock_tick.wav", "at": 0.10, "gain": -6 }, { "name": "audio/clock_tick.wav", "at": 0.55, "gain": -6 }] },
+    { "id": "s024", "start": 32.00, "end": 32.92, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.14 }, "line": "So?", "amb": { "name": "hum", "gain": -25 }, "sfx": [] }
+  ]
+}

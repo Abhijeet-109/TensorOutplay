@@ -7,7 +7,9 @@ description: Engineer high-retention (<35-42s) viral scripts with Zack D. Films 
 
 Built directly by reverse-engineering the studio's 500K+ view `Training_Videos` library and live `@tensoroutplay` YouTube Shorts + Instagram Reels telemetry.
 
-## 1. The Two Proven Viral Script Architectures (Short-Form 32–42s)
+## 1. The Two Proven Viral Script Architectures (Short-Form 32–60s+)
+
+> **Dilemma / Emotional Arc Mode:** Whenever the topic is a moral dilemma, personal survival choice, or emotional countdown (`"would you..."`, `"1000 days"` style), ALSO load `.agents/skills/viral-dilemma-script/SKILL.md` (`Dilemma Card`, `Five Tests`, `GIFT + PRICE + CLOCK + PERSON`, and `scripts/lint_script.py`).
 
 Never write flat "fact list" scripts (`First this happens, then this happens, like and subscribe`). Always choose one of these two tension architectures:
 

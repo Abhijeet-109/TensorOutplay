@@ -133,7 +133,18 @@ def render_section(mood, intensity, dur, seed=0, key=None):
     return reverb(out, 2.8, 0.28, seed).astype(np.float32)
 
 
-def render_score(plan, total, seed=1, key=None):
+def render_score(plan, total, seed=1, key=None, loop=False):
+    if loop:
+        # Seamless loopable BGM: render total + 3s tail of primary mood and equal-power wrap tail -> head (zero fade!)
+        s0 = sorted(plan, key=lambda s: s["start"])[0] if plan else {}
+        xf = min(3.0, total * 0.25)
+        y = render_section(s0.get("mood", "mystery"), s0.get("intensity", 0.62), total + xf + 0.5, seed, key)
+        n_tot = secs(total); n_xf = secs(xf)
+        out = y[:n_tot].copy()
+        tail = y[n_tot:n_tot + n_xf]
+        u = np.linspace(0.0, np.pi / 2.0, n_xf, dtype=np.float32)[:, None]
+        out[:n_xf] = out[:n_xf] * np.sin(u) + tail * np.cos(u)
+        return (out * db(-20 - rms_db(out))).astype(np.float32)
     n = secs(total + 0.5); out = np.zeros((n, 2), np.float32); xf = 2.0
     plan = sorted(plan, key=lambda s: s["start"])
     for i, s in enumerate(plan):

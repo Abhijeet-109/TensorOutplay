@@ -1,0 +1,179 @@
+{
+  "_readme": "Fill every field. Delete _hint keys before handing off. Lint: python scripts/lint_script.py <this file>",
+  "meta": {
+    "title": "",
+    "platform": "youtube_shorts",
+    "target_duration_s": 120,
+    "language": "en",
+    "fiction_label_needed": true,
+    "niche_tags": []
+  },
+  "hook": {
+    "variants": [
+      {
+        "line": "",
+        "archetype": "impossible_object",
+        "score": 0
+      },
+      {
+        "line": "",
+        "archetype": "",
+        "score": 0
+      },
+      {
+        "line": "",
+        "archetype": "",
+        "score": 0
+      }
+    ],
+    "line": "",
+    "archetype": "impossible_object",
+    "first_frame": {
+      "subject": "",
+      "object": "",
+      "contrast": "",
+      "text": "",
+      "motion": ""
+    },
+    "on_screen_text": "",
+    "open_loop": "",
+    "stakes_named_at_s": 0,
+    "score": 0,
+    "_hint": "line must be 14 words or fewer, second person, narration starts at 0.0 s; archetypes: impossible_object, ticking_offer, last_seat, forbidden_knowledge, silent_price, role_reversal"
+  },
+  "dilemma": {
+    "premise_object": "",
+    "the_person": "",
+    "option_a": {
+      "label": "",
+      "gain": "",
+      "cost": ""
+    },
+    "option_b": {
+      "label": "",
+      "gain": "",
+      "cost": ""
+    },
+    "rules": [
+      ""
+    ],
+    "escape_hatches_closed": [
+      "",
+      "",
+      ""
+    ],
+    "timer_s": 10,
+    "defense_a": "",
+    "defense_b": "",
+    "split_estimate": "50/50",
+    "_hint": "gain and cost need numbers; split must be within 35/65 to 65/35"
+  },
+  "beats": [
+    {
+      "role": "hook",
+      "t_start": 0,
+      "t_end": 0,
+      "narration": "",
+      "visual": "",
+      "on_screen_text": "",
+      "emotion": "",
+      "valence": 0,
+      "intensity": 5,
+      "micro_interrupts": []
+    },
+    {
+      "role": "rules",
+      "t_start": 0,
+      "t_end": 0,
+      "narration": "",
+      "visual": "",
+      "on_screen_text": "",
+      "emotion": "",
+      "valence": 0,
+      "intensity": 5,
+      "micro_interrupts": []
+    },
+    {
+      "role": "wish",
+      "t_start": 0,
+      "t_end": 0,
+      "narration": "",
+      "visual": "",
+      "on_screen_text": "",
+      "emotion": "",
+      "valence": 0,
+      "intensity": 5,
+      "micro_interrupts": []
+    },
+    {
+      "role": "shadow",
+      "t_start": 0,
+      "t_end": 0,
+      "narration": "",
+      "visual": "",
+      "on_screen_text": "",
+      "emotion": "",
+      "valence": 0,
+      "intensity": 5,
+      "micro_interrupts": []
+    },
+    {
+      "role": "turn",
+      "t_start": 0,
+      "t_end": 0,
+      "narration": "",
+      "visual": "",
+      "on_screen_text": "",
+      "emotion": "",
+      "valence": 0,
+      "intensity": 5,
+      "micro_interrupts": []
+    },
+    {
+      "role": "temptation",
+      "t_start": 0,
+      "t_end": 0,
+      "narration": "",
+      "visual": "",
+      "on_screen_text": "",
+      "emotion": "",
+      "valence": 0,
+      "intensity": 5,
+      "micro_interrupts": []
+    },
+    {
+      "role": "clock",
+      "t_start": 0,
+      "t_end": 0,
+      "narration": "",
+      "visual": "",
+      "on_screen_text": "",
+      "emotion": "",
+      "valence": 0,
+      "intensity": 5,
+      "micro_interrupts": []
+    },
+    {
+      "role": "locked_question",
+      "t_start": 0,
+      "t_end": 0,
+      "narration": "",
+      "visual": "",
+      "on_screen_text": "",
+      "emotion": "",
+      "valence": 0,
+      "intensity": 5,
+      "micro_interrupts": []
+    }
+  ],
+  "cta": {
+    "question": "",
+    "binary_labels": [
+      "",
+      ""
+    ],
+    "ending": "cut_to_black",
+    "pinned_comment": "",
+    "description_text": ""
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "title": "Every Morning, One Memory Disappears",
+    "platform": "youtube_shorts",
+    "target_duration_s": 120,
+    "language": "en",
+    "fiction_label_needed": true,
+    "niche_tags": [
+      "memory",
+      "family",
+      "dilemma"
+    ]
+  },
+  "hook": {
+    "variants": [
+      {
+        "line": "What if you woke up and found a jar of marbles on your pillow?",
+        "archetype": "impossible_object",
+        "score": 9
+      },
+      {
+        "line": "Every morning, one memory disappears. Tonight you choose which person stays.",
+        "archetype": "silent_price",
+        "score": 7
+      },
+      {
+        "line": "A card in your hand says: keep one person, forget the other.",
+        "archetype": "last_seat",
+        "score": 8
+      }
+    ],
+    "line": "What if you woke up and found a jar of marbles on your pillow?",
+    "archetype": "impossible_object",
+    "first_frame": {
+      "subject": "faceless figure sitting up in bed",
+      "object": "glass jar, glowing, 365 marbles",
+      "contrast": "ordinary dim bedroom, one dim marble among the bright ones",
+      "text": "365",
+      "motion": "one marble flickers and fades at 0.0 s"
+    },
+    "on_screen_text": "365",
+    "open_loop": "what do the marbles count?",
+    "stakes_named_at_s": 24,
+    "score": 9
+  },
+  "dilemma": {
+    "premise_object": "a jar of 365 marbles; one marble and one memory vanish each morning",
+    "the_person": "wife of 30 years and daughter aged 6",
+    "option_a": {
+      "label": "Keep your wife",
+      "gain": "30 years of shared life stay intact",
+      "cost": "6-year-old daughter becomes a stranger at sunrise"
+    },
+    "option_b": {
+      "label": "Keep your daughter",
+      "gain": "every moment of her 6 years stays",
+      "cost": "wife of 30 years becomes a stranger at sunrise"
+    },
+    "rules": [
+      "One marble fits the last night.",
+      "You keep one person; the other is gone by sunrise."
+    ],
+    "escape_hatches_closed": [
+      "Doctors: every scan comes back normal (rules beat)",
+      "Write it down: the notes read like a stranger's handwriting (shadow beat)",
+      "Keep both: only one marble remains, one name on it (turn beat)"
+    ],
+    "timer_s": 10,
+    "defense_a": "She chose me when I had nothing. I owe her my memory.",
+    "defense_b": "A child needs a father who knows her. My wife is strong enough to carry this.",
+    "split_estimate": "55/45"
+  },
+  "beats": [
+    {
+      "role": "hook",
+      "t_start": 0,
+      "t_end": 10,
+      "narration": "What if you woke up and found a jar of marbles on your pillow? Three hundred sixty-five marbles. You count them twice.",
+      "visual": "Dim bedroom, light shaft, glowing jar; one marble flickers out; face close-up at 6 s (shock)",
+      "on_screen_text": "365",
+      "emotion": "curiosity",
+      "valence": 0,
+      "intensity": 5,
+      "micro_interrupts": [
+        "close-up of jar at 4 s",
+        "face at 6 s"
+      ]
+    },
+    {
+      "role": "rules",
+      "t_start": 10,
+      "t_end": 24,
+      "narration": "The next morning, one marble is gone. So is a memory. Your first bicycle. Every scan comes back normal. And the jar keeps emptying. When it is empty, so are you.",
+      "visual": "Empty-handed figure at a window; hospital corridor with normal scan screens; jar dimming; title card at 20 s",
+      "on_screen_text": "WHAT IF YOUR MEMORIES HAD A COUNTDOWN?",
+      "emotion": "dread",
+      "valence": -1,
+      "intensity": 7,
+      "micro_interrupts": []
+    },
+    {
+      "role": "wish",
+      "t_start": 24,
+      "t_end": 46,
+      "narration": "Day 30. You call your brother and finally say sorry. Day 100. You quit the job. You sing badly on a mountain top. Day 200. You dance in the kitchen at midnight, because tomorrow you might forget you did. Day 300. You teach your daughter every song you know.",
+      "visual": "Phone call at dusk; papers thrown into the air; mountain sunrise; kitchen dance in warm light; father and small daughter singing",
+      "on_screen_text": "DAY 100",
+      "emotion": "joy",
+      "valence": 2,
+      "intensity": 6,
+      "micro_interrupts": [
+        "DAY 30 card",
+        "mountain at 31 s",
+        "kitchen at 36 s",
+        "daughter at 42 s"
+      ]
+    },
+    {
+      "role": "shadow",
+      "t_start": 46,
+      "t_end": 60,
+      "narration": "Day 340. You leave notes for the person you are becoming. Your daughter is Mira. Your wife is Anna. One morning you read a note, and you cry. You don't remember writing it.",
+      "visual": "Sticky notes covering a mirror; handwriting turns unfamiliar; extreme close-up of a crying face",
+      "on_screen_text": "DAY 340",
+      "emotion": "grief",
+      "valence": -2,
+      "intensity": 8,
+      "micro_interrupts": []
+    },
+    {
+      "role": "turn",
+      "t_start": 60,
+      "t_end": 82,
+      "narration": "Day 364. One marble left. Your wife sits beside you. She is shaking. A card appears in the jar. Tonight, keep one person. Every memory of the other is gone by sunrise. One marble. Two names. You cannot keep both.",
+      "visual": "Warm lamp-lit living room; wife in purple; card sinks into the jar; rule diagram: one marble, two names, one arrow",
+      "on_screen_text": "ONE MARBLE. TWO NAMES.",
+      "emotion": "shock",
+      "valence": -1,
+      "intensity": 8,
+      "micro_interrupts": [
+        "wife enters at 62 s",
+        "card at 68 s",
+        "rule diagram at 74 s"
+      ]
+    },
+    {
+      "role": "temptation",
+      "t_start": 82,
+      "t_end": 96,
+      "narration": "Keep your wife, and you keep thirty years of mornings. Your daughter becomes a stranger who calls you sir. Keep your daughter, and you keep every bedtime story. Your wife becomes a kind stranger at your table.",
+      "visual": "Split frame: wedding photo and breakfasts, then daughter's drawing and a stranger's polite handshake",
+      "on_screen_text": "30 YEARS  |  6 YEARS",
+      "emotion": "longing then loss",
+      "valence": 1,
+      "intensity": 8,
+      "micro_interrupts": []
+    },
+    {
+      "role": "clock",
+      "t_start": 96,
+      "t_end": 108,
+      "narration": "Your wife squeezes your hand. Keep Mira, she whispers. She needs a father who knows her. Ten seconds to sunrise. 10. 9. 8. 7. 6. 5. 4. 3. 2. 1.",
+      "visual": "Gold countdown dial over a sunrise-coloured window; wife serene, you anguished; cuts every 1-3 s; ECG line under the dial",
+      "on_screen_text": "10 9 8 7 6 5 4 3 2 1",
+      "emotion": "peak pressure",
+      "valence": -2,
+      "intensity": 10,
+      "micro_interrupts": []
+    },
+    {
+      "role": "locked_question",
+      "t_start": 108,
+      "t_end": 120,
+      "narration": "Would you keep the woman you married, or the child you raised? What would you choose?",
+      "visual": "Both names glow on the marble; sunrise starts at the window; fade to black with a typing-bubble icon",
+      "on_screen_text": "WIFE? or DAUGHTER?",
+      "emotion": "held question",
+      "valence": -1,
+      "intensity": 9,
+      "micro_interrupts": []
+    }
+  ],
+  "cta": {
+    "question": "Would you keep the woman you married, or the child you raised? What would you choose?",
+    "binary_labels": [
+      "WIFE?",
+      "DAUGHTER?"
+    ],
+    "ending": "cut_to_black",
+    "pinned_comment": "I'd keep my daughter. My wife would want that, and she is strong enough to forgive me. Would you really trade 30 years for 6?",
+    "description_text": "A fictional scenario. Wife or daughter: who do you keep, and why?"
+  }
+}
