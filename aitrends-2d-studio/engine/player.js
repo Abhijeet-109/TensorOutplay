@@ -98,7 +98,19 @@ window.renderFrame = function (f) {
     if (tr.type === 'fade') { mg.drawImage(bufB, 0, 0); mg.globalAlpha = k; mg.drawImage(bufA, 0, 0); }
     else if (tr.type === 'dip' || tr.type === 'dipWhite') { const c = tr.type === 'dip' ? '#000' : '#fff'; mg.drawImage(k < 0.5 ? bufB : bufA, 0, 0); mg.filter = 'none'; mg.globalAlpha = k < 0.5 ? k * 2 : (1 - k) * 2; mg.fillStyle = c; mg.fillRect(0, 0, W, H); }
     else if (tr.type === 'flash') { mg.drawImage(bufA, 0, 0); mg.filter = 'none'; mg.globalAlpha = (1 - lt / tdur) ** 2; mg.fillStyle = '#fff'; mg.fillRect(0, 0, W, H); }
-    else if (tr.type === 'whip') { const dir = tr.dir || 1; for (let s = 0; s < 4; s++) { mg.globalAlpha = 0.3; mg.drawImage(bufB, -dir * k * W * 1.1 - dir * s * W * 0.02, 0); mg.drawImage(bufA, dir * (1 - k) * W * 1.1 + dir * s * W * 0.02, 0); } }
+    else if (tr.type === 'whip') {
+      const dir = tr.dir ?? 1, ax = tr.axis === 'y' ? 'y' : 'x', dist = ax === 'y' ? H : W;
+      mg.fillStyle = '#03050c'; mg.fillRect(0, 0, W, H);
+      mg.filter = `blur(${(6 * E.PX).toFixed(1)}px)`;
+      for (let s = 0; s < 4; s++) {
+        const oB = -dir * k * dist * 1.05 - dir * s * dist * 0.025;
+        const oA = dir * (1 - k) * dist * 1.05 + dir * s * dist * 0.025;
+        mg.globalAlpha = s === 0 ? 0.55 : 0.25;
+        mg.drawImage(bufB, ax === 'x' ? oB : 0, ax === 'y' ? oB : 0);
+        mg.drawImage(bufA, ax === 'x' ? oA : 0, ax === 'y' ? oA : 0);
+      }
+      mg.filter = 'none';
+    }
     else if (tr.type === 'zoom') { mg.drawImage(bufB, 0, 0); const s = 1.15 - 0.15 * k; mg.globalAlpha = k; mg.translate(W / 2, H / 2); mg.scale(s, s); mg.drawImage(bufA, -W / 2, -H / 2); mg.setTransform(1, 0, 0, 1, 0, 0); }
     else if (tr.type === 'cutCurve') {
       const p = clamp(lt / tdur), ax = tr.axis === 'y' ? 'y' : 'x', dir = tr.dir ?? -1, dist = (ax === 'x' ? W : H) * 0.12 * dir;

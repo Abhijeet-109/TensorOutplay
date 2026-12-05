@@ -148,7 +148,7 @@ export function backdrop(g, colors, area = [-E.W, -E.H, E.W * 3, E.H * 3]) { g.f
 export const FONTS = { title: 'Fredoka', ui: 'Nunito', serif: 'Playfair Display' };
 export function text(g, str, x, y, o = {}) {
   const { size = 48, font = FONTS.title, weight = 700, color = '#fff', align = 'center', base = 'middle', glow: gl = 0, glowColor = 'rgba(255,140,60,.8)', spacing = 0, alpha: a = 1, stroke = 0, strokeColor = '#000', italic = false, isTitle } = o;
-  if (typeof window !== 'undefined' && window.__AUDIT_ON && (isTitle || size >= 40) && a > 0.1 && String(str || '').trim()) {
+  if (typeof window !== 'undefined' && window.__AUDIT_ON && isTitle !== false && (isTitle || size >= 40) && a > 0.1 && String(str || '').trim()) {
     window.__FRAME_TITLES = (window.__FRAME_TITLES || 0) + 1;
   }
   g.save(); g.globalAlpha *= a; g.font = `${italic ? 'italic ' : ''}${weight} ${size}px "${font}"`; g.textAlign = align; g.textBaseline = base;

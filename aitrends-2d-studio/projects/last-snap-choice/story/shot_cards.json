@@ -1,27 +1,225 @@
 {
   "project": "last-snap-choice",
   "cards": [
-    { "id": "s001", "line": "Snap...", "mood": "tension", "what_the_audience_should_feel": "Immediate shock and curiosity at the raised glowing gauntlet", "expr": "worried", "pose": "reach", "talk": true, "camera_move": "dollyIn", "parallax_layers": ["sky", "ruins_far", "battlefield_mid", "embers_fg"], "sfx_with_reason": "heartbeat: immediate visceral pulse", "asset_ids": ["hero_cast", "armored_gauntlet", "chest_core", "battlefield_ruins"] },
-    { "id": "s002", "line": "knowing you won't wake up?", "mood": "dread", "what_the_audience_should_feel": "Personal mortal stakes", "expr": "scared", "pose": "stand", "talk": true, "camera_move": "dollyIn", "parallax_layers": ["sky", "glow", "bigFace", "embers_fg"], "sfx_with_reason": "riser: escalating dread", "asset_ids": ["hero_cast", "chest_core", "battlefield_ruins"] },
-    { "id": "s003", "line": "Six burning stones", "mood": "tension", "what_the_audience_should_feel": "Awe and danger of the 6 glowing stones", "expr": "worried", "pose": "reach", "talk": true, "camera_move": "dollyIn", "parallax_layers": ["sky", "ruins_far", "gauntlet", "embers_fg"], "sfx_with_reason": "impact: weight of locking gauntlet", "asset_ids": ["armored_gauntlet", "battlefield_ruins"] },
-    { "id": "s004", "line": "locked onto a shattered metal gauntlet.", "mood": "tension", "what_the_audience_should_feel": "Brutal power cracking the suit", "expr": "worried", "pose": "reach", "talk": true, "camera_move": "impact", "parallax_layers": ["sky", "ruins_far", "gauntlet", "embers_fg"], "sfx_with_reason": "buzz: energy surge crackle", "asset_ids": ["armored_gauntlet", "battlefield_ruins"] },
-    { "id": "s005", "line": "The energy is already", "mood": "horror", "what_the_audience_should_feel": "Pain as energy climbs the arm", "expr": "panic", "pose": "handsOnHead", "talk": true, "camera_move": "impact", "parallax_layers": ["sky", "ruins_far", "hero_mid", "embers_fg"], "sfx_with_reason": "riser: pain escalation", "asset_ids": ["hero_cast", "armored_gauntlet", "battlefield_ruins", "energy_overload_fx"] },
-    { "id": "s006", "line": "tearing up your arm.", "mood": "horror", "what_the_audience_should_feel": "Physical agony and ticking overload", "expr": "terrified", "pose": "reach", "talk": true, "camera_move": "dollyIn", "parallax_layers": ["sky", "glow", "gauntlet_arm", "embers_fg"], "sfx_with_reason": "hit: sharp surge strike", "asset_ids": ["armored_gauntlet", "chest_core", "energy_overload_fx"] },
-    { "id": "s007", "line": "No armor can hold it.", "mood": "dread", "what_the_audience_should_feel": "Helplessness as chest core flickers", "expr": "terrified", "pose": "shrug", "talk": true, "camera_move": "impact", "parallax_layers": ["sky", "ruins_far", "hero_core", "embers_fg"], "sfx_with_reason": "crash: armor failing", "asset_ids": ["hero_cast", "chest_core", "battlefield_ruins"] },
-    { "id": "s008", "line": "Nobody else is close enough.", "mood": "tension", "what_the_audience_should_feel": "Isolation—no rescue is coming", "expr": "worried", "pose": "point", "talk": true, "camera_move": "panRight", "parallax_layers": ["sky", "ruins_far", "jake_mid", "hero_fg"], "sfx_with_reason": "wind: empty battlefield distance", "asset_ids": ["hero_cast", "jake_cast", "battlefield_ruins"] },
-    { "id": "s009", "line": "Back home, someone", "mood": "sad", "what_the_audience_should_feel": "Warm emotional contrast of home", "expr": "sad", "pose": "stand", "talk": true, "camera_move": "dollyIn", "parallax_layers": ["porch_sky", "doorway", "maya_mid", "moths_fg"], "sfx_with_reason": "clock: quiet waiting at home", "asset_ids": ["maya_cast", "home_doorway"] },
-    { "id": "s010", "line": "you love is still waiting at the door.", "mood": "sad", "what_the_audience_should_feel": "Guilt and love for who waits", "expr": "worried", "pose": "stand", "talk": true, "camera_move": "dollyIn", "parallax_layers": ["porch_sky", "doorway", "maya_mid", "warm_glow"], "sfx_with_reason": "heartbeat: emotional ache", "asset_ids": ["maya_cast", "home_doorway"] },
-    { "id": "s011", "line": "You promised you'd", "mood": "sad", "what_the_audience_should_feel": "Heartbreak of a broken promise", "expr": "sad", "pose": "stand", "talk": true, "camera_move": "dollyIn", "parallax_layers": ["porch_sky", "warm_glow", "maya_face", "vignette"], "sfx_with_reason": "quiet hold for emotional weight", "asset_ids": ["maya_cast", "home_doorway"] },
-    { "id": "s012", "line": "come back this time.", "mood": "sad", "what_the_audience_should_feel": "The door waiting in stillness", "expr": "sad", "pose": "stand", "talk": true, "camera_move": "dollyOut", "parallax_layers": ["porch_sky", "doorway", "maya_mid", "warm_glow"], "sfx_with_reason": "clock: fading time", "asset_ids": ["maya_cast", "home_doorway"] },
-    { "id": "s013", "line": "You could let go,", "mood": "tension", "what_the_audience_should_feel": "Temptation to drop the gauntlet and live", "expr": "worried", "pose": "stand", "talk": true, "camera_move": "dollyOut", "parallax_layers": ["sky", "ruins_far", "hero_mid", "embers_fg"], "sfx_with_reason": "whoosh: snap back to reality", "asset_ids": ["hero_cast", "battlefield_ruins"] },
-    { "id": "s014", "line": "walk away, live,", "mood": "dread", "what_the_audience_should_feel": "Relief vs guilt", "expr": "nervous", "pose": "stand", "talk": true, "camera_move": "panLeft", "parallax_layers": ["sky", "ruins_far", "hero_mid", "embers_fg"], "sfx_with_reason": "heartbeat: slow pulse", "asset_ids": ["hero_cast", "chest_core", "battlefield_ruins"] },
-    { "id": "s015", "line": "but millions of lives", "mood": "horror", "what_the_audience_should_feel": "Scale of catastrophe if you hesitate", "expr": "scared", "pose": "handsOnHead", "talk": true, "camera_move": "impact", "parallax_layers": ["sky", "shockwave", "ruins_mid", "embers_fg"], "sfx_with_reason": "impact: threat wave", "asset_ids": ["battlefield_ruins", "energy_overload_fx"] },
-    { "id": "s016", "line": "would be lost.", "mood": "horror", "what_the_audience_should_feel": "Visceral terror for allies", "expr": "terrified", "pose": "handsOnHead", "talk": true, "camera_move": "impact", "parallax_layers": ["sky", "ruins_far", "jake_mid", "embers_fg"], "sfx_with_reason": "thunder: impending doom", "asset_ids": ["jake_cast", "battlefield_ruins"] },
-    { "id": "s017", "line": "One snap", "mood": "reveal", "what_the_audience_should_feel": "Power of the single gesture", "expr": "determined", "pose": "reach", "talk": true, "camera_move": "dollyIn", "parallax_layers": ["sky", "glow", "gauntlet", "embers_fg"], "sfx_with_reason": "riser: climax surge", "asset_ids": ["armored_gauntlet", "energy_overload_fx"] },
-    { "id": "s018", "line": "saves millions.", "mood": "reveal", "what_the_audience_should_feel": "Brief transcendent hope", "expr": "determined", "pose": "reach", "talk": true, "camera_move": "dollyOut", "parallax_layers": ["sky", "cyan_wave", "ruins_far", "embers_fg"], "sfx_with_reason": "shimmer: salvation flash", "asset_ids": ["chest_core", "battlefield_ruins"] },
-    { "id": "s019", "line": "But it could cost you everything.", "mood": "dread", "what_the_audience_should_feel": "Crushing realization of the price", "expr": "realization", "pose": "stand", "talk": true, "camera_move": "dollyIn", "parallax_layers": ["sky", "core_glow", "hero_face", "embers_fg"], "sfx_with_reason": "heartbeat: heavy reality check", "asset_ids": ["hero_cast", "chest_core"] },
-    { "id": "s020", "line": "Time is ticking.", "mood": "tension", "what_the_audience_should_feel": "Urgent countdown pressure", "expr": "panic", "pose": "reach", "talk": true, "camera_move": "impact", "parallax_layers": ["sky", "ruins_far", "hero_hud", "embers_fg"], "sfx_with_reason": "tick: 3-second clock", "asset_ids": ["hero_cast", "chest_core", "energy_overload_fx"] },
-    { "id": "s021", "line": "Your hand is shaking.", "mood": "tension", "what_the_audience_should_feel": "Physical tremor right before the snap", "expr": "panic", "pose": "reach", "talk": true, "camera_move": "dollyIn", "parallax_layers": ["sky", "glow", "gauntlet_shake", "embers_fg"], "sfx_with_reason": "buzz: overload tremor", "asset_ids": ["armored_gauntlet", "energy_overload_fx"] },
-    { "id": "s022", "line": "Would you?", "mood": "tension", "what_the_audience_should_feel": "Forced choice—must comment 1 or 2 as video loops", "expr": "worried", "pose": "reach", "talk": true, "camera_move": "dollyIn", "parallax_layers": ["sky", "ruins_far", "battlefield_mid", "embers_fg"], "sfx_with_reason": "heartbeat: loops seamlessly into s001", "asset_ids": ["hero_cast", "armored_gauntlet", "chest_core", "battlefield_ruins"] }
+    {
+      "id": "s001", "line": "Snap...", "mood": "tension",
+      "what_the_audience_should_feel": "Unease, something is about to happen",
+      "expr": "worried", "pose": "reach", "talk": true, "vo_on_character": false,
+      "camera_move": "LOOP_STATE dollyIn 1.00->1.06 (0.6s) then push 1.9 onto eyes",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L1 nebula (0.05)", "L2 skyline+warmDot (0.10)", "L3 ruins (0.30)", "L4 ground (1.0)", "L5 embers (1.4)"],
+      "sfx_with_reason": "riser at 0.5s over continuing hum & heartbeat bed (no hit at f0)",
+      "asset_ids": ["hero_cast", "armored_gauntlet", "chest_core", "battlefield_ruins"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s002", "line": "knowing you won't wake up?", "mood": "dread",
+      "what_the_audience_should_feel": "Dread and personal stakes",
+      "expr": "realization", "pose": "stand", "talk": true, "vo_on_character": true,
+      "camera_move": "bigFace slow dollyIn 2.2->2.45 + subtle handheld",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L1 nebula (0.05)", "L2 defocused skyline+warmDot (0.10)", "L4 HERO face (1.0)", "L5 embers (1.4)"],
+      "sfx_with_reason": "riser + louder heartbeat (level up, same 75bpm rate)",
+      "asset_ids": ["hero_cast", "battlefield_ruins"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s003", "line": "Six burning stones", "mood": "tension",
+      "what_the_audience_should_feel": "Awe and danger as stones ignite one by one",
+      "expr": "worried", "pose": "reach", "talk": true, "vo_on_character": false,
+      "camera_move": "whip down landing zoom 3.0 -> slow dolly + 4deg parallax yaw",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L1 nebula (0.05)", "L2 warmDot bokeh (0.10)", "L4 gauntlet macro (1.0)", "L5 embers (1.4)"],
+      "sfx_with_reason": "impact at whip landing + buzz rising as 6 stones ignite",
+      "asset_ids": ["armored_gauntlet", "battlefield_ruins"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s004", "line": "locked onto a shattered metal gauntlet.", "mood": "tension",
+      "what_the_audience_should_feel": "This gauntlet is already breaking under the stones",
+      "expr": "worried", "pose": "reach", "talk": true, "vo_on_character": false,
+      "camera_move": "continuous dollyOut 3.0->1.6 then tilt down forearm",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L1 nebula (0.05)", "L2 warmDot bokeh (0.10)", "L4 gauntlet+shard (1.0)", "L5 sparks+embers (1.4)"],
+      "sfx_with_reason": "buzz + metal hit on slow 0.4x falling shard",
+      "asset_ids": ["armored_gauntlet", "battlefield_ruins"],
+      "cut_reason": "match"
+    },
+    {
+      "id": "s005", "line": "The energy is already", "mood": "horror",
+      "what_the_audience_should_feel": "Creeping horror as energy races up forearm",
+      "expr": "scared", "pose": "reach", "talk": true, "vo_on_character": false,
+      "camera_move": "matchCut forearm macro panning up arm at 520px/s",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L1 nebula (0.05)", "L3 ruins bokeh (0.30)", "L4 forearm vein surge (1.0)", "L5 smoke+embers (1.4)"],
+      "sfx_with_reason": "riser + hum swell matching upward energy crawl",
+      "asset_ids": ["hero_cast", "battlefield_ruins", "energy_overload_fx"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s006", "line": "tearing up your arm.", "mood": "horror",
+      "what_the_audience_should_feel": "Seething physical pain",
+      "expr": "panic", "pose": "handsOnHead", "talk": true, "vo_on_character": true,
+      "camera_move": "reaches shoulder then pans up to bigFace w/ 6px handheld",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L1 nebula (0.05)", "L2 skyline bokeh (0.10)", "L4 bigFace+veins (1.0)", "L5 embers (1.4)"],
+      "sfx_with_reason": "hit on 'tearing' + bass impact thud",
+      "asset_ids": ["hero_cast", "battlefield_ruins", "energy_overload_fx"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s007", "line": "No armor can hold it.", "mood": "dread",
+      "what_the_audience_should_feel": "Helplessness as forearm armor shatters",
+      "expr": "scared", "pose": "crouch", "talk": true, "vo_on_character": true,
+      "camera_move": "motionCut pull back low angle zoom 0.85 dollyOut + handheld",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L1 nebula (0.05)", "L2 skyline (0.10)", "L3 ruins (0.30)", "L4 HERO crouch+shards+ground ring (1.0)", "L5 embers (1.4)"],
+      "sfx_with_reason": "crash on bracer shatter + impact on ground crack ring",
+      "asset_ids": ["hero_cast", "armored_gauntlet", "chest_core", "battlefield_ruins"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s008", "line": "Nobody else is close enough.", "mood": "tension",
+      "what_the_audience_should_feel": "Total isolation — Jake cannot reach him in time",
+      "expr": "worried", "pose": "point", "talk": true, "vo_on_character": true,
+      "camera_move": "rackFocus wide zoom 0.6 -> glide toward Warm Dot in last 0.4s",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L2 skyline+warmDot (0.10)", "L3 ruins (0.30)", "L4 HERO+JAKE+TOO FAR line (1.0)", "L5 embers (1.4)"],
+      "sfx_with_reason": "empty plain wind emphasizing distance",
+      "asset_ids": ["hero_cast", "jake_cast", "chest_core", "battlefield_ruins"],
+      "cut_reason": "match"
+    },
+    {
+      "id": "s009", "line": "Back home, someone", "mood": "sad",
+      "what_the_audience_should_feel": "Warmth that hurts as Warm Dot opens into home doorway",
+      "expr": "sad", "pose": "stand", "talk": true, "vo_on_character": false,
+      "camera_move": "pushThrough from Warm Dot -> dollyOut 2.2->1.3 revealing door at GY",
+      "parallax_layers": ["L0 night sky (0.02)", "L1 warm porch glow (0.05)", "L3 porch planks+plain cracks (0.30)", "L4 home_doorway+MAYA silhouette (1.0)", "L5 moths (1.4)"],
+      "sfx_with_reason": "roomtone + clock tick + soft heartbeat",
+      "asset_ids": ["maya_cast", "home_doorway", "battlefield_ruins"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s010", "line": "you love is still waiting at the door.", "mood": "sad",
+      "what_the_audience_should_feel": "Longing — Maya waits and lowers her hand",
+      "expr": "worried", "pose": "stand", "talk": true, "vo_on_character": false,
+      "camera_move": "continuous dollyIn 1.3->2.0 toward frosted window",
+      "parallax_layers": ["L0 night sky (0.02)", "L1 warm glow (0.05)", "L4 home_doorway+MAYA window+breath fog (1.0)", "L5 circling moths (1.4)"],
+      "sfx_with_reason": "clock + slow heartbeat ache",
+      "asset_ids": ["maya_cast", "home_doorway"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s011", "line": "You promised you'd", "mood": "sad",
+      "what_the_audience_should_feel": "Crushing guilt gripping the braided wristband",
+      "expr": "sad", "pose": "holdFront", "talk": true, "vo_on_character": true,
+      "camera_move": "motionCut wristband macro -> rack focus up to bigFace at 15.0 + slow orbit",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L1 nebula (0.05)", "L2 warmDot bokeh (0.10)", "L4 wristband->bigFace (1.0)", "L5 embers (1.4)"],
+      "sfx_with_reason": "quiet roomtone fading under for emotional weight",
+      "asset_ids": ["hero_cast", "battlefield_ruins", "energy_overload_fx"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s012", "line": "come back this time.", "mood": "sad",
+      "what_the_audience_should_feel": "Pain of an unkept promise right before the blink cut",
+      "expr": "worried", "pose": "stand", "talk": true, "vo_on_character": true,
+      "camera_move": "dollyIn on bigFace, Warm Dot flicker in eyes, blink at 16.40",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L1 nebula (0.05)", "L2 warmDot reflection (0.10)", "L4 bigFace (1.0)", "L5 embers (1.4)"],
+      "sfx_with_reason": "single crisp clock tick before blink cut",
+      "asset_ids": ["hero_cast", "battlefield_ruins"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s013", "line": "You could let go,", "mood": "tension",
+      "what_the_audience_should_feel": "Temptation to walk away — fingers loosen around gauntlet",
+      "expr": "worried", "pose": "relaxed", "talk": true, "vo_on_character": true,
+      "camera_move": "cut on blink into medium-wide zoom 1.1 slow dollyIn",
+      "parallax_layers": ["L0 sharper stars (0.02)", "L1 warm-cool sky (0.05)", "L2 skyline+warmDot (0.10)", "L3 ruins (0.30)", "L4 HERO loosening gauntlet (1.0)", "L5 calm embers (1.4)"],
+      "sfx_with_reason": "soft calming wind as temptation settles",
+      "asset_ids": ["hero_cast", "armored_gauntlet", "chest_core", "battlefield_ruins"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s014", "line": "walk away, live,", "mood": "dread",
+      "what_the_audience_should_feel": "Relief that immediately feels morally wrong",
+      "expr": "worried", "pose": "stand", "talk": true, "vo_on_character": false,
+      "camera_move": "low tracking behind HERO walking toward Warm Dot, stops at 19.0",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L1 nebula (0.05)", "L2 skyline+warmDot (0.10)", "L3 ruins (0.30)", "L4 HERO walkCycle (1.0)", "L5 embers (1.4)"],
+      "sfx_with_reason": "soft slow heartbeat echoing steps",
+      "asset_ids": ["hero_cast", "armored_gauntlet", "battlefield_ruins"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s015", "line": "but millions of lives", "mood": "horror",
+      "what_the_audience_should_feel": "Immense scale of the sleeping city at stake",
+      "expr": "scared", "pose": "stand", "talk": true, "vo_on_character": false,
+      "camera_move": "motionCut whip-around facing 900-window skyline, crane up 1.0->0.8",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L1 nebula (0.05)", "L2 900-window skyline+cars+planes (0.10)", "L3 ruins (0.30)", "L4 HERO silhouette lower-left (1.0)", "L5 embers (1.4)"],
+      "sfx_with_reason": "deep ominous impact revealing scale of millions",
+      "asset_ids": ["hero_cast", "battlefield_ruins"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s016", "line": "would be lost.", "mood": "horror",
+      "what_the_audience_should_feel": "Cold dread as every city block goes dark wave by wave",
+      "expr": "terrified", "pose": "handsOnHead", "talk": true, "vo_on_character": false,
+      "camera_move": "push 0.8->0.9 + impact shake at blackout",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L1 nebula (0.05)", "L2 R-to-L window blackout wave (0.10)", "L3 ruins (0.30)", "L4 HERO rim-lit + darkRing (1.0)", "L5 embers (1.4)"],
+      "sfx_with_reason": "thunder crack as final city block goes dark",
+      "asset_ids": ["hero_cast", "battlefield_ruins"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s017", "line": "One snap", "mood": "reveal",
+      "what_the_audience_should_feel": "The fateful breath before the snap — stones align white-gold",
+      "expr": "determined", "pose": "reach", "talk": true, "vo_on_character": false,
+      "camera_move": "tight steady zoom 2.6 on poised gauntlet in front of face",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L1 nebula (0.05)", "L2 dark skyline (0.10)", "L4 poised gauntlet white-gold (1.0)", "L5 0.4x slow embers (1.4)"],
+      "sfx_with_reason": "riser + sub swell while ambience ducks low",
+      "asset_ids": ["hero_cast", "armored_gauntlet", "energy_overload_fx"],
+      "cut_reason": "reveal"
+    },
+    {
+      "id": "s018", "line": "saves millions.", "mood": "reveal",
+      "what_the_audience_should_feel": "Transcendent fleeting hope as the skyline relights L-to-R",
+      "expr": "determined", "pose": "reach", "talk": true, "vo_on_character": false,
+      "camera_move": "continuous pullback revealing HERO core & L-to-R relighting skyline",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L1 bright hope haze (0.05)", "L2 L-to-R relit skyline+cars (0.10)", "L3 ruins (0.30)", "L4 HERO+overdrive core (1.0)", "L5 glowing embers (1.4)"],
+      "sfx_with_reason": "rising shimmer on the possible salvation vision",
+      "asset_ids": ["hero_cast", "chest_core", "battlefield_ruins"],
+      "cut_reason": "contrast"
+    },
+    {
+      "id": "s019", "line": "But it could cost you everything.", "mood": "dread",
+      "what_the_audience_should_feel": "Cold terror returns as Warm Dot goes out behind him",
+      "expr": "terrified", "pose": "stand", "talk": true, "vo_on_character": true,
+      "camera_move": "motionCut bigFace dollyIn 2.0->2.6 + rack focus Warm Dot out -> eyes",
+      "parallax_layers": ["L0 dark sky (0.02)", "L1 dying glow (0.05)", "L2 Warm Dot goes out (0.10)", "L4 bigFace terrified+veins+dimming core (1.0)", "L5 embers (1.4)"],
+      "sfx_with_reason": "louder heartbeat + dread riser into ticking countdown",
+      "asset_ids": ["hero_cast", "chest_core", "battlefield_ruins", "energy_overload_fx"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s020", "line": "Time is ticking.", "mood": "tension",
+      "what_the_audience_should_feel": "Real-time 3-second pressure as core stability drops",
+      "expr": "panic", "pose": "reach", "talk": true, "vo_on_character": true,
+      "camera_move": "whip down -> HERO zoom 1.3 dollyIn + growing handheld 2->8px",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L1 nebula (0.05)", "L2 dark skyline (0.10)", "L3 ruins (0.30)", "L4 HERO+trembling gauntlet+HUD (540,400) (1.0)", "L5 embers (1.4)"],
+      "sfx_with_reason": "real-time ticks at 25.46s and 26.46s",
+      "asset_ids": ["hero_cast", "armored_gauntlet", "chest_core", "battlefield_ruins", "energy_overload_fx"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s021", "line": "Your hand is shaking.", "mood": "tension",
+      "what_the_audience_should_feel": "Nerve-wracking tremor right at the brink of snapping",
+      "expr": "panic", "pose": "reach", "talk": true, "vo_on_character": false,
+      "camera_move": "continuous macro zoom 3.2 micro-push -> pullback starts at 27.50",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L1 nebula (0.05)", "L2 dark skyline (0.10)", "L4 trembling gauntlet+sweat+HUD (1.0)", "L5 embers (1.4)"],
+      "sfx_with_reason": "electrical buzz + real-time tick at 27.46s",
+      "asset_ids": ["armored_gauntlet", "battlefield_ruins", "energy_overload_fx"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s022", "line": "Would you?", "mood": "tension",
+      "what_the_audience_should_feel": "Unresolved forced choice dissolving seamlessly back into f0",
+      "expr": "worried", "pose": "reach", "talk": true, "vo_on_character": true,
+      "camera_move": "ease-out dollyOut 3.2->1.00 over 0.9s settling cleanly into LOOP_STATE",
+      "parallax_layers": ["L0 sky+stars (0.02)", "L1 nebula (0.05)", "L2 skyline relit in LOOP_STATE (0.10)", "L3 ruins (0.30)", "L4 HERO LOOP_STATE+HUD dissolve (1.0)", "L5 embers (1.4)"],
+      "sfx_with_reason": "tick at 28.46s + continuing 75bpm heartbeat into s001 with zero tail/stinger",
+      "asset_ids": ["hero_cast", "armored_gauntlet", "chest_core", "battlefield_ruins", "energy_overload_fx"],
+      "cut_reason": "motion"
+    }
   ]
 }

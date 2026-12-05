@@ -1,13 +1,13 @@
 {
   "project": "last-snap-choice",
   "assets": [
-    { "id": "hero_cast", "status": "HAVE", "path": "shared_assets/cast/cast_CANONICAL.js", "notes": "Canonical HERO rig" },
-    { "id": "maya_cast", "status": "HAVE", "path": "shared_assets/cast/cast_CANONICAL.js", "notes": "Canonical MAYA rig (loved one at home)" },
+    { "id": "hero_cast", "status": "HAVE", "path": "shared_assets/cast/cast_CANONICAL.js", "notes": "Canonical HERO rig (blue hoodie, gold emblem)" },
+    { "id": "maya_cast", "status": "HAVE", "path": "shared_assets/cast/cast_CANONICAL.js", "notes": "Canonical MAYA rig (loved one at door)" },
     { "id": "jake_cast", "status": "HAVE", "path": "shared_assets/cast/cast_CANONICAL.js", "notes": "Canonical JAKE rig (distant ally)" },
-    { "id": "armored_gauntlet", "status": "NEED", "path": "projects/last-snap-choice/scenes/sets/_snap_assets.js", "notes": "Articulated crimson/gold metal gauntlet, 6 glowing stones, snap fingers, scorch & energy cracks" },
-    { "id": "chest_core", "status": "NEED", "path": "projects/last-snap-choice/scenes/sets/_snap_assets.js", "notes": "Segmented cyan plasma chest core with overload flicker" },
-    { "id": "battlefield_ruins", "status": "NEED", "path": "projects/last-snap-choice/scenes/sets/_snap_assets.js", "notes": "4-layer midnight ruined battlefield (sky, steel girders, cracked ground, drifting embers)" },
-    { "id": "home_doorway", "status": "NEED", "path": "projects/last-snap-choice/scenes/sets/_snap_assets.js", "notes": "Warm porch doorway with frosted glass, lantern, moths" },
-    { "id": "energy_overload_fx", "status": "NEED", "path": "projects/last-snap-choice/scenes/sets/_snap_assets.js", "notes": "Branching Lichtenberg energy arcs + 3s core stability ring" }
+    { "id": "armored_gauntlet", "status": "NEED", "path": "projects/last-snap-choice/scenes/sets/_snap_assets.js", "notes": "Upgraded detail: crimson/gold gauntlet, 6 sequential ignition stones + white-gold snap state, molten orange cracks, loose falling shard, bracer shatter shards, sweat bead, 9-14Hz tremor" },
+    { "id": "chest_core", "status": "NEED", "path": "projects/last-snap-choice/scenes/sets/_snap_assets.js", "notes": "Upgraded detail: cyan titanium reactor, inner spinning turbine, specular glass bevel, overload thermal fissures & flicker" },
+    { "id": "battlefield_ruins", "status": "NEED", "path": "projects/last-snap-choice/scenes/sets/_snap_assets.js", "notes": "Persistent Night Plain world L0-L5: twinkling stars k=36, nebula, 900-window skyline w/ wave blackout/relight & aircraft/cars, Warm Dot x=820 y=1540 k=9, ruins, cracked ground + impact ring, phase-locked embers k=18" },
+    { "id": "home_doorway", "status": "NEED", "path": "projects/last-snap-choice/scenes/sets/_snap_assets.js", "notes": "Upgraded home doorway: wood plank grain, brass hinges & doorknob, doormat, porch lamp + orbiting moths, MAYA silhouette + glass hand wave + breath fog, continuing plain cracks" },
+    { "id": "energy_overload_fx", "status": "NEED", "path": "projects/last-snap-choice/scenes/sets/_snap_assets.js", "notes": "Branching cyan-violet crawling arm veins + singed cloth, braided wristband macro, and real-time 3.0s Core Overload HUD" }
   ]
 }
