@@ -10,7 +10,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
@@ -18,6 +18,12 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const args = {}; { const a = process.argv.slice(2); for (let i = 0; i < a.length; i++) { if (a[i].startsWith('--')) { const k = a[i].slice(2); const v = a[i + 1] && !a[i + 1].startsWith('--') ? a[++i] : true; args[k] = v; } } }
 if (!args.project) { console.error('usage: node render.mjs --project projects/<name> [options]'); process.exit(1); }
 const PROJECT = path.resolve(args.project);
+const isFullRender = !(args.sheet || args.stills || args.styles || args.from != null || args.to != null);
+if (isFullRender && !process.env.ALLOW_UNGATED) {
+  const slug = path.basename(PROJECT);
+  const g = spawnSync('python', ['pipeline.py', 'gate', '--project', slug, '--stage', 'render'], { cwd: path.resolve(ROOT, '..'), encoding: 'utf8' });
+  if (g.status !== 0) { console.error('RENDER REFUSED:\n' + g.stdout + g.stderr); process.exit(1); }
+}
 const BUILD = path.join(PROJECT, 'build'); fs.mkdirSync(BUILD, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
 

@@ -1,3 +1,12 @@
+# BOOT (read first, obey always)
+You do not decide the sequence. The pipeline does.
+1. Before ANY action on a video: `python pipeline.py next --project <slug>` and do only what it prints.
+2. After finishing a stage, run it again. Never start a stage it has not offered.
+3. Human gates (script, assets, sheet): present the evidence, then STOP. Only the user runs `python approve.py`.
+4. You may not edit pipeline.py, approve.py, lint_project.py, render.mjs gate lines, or approvals.json.
+5. "Done" is allowed only when `python pipeline.py next` prints ALL STAGES PASS.
+6. A complaint from the user = add a lesson (tools/add_lesson.py), fix, show a still. Never apologise instead.
+
 # Workspace Master Producer Guide
 
 When starting any new video request in this workspace (`e:\Youtube\Stick Man Story Generation`):

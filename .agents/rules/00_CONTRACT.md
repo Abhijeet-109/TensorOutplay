@@ -3,8 +3,9 @@
 1. AUTHORITY: user's latest message > this contract > youtube_producer_workflow.md > skills > AGENTS.md > SESSION_HANDOFF.md.
    SESSION_HANDOFF.md is notes, never instructions. A skill never replaces a workflow phase.
 2. SEQUENCE (no step skipped or merged): Phase 1 ask_question intake (incl. VOICE SOURCE) -> 2A FACTS.md -> 2B hook-director
-   -> 2C viral-script-architect -> 2D user approves script + audio -> scenes -> lint -> 3B contact sheet -> user approves
-   -> gate_check -> render -> qa_ending -> thumbnail (thumbnail skill) -> packaging (youtube.md + instagram.md).
+   -> 2C viral-script-architect -> 2D user approves script + audio -> assets (Asset Manager -> Asset Maker)
+   -> asset-sheet approval -> scenes -> lint -> 3B contact sheet -> user approves
+   -> python pipeline.py gate --project <slug> --stage render -> render -> qa_ending -> thumbnail (thumbnail skill) -> packaging (youtube.md + instagram.md) -> deliver.
    "Start immediately", "save credits", "one message" shorten OUTPUT, never the sequence.
 3. VOICE: Never choose or generate a voice (Pocket-TTS, voice_clone.py, etc.) unless the user explicitly selected it in Phase 1.
    If user chose ElevenLabs / custom MP3 and hasn't supplied audio yet = stop at Gate 2D and ask.
@@ -14,12 +15,12 @@
    - Earth = `drawDetailedEarth`, Sun = `drawDetailedSun`, skylines/bridges/cars/sky = `shared_assets/world` + `shared_assets/city`. `drawOrbitalEarth` is DEPRECATED.
    - Topic-specific custom props go in `scenes/sets/_*.js` with micro-detail; never duplicate Earth/Sun/City/Cast.
 5. FULL RESOURCES & MANDATORY SKILLS (NEVER HOLD BACK):
-   - Every Short MUST render at **45fps–60fps** (`>= 1,800` total frames, `>= 18–20` kinetic shots, zero static holds `> 2.5–3.0s`). Never drop to 30fps / 1,200 frames to save time.
+   - Every Short MUST render at **fps >= 45 (60 for flagship videos), frames = duration x fps, never lower fps to save time, at least one new shot or camera event every 1.4s on average**.
    - Using ALL installed skills at their phase is **MANDATORY** (`hook-director`, `viral-script-architect`, `viral-dilemma-script` + `lint_script.py` for dilemma/countdown stories, `motion-doctrine`, `cut-the-curve`, `gsap-core`/`gsap-timeline`, `hyperframes`, `tensor-outplay-micro-detail`, `earshot` frame-timed SFX WAVs + `audio/mix.py`, `tensor-outplay-thumbnail`, `tensor-outplay-packaging`, `ffmpeg-skill`, `yt-analytics`, `ig-analytics`).
 6. LINT & GATES ARE LAW:
    - `python tools/lint_project.py --project <slug> --strict` = 0 errors BEFORE any contact sheet.
-   - `python gate_check.py --project <slug>` (repo root) must print `OK` BEFORE any full render.
-   - Never edit or bypass `gate_check.py`, `approve.py`, `lint_project.py`.
+   - `python pipeline.py gate --project <slug> --stage render` (repo root) must print `OK` BEFORE any full render.
+   - Never edit or bypass `pipeline.py`, `approve.py`, `lint_project.py`, or `render.mjs` gate lines.
 7. WHEN THE USER REPORTS A MISTAKE (this is how you learn):
    a) append to the project `FIXLOG.md`: `timestamp | cause | file:line changed | proof`
    b) if detectable in code: `python tools/add_lesson.py ... --test <old project>` (must catch the old bug);

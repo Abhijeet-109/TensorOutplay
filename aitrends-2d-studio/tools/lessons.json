@@ -1,1 +1,6 @@
-[]
+[
+ {"id":"happy_sfx_in_tension","pattern":"['\"](?:pop|ding|swish)['\"]","message":"Upbeat SFX (pop/ding/swish) on a tension/horror video. Use riser, impact, heartbeat, wind, buzz","severity":"ERROR"},
+ {"id":"half_cut_figure","pattern":"drawFigure\\w*\\([^)]*\\by\\s*:\\s*(?:[0-9]{1,3}|H\\s*-\\s*[0-9]{1,2})\\b","message":"Figure baseline too high: ground at GY = H - 160, never half-cut","severity":"WARN"},
+ {"id":"fountain_wires","pattern":"quadraticCurveTo\\([^)]*gantry","message":"Overhead wires must run parallel to the track toward the vanishing point, not fan out","severity":"WARN"},
+ {"id":"steam_on_electric","pattern":"smoke[^\\n]*\\n?[^\\n]*pantograph|pantograph[^\\n]*\\n?[^\\n]*smoke","message":"Electric locomotive has no smoke or connecting rods","severity":"ERROR"}
+]

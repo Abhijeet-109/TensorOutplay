@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+DEPRECATED: Use `python pipeline.py gate --project <slug> --stage render` for all new projects.
+Kept solely for legacy projects via `--legacy`.
+
 gate_check.py v2 - refuses to let a project be built/rendered unless the production gates actually happened AND the code lints clean.
 Run from the REPO ROOT (the folder that contains aitrends-2d-studio):
 
