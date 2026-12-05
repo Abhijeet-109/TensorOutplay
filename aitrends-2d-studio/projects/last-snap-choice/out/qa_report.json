@@ -1,0 +1,12 @@
+{
+  "project": "last-snap-choice",
+  "video": "out/final.mp4",
+  "video_sha256": "8eb873bf4fe950074d9c9bbd11ab987407a0ab46b3f13c8e48ea14217785f6a4",
+  "pass": false,
+  "motion_audit_rc": 1,
+  "motion_audit_out": "MOTION AUDIT: 6/22 shots fail  (baseline energy 2.81, moving 5.2%)\n  s001 0.0-1.0s  LOW_MOTION energy 1.26 < 1.40; MOSTLY_STATIC only 2.4% of pixels move (< 2.6%)\n  s005 5.7-7.1s  LOW_MOTION energy 1.03 < 1.40; MOSTLY_STATIC only 1.5% of pixels move (< 2.6%); DEAD_HOLD 0.8s identical\n  s007 8.0-9.5s  DEAD_HOLD 1.0s identical\n  s010 12.7-14.3s  LOW_MOTION energy 1.14 < 1.40; MOSTLY_STATIC only 2.1% of pixels move (< 2.6%)\n  s011 14.3-15.7s  LOW_MOTION energy 1.27 < 1.40; MOSTLY_STATIC only 2.3% of pixels move (< 2.6%)\n  s016 20.6-21.6s  LOW_MOTION energy 1.25 < 1.40; MOSTLY_STATIC only 1.8% of pixels move (< 2.6%)",
+  "qa_ending_rc": 1,
+  "qa_ending_out": "QA REPORT  final.mp4  (mode=loop)\n------------------------------------------------------------------------\n[FAIL] loop seam: no visual seam (similarity 0.24): viewers read the restart as 'the video ended', not as a loop\n[WARN] audio seam: level jump last->first = 28 dB (pop/gap risk at the loop point)\n[PASS] opening: frame 0 has content (luminance 13/255)\n[PASS] ending frame: last frame has content (luminance 14/255)\n[PASS] audio tail: audio resolves before the end. reference level -20 dB, last 120ms -39 dB, last 1.5s windows [-12, -14, -17, -16, -12, -27]\n[INFO] format: 1080x1920 @ 60/1, 28.76s, audio=yes\n[INFO] ending hold: picture is still moving at the final frame (typical of a cut-off; confirm it is intentional)\n------------------------------------------------------------------------\nContact sheets in qa_out/ : qa_start.jpg (first 1.5s), qa_end.jpg (last 5s)\nMANUAL (cannot be measured): open qa_end.jpg and answer: 1) ONE clear question/CTA with 1-3 word options? 2) Is the last beat the most intense moment? 3) Any closure words ('back to normal', 'the end', 'now you know')? 4) Is the CTA readable at 120px wide?",
+  "black_frames": [],
+  "loudness_summary": "I:         -14.4 LUFS"
+}

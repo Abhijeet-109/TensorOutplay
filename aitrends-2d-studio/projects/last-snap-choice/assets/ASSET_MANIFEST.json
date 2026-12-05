@@ -1,0 +1,13 @@
+{
+  "project": "last-snap-choice",
+  "assets": [
+    { "id": "hero_cast", "status": "HAVE", "path": "shared_assets/cast/cast_CANONICAL.js", "notes": "Canonical HERO rig" },
+    { "id": "maya_cast", "status": "HAVE", "path": "shared_assets/cast/cast_CANONICAL.js", "notes": "Canonical MAYA rig (loved one at home)" },
+    { "id": "jake_cast", "status": "HAVE", "path": "shared_assets/cast/cast_CANONICAL.js", "notes": "Canonical JAKE rig (distant ally)" },
+    { "id": "armored_gauntlet", "status": "NEED", "path": "projects/last-snap-choice/scenes/sets/_snap_assets.js", "notes": "Articulated crimson/gold metal gauntlet, 6 glowing stones, snap fingers, scorch & energy cracks" },
+    { "id": "chest_core", "status": "NEED", "path": "projects/last-snap-choice/scenes/sets/_snap_assets.js", "notes": "Segmented cyan plasma chest core with overload flicker" },
+    { "id": "battlefield_ruins", "status": "NEED", "path": "projects/last-snap-choice/scenes/sets/_snap_assets.js", "notes": "4-layer midnight ruined battlefield (sky, steel girders, cracked ground, drifting embers)" },
+    { "id": "home_doorway", "status": "NEED", "path": "projects/last-snap-choice/scenes/sets/_snap_assets.js", "notes": "Warm porch doorway with frosted glass, lantern, moths" },
+    { "id": "energy_overload_fx", "status": "NEED", "path": "projects/last-snap-choice/scenes/sets/_snap_assets.js", "notes": "Branching Lichtenberg energy arcs + 3s core stability ring" }
+  ]
+}
