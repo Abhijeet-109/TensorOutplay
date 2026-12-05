@@ -9,7 +9,7 @@ pipeline.py - the ONLY way the agent learns what to do next. Run from the repo r
 Stages run in a fixed order. A stage passes only when its evidence exists AND (for human gates) approvals.json holds a
 hash that still matches the files on disk, so editing scenes after you approved invalidates the approval.
 """
-import argparse, glob, hashlib, json, os, re, sys
+import argparse, glob, hashlib, json, os, re, subprocess, sys
 
 ROOT = "aitrends-2d-studio/projects"
 EXPORT = r"E:\Youtube\Stick Man Story Generation\03_Content\Short_Form\Exported_Videos"
@@ -40,7 +40,12 @@ def approved(proj, kind):
 
 def s_intake(p):
     c = os.path.join(p, "config.json")
-    return None if os.path.isfile(c) and json.load(open(c, encoding="utf-8-sig")).get("voice_source") else "config.json needs voice_source chosen by the user in Phase 1"
+    if not (os.path.isfile(c) and json.load(open(c, encoding="utf-8-sig")).get("voice_source")):
+        return "config.json needs voice_source chosen by the user in Phase 1"
+    st = subprocess.run([sys.executable, "tools/selftest.py"], cwd="aitrends-2d-studio", capture_output=True, text=True)
+    if st.returncode != 0:
+        return "selftest.py failed: linter no longer catches all known-bad fixtures"
+    return None
 def s_facts(p):
     m = [n for n in ("FACTS.md", "01_debate.md", "02_last_beat.md") if not any(real(f) for f in glob.glob(os.path.join(p, "**", n), recursive=True))]
     return f"missing/stub: {', '.join(m)}" if m else None
@@ -109,8 +114,20 @@ def run(proj, upto=None):
         if r: break
     return out
 
+STAGE_SKILLS = {
+    "facts": ["hook-director", "viral-script-architect", "viral-dilemma-script"],
+    "script": ["viral-script-architect", "viral-dilemma-script"],
+    "assets": ["tensor-outplay-micro-detail"],
+    "asset_sheet": ["tensor-outplay-micro-detail"],
+    "scenes": ["motion-doctrine", "cut-the-curve", "gsap-core", "gsap-timeline", "hyperframes", "tensor-outplay-micro-detail", "earshot"],
+    "sheet": ["01_REVIEW_CHECKLIST.md"],
+    "qa": ["hook-director/scripts/qa_ending.py", "motion_audit.py", "ffmpeg-skill"],
+    "thumb": ["tensor-outplay-thumbnail"],
+    "package": ["tensor-outplay-packaging", "yt-analytics", "ig-analytics"],
+}
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["next", "status", "gate"]); ap.add_argument("--project", required=True); ap.add_argument("--stage"); ap.add_argument("--root", default=ROOT)
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["next", "status", "gate"]); ap.add_argument("--project", required=True); ap.add_argument("--stage"); ap.add_argument("--root", default=ROOT); ap.add_argument("--json", action="store_true")
     a = ap.parse_args(); proj = os.path.join(a.root, a.project)
     if not os.path.isdir(proj): print("project folder missing"); sys.exit(1)
     if a.cmd == "gate":
@@ -119,13 +136,32 @@ def main():
         print(f"OK: every stage before '{a.stage}' passes"); return
     res = run(proj)
     if a.cmd == "status":
-        for n, f, _ in STAGES:
+        rows = []
+        for n, f, ins in STAGES:
             r = next((x[1] for x in res if x[0] == n), "not reached")
-            print(f"{'PASS' if (n in [x[0] for x in res] and r is None) else 'FAIL' if r not in ('not reached',) else '....'}  {n:12} {'' if r is None else r}")
+            st_lbl = "PASS" if (n in [x[0] for x in res] and r is None) else ("FAIL" if r != "not reached" else "PENDING")
+            rows.append({"stage": n, "status": st_lbl, "blocked_by": None if r is None else r, "instructions": ins, "required_skills": STAGE_SKILLS.get(n, [])})
+        if a.json:
+            print(json.dumps({"project": a.project, "stages": rows}, indent=2)); return
+        for row in rows:
+            lbl = "...." if row["status"] == "PENDING" else row["status"]
+            print(f"{lbl:4}  {row['stage']:12} {row['blocked_by'] or ''}")
         return
     cur = next(((n, r, i) for n, r, i in res if r), None)
-    if not cur: print("ALL STAGES PASS. Project is delivered."); return
-    print(f"NEXT STAGE: {cur[0]}\nBLOCKED BY: {cur[1]}\nDO: {cur[2]}\nYou may not start any later stage. Re-run `python pipeline.py next --project {a.project}` when done.")
+    if not cur:
+        if a.json: print(json.dumps({"project": a.project, "stage": None, "blocked_by": None, "instructions": "ALL STAGES PASS. Project is delivered.", "required_skills": []}, indent=2))
+        else: print("ALL STAGES PASS. Project is delivered.")
+        return
+    req_skills = STAGE_SKILLS.get(cur[0], [])
+    if a.json:
+        print(json.dumps({"project": a.project, "stage": cur[0], "blocked_by": cur[1], "instructions": cur[2], "required_skills": req_skills}, indent=2)); return
+    print(f"NEXT STAGE: {cur[0]}\nBLOCKED BY: {cur[1]}\nDO: {cur[2]}")
+    if req_skills:
+        print(f"REQUIRED SKILLS (read & log to build/skill_ledger.json): {', '.join(req_skills)}")
+    if cur[0] == "scenes":
+        dig = subprocess.run([sys.executable, "tools/lessons_digest.py"], cwd="aitrends-2d-studio", capture_output=True, text=True)
+        if dig.stdout.strip(): print(dig.stdout.strip())
+    print(f"You may not start any later stage. Re-run `python pipeline.py next --project {a.project}` when done.")
 
 if __name__ == "__main__":
     main()

@@ -183,6 +183,55 @@ def main():
     if shared_imports == 0 and any(os.sep + "shots" + os.sep in f for f in files):
         add(soft, "NO_SHARED_ASSET", proj, 0, "no import from /shared_assets anywhere: the project is rebuilding earth/sun/city/cast from scratch. Read shared_assets/REGISTRY.md")
 
+    # Upgrade A: Tone map (SFX_TONE + EXPR_TONE) and Shot Cards
+    tone_map = json.load(open("tools/tone_map.json", encoding="utf8")) if os.path.exists("tools/tone_map.json") else {}
+    shots_path = os.path.join(proj, "story", "shots.json")
+    shots_data = json.load(open(shots_path, encoding="utf8")) if os.path.exists(shots_path) else {}
+    default_mood = (shots_data.get("music") or [{}])[0].get("mood", "tension")
+    shot_moods = {}
+    for sh in shots_data.get("shots", []):
+        sid = sh.get("id", "?")
+        mood = sh.get("mood") or default_mood
+        shot_moods[sid] = mood
+        t_rule = tone_map.get(mood, {})
+        forb_sfx = set(t_rule.get("sfx_forbidden", []))
+        for cue in sh.get("sfx", []):
+            nm = os.path.splitext(os.path.basename(str(cue.get("name", ""))))[0].lower()
+            if nm in forb_sfx:
+                add("ERROR", "SFX_TONE", "story/shots.json", 0, f"{sid}: SFX '{nm}' is forbidden for mood '{mood}'")
+
+    audit_path = os.path.join(proj, "build", "expr_audit.json")
+    if os.path.exists(audit_path):
+        for rec in json.load(open(audit_path, encoding="utf8")):
+            sid = rec.get("shot", "?")
+            ex_name = str(rec.get("expr", ""))
+            mood = shot_moods.get(sid, default_mood)
+            forb_expr = set(tone_map.get(mood, {}).get("expr_forbidden", []))
+            if ex_name in forb_expr:
+                add("ERROR", "EXPR_TONE", "build/expr_audit.json", 0, f"{sid}: runtime expr '{ex_name}' is forbidden for mood '{mood}'")
+
+    cards_path = os.path.join(proj, "story", "shot_cards.json")
+    if os.path.exists(cards_path):
+        cards = {c.get("id"): c for c in json.load(open(cards_path, encoding="utf8")).get("cards", []) if isinstance(c, dict)}
+        mf_path = os.path.join(proj, "assets", "ASSET_MANIFEST.json")
+        manifest_ids = {i.get("id") for i in json.load(open(mf_path, encoding="utf8")).get("assets", [])} if os.path.exists(mf_path) else set()
+        for sh in shots_data.get("shots", []):
+            sid = sh.get("id")
+            c = cards.get(sid)
+            if not c:
+                add("ERROR", "SHOT_CARD_MISSING", "story/shot_cards.json", 0, f"{sid}: missing shot card")
+                continue
+            if len(c.get("parallax_layers", [])) < 4:
+                add("ERROR", "SHOT_CARD_LAYERS", "story/shot_cards.json", 0, f"{sid}: needs >= 4 named parallax_layers")
+            if str(sh.get("line", "")).strip() and not c.get("talk"):
+                add("ERROR", "SHOT_CARD_TALK", "story/shot_cards.json", 0, f"{sid}: spoken line requires talk=true on shot card")
+            if manifest_ids:
+                bad_a = [aid for aid in c.get("asset_ids", []) if aid not in manifest_ids]
+                if bad_a:
+                    add("ERROR", "SHOT_CARD_ASSET", "story/shot_cards.json", 0, f"{sid}: unknown asset_ids {bad_a} not in ASSET_MANIFEST.json")
+    elif a.strict:
+        add("ERROR", "SHOT_CARDS_MISSING", "story/shot_cards.json", 0, "story/shot_cards.json is required before authoring scenes")
+
     errs = [i for i in issues if i[0] == "ERROR"]
     warns = [i for i in issues if i[0] == "WARN"]
     seen = set()

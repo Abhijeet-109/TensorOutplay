@@ -96,6 +96,9 @@ export const EXPR = {
 export const blinkAt = (t, period = 3.4, dur = 0.13, offset = 0) => (((t + offset) % period) + period) % period < dur;
 // face(g, headX, headY, r, {expr, talk, blink, look:[x,y], front, color, facing})  — also used for giant close-ups
 export function face(g, hx, hy, r, o = {}) {
+  if (typeof window !== 'undefined' && window.__AUDIT_ON) {
+    (window.__EXPR_AUDIT = window.__EXPR_AUDIT || []).push({ shot: window.__CUR_SHOT_ID || '?', expr: typeof o.expr === 'string' ? o.expr : (o.expr ? '[object]' : 'neutral'), pose: o._pose || null });
+  }
   const ex = { ...(EXPR[o.expr] || EXPR.neutral), ...(o.override || {}) };
   const col = o.color || S().feature, ink = S().ink;
   const fx = hx + (o.front ? 0 : r * 0.34), fy = hy - r * 0.08;

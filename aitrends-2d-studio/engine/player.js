@@ -5,6 +5,7 @@ import { STYLES } from './styles.js';
 import { captions } from './ui2d.js';
 
 const q = new URLSearchParams(location.search);
+if (typeof window !== 'undefined') { window.__AUDIT_ON = q.has('audit'); window.__EXPR_AUDIT = []; }
 const PROJ = '/project';
 const RES = { '720p': 720, '1080p': 1080, '1440p': 1440, '2160p': 2160, '4k': 2160 };
 let main, mg, bufA, bufB, glCanvas, grainTiles = [], three = null;
@@ -87,6 +88,7 @@ const barVal = (s) => (typeof (s?.bars ?? E.cfg.bars) === 'number' ? (s.bars ?? 
 
 window.renderFrame = function (f) {
   const t = f / E.fps, i = shotIndexAt(t), shot = E.shots[i], lt = t - shot.start;
+  if (typeof window !== 'undefined') window.__CUR_SHOT_ID = shot.id;
   drawShot(bufA, shot, lt);
   const tr = shot.in || { type: 'cut' }, tdur = tr.dur ?? (tr.type === 'whip' ? 0.35 : 0.5);
   const W = main.width, H = main.height; mg.setTransform(1, 0, 0, 1, 0, 0); mg.globalAlpha = 1; mg.globalCompositeOperation = 'source-over';

@@ -1,0 +1,51 @@
+{
+  "tension": {
+    "sfx_allowed": ["riser", "impact", "hit", "heartbeat", "wind", "buzz", "thunder", "hum", "clock", "tick", "roomtone", "train_horn", "brake_screech", "rail_rumble", "lever_creak", "heartbeat_sub", "clock_tick", "slowmo"],
+    "sfx_forbidden": ["pop", "ding", "chime", "sparkle", "boing", "swish", "cheer", "applause", "whistle"],
+    "expr_allowed": ["worried", "scared", "terrified", "panic", "realization", "determined", "confused", "skeptical", "angry", "nervous", "sad", "cry", "neutral"],
+    "expr_forbidden": ["happy", "joy", "smile", "smirk", "blush", "sleepy"],
+    "pose_hints": ["handsOnHead", "shrug", "point", "reach", "fall"]
+  },
+  "horror": {
+    "sfx_allowed": ["riser", "impact", "hit", "heartbeat", "wind", "buzz", "thunder", "hum", "glitch", "crash", "slowmo", "freeze"],
+    "sfx_forbidden": ["pop", "ding", "chime", "sparkle", "boing", "swish", "cheer", "applause", "whistle"],
+    "expr_allowed": ["scared", "terrified", "panic", "shocked", "realization", "worried", "cry", "sad", "nervous"],
+    "expr_forbidden": ["happy", "joy", "smile", "smirk", "blush", "neutral", "sleepy"],
+    "pose_hints": ["handsOnHead", "fall", "reach"]
+  },
+  "dread": {
+    "sfx_allowed": ["riser", "impact", "heartbeat", "wind", "buzz", "thunder", "hum", "clock", "tick", "roomtone", "slowmo"],
+    "sfx_forbidden": ["pop", "ding", "chime", "sparkle", "boing", "swish", "cheer", "applause", "whistle"],
+    "expr_allowed": ["worried", "scared", "terrified", "panic", "realization", "sad", "cry", "nervous", "skeptical", "deadpan"],
+    "expr_forbidden": ["happy", "joy", "smile", "smirk", "blush"],
+    "pose_hints": ["handsOnHead", "shrug", "reach"]
+  },
+  "sad": {
+    "sfx_allowed": ["heartbeat", "wind", "rain", "roomtone", "clock", "tick", "slowmo", "shimmer"],
+    "sfx_forbidden": ["pop", "ding", "chime", "sparkle", "boing", "cheer", "applause", "whistle"],
+    "expr_allowed": ["sad", "cry", "worried", "realization", "nervous", "thinking", "sleepy"],
+    "expr_forbidden": ["happy", "joy", "smile", "smirk"],
+    "pose_hints": ["shrug", "stand", "sit"]
+  },
+  "awe": {
+    "sfx_allowed": ["riser", "shimmer", "wind", "impact", "whoosh", "stinger", "powerup"],
+    "sfx_forbidden": ["boing", "pop"],
+    "expr_allowed": ["awe", "awestruck", "surprised", "realization", "shocked", "happy", "determined"],
+    "expr_forbidden": ["annoyed", "crunchy"],
+    "pose_hints": ["point", "handsOut", "reach"]
+  },
+  "comedy": {
+    "sfx_allowed": ["pop", "ding", "boing", "swish", "whoosh", "blip", "whistle", "kick", "crash", "cheer"],
+    "sfx_forbidden": [],
+    "expr_allowed": ["happy", "joy", "smile", "smirk", "crunchy", "annoyed", "deadpan", "confused", "blush", "surprised"],
+    "expr_forbidden": ["terrified"],
+    "pose_hints": ["shrug", "point", "handsOut", "kick"]
+  },
+  "reveal": {
+    "sfx_allowed": ["riser", "impact", "stinger", "shimmer", "whoosh", "flash", "glitch", "powerup"],
+    "sfx_forbidden": ["boing"],
+    "expr_allowed": ["realization", "shocked", "surprised", "awe", "awestruck", "determined", "worried", "scared"],
+    "expr_forbidden": ["sleepy"],
+    "pose_hints": ["point", "handsOnHead", "reach"]
+  }
+}

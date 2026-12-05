@@ -1,0 +1,8 @@
+{
+  "title": "Three.js Spike",
+  "duration": 2.0,
+  "shots": [
+    { "id": "s001", "start": 0.0, "end": 1.0, "in": { "type": "cut" }, "line": "2D baseline" },
+    { "id": "s002", "start": 1.0, "end": 2.0, "in": { "type": "cut" }, "line": "3D cam3d spike" }
+  ]
+}

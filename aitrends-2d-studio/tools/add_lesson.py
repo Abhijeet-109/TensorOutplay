@@ -38,3 +38,8 @@ data.append({"id": a.id, "pattern": a.pattern, "message": a.message, "severity":
              "reason": a.reason, "added": time.strftime("%Y-%m-%d")})
 json.dump(data, open(path, "w"), indent=2)
 print("lesson saved:", a.id, "(lint_project.py now enforces it on every project)")
+try:
+    from sync_lessons_db import sync
+    sync()
+except Exception as e:
+    print("warn: sqlite mirror failed:", e)
