@@ -14,10 +14,10 @@ import argparse, glob, hashlib, json, os, re, subprocess, sys
 ROOT = "aitrends-2d-studio/projects"
 EXPORT = r"E:\Youtube\Stick Man Story Generation\03_Content\Short_Form\Exported_Videos"
 
-def sha(paths):
+def sha(paths, base=None):
     h = hashlib.sha256()
     for p in sorted(paths):
-        if os.path.isfile(p): h.update(p.replace("\\", "/").encode()); h.update(open(p, "rb").read())
+        if os.path.isfile(p): h.update((os.path.relpath(p, base) if base else p).replace("\\", "/").encode()); h.update(open(p, "rb").read())
     return h.hexdigest()[:16]
 
 def files(proj, pats): return [f for p in pats for f in glob.glob(os.path.join(proj, p), recursive=True)]
@@ -32,10 +32,14 @@ HASH_SETS = {  # what each human approval is bound to
     "sheet":  ["scenes/**/*.js", "story/shots.json", "config.json"],
 }
 def approved(proj, kind):
+    try:
+        import owner_gate; fb = owner_gate.feedback_block(proj, kind)
+        if fb: return fb
+    except ImportError: pass
     f = os.path.join(proj, "approvals.json")
     d = json.load(open(f)) if os.path.exists(f) else {}
-    if kind not in d: return f"user has not approved '{kind}' (user runs: python approve.py {os.path.basename(proj)} {kind})"
-    if d[kind].get("hash") != sha(files(proj, HASH_SETS[kind])): return f"'{kind}' approval is STALE: files changed after you approved. Show it again."
+    if kind not in d: return f"user has not approved '{kind}' (Waiting for click in approval dashboard: {os.path.basename(proj)} / {kind})"
+    if d[kind].get("hash") != sha(files(proj, HASH_SETS[kind]), proj): return f"'{kind}' approval is STALE: files changed after you approved. Show it again."
     return None
 
 def s_intake(p):
@@ -65,14 +69,34 @@ def s_asset_sheet(p):
     return approved(p, "assets")
 def s_scenes(p):
     sc = files(p, ["scenes/**/*.js"])
-    return None if len(sc) >= 3 else "scene files missing"
+    if len(sc) < 3: return "scene files missing"
+    lr = subprocess.run([sys.executable, "tools/lint_project.py", "--project", os.path.basename(p), "--strict"], cwd="aitrends-2d-studio", capture_output=True, text=True)
+    if lr.returncode != 0: return "lint_project.py --strict failed:\n" + (lr.stdout + lr.stderr).strip()[-600:]
+    return None
 def s_sheet(p):
     s = os.path.join(p, "build", "sheets", "sheet_01.png")
     if not newer(s, files(p, HASH_SETS["sheet"])): return "contact sheet missing or older than scene code"
+    if json.load(open(os.path.join(p, "config.json"), encoding="utf-8-sig")).get("seamlessLoop"):
+        lp = os.path.join(p, "build", "loop_preview.mp4")
+        if not newer(lp, files(p, HASH_SETS["sheet"])): return "build/loop_preview.mp4 missing or stale (run tools/loop_preview.py)"
     return approved(p, "sheet")
-def s_render(p): return None if os.path.isfile(os.path.join(p, "build", "video_silent.mp4")) else "build/video_silent.mp4 missing"
-def s_mix(p): return None if files(p, ["out/*.mp4"]) else "out/*.mp4 (muxed, -14 LUFS) missing"
-def s_qa(p): return None if os.path.isfile(os.path.join(p, "out", "qa_report.json")) and json.load(open(os.path.join(p, "out", "qa_report.json"))).get("pass") is True else "out/qa_report.json missing or not pass (run motion_audit.py + qa_ending.py)"
+def s_render(p):
+    v = os.path.join(p, "build", "video_silent.mp4")
+    return None if newer(v, files(p, HASH_SETS["sheet"])) else "build/video_silent.mp4 missing or older than scenes/config"
+def s_mix(p):
+    mp4s = files(p, ["out/*.mp4"])
+    if not mp4s: return "out/*.mp4 (muxed, -14 LUFS) missing"
+    deps = [os.path.join(p, "build", "video_silent.mp4"), os.path.join(p, "story", "shots.json"), os.path.join(p, "input", "voiceover.mp3")]
+    return None if newer(sorted(mp4s)[0], deps) else "out/*.mp4 is older than video_silent.mp4 or shots.json (re-run audio/mix.py)"
+def s_qa(p):
+    qp = os.path.join(p, "out", "qa_report.json")
+    mp4s = files(p, ["out/*.mp4"])
+    if not (os.path.isfile(qp) and mp4s): return "out/qa_report.json or out/*.mp4 missing (run tools/qa_run.py)"
+    qd = json.load(open(qp, encoding="utf8"))
+    if qd.get("pass") is not True: return "out/qa_report.json pass != true (run tools/qa_run.py)"
+    h = hashlib.sha256(open(sorted(mp4s)[0], "rb").read()).hexdigest()
+    if qd.get("video_sha256") != h: return "out/qa_report.json is STALE (video_sha256 mismatch; re-run tools/qa_run.py)"
+    return None
 def s_thumb(p): return None if files(p, ["out/thumb_*.png"]) else "thumbnail missing"
 def s_package(p):
     y, i = os.path.join(p, "out", "youtube.md"), os.path.join(p, "out", "instagram.md")
@@ -156,6 +180,8 @@ def main():
     if a.json:
         print(json.dumps({"project": a.project, "stage": cur[0], "blocked_by": cur[1], "instructions": cur[2], "required_skills": req_skills}, indent=2)); return
     print(f"NEXT STAGE: {cur[0]}\nBLOCKED BY: {cur[1]}\nDO: {cur[2]}")
+    if cur[0] in ("script", "asset_sheet", "sheet"):
+        print("Owner: open approve.bat")
     if req_skills:
         print(f"REQUIRED SKILLS (read & log to build/skill_ledger.json): {', '.join(req_skills)}")
     if cur[0] == "scenes":

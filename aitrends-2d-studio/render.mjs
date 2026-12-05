@@ -19,7 +19,7 @@ const args = {}; { const a = process.argv.slice(2); for (let i = 0; i < a.length
 if (!args.project) { console.error('usage: node render.mjs --project projects/<name> [options]'); process.exit(1); }
 const PROJECT = path.resolve(args.project);
 const isFullRender = !(args.sheet || args.stills || args.styles || args.from != null || args.to != null);
-if (isFullRender && !process.env.ALLOW_UNGATED) {
+if (isFullRender) {
   const slug = path.basename(PROJECT);
   const g = spawnSync('python', ['pipeline.py', 'gate', '--project', slug, '--stage', 'render'], { cwd: path.resolve(ROOT, '..'), encoding: 'utf8' });
   if (g.status !== 0) { console.error('RENDER REFUSED:\n' + g.stdout + g.stderr); process.exit(1); }
@@ -112,7 +112,13 @@ async function renderStills() {
     }
     else targets = String(args.stills || args.at || '1').split(',').map(Number).map(t => ({ t, label: `${t}s` }));
     for (const tg of targets) { const img = await shot(page, Math.round(tg.t * fps)); const name = `${st ? st + '_' : ''}${tg.label.split(' ')[0].replace(/[^\w.]/g, '')}_${tg.t.toFixed(2)}.${FORMAT}`; fs.writeFileSync(path.join(dir, name), img); all.push({ img, label: `${st ? `[${st}] ` : ''}${tg.label}`, st }); }
-    if (args.sheet) { try { const aud = await page.evaluate('window.__EXPR_AUDIT || []'); fs.writeFileSync(path.join(BUILD, 'expr_audit.json'), JSON.stringify(aud, null, 2)); } catch {} }
+    if (args.sheet) {
+      const sList = await page.evaluate('window.SHOT_LIST');
+      for (const s of sList.slice(1)) { await shot(page, Math.round((s.start + 1 / fps) * fps)); await shot(page, Math.round((s.start + 3 / fps) * fps)); }
+      try { const aud = await page.evaluate('window.__EXPR_AUDIT || []'); fs.writeFileSync(path.join(BUILD, 'expr_audit.json'), JSON.stringify(aud, null, 2)); } catch {}
+      try { const ta = await page.evaluate('window.__TRANSITION_AUDIT || []'); fs.writeFileSync(path.join(BUILD, 'transition_audit.json'), JSON.stringify(ta, null, 2)); } catch {}
+      try { const cl = await page.evaluate('window.__COUNTDOWN_LOG || []'); fs.writeFileSync(path.join(BUILD, 'countdown_audit.json'), JSON.stringify(cl, null, 2)); } catch {}
+    }
     (await page.evaluate('window.ERRORS')).forEach(e => console.log('  shot error:', e)); await page.close();
   }
   if (args.styles) { const n = all.length / styles.length; await contactSheet(browser, all, path.join(dir, 'style_grid.png'), n, 420); }

@@ -7,17 +7,23 @@ import json, os, shutil, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 FIXTURES = [
-    ("EXPR_OBJECT", "scenes/01_bad.js", "import { drawFigure, EXPR } from '/engine/rig2d.js';\ndrawFigure(g, { x: 100, y: 1760, outfit: HERO, expr: EXPR.shocked });\n", None),
-    ("CAST_UNKNOWN", "scenes/01_bad.js", "import { drawFigure } from '/engine/rig2d.js';\ndrawFigure(g, { x: 100, y: 1760, outfit: NEWGUY, expr: 'worried' });\n", None),
-    ("LESSON:happy_sfx_in_tension", "scenes/01_bad.js", "const sfx = 'pop';\n", None),
-    ("LESSON:half_cut_figure", "scenes/01_bad.js", "drawFigure(g, { x: 100, y: 120, outfit: HERO });\n", None),
-    ("LESSON:fountain_wires", "scenes/01_bad.js", "g.quadraticCurveTo(100, 200, gantryX, gantryY);\n", None),
-    ("LESSON:steam_on_electric", "scenes/01_bad.js", "// pantograph\n// smoke\n", None),
-    ("SFX_TONE", "scenes/01_ok.js", "// ok\n", {"music": [{"mood": "tension"}], "shots": [{"id": "s001", "line": "Run", "sfx": [{"name": "pop"}]}]}),
-    ("EXPR_TONE", "build/expr_audit.json", json.dumps([{"shot": "s001", "expr": "happy"}]), {"music": [{"mood": "horror"}], "shots": [{"id": "s001", "line": "Run", "sfx": []}]}),
+    ("EXPR_OBJECT", "scenes/01_bad.js", "import { drawFigure, EXPR } from '/engine/rig2d.js';\ndrawFigure(g, { x: 100, y: 1760, outfit: HERO, expr: EXPR.shocked });\n", None, None),
+    ("CAST_UNKNOWN", "scenes/01_bad.js", "import { drawFigure } from '/engine/rig2d.js';\ndrawFigure(g, { x: 100, y: 1760, outfit: NEWGUY, expr: 'worried' });\n", None, None),
+    ("LESSON:happy_sfx_in_tension", "scenes/01_bad.js", "const sfx = 'pop';\n", None, None),
+    ("LESSON:half_cut_figure", "scenes/01_bad.js", "drawFigure(g, { x: 100, y: 120, outfit: HERO });\n", None, None),
+    ("LESSON:fountain_wires", "scenes/01_bad.js", "g.quadraticCurveTo(100, 200, gantryX, gantryY);\n", None, None),
+    ("LESSON:steam_on_electric", "scenes/01_bad.js", "// pantograph\n// smoke\n", None, None),
+    ("LESSON:hand_made_clock", "scenes/01_bad.js", "const txt = rem.toFixed(1) + 's';\n", None, None),
+    ("SFX_TONE", "scenes/01_ok.js", "// ok\n", {"music": [{"mood": "tension"}], "shots": [{"id": "s001", "line": "Run", "sfx": [{"name": "pop"}]}]}, None),
+    ("EXPR_TONE", "build/expr_audit.json", json.dumps([{"shot": "s001", "expr": "happy"}]), {"music": [{"mood": "horror"}], "shots": [{"id": "s001", "line": "Run", "sfx": []}]}, None),
+    ("LOOP_STATE_UNUSED", "scenes/01_ok.js", "// no loop state import\n", None, {"seamlessLoop": True}),
+    ("TITLE_OVERLAP", "build/transition_audit.json", json.dumps([{"frame": 62, "shot": "s002", "titles": 2}]), None, None),
+    ("PHRASE_SPLIT", "scenes/01_ok.js", "// ok\n", {"shots": [{"id": "s001", "line": "Back home, someone", "sfx": []}]}, None),
+    ("CUT_REASON_MISSING", "story/shot_cards.json", json.dumps({"cards": [{"id": "s001", "talk": True, "parallax_layers": ["a","b","c","d"]}]}), {"shots": [{"id": "s001", "line": "Go.", "sfx": []}]}, None),
+    ("CLOCK_RATE_MISMATCH", "build/countdown_audit.json", json.dumps([{"shot": "s020", "t": 25.0, "t0": 25.0, "rate": 1.0, "value": 3.0}, {"shot": "s020", "t": 25.5, "t0": 25.0, "rate": 1.0, "value": 2.2}]), None, None),
 ]
 
-def run_fixture(expected_rule, rel_path, content, shots_obj):
+def run_fixture(expected_rule, rel_path, content, shots_obj, cfg_obj):
     tmp_dir = tempfile.mkdtemp(prefix="_selftest_", dir=os.path.join(ROOT, "projects"))
     slug = os.path.basename(tmp_dir)
     try:
@@ -29,6 +35,9 @@ def run_fixture(expected_rule, rel_path, content, shots_obj):
         if shots_obj:
             with open(os.path.join(tmp_dir, "story", "shots.json"), "w", encoding="utf8") as f:
                 json.dump(shots_obj, f)
+        if cfg_obj:
+            with open(os.path.join(tmp_dir, "config.json"), "w", encoding="utf8") as f:
+                json.dump(cfg_obj, f)
         target = os.path.join(tmp_dir, rel_path)
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, "w", encoding="utf8") as f:

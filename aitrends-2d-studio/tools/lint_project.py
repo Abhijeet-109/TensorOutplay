@@ -211,6 +211,7 @@ def main():
                 add("ERROR", "EXPR_TONE", "build/expr_audit.json", 0, f"{sid}: runtime expr '{ex_name}' is forbidden for mood '{mood}'")
 
     cards_path = os.path.join(proj, "story", "shot_cards.json")
+    cards = {}
     if os.path.exists(cards_path):
         cards = {c.get("id"): c for c in json.load(open(cards_path, encoding="utf8")).get("cards", []) if isinstance(c, dict)}
         mf_path = os.path.join(proj, "assets", "ASSET_MANIFEST.json")
@@ -225,12 +226,45 @@ def main():
                 add("ERROR", "SHOT_CARD_LAYERS", "story/shot_cards.json", 0, f"{sid}: needs >= 4 named parallax_layers")
             if str(sh.get("line", "")).strip() and not c.get("talk"):
                 add("ERROR", "SHOT_CARD_TALK", "story/shot_cards.json", 0, f"{sid}: spoken line requires talk=true on shot card")
+            if c.get("cut_reason") not in ("match", "motion", "beat", "reveal", "contrast"):
+                add("ERROR", "CUT_REASON_MISSING", "story/shot_cards.json", 0, f"{sid}: cut_reason must be one of match|motion|beat|reveal|contrast")
             if manifest_ids:
                 bad_a = [aid for aid in c.get("asset_ids", []) if aid not in manifest_ids]
                 if bad_a:
                     add("ERROR", "SHOT_CARD_ASSET", "story/shot_cards.json", 0, f"{sid}: unknown asset_ids {bad_a} not in ASSET_MANIFEST.json")
     elif a.strict:
         add("ERROR", "SHOT_CARDS_MISSING", "story/shot_cards.json", 0, "story/shot_cards.json is required before authoring scenes")
+
+    # Sections 2-4: Loop state, Phrase splits, Title overlap, Countdown rate audit
+    cfg_path = os.path.join(proj, "config.json")
+    if os.path.exists(cfg_path) and json.load(open(cfg_path, encoding="utf-8-sig")).get("seamlessLoop"):
+        non_set_scenes = [f for f in files if os.path.basename(f) not in ("cast.js", "_loop.js") and os.sep + "sets" + os.sep not in f]
+        if non_set_scenes and not any("LOOP_STATE" in read(f) for f in (non_set_scenes[0], non_set_scenes[-1])):
+            add("ERROR", "LOOP_STATE_UNUSED", os.path.relpath(non_set_scenes[0], proj).replace("\\", "/"), 1, "seamlessLoop=true requires importing LOOP_STATE in first and last scene files")
+
+    bad_end_words = {"someone", "you'd", "already", "is", "the", "a", "an", "of", "to", "your", "you", "and", "or", "but", "with", "for"}
+    for sh in shots_data.get("shots", []):
+        line = str(sh.get("line", "")).strip()
+        if not line: continue
+        last_w = re.sub(r"[^a-z']", "", line.split()[-1].lower())
+        if last_w in bad_end_words and cards.get(sh.get("id"), {}).get("cut_reason") != "motion":
+            add(soft, "PHRASE_SPLIT", "story/shots.json", 0, f"{sh.get('id')}: line ends mid-phrase ('{last_w}'). Merge or use cut_reason='motion'")
+
+    ta_path = os.path.join(proj, "build", "transition_audit.json")
+    if os.path.exists(ta_path):
+        for rec in json.load(open(ta_path, encoding="utf8")):
+            add("ERROR", "TITLE_OVERLAP", "build/transition_audit.json", 0, f"{rec.get('shot')} frame {rec.get('frame')}: {rec.get('titles')} titles visible simultaneously (max 1)")
+
+    ca_path = os.path.join(proj, "build", "countdown_audit.json")
+    if os.path.exists(ca_path):
+        by_shot = {}
+        for rec in json.load(open(ca_path, encoding="utf8")):
+            by_shot.setdefault((rec.get("shot"), rec.get("t0"), rec.get("rate", 1)), []).append(rec)
+        for (sid, t0, rate), pts in by_shot.items():
+            if len(pts) >= 2 and abs(pts[-1]["t"] - pts[0]["t"]) > 0.05:
+                slope = (pts[-1]["value"] - pts[0]["value"]) / (pts[-1]["t"] - pts[0]["t"])
+                if abs(slope + rate) > 0.03:
+                    add("ERROR", "CLOCK_RATE_MISMATCH", "build/countdown_audit.json", 0, f"{sid}: countdown slope {slope:.2f}/s != -{rate:.2f}/s")
 
     errs = [i for i in issues if i[0] == "ERROR"]
     warns = [i for i in issues if i[0] == "WARN"]

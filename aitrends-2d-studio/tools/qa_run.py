@@ -37,7 +37,17 @@ def main():
 
     black_hits = [line for line in (bf.stderr or "").splitlines() if "blackdetect" in line]
     lufs_lines = [line.strip() for line in (ln.stderr or "").splitlines() if "I:" in line and "LUFS" in line]
-    passed = (ma.returncode == 0) and (len(black_hits) == 0)
+
+    cfg_path = os.path.join(proj, "config.json")
+    is_loop = bool(json.load(open(cfg_path, encoding="utf-8-sig")).get("seamlessLoop")) if os.path.exists(cfg_path) else False
+    la_rc, la_out = 0, "skipped (non-loop)"
+    if is_loop:
+        la = subprocess.run([sys.executable, os.path.join(TOOLS_DIR, "loop_audit.py"), "--video", video], capture_output=True, text=True)
+        la_rc, la_out = la.returncode, (la.stdout + la.stderr).strip()
+
+    ta_path = os.path.join(proj, "build", "transition_audit.json")
+    ta_hits = json.load(open(ta_path, encoding="utf8")) if os.path.exists(ta_path) else []
+    passed = (ma.returncode == 0) and (len(black_hits) == 0) and (la_rc == 0) and (len(ta_hits) == 0)
 
     os.makedirs(os.path.join(proj, "out"), exist_ok=True)
     report = {
@@ -49,6 +59,9 @@ def main():
         "motion_audit_out": (ma.stdout + ma.stderr).strip(),
         "qa_ending_rc": qe.returncode,
         "qa_ending_out": (qe.stdout + qe.stderr).strip(),
+        "loop_audit_rc": la_rc,
+        "loop_audit_out": la_out,
+        "title_overlaps": len(ta_hits),
         "black_frames": black_hits,
         "loudness_summary": lufs_lines[-1] if lufs_lines else None,
     }

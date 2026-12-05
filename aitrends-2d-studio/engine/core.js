@@ -9,6 +9,13 @@ export const V = (h, v) => (E.vertical ? v : h);           // pick a value by as
 export const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
 export const lerp = (a, b, k) => a + (b - a) * k;
 export const prog = (t, a, b) => clamp((t - a) / (b - a));
+export function countdown(t, t0, from, rate = 1) {
+  const val = clamp(from - Math.max(0, t - t0) * rate, 0, from);
+  if (typeof window !== 'undefined' && window.__AUDIT_ON) {
+    (window.__COUNTDOWN_LOG = window.__COUNTDOWN_LOG || []).push({ shot: window.__CUR_SHOT_ID || '?', t, t0, from, rate, value: val });
+  }
+  return val;
+}
 export function cubicBezier(x1, y1, x2, y2) {
   const sample = (t, a, b) => ((1 - 3 * b + 3 * a) * t * t * t) + ((3 * b - 6 * a) * t * t) + (3 * a * t);
   const slope = (t, a, b) => 3 * (1 - 3 * b + 3 * a) * t * t + 2 * (3 * b - 6 * a) * t + 3 * a;
@@ -140,7 +147,10 @@ export function backdrop(g, colors, area = [-E.W, -E.H, E.W * 3, E.H * 3]) { g.f
 // ---------- text ----------
 export const FONTS = { title: 'Fredoka', ui: 'Nunito', serif: 'Playfair Display' };
 export function text(g, str, x, y, o = {}) {
-  const { size = 48, font = FONTS.title, weight = 700, color = '#fff', align = 'center', base = 'middle', glow: gl = 0, glowColor = 'rgba(255,140,60,.8)', spacing = 0, alpha: a = 1, stroke = 0, strokeColor = '#000', italic = false } = o;
+  const { size = 48, font = FONTS.title, weight = 700, color = '#fff', align = 'center', base = 'middle', glow: gl = 0, glowColor = 'rgba(255,140,60,.8)', spacing = 0, alpha: a = 1, stroke = 0, strokeColor = '#000', italic = false, isTitle } = o;
+  if (typeof window !== 'undefined' && window.__AUDIT_ON && (isTitle || size >= 40) && a > 0.1 && String(str || '').trim()) {
+    window.__FRAME_TITLES = (window.__FRAME_TITLES || 0) + 1;
+  }
   g.save(); g.globalAlpha *= a; g.font = `${italic ? 'italic ' : ''}${weight} ${size}px "${font}"`; g.textAlign = align; g.textBaseline = base;
   if ('letterSpacing' in g) g.letterSpacing = `${spacing}px`;
   if (stroke) { g.lineJoin = 'round'; g.lineWidth = stroke; g.strokeStyle = strokeColor; g.strokeText(str, x, y); }
