@@ -1,0 +1,1887 @@
+{
+  "name": "Pipeline - Main",
+  "nodes": [
+    {
+      "id": "pm-tg-trig",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        100,
+        400
+      ],
+      "parameters": {
+        "updates": [
+          "message",
+          "callback_query"
+        ],
+        "additionalFields": {}
+      }
+    },
+    {
+      "id": "pm-auth",
+      "name": "Auth & Parse Command",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const msg = $input.first().json.message || $input.first().json.callback_query?.message || {};\nconst chatId = String(msg.chat?.id || \"\");\nconst allowedChatId = String($vars.TELEGRAM_CHAT_ID || \"\");\nif (allowedChatId && chatId !== allowedChatId) {\n  throw new Error(\"Unauthorized Telegram chatId: \" + chatId);\n}\nconst rawText = String($input.first().json.callback_query?.data || msg.text || \"\").trim();\nlet cmd = \"unknown\";\nlet topic = \"\";\nlet slug = \"\";\nif (rawText.startsWith(\"/new\")) {\n  cmd = \"new\";\n  topic = rawText.replace(/^\\/new\\s*/i, \"\").trim() || \"Untitled Short\";\n  slug = topic.toLowerCase().replace(/[^a-z0-9]+/g, \"-\").replace(/^-|-$/g, \"\").slice(0, 36) || (\"short-\" + Date.now());\n} else if (rawText.startsWith(\"/resume\")) {\n  cmd = \"resume\";\n  slug = rawText.replace(/^\\/resume\\s*/i, \"\").trim();\n} else if (rawText.startsWith(\"/status\")) {\n  cmd = \"status\";\n  slug = rawText.replace(/^\\/status\\s*/i, \"\").trim();\n}\nconst projectDir = slug ? (\"aitrends-2d-studio/projects/\" + slug) : \"\";\nreturn [{ json: { chatId, cmd, topic, slug, projectDir, rawText } }];"
+      }
+    },
+    {
+      "id": "pm-cmd-switch",
+      "name": "Command Router",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        540,
+        400
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.cmd }}",
+                    "rightValue": "status",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "status"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.cmd }}",
+                    "rightValue": "new",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "new"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.cmd }}",
+                    "rightValue": "resume",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "resume"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-status-run",
+      "name": "Worker - Pipeline Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        140
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: \"pipeline_status\", args: [\"--project\", $json.slug, \"--json\"] }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-status-tg",
+      "name": "Telegram - Send Status",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1020,
+        140
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $vars.TELEGRAM_CHAT_ID }}",
+        "text": "={{ \"Status for \" + $(\"Auth & Parse Command\").first().json.slug + \":\\n\" + ($json.out || $json.err) }}"
+      }
+    },
+    {
+      "id": "pm-read-run",
+      "name": "Worker - Read run.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        660
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/read",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $json.projectDir + \"/run.json\", encoding: \"utf8\" }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-resume-route",
+      "name": "Resume Stage Router",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1020,
+        660
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ JSON.parse($json.content).lastCompletedStage }}",
+                    "rightValue": "init",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "facts"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ JSON.parse($json.content).lastCompletedStage }}",
+                    "rightValue": "facts",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "hook"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ JSON.parse($json.content).lastCompletedStage }}",
+                    "rightValue": "hook",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "script"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ JSON.parse($json.content).lastCompletedStage }}",
+                    "rightValue": "gate1_approved",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "voice"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ JSON.parse($json.content).lastCompletedStage }}",
+                    "rightValue": "voice_transcribed",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "assets"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ JSON.parse($json.content).lastCompletedStage }}",
+                    "rightValue": "assets_built",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "storyboard"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ JSON.parse($json.content).lastCompletedStage }}",
+                    "rightValue": "gate2_approved",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "render"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ JSON.parse($json.content).lastCompletedStage }}",
+                    "rightValue": "rendered",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "package"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-scaffold",
+      "name": "Worker - Project Scaffold",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: \"project_scaffold\", args: [\"--name\", $json.slug, \"--voice\", \"input/voiceover.mp3\", \"--aspect\", \"9:16\", \"--resolution\", \"1080p\", \"--style\", \"dusk\", \"--fps\", \"30\", \"--title\", $json.topic] }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-run-init",
+      "name": "Save run.json (init)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1020,
+        400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $(\"Auth & Parse Command\").first().json.projectDir + \"/run.json\", content: JSON.stringify({ slug: $(\"Auth & Parse Command\").first().json.slug, topic: $(\"Auth & Parse Command\").first().json.topic, lastCompletedStage: \"init\", updatedAt: $now.toISO() }, null, 2), encoding: \"utf8\" }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-ag-facts",
+      "name": "Run Agent: Fact-Check Lead",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1260,
+        400
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "qf2gnObP92qOJIW4",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "agent": "Fact-Check Lead",
+            "skillFiles": "={{ [\".agents/rules/youtube_producer_workflow.md\",\".agents/plugins/aitrends-2d-studio/rules/AGENTS.md\"] }}",
+            "inputFiles": "={{ [$(\"Auth & Parse Command\").first().json.projectDir + \"/config.json\"] }}",
+            "task": "={{ \"Verify all scientific numbers, equations, and timescales for topic: \" + $(\"Auth & Parse Command\").first().json.topic }}",
+            "outputPath": "={{ $(\"Auth & Parse Command\").first().json.projectDir + \"/story/FACTS.md\" }}",
+            "schemaChecks": "={{ {\"requiredSections\":[\"# FACTS\",\"Verified\"],\"checkExprLowercase\":false} }}"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "pm-run-facts",
+      "name": "Save run.json (facts)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1480,
+        400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $(\"Auth & Parse Command\").first().json.projectDir + \"/run.json\", content: JSON.stringify({ slug: $(\"Auth & Parse Command\").first().json.slug, topic: $(\"Auth & Parse Command\").first().json.topic, lastCompletedStage: \"facts\", updatedAt: $now.toISO() }, null, 2), encoding: \"utf8\" }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-ag-hook",
+      "name": "Run Agent: Hook Director",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1700,
+        400
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "qf2gnObP92qOJIW4",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "agent": "Hook Director",
+            "skillFiles": "={{ [\".agents/skills/hook-director/SKILL.md\"] }}",
+            "inputFiles": "={{ [$(\"Auth & Parse Command\").first().json.projectDir + \"/story/FACTS.md\"] }}",
+            "task": "={{ \"Design debate question (01_debate) and last 3-5s beat (02_last_beat) for: \" + $(\"Auth & Parse Command\").first().json.topic }}",
+            "outputPath": "={{ $(\"Auth & Parse Command\").first().json.projectDir + \"/story/01_debate.md\" }}",
+            "schemaChecks": "={{ {\"requiredSections\":[\"01_debate\",\"02_last_beat\"],\"checkExprLowercase\":false} }}"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "pm-run-hook",
+      "name": "Save run.json (hook)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1920,
+        400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $(\"Auth & Parse Command\").first().json.projectDir + \"/run.json\", content: JSON.stringify({ slug: $(\"Auth & Parse Command\").first().json.slug, topic: $(\"Auth & Parse Command\").first().json.topic, lastCompletedStage: \"hook\", updatedAt: $now.toISO() }, null, 2), encoding: \"utf8\" }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-ag-script",
+      "name": "Run Agent: Viral Script Architect",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2140,
+        400
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "qf2gnObP92qOJIW4",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "agent": "Viral Script Architect",
+            "skillFiles": "={{ [\".agents/skills/viral-script-architect/SKILL.md\",\".agents/skills/viral-dilemma-script/SKILL.md\"] }}",
+            "inputFiles": "={{ [$(\"Auth & Parse Command\").first().json.projectDir + \"/story/FACTS.md\", $(\"Auth & Parse Command\").first().json.projectDir + \"/story/01_debate.md\"] }}",
+            "task": "={{ \"Write 85-115 word VO_SCRIPT.md + beat-by-beat visual cue sheet for: \" + $(\"Auth & Parse Command\").first().json.topic + ( $json.gate1Feedback ? \" | Owner feedback: \" + $json.gate1Feedback : \"\" ) }}",
+            "outputPath": "={{ $(\"Auth & Parse Command\").first().json.projectDir + \"/VO_SCRIPT.md\" }}",
+            "schemaChecks": "={{ {\"requiredSections\":[\"Voiceover Script\",\"Visual Cue\"],\"checkExprLowercase\":true} }}"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "pm-run-script",
+      "name": "Save run.json (script)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2360,
+        400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $(\"Auth & Parse Command\").first().json.projectDir + \"/run.json\", content: JSON.stringify({ slug: $(\"Auth & Parse Command\").first().json.slug, topic: $(\"Auth & Parse Command\").first().json.topic, lastCompletedStage: \"script\", updatedAt: $now.toISO() }, null, 2), encoding: \"utf8\" }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-g1-send",
+      "name": "Telegram - Gate 1 Script Review",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2580,
+        400
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $vars.TELEGRAM_CHAT_ID }}",
+        "text": "={{ \"GATE 1 (Script Ready) for \" + $(\"Auth & Parse Command\").first().json.slug + \". Reply/callback: approve OR changes: <notes>\" }}"
+      }
+    },
+    {
+      "id": "pm-g1-wait",
+      "name": "Wait - Gate 1 Approval",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2800,
+        400
+      ],
+      "parameters": {
+        "resume": "webhook",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-g1-if",
+      "name": "Gate 1 Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3020,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ String($json.decision || $json.text || \"\").toLowerCase() }}",
+              "rightValue": "approve",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "pm-run-g1",
+      "name": "Save run.json (gate1_approved)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3240,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $(\"Auth & Parse Command\").first().json.projectDir + \"/run.json\", content: JSON.stringify({ slug: $(\"Auth & Parse Command\").first().json.slug, topic: $(\"Auth & Parse Command\").first().json.topic, lastCompletedStage: \"gate1_approved\", updatedAt: $now.toISO() }, null, 2), encoding: \"utf8\" }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-mp3-req",
+      "name": "Telegram - Request MP3",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3460,
+        320
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $vars.TELEGRAM_CHAT_ID }}",
+        "text": "={{ \"Gate 1 approved! Send voiceover.mp3 for \" + $(\"Auth & Parse Command\").first().json.slug }}"
+      }
+    },
+    {
+      "id": "pm-mp3-wait",
+      "name": "Wait - MP3 Upload",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3680,
+        320
+      ],
+      "parameters": {
+        "resume": "webhook",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-mp3-save",
+      "name": "Worker - Save MP3",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3900,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $(\"Auth & Parse Command\").first().json.projectDir + \"/input/voiceover.mp3\", content: $json.audioBase64 || \"\", encoding: \"base64\" }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-whisper",
+      "name": "Worker - Whisper Transcribe",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4120,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: \"whisper_transcribe\", args: [\"--project\", \"projects/\" + $(\"Auth & Parse Command\").first().json.slug, \"--model\", \"small\", \"--lang\", \"en\"] }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-beats",
+      "name": "Worker - Beats",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4340,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: \"beats\", args: [\"--project\", \"projects/\" + $(\"Auth & Parse Command\").first().json.slug] }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-run-voice",
+      "name": "Save run.json (voice_transcribed)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4560,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $(\"Auth & Parse Command\").first().json.projectDir + \"/run.json\", content: JSON.stringify({ slug: $(\"Auth & Parse Command\").first().json.slug, topic: $(\"Auth & Parse Command\").first().json.topic, lastCompletedStage: \"voice_transcribed\", updatedAt: $now.toISO() }, null, 2), encoding: \"utf8\" }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-asset-audit-cmd",
+      "name": "Worker - Asset Registry",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4780,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: \"asset_audit\", args: [] }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-ag-asset-mgr",
+      "name": "Run Agent: Asset Manager",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        5000,
+        320
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "qf2gnObP92qOJIW4",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "agent": "Asset Manager (Audit)",
+            "skillFiles": "={{ [\".agents/skills/tensor-outplay-micro-detail/SKILL.md\"] }}",
+            "inputFiles": "={{ [$(\"Auth & Parse Command\").first().json.projectDir + \"/VO_SCRIPT.md\", \"aitrends-2d-studio/shared_assets/REGISTRY.md\"] }}",
+            "task": "={{ \"Audit shared_assets/REGISTRY.md and produce assets/ASSET_MANIFEST.json (HAVE or NEED) for \" + $(\"Auth & Parse Command\").first().json.slug }}",
+            "outputPath": "={{ $(\"Auth & Parse Command\").first().json.projectDir + \"/assets/ASSET_MANIFEST.json\" }}",
+            "schemaChecks": "={{ {\"requiredSections\":[\"assets\"],\"checkExprLowercase\":false} }}"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "pm-run-assets-audit",
+      "name": "Save run.json (assets_audited)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5220,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $(\"Auth & Parse Command\").first().json.projectDir + \"/run.json\", content: JSON.stringify({ slug: $(\"Auth & Parse Command\").first().json.slug, topic: $(\"Auth & Parse Command\").first().json.topic, lastCompletedStage: \"assets_audited\", updatedAt: $now.toISO() }, null, 2), encoding: \"utf8\" }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-ag-asset-maker",
+      "name": "Run Agent: Asset Maker",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        5440,
+        320
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "qf2gnObP92qOJIW4",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "agent": "Asset Maker",
+            "skillFiles": "={{ [\".agents/skills/tensor-outplay-micro-detail/SKILL.md\",\".agents/plugins/aitrends-2d-studio/rules/AGENTS.md\"] }}",
+            "inputFiles": "={{ [$(\"Auth & Parse Command\").first().json.projectDir + \"/assets/ASSET_MANIFEST.json\", $(\"Auth & Parse Command\").first().json.projectDir + \"/story/FACTS.md\"] }}",
+            "task": "={{ \"Build custom set helpers in scenes/sets/custom_assets.js for every NEED item in ASSET_MANIFEST.json\" }}",
+            "outputPath": "={{ $(\"Auth & Parse Command\").first().json.projectDir + \"/scenes/sets/custom_assets.js\" }}",
+            "schemaChecks": "={{ {\"requiredSections\":[\"export\"],\"checkExprLowercase\":true} }}"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "pm-run-assets-built",
+      "name": "Save run.json (assets_built)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5660,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $(\"Auth & Parse Command\").first().json.projectDir + \"/run.json\", content: JSON.stringify({ slug: $(\"Auth & Parse Command\").first().json.slug, topic: $(\"Auth & Parse Command\").first().json.topic, lastCompletedStage: \"assets_built\", updatedAt: $now.toISO() }, null, 2), encoding: \"utf8\" }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-ag-cam",
+      "name": "Run Agent: Camera Director & Storyboarder",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        5880,
+        320
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "qf2gnObP92qOJIW4",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "agent": "Camera Director & Storyboarder",
+            "skillFiles": "={{ [\".agents/skills/shot-director/SKILL.md\",\".agents/skills/motion-doctrine/SKILL.md\",\".agents/skills/cut-the-curve/SKILL.md\"] }}",
+            "inputFiles": "={{ [$(\"Auth & Parse Command\").first().json.projectDir + \"/VO_SCRIPT.md\", $(\"Auth & Parse Command\").first().json.projectDir + \"/timeline/beats.json\", $(\"Auth & Parse Command\").first().json.projectDir + \"/assets/ASSET_MANIFEST.json\"] }}",
+            "task": "={{ \"Author contiguous story/shots.json with camera moves, seam transitions, music moods, and SFX cues\" }}",
+            "outputPath": "={{ $(\"Auth & Parse Command\").first().json.projectDir + \"/story/shots.json\" }}",
+            "schemaChecks": "={{ {\"requiredSections\":[\"shots\"],\"checkExprLowercase\":true} }}"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "pm-run-story",
+      "name": "Save run.json (storyboard)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        6100,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $(\"Auth & Parse Command\").first().json.projectDir + \"/run.json\", content: JSON.stringify({ slug: $(\"Auth & Parse Command\").first().json.slug, topic: $(\"Auth & Parse Command\").first().json.topic, lastCompletedStage: \"storyboard\", updatedAt: $now.toISO() }, null, 2), encoding: \"utf8\" }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-ag-shots",
+      "name": "Run Agent: Shot Authoring Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        6320,
+        320
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "qf2gnObP92qOJIW4",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "agent": "Shot Authoring Agent",
+            "skillFiles": "={{ [\".agents/plugins/aitrends-2d-studio/skills/make-2d-video/SKILL.md\",\".agents/skills/motion-doctrine/SKILL.md\",\".agents/skills/cut-the-curve/SKILL.md\",\".agents/skills/tensor-outplay-micro-detail/SKILL.md\"] }}",
+            "inputFiles": "={{ [$(\"Auth & Parse Command\").first().json.projectDir + \"/story/shots.json\", $(\"Auth & Parse Command\").first().json.projectDir + \"/timeline/words.json\", \"aitrends-2d-studio/engine/rig2d.js\"] }}",
+            "task": "={{ \"Author scenes/shots/01_main.js using lowercase expr strings, local-space IK, and grounding shadows\" + ( $json.gate2Feedback ? \" | Owner feedback: \" + $json.gate2Feedback : \"\" ) }}",
+            "outputPath": "={{ $(\"Auth & Parse Command\").first().json.projectDir + \"/scenes/shots/01_main.js\" }}",
+            "schemaChecks": "={{ {\"requiredSections\":[\"registerShot\"],\"checkExprLowercase\":true} }}"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "pm-lint",
+      "name": "Worker - Scene Lint",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        6540,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: \"scene_lint\", args: [\"--project\", $(\"Auth & Parse Command\").first().json.slug, \"--strict\"] }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-sheet",
+      "name": "Worker - Sheet QC Render",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        6760,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: \"sheet_render\", args: [\"--project\", \"projects/\" + $(\"Auth & Parse Command\").first().json.slug] }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-read-sheet",
+      "name": "Worker - Read Contact Sheet",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        6980,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/read",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $(\"Auth & Parse Command\").first().json.projectDir + \"/build/sheets/sheet_01.png\", encoding: \"base64\" }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-run-sheet",
+      "name": "Save run.json (sheet_rendered)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        7200,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $(\"Auth & Parse Command\").first().json.projectDir + \"/run.json\", content: JSON.stringify({ slug: $(\"Auth & Parse Command\").first().json.slug, topic: $(\"Auth & Parse Command\").first().json.topic, lastCompletedStage: \"sheet_rendered\", updatedAt: $now.toISO() }, null, 2), encoding: \"utf8\" }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-g2-send",
+      "name": "Telegram - Gate 2 Contact Sheet",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        7420,
+        320
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $vars.TELEGRAM_CHAT_ID }}",
+        "text": "={{ \"GATE 2 (Contact Sheet QC) ready for \" + $(\"Auth & Parse Command\").first().json.slug + \". Reply: approve OR changes: <notes>\" }}"
+      }
+    },
+    {
+      "id": "pm-g2-wait",
+      "name": "Wait - Gate 2 Approval",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        7640,
+        320
+      ],
+      "parameters": {
+        "resume": "webhook",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-g2-if",
+      "name": "Gate 2 Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        7860,
+        320
+      ],
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ String($json.decision || $json.text || \"\").toLowerCase() }}",
+              "rightValue": "approve",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "pm-run-g2",
+      "name": "Save run.json (gate2_approved)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        8080,
+        240
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $(\"Auth & Parse Command\").first().json.projectDir + \"/run.json\", content: JSON.stringify({ slug: $(\"Auth & Parse Command\").first().json.slug, topic: $(\"Auth & Parse Command\").first().json.topic, lastCompletedStage: \"gate2_approved\", updatedAt: $now.toISO() }, null, 2), encoding: \"utf8\" }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-full-render",
+      "name": "Worker - Full Render",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        8300,
+        240
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: \"full_render\", args: [\"--project\", \"projects/\" + $(\"Auth & Parse Command\").first().json.slug] }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-mix",
+      "name": "Worker - Audio Mix",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        8520,
+        240
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: \"audio_mix\", args: [\"--project\", \"projects/\" + $(\"Auth & Parse Command\").first().json.slug] }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-qa",
+      "name": "Worker - QA Ending",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        8740,
+        240
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: \"qa_ending\", args: [$(\"Auth & Parse Command\").first().json.projectDir + \"/out/final.mp4\", \"--mode\", \"cta\"] }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-thumb",
+      "name": "Worker - Thumbnail",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        8960,
+        240
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: \"thumbnail\", args: [\"--video\", $(\"Auth & Parse Command\").first().json.projectDir + \"/out/final.mp4\", \"--scene-t\", \"3\", \"--mascot-t\", \"10\", \"--line1\", \"WAIT\", \"--line2\", \"WHAT HAPPENED?\", \"--out\", $(\"Auth & Parse Command\").first().json.projectDir + \"/out/thumb.png\"] }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-run-rendered",
+      "name": "Save run.json (rendered)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        9180,
+        240
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $(\"Auth & Parse Command\").first().json.projectDir + \"/run.json\", content: JSON.stringify({ slug: $(\"Auth & Parse Command\").first().json.slug, topic: $(\"Auth & Parse Command\").first().json.topic, lastCompletedStage: \"rendered\", updatedAt: $now.toISO() }, null, 2), encoding: \"utf8\" }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-srt",
+      "name": "Worker - Export SRT",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        9400,
+        240
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: \"seo_export_srt\", args: [\"--project\", \"projects/\" + $(\"Auth & Parse Command\").first().json.slug] }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-ag-seo",
+      "name": "Run Agent: SEO Packager",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        9620,
+        240
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "qf2gnObP92qOJIW4",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "agent": "SEO Packager",
+            "skillFiles": "={{ [\".agents/skills/tensor-outplay-packaging/SKILL.md\"] }}",
+            "inputFiles": "={{ [$(\"Auth & Parse Command\").first().json.projectDir + \"/story/shots.json\", $(\"Auth & Parse Command\").first().json.projectDir + \"/VO_SCRIPT.md\", $(\"Auth & Parse Command\").first().json.projectDir + \"/story/FACTS.md\"] }}",
+            "task": "={{ \"Generate platform-divergent YouTube (youtube.md) and Instagram/Facebook (instagram.md) SEO packaging\" }}",
+            "outputPath": "={{ $(\"Auth & Parse Command\").first().json.projectDir + \"/out/youtube.md\" }}",
+            "schemaChecks": "={{ {\"requiredSections\":[\"TITLE\",\"DESCRIPTION\",\"BACKEND TAGS\",\"PINNED COMMENT\"],\"checkExprLowercase\":false} }}"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "pm-run-pkg",
+      "name": "Save run.json (packaged)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        9840,
+        240
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $(\"Auth & Parse Command\").first().json.projectDir + \"/run.json\", content: JSON.stringify({ slug: $(\"Auth & Parse Command\").first().json.slug, topic: $(\"Auth & Parse Command\").first().json.topic, lastCompletedStage: \"packaged\", updatedAt: $now.toISO() }, null, 2), encoding: \"utf8\" }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "pm-deliver-tg",
+      "name": "Telegram - Send Final Links",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        10060,
+        240
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $vars.TELEGRAM_CHAT_ID }}",
+        "text": "={{ \"Pipeline complete for \" + $(\"Auth & Parse Command\").first().json.slug + \"! Outputs in \" + $(\"Auth & Parse Command\").first().json.projectDir + \"/out/\" }}"
+      }
+    },
+    {
+      "id": "pm-run-done",
+      "name": "Save run.json (delivered)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        10280,
+        240
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $(\"Auth & Parse Command\").first().json.projectDir + \"/run.json\", content: JSON.stringify({ slug: $(\"Auth & Parse Command\").first().json.slug, topic: $(\"Auth & Parse Command\").first().json.topic, lastCompletedStage: \"delivered\", updatedAt: $now.toISO() }, null, 2), encoding: \"utf8\" }) }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Auth & Parse Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auth & Parse Command": {
+      "main": [
+        [
+          {
+            "node": "Command Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Command Router": {
+      "main": [
+        [
+          {
+            "node": "Worker - Pipeline Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Worker - Project Scaffold",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Worker - Read run.json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker - Pipeline Status": {
+      "main": [
+        [
+          {
+            "node": "Telegram - Send Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker - Read run.json": {
+      "main": [
+        [
+          {
+            "node": "Resume Stage Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker - Project Scaffold": {
+      "main": [
+        [
+          {
+            "node": "Save run.json (init)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save run.json (init)": {
+      "main": [
+        [
+          {
+            "node": "Run Agent: Fact-Check Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resume Stage Router": {
+      "main": [
+        [
+          {
+            "node": "Run Agent: Fact-Check Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run Agent: Hook Director",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run Agent: Viral Script Architect",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram - Request MP3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Worker - Asset Registry",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run Agent: Camera Director & Storyboarder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Worker - Full Render",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Worker - Export SRT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Agent: Fact-Check Lead": {
+      "main": [
+        [
+          {
+            "node": "Save run.json (facts)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save run.json (facts)": {
+      "main": [
+        [
+          {
+            "node": "Run Agent: Hook Director",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Agent: Hook Director": {
+      "main": [
+        [
+          {
+            "node": "Save run.json (hook)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save run.json (hook)": {
+      "main": [
+        [
+          {
+            "node": "Run Agent: Viral Script Architect",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Agent: Viral Script Architect": {
+      "main": [
+        [
+          {
+            "node": "Save run.json (script)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save run.json (script)": {
+      "main": [
+        [
+          {
+            "node": "Telegram - Gate 1 Script Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram - Gate 1 Script Review": {
+      "main": [
+        [
+          {
+            "node": "Wait - Gate 1 Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait - Gate 1 Approval": {
+      "main": [
+        [
+          {
+            "node": "Gate 1 Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate 1 Approved?": {
+      "main": [
+        [
+          {
+            "node": "Save run.json (gate1_approved)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run Agent: Viral Script Architect",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save run.json (gate1_approved)": {
+      "main": [
+        [
+          {
+            "node": "Telegram - Request MP3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram - Request MP3": {
+      "main": [
+        [
+          {
+            "node": "Wait - MP3 Upload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait - MP3 Upload": {
+      "main": [
+        [
+          {
+            "node": "Worker - Save MP3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker - Save MP3": {
+      "main": [
+        [
+          {
+            "node": "Worker - Whisper Transcribe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker - Whisper Transcribe": {
+      "main": [
+        [
+          {
+            "node": "Worker - Beats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker - Beats": {
+      "main": [
+        [
+          {
+            "node": "Save run.json (voice_transcribed)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save run.json (voice_transcribed)": {
+      "main": [
+        [
+          {
+            "node": "Worker - Asset Registry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker - Asset Registry": {
+      "main": [
+        [
+          {
+            "node": "Run Agent: Asset Manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Agent: Asset Manager": {
+      "main": [
+        [
+          {
+            "node": "Save run.json (assets_audited)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save run.json (assets_audited)": {
+      "main": [
+        [
+          {
+            "node": "Run Agent: Asset Maker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Agent: Asset Maker": {
+      "main": [
+        [
+          {
+            "node": "Save run.json (assets_built)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save run.json (assets_built)": {
+      "main": [
+        [
+          {
+            "node": "Run Agent: Camera Director & Storyboarder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Agent: Camera Director & Storyboarder": {
+      "main": [
+        [
+          {
+            "node": "Save run.json (storyboard)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save run.json (storyboard)": {
+      "main": [
+        [
+          {
+            "node": "Run Agent: Shot Authoring Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Agent: Shot Authoring Agent": {
+      "main": [
+        [
+          {
+            "node": "Worker - Scene Lint",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker - Scene Lint": {
+      "main": [
+        [
+          {
+            "node": "Worker - Sheet QC Render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker - Sheet QC Render": {
+      "main": [
+        [
+          {
+            "node": "Worker - Read Contact Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker - Read Contact Sheet": {
+      "main": [
+        [
+          {
+            "node": "Save run.json (sheet_rendered)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save run.json (sheet_rendered)": {
+      "main": [
+        [
+          {
+            "node": "Telegram - Gate 2 Contact Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram - Gate 2 Contact Sheet": {
+      "main": [
+        [
+          {
+            "node": "Wait - Gate 2 Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait - Gate 2 Approval": {
+      "main": [
+        [
+          {
+            "node": "Gate 2 Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate 2 Approved?": {
+      "main": [
+        [
+          {
+            "node": "Save run.json (gate2_approved)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run Agent: Shot Authoring Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save run.json (gate2_approved)": {
+      "main": [
+        [
+          {
+            "node": "Worker - Full Render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker - Full Render": {
+      "main": [
+        [
+          {
+            "node": "Worker - Audio Mix",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker - Audio Mix": {
+      "main": [
+        [
+          {
+            "node": "Worker - QA Ending",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker - QA Ending": {
+      "main": [
+        [
+          {
+            "node": "Worker - Thumbnail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker - Thumbnail": {
+      "main": [
+        [
+          {
+            "node": "Save run.json (rendered)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save run.json (rendered)": {
+      "main": [
+        [
+          {
+            "node": "Worker - Export SRT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker - Export SRT": {
+      "main": [
+        [
+          {
+            "node": "Run Agent: SEO Packager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Agent: SEO Packager": {
+      "main": [
+        [
+          {
+            "node": "Save run.json (packaged)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save run.json (packaged)": {
+      "main": [
+        [
+          {
+            "node": "Telegram - Send Final Links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram - Send Final Links": {
+      "main": [
+        [
+          {
+            "node": "Save run.json (delivered)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "drPEosWnyvEPg3t0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "aitrends-n8n-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local PC worker for n8n-driven YouTube Shorts production pipeline",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

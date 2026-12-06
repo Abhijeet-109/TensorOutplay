@@ -1,0 +1,67 @@
+{
+  "name": "Error - Notify",
+  "nodes": [
+    {
+      "id": "err-trigger-1",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "parameters": {}
+    },
+    {
+      "id": "err-format-1",
+      "name": "Format Error Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const payload = $input.first()?.json || {};\nconst wfName = payload.workflow?.name || 'Unknown Workflow';\nconst execId = payload.execution?.id || 'n/a';\nconst stage = payload.execution?.lastNodeExecuted || 'unknown-stage';\nconst errMsg = payload.execution?.error?.message || payload.error?.message || 'Unknown error';\nconst execUrl = payload.execution?.url || '';\n\nconst telegramText = [\n  '*Pipeline Error*',\n  `*Workflow:* ${wfName}`,\n  `*Stage:* ${stage}`,\n  `*Execution:* ${execId}`,\n  `*Error:* ${String(errMsg).slice(0, 1200)}`,\n  execUrl ? `*URL:* ${execUrl}` : ''\n].filter(Boolean).join('\\n');\n\nreturn [{ json: { wfName, execId, stage, errMsg, telegramText } }];"
+      }
+    },
+    {
+      "id": "err-telegram-1",
+      "name": "Send Error to Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [740, 300],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $vars.TELEGRAM_CHAT_ID }}",
+        "text": "={{ $json.telegramText }}",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Format Error Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Error Alert": {
+      "main": [
+        [
+          {
+            "node": "Send Error to Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

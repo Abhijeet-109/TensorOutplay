@@ -1,0 +1,321 @@
+{
+  "name": "Sub - Run Agent",
+  "nodes": [
+    {
+      "id": "sub-trigger-1",
+      "name": "Execute Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [180, 340],
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            { "name": "agent", "type": "string" },
+            { "name": "skillFiles", "type": "array" },
+            { "name": "inputFiles", "type": "array" },
+            { "name": "task", "type": "string" },
+            { "name": "outputPath", "type": "string" },
+            { "name": "schemaChecks", "type": "object" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sub-cfg-1",
+      "name": "Fetch Config - Models",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [400, 340],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "VhIv2ZiYRAETLBqC",
+          "mode": "id"
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "sub-prep-reads-1",
+      "name": "Prepare File Read List",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [620, 340],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const ctx = $input.first().json;\nconst skills = Array.isArray(ctx.skillFiles) ? ctx.skillFiles : [];\nconst inputs = Array.isArray(ctx.inputFiles) ? ctx.inputFiles : [];\nconst items = [];\nfor (const p of skills) items.push({ json: { kind: 'skill', path: p, ctx } });\nfor (const p of inputs) items.push({ json: { kind: 'input', path: p, ctx } });\nif (items.length === 0) items.push({ json: { kind: 'none', path: '', ctx } });\nreturn items;"
+      }
+    },
+    {
+      "id": "sub-worker-read-1",
+      "name": "Worker - Read File",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [840, 340],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/read",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $json.path, encoding: 'utf8' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "sub-build-prompt-1",
+      "name": "Build Prompt & Init State",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1060, 340],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const prepItems = $('Prepare File Read List').all();\nconst readItems = $input.all();\nconst ctx = prepItems[0]?.json?.ctx || {};\n\nconst skillBlocks = [];\nconst inputBlocks = [];\n\nfor (let i = 0; i < prepItems.length; i++) {\n  const meta = prepItems[i].json;\n  const res = readItems[i]?.json || {};\n  if (meta.kind === 'none') continue;\n  const content = res.content || `[MISSING OR UNREADABLE: ${meta.path}]`;\n  if (meta.kind === 'skill') {\n    skillBlocks.push(`### SKILL: ${meta.path}\\n${content}`);\n  } else {\n    inputBlocks.push(`### INPUT: ${meta.path}\\n${content}`);\n  }\n}\n\nconst systemPrompt = [\n  `You are the ${ctx.agent || 'Studio'} agent in the aitrends-2d-studio YouTube Shorts pipeline.`,\n  'Follow every skill instruction below strictly.',\n  'CRITICAL: Any `expr` property in scene JS or JSON MUST be a lowercase string (never EXPR.*).',\n  skillBlocks.join('\\n\\n---\\n\\n')\n].filter(Boolean).join('\\n\\n');\n\nconst requiredSections = Array.isArray(ctx.schemaChecks?.requiredSections) ? ctx.schemaChecks.requiredSections : [];\nconst userPrompt = [\n  `## TASK\\n${ctx.task || ''}`,\n  requiredSections.length ? `## REQUIRED SECTIONS\\n${requiredSections.map(s => '- ' + s).join('\\n')}` : '',\n  inputBlocks.length ? `## INPUT FILES\\n${inputBlocks.join('\\n\\n---\\n\\n')}` : '',\n  `## OUTPUT TARGET\\nWrite the complete, clean artifact content for: ${ctx.outputPath || ''}`\n].filter(Boolean).join('\\n\\n');\n\nreturn [{\n  json: {\n    agent: ctx.agent || 'unknown',\n    outputPath: ctx.outputPath || '',\n    schemaChecks: ctx.schemaChecks || {},\n    models: Array.isArray(ctx.models) ? ctx.models : [],\n    systemPrompt,\n    userPrompt,\n    attempt: 1,\n    modelIndex: 0\n  }\n}];"
+      }
+    },
+    {
+      "id": "sub-select-model-1",
+      "name": "Select Model Endpoint",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1280, 340],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const state = $input.first().json;\nconst models = state.models || [];\nconst idx = Number(state.modelIndex || 0);\nif (idx >= models.length) {\n  throw new Error(`All ${models.length} fallback LLM endpoints failed for agent ${state.agent}`);\n}\nconst currentModel = models[idx];\nconst chatPayload = {\n  model: currentModel.model,\n  temperature: currentModel.temperature ?? 0.4,\n  max_tokens: currentModel.maxTokens ?? 4096,\n  messages: [\n    { role: 'system', content: state.systemPrompt },\n    { role: 'user', content: state.userPrompt }\n  ]\n};\nreturn [{ json: { ...state, currentModel, chatPayload } }];"
+      }
+    },
+    {
+      "id": "sub-llm-call-1",
+      "name": "LLM - Chat Completions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1500, 340],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.currentModel.baseUrl }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.chatPayload) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "sub-next-model-1",
+      "name": "Next Fallback Model",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1500, 580],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const state = $('Select Model Endpoint').first().json;\nreturn [{ json: { ...state, modelIndex: (state.modelIndex || 0) + 1 } }];"
+      }
+    },
+    {
+      "id": "sub-more-models-1",
+      "name": "Has More Models?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1280, 580],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "cond-more-models",
+              "leftValue": "={{ $json.modelIndex }}",
+              "rightValue": "={{ $json.models.length }}",
+              "operator": { "type": "number", "operation": "lt" }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "sub-throw-models-1",
+      "name": "Throw All Models Failed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1280, 780],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const state = $input.first().json;\nthrow new Error(`All LLM endpoints exhausted for agent ${state.agent} on attempt ${state.attempt}`);"
+      }
+    },
+    {
+      "id": "sub-validate-1",
+      "name": "Validate Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1740, 340],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const state = $('Select Model Endpoint').first().json;\nconst resp = $input.first().json;\nconst content = resp?.choices?.[0]?.message?.content || resp?.content || '';\nconst errors = [];\n\nif (!String(content).trim()) {\n  errors.push('Output is empty');\n}\n\nconst required = state.schemaChecks?.requiredSections || [];\nfor (const sec of required) {\n  if (!String(content).includes(sec)) {\n    errors.push(`Missing required section: ${sec}`);\n  }\n}\n\nif (state.schemaChecks?.checkExprLowercase) {\n  if (/\\bEXPR\\./.test(content)) {\n    errors.push('Forbidden EXPR.* object reference found; expr must be a lowercase string');\n  }\n  const exprMatches = content.matchAll(/[\"']?expr[\"']?\\s*:\\s*[\"']([^\"']+)[\"']/g);\n  for (const m of exprMatches) {\n    if (m[1] !== m[1].toLowerCase()) {\n      errors.push(`expr value '${m[1]}' must be lowercase`);\n    }\n  }\n}\n\nreturn [{\n  json: {\n    ...state,\n    outputContent: String(content),\n    valid: errors.length === 0,\n    validationErrors: errors\n  }\n}];"
+      }
+    },
+    {
+      "id": "sub-valid-if-1",
+      "name": "Validation Passed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1960, 340],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "cond-valid",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "true", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "sub-write-1",
+      "name": "Worker - Write Output",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2200, 260],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/write",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ path: $json.outputPath, content: $json.outputContent, encoding: 'utf8' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "sub-return-1",
+      "name": "Return Agent Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2420, 260],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const v = $('Validate Output').first().json;\nreturn [{\n  json: {\n    ok: true,\n    agent: v.agent,\n    outputPath: v.outputPath,\n    modelUsed: v.currentModel?.model || 'unknown',\n    attempt: v.attempt\n  }\n}];"
+      }
+    },
+    {
+      "id": "sub-can-retry-1",
+      "name": "Can Retry?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1960, 540],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "cond-retry",
+              "leftValue": "={{ $json.attempt }}",
+              "rightValue": 2,
+              "operator": { "type": "number", "operation": "lt" }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "sub-prep-retry-1",
+      "name": "Prepare Retry Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1740, 700],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const state = $input.first().json;\nconst errs = (state.validationErrors || []).join('; ');\nreturn [{\n  json: {\n    ...state,\n    attempt: (state.attempt || 1) + 1,\n    modelIndex: 0,\n    userPrompt: `${state.userPrompt}\\n\\n## PREVIOUS ATTEMPT FAILED VALIDATION\\nFix these errors strictly: ${errs}`\n  }\n}];"
+      }
+    },
+    {
+      "id": "sub-throw-val-1",
+      "name": "Throw Validation Failed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2200, 620],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const state = $input.first().json;\nthrow new Error(`Agent ${state.agent} failed validation after ${state.attempt} attempts: ${(state.validationErrors || []).join('; ')}`);"
+      }
+    }
+  ],
+  "connections": {
+    "Execute Workflow Trigger": {
+      "main": [[{ "node": "Fetch Config - Models", "type": "main", "index": 0 }]]
+    },
+    "Fetch Config - Models": {
+      "main": [[{ "node": "Prepare File Read List", "type": "main", "index": 0 }]]
+    },
+    "Prepare File Read List": {
+      "main": [[{ "node": "Worker - Read File", "type": "main", "index": 0 }]]
+    },
+    "Worker - Read File": {
+      "main": [[{ "node": "Build Prompt & Init State", "type": "main", "index": 0 }]]
+    },
+    "Build Prompt & Init State": {
+      "main": [[{ "node": "Select Model Endpoint", "type": "main", "index": 0 }]]
+    },
+    "Select Model Endpoint": {
+      "main": [[{ "node": "LLM - Chat Completions", "type": "main", "index": 0 }]]
+    },
+    "LLM - Chat Completions": {
+      "main": [
+        [{ "node": "Validate Output", "type": "main", "index": 0 }],
+        [{ "node": "Next Fallback Model", "type": "main", "index": 0 }]
+      ]
+    },
+    "Next Fallback Model": {
+      "main": [[{ "node": "Has More Models?", "type": "main", "index": 0 }]]
+    },
+    "Has More Models?": {
+      "main": [
+        [{ "node": "Select Model Endpoint", "type": "main", "index": 0 }],
+        [{ "node": "Throw All Models Failed", "type": "main", "index": 0 }]
+      ]
+    },
+    "Validate Output": {
+      "main": [[{ "node": "Validation Passed?", "type": "main", "index": 0 }]]
+    },
+    "Validation Passed?": {
+      "main": [
+        [{ "node": "Worker - Write Output", "type": "main", "index": 0 }],
+        [{ "node": "Can Retry?", "type": "main", "index": 0 }]
+      ]
+    },
+    "Worker - Write Output": {
+      "main": [[{ "node": "Return Agent Result", "type": "main", "index": 0 }]]
+    },
+    "Can Retry?": {
+      "main": [
+        [{ "node": "Prepare Retry Prompt", "type": "main", "index": 0 }],
+        [{ "node": "Throw Validation Failed", "type": "main", "index": 0 }]
+      ]
+    },
+    "Prepare Retry Prompt": {
+      "main": [[{ "node": "Select Model Endpoint", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "drPEosWnyvEPg3t0"
+  }
+}

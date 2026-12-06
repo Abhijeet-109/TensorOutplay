@@ -1,0 +1,42 @@
+{
+  "name": "Config - Models",
+  "nodes": [
+    {
+      "id": "cfg-trigger-1",
+      "name": "Execute Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 300],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "cfg-models-1",
+      "name": "Ordered LLM Fallback List",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Ordered list of OpenAI-compatible chat completion endpoints.\n// Add actual API keys in n8n UI Credentials matching each credentialName.\nconst models = [\n  {\n    provider: 'nvidia-nim',\n    baseUrl: 'https://integrate.api.nvidia.com/v1/chat/completions',\n    model: 'meta/llama-3.3-70b-instruct',\n    credentialName: 'NVIDIA_NIM_OPENAI_COMPAT',\n    maxTokens: 4096,\n    temperature: 0.4\n  },\n  {\n    provider: 'openrouter',\n    baseUrl: 'https://openrouter.ai/api/v1/chat/completions',\n    model: 'anthropic/claude-3.5-sonnet',\n    credentialName: 'OPENROUTER_OPENAI_COMPAT',\n    maxTokens: 4096,\n    temperature: 0.4\n  },\n  {\n    provider: 'groq',\n    baseUrl: 'https://api.groq.com/openai/v1/chat/completions',\n    model: 'llama-3.3-70b-versatile',\n    credentialName: 'GROQ_OPENAI_COMPAT',\n    maxTokens: 4096,\n    temperature: 0.4\n  },\n  {\n    provider: 'gemini-compat',\n    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',\n    model: 'gemini-2.5-flash',\n    credentialName: 'GEMINI_OPENAI_COMPAT',\n    maxTokens: 4096,\n    temperature: 0.4\n  }\n];\n\nconst callerInput = $input.first()?.json || {};\nreturn [{ json: { ...callerInput, models } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Execute Workflow Trigger": {
+      "main": [
+        [
+          {
+            "node": "Ordered LLM Fallback List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
