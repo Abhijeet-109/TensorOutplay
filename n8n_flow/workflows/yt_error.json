@@ -1,0 +1,149 @@
+{
+  "id": "og21jKRAP0a58Dcl",
+  "name": "YT - Error",
+  "description": null,
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-06T13:21:09.310Z",
+  "updatedAt": "2026-12-06T13:21:09.310Z",
+  "isArchived": false,
+  "versionId": "84629768-0d97-4c7c-a7c6-82b256e23e63",
+  "versionCounter": 1,
+  "sourceWorkflowId": null,
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "id": "sticky-row-0",
+      "name": "Lane 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -120
+      ],
+      "parameters": {
+        "content": "## 1 ERROR NOTIFY",
+        "width": 1560,
+        "height": 80
+      }
+    },
+    {
+      "id": "err-trig",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "err-cfg",
+      "name": "CONFIG",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "err-cfg-a-0",
+              "name": "chatId",
+              "value": "REPLACE_ME",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "err-tg",
+      "name": "Send Error",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('CONFIG').first().json.chatId }}",
+        "text": "={{ 'YT Flow Error\\nWorkflow: ' + ($('Error Trigger').first().json.workflow?.name || 'unknown') + '\\nNode: ' + ($('Error Trigger').first().json.execution?.lastNodeExecuted || 'unknown') + '\\nMessage: ' + ($('Error Trigger').first().json.execution?.error?.message || 'unknown') }}",
+        "additionalFields": {}
+      },
+      "webhookId": "7fbe6a30-e369-4643-bec8-b6aa344c5de8"
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "CONFIG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CONFIG": {
+      "main": [
+        [
+          {
+            "node": "Send Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "timezone": "Asia/Kolkata",
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": null,
+  "meta": null,
+  "tags": [
+    {
+      "id": "ewONlpxQ5yyZSv7I",
+      "name": "yt-flow",
+      "createdAt": "2026-12-06T13:21:04.187Z",
+      "updatedAt": "2026-12-06T13:21:04.187Z"
+    }
+  ],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "og21jKRAP0a58Dcl",
+      "projectId": "tfKI6pEfMpaHJ7wg",
+      "project": {
+        "id": "tfKI6pEfMpaHJ7wg",
+        "name": "Abhijeet Lahade <abhijeetlahade90619@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "customTelemetryTags": [],
+        "creatorId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
+        "createdAt": "2026-12-06T08:05:24.073Z",
+        "updatedAt": "2026-12-06T08:06:42.004Z"
+      },
+      "createdAt": "2026-12-06T13:21:09.316Z",
+      "updatedAt": "2026-12-06T13:21:09.316Z"
+    }
+  ],
+  "activeVersion": null,
+  "parentFolder": null
+}

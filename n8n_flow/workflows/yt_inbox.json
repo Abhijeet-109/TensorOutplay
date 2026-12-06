@@ -1,0 +1,1057 @@
+{
+  "id": "5wPZwjKnP26j0rfO",
+  "name": "YT - Inbox",
+  "description": null,
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-06T13:21:58.147Z",
+  "updatedAt": "2026-12-06T13:21:58.147Z",
+  "isArchived": false,
+  "versionId": "6f6620f2-69e2-45b1-8bcd-f63ed02f5cf6",
+  "versionCounter": 1,
+  "sourceWorkflowId": null,
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "id": "sticky-row-0",
+      "name": "Lane 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -120
+      ],
+      "parameters": {
+        "content": "## 1 INTAKE & COMMANDS",
+        "width": 1560,
+        "height": 80
+      }
+    },
+    {
+      "id": "sticky-row-1",
+      "name": "Lane 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        140
+      ],
+      "parameters": {
+        "content": "## 2 STATUS, CONTINUE & APPROVE",
+        "width": 1560,
+        "height": 80
+      }
+    },
+    {
+      "id": "sticky-row-2",
+      "name": "Lane 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        400
+      ],
+      "parameters": {
+        "content": "## 3 FEEDBACK & RUN TICK",
+        "width": 1560,
+        "height": 80
+      }
+    },
+    {
+      "id": "sticky-row-3",
+      "name": "Lane 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        660
+      ],
+      "parameters": {
+        "content": "## 4 DISPATCH",
+        "width": 1560,
+        "height": 80
+      }
+    },
+    {
+      "id": "in-trig",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "updates": [
+          "message",
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "webhookId": "04d8c8d5-063c-4e5d-b9cb-d11079d2f497"
+    },
+    {
+      "id": "in-cfg",
+      "name": "CONFIG",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "in-cfg-a-0",
+              "name": "chatId",
+              "value": "REPLACE_ME",
+              "type": "string"
+            },
+            {
+              "id": "in-cfg-a-1",
+              "name": "aspect",
+              "value": "9:16",
+              "type": "string"
+            },
+            {
+              "id": "in-cfg-a-2",
+              "name": "resolution",
+              "value": "1080p",
+              "type": "string"
+            },
+            {
+              "id": "in-cfg-a-3",
+              "name": "fps",
+              "value": 45,
+              "type": "number"
+            },
+            {
+              "id": "in-cfg-a-4",
+              "name": "style",
+              "value": "midnight",
+              "type": "string"
+            },
+            {
+              "id": "in-cfg-a-5",
+              "name": "voiceSource",
+              "value": "user_upload",
+              "type": "string"
+            },
+            {
+              "id": "in-cfg-a-6",
+              "name": "captions",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "in-owner",
+      "name": "Owner Only",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "in-owner-c0",
+              "leftValue": "={{ String($json.message?.from?.id ?? $json.callback_query?.from?.id ?? '') }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "={{ String($('CONFIG').first().json.chatId) }}"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "in-route",
+      "name": "Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message?.text || '' }}",
+                    "rightValue": "/new ",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "new"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message?.text || '' }}",
+                    "rightValue": "/status",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "status"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message?.text || '' }}",
+                    "rightValue": "/continue",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "continue"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message?.text || '' }}",
+                    "rightValue": "/help",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "help"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.callback_query?.data || '' }}",
+                    "rightValue": "ap:",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "approve"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.callback_query?.data || '' }}",
+                    "rightValue": "rq:",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "changes"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ Boolean($json.message?.audio || $json.message?.document) }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "media"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      }
+    },
+    {
+      "id": "in-slug",
+      "name": "Make Slug",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/project/slug",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ topic: ($('Telegram Trigger').first().json.message?.text || '').replace(/^\\/new\\s+/i, '').trim() }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "in-save-active",
+      "name": "Save Active",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1300,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/state/set",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ slug: $json.slug, chatId: $('CONFIG').first().json.chatId, awaiting: null }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "in-ack-new",
+      "name": "Ack New",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        260
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('CONFIG').first().json.chatId }}",
+        "text": "={{ 'Created active project: ' + $json.slug + '. Starting pipeline...' }}",
+        "additionalFields": {}
+      },
+      "webhookId": "b87bd9d2-9c82-4268-b790-6d94297ad8f5"
+    },
+    {
+      "id": "in-status",
+      "name": "Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        260
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/pipeline/status",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {}
+      }
+    },
+    {
+      "id": "in-send-status",
+      "name": "Send Status",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1040,
+        390
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('CONFIG').first().json.chatId }}",
+        "text": "={{ $json.summary || 'No status' }}",
+        "additionalFields": {}
+      },
+      "webhookId": "be1b0c95-0aea-4e1a-9aa0-d8a4e60cbe35"
+    },
+    {
+      "id": "in-ack-cont",
+      "name": "Ack Continue",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        780,
+        260
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('CONFIG').first().json.chatId }}",
+        "text": "Resuming active project...",
+        "additionalFields": {}
+      },
+      "webhookId": "9bfec7b6-a82d-4ead-ba22-bb8f5d3ccc3e"
+    },
+    {
+      "id": "in-help",
+      "name": "Send Help",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        780,
+        390
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('CONFIG').first().json.chatId }}",
+        "text": "Commands: /new <topic>, /status, /continue, /help",
+        "additionalFields": {}
+      },
+      "webhookId": "d625a7d8-5b08-4ae4-9f6f-aca12c8a8326"
+    },
+    {
+      "id": "in-approve",
+      "name": "Approve",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        260
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/approve",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ slug: ($('Telegram Trigger').first().json.callback_query?.data || '').split(':')[1], kind: ($('Telegram Trigger').first().json.callback_query?.data || '').split(':')[2], hash8: ($('Telegram Trigger').first().json.callback_query?.data || '').split(':')[3] }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "in-app-ok",
+      "name": "Approve OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        260
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "in-app-ok-c0",
+              "leftValue": "={{ $json.ok }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "in-ans-ap",
+      "name": "Answer Approved",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        260
+      ],
+      "parameters": {
+        "resource": "callback",
+        "operation": "answerQuery",
+        "queryId": "={{ $('Telegram Trigger').first().json.callback_query.id }}",
+        "additionalFields": {
+          "text": "Approved!"
+        }
+      },
+      "webhookId": "9574b487-d886-43d3-951f-508e457aaa43"
+    },
+    {
+      "id": "in-ans-stale",
+      "name": "Answer Stale",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        260,
+        390
+      ],
+      "parameters": {
+        "resource": "callback",
+        "operation": "answerQuery",
+        "queryId": "={{ $('Telegram Trigger').first().json.callback_query.id }}",
+        "additionalFields": {
+          "text": "Script changed, tap Approve on the newest message"
+        }
+      },
+      "webhookId": "07e87a88-79fd-484a-afba-73e2018d0187"
+    },
+    {
+      "id": "in-msg-ap",
+      "name": "Msg Approved",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        520
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('CONFIG').first().json.chatId }}",
+        "text": "Approved! Advancing pipeline...",
+        "additionalFields": {}
+      },
+      "webhookId": "e8bac1f8-11d6-4bdd-81f5-bda39f8e7cbd"
+    },
+    {
+      "id": "in-await-fb",
+      "name": "Await Feedback",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        520
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/state/set",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ awaiting: { slug: ($('Telegram Trigger').first().json.callback_query?.data || '').split(':')[1], kind: ($('Telegram Trigger').first().json.callback_query?.data || '').split(':')[2] } }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "in-ans-chg",
+      "name": "Answer Changes",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        520,
+        520
+      ],
+      "parameters": {
+        "resource": "callback",
+        "operation": "answerQuery",
+        "queryId": "={{ $('Telegram Trigger').first().json.callback_query.id }}",
+        "additionalFields": {
+          "text": "Send your feedback as a message."
+        }
+      },
+      "webhookId": "6ad83c51-ba36-4f07-83a6-dee1c2711a52"
+    },
+    {
+      "id": "in-ask-fb",
+      "name": "Ask Feedback",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        520,
+        650
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('CONFIG').first().json.chatId }}",
+        "text": "Please reply with the script changes you want (max 2000 chars).",
+        "additionalFields": {}
+      },
+      "webhookId": "1e6762ea-23cd-4f7f-b5be-6dfdc578cf39"
+    },
+    {
+      "id": "in-save-fb",
+      "name": "Save Feedback",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        520
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/feedback/save",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $('Telegram Trigger').first().json.message?.text || '' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "in-fb-ok",
+      "name": "Feedback OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        520
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "in-fb-ok-c0",
+              "leftValue": "={{ $json.ok }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "in-ack-fb",
+      "name": "Ack Feedback",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        520
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('CONFIG').first().json.chatId }}",
+        "text": "Feedback saved! Regenerating script...",
+        "additionalFields": {}
+      },
+      "webhookId": "b509d907-0cf5-44ac-9731-4d377df7447a"
+    },
+    {
+      "id": "in-unknown",
+      "name": "Reply Unknown",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1040,
+        650
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('CONFIG').first().json.chatId }}",
+        "text": "Unknown command. Use /help for available commands.",
+        "additionalFields": {}
+      },
+      "webhookId": "13379be9-a394-4d6a-982c-e1ff9ac137bd"
+    },
+    {
+      "id": "in-media",
+      "name": "Reply Phase 2",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        780,
+        130
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('CONFIG').first().json.chatId }}",
+        "text": "MP3 intake arrives in Phase 2",
+        "additionalFields": {}
+      },
+      "webhookId": "5371021d-441d-435b-9d98-7093fe8fe8e1"
+    },
+    {
+      "id": "in-run-tick",
+      "name": "Run Tick",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        780
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "Yj4SsrRdei2jPkB7",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "json",
+          "value": "={{ JSON.stringify({ chatId: $('CONFIG').first().json.chatId, slug: $('Save Active').isExecuted ? $('Save Active').first().json.slug : undefined, topic: ($('Telegram Trigger').first().json.message?.text || '').replace(/^\\/new\\s+/i, '').trim(), defaults: { aspect: $('CONFIG').first().json.aspect, resolution: $('CONFIG').first().json.resolution, fps: $('CONFIG').first().json.fps, style: $('CONFIG').first().json.style, voiceSource: $('CONFIG').first().json.voiceSource, captions: $('CONFIG').first().json.captions }, reset: $('Save Active').isExecuted }) }}"
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "CONFIG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CONFIG": {
+      "main": [
+        [
+          {
+            "node": "Owner Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Owner Only": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Make Slug",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ack Continue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Help",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Approve",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Await Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply Phase 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make Slug": {
+      "main": [
+        [
+          {
+            "node": "Save Active",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Active": {
+      "main": [
+        [
+          {
+            "node": "Ack New",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ack New": {
+      "main": [
+        [
+          {
+            "node": "Run Tick",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Status": {
+      "main": [
+        [
+          {
+            "node": "Send Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ack Continue": {
+      "main": [
+        [
+          {
+            "node": "Run Tick",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approve": {
+      "main": [
+        [
+          {
+            "node": "Approve OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approve OK?": {
+      "main": [
+        [
+          {
+            "node": "Answer Approved",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Answer Stale",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer Approved": {
+      "main": [
+        [
+          {
+            "node": "Msg Approved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Msg Approved": {
+      "main": [
+        [
+          {
+            "node": "Run Tick",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Await Feedback": {
+      "main": [
+        [
+          {
+            "node": "Answer Changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer Changes": {
+      "main": [
+        [
+          {
+            "node": "Ask Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Feedback": {
+      "main": [
+        [
+          {
+            "node": "Feedback OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Feedback OK?": {
+      "main": [
+        [
+          {
+            "node": "Ack Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply Unknown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ack Feedback": {
+      "main": [
+        [
+          {
+            "node": "Run Tick",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "timezone": "Asia/Kolkata",
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": null,
+  "meta": null,
+  "tags": [
+    {
+      "id": "ewONlpxQ5yyZSv7I",
+      "name": "yt-flow",
+      "createdAt": "2026-12-06T13:21:04.187Z",
+      "updatedAt": "2026-12-06T13:21:04.187Z"
+    }
+  ],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "5wPZwjKnP26j0rfO",
+      "projectId": "tfKI6pEfMpaHJ7wg",
+      "project": {
+        "id": "tfKI6pEfMpaHJ7wg",
+        "name": "Abhijeet Lahade <abhijeetlahade90619@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "customTelemetryTags": [],
+        "creatorId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
+        "createdAt": "2026-12-06T08:05:24.073Z",
+        "updatedAt": "2026-12-06T08:06:42.004Z"
+      },
+      "createdAt": "2026-12-06T13:21:58.154Z",
+      "updatedAt": "2026-12-06T13:21:58.154Z"
+    }
+  ],
+  "activeVersion": null,
+  "parentFolder": null
+}

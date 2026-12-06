@@ -1,0 +1,1029 @@
+{
+  "id": "Yj4SsrRdei2jPkB7",
+  "name": "YT - Tick",
+  "description": null,
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-06T13:21:57.804Z",
+  "updatedAt": "2026-12-06T13:21:57.804Z",
+  "isArchived": false,
+  "versionId": "88b728d4-83f0-41dc-9b6c-014013a9ded2",
+  "versionCounter": 1,
+  "sourceWorkflowId": null,
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "id": "sticky-row-0",
+      "name": "Lane 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -120
+      ],
+      "parameters": {
+        "content": "## 1 INTAKE & FACTS START",
+        "width": 1560,
+        "height": 80
+      }
+    },
+    {
+      "id": "sticky-row-1",
+      "name": "Lane 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        140
+      ],
+      "parameters": {
+        "content": "## 2 FACTS AUDIT & SCRIPT",
+        "width": 1560,
+        "height": 80
+      }
+    },
+    {
+      "id": "sticky-row-2",
+      "name": "Lane 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        400
+      ],
+      "parameters": {
+        "content": "## 3 SCRIPT AUDIT & HUMAN GATE",
+        "width": 1560,
+        "height": 80
+      }
+    },
+    {
+      "id": "tk-start",
+      "name": "Start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "tk-next",
+      "name": "Next Stage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/pipeline/next",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ slug: $json.slug, reset: $json.reset ?? false }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "tk-route",
+      "name": "Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.phase }}",
+                    "rightValue": "stuck",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "stuck"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.stage }}",
+                    "rightValue": "intake",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "intake"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.stage }}",
+                    "rightValue": "facts",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "facts"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.stage + \":\" + $json.phase }}",
+                    "rightValue": "script:work",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "script-work"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.stage + \":\" + $json.phase }}",
+                    "rightValue": "script:await_human",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "script-wait"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.phase }}",
+                    "rightValue": "done",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "done"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      }
+    },
+    {
+      "id": "tk-ensure",
+      "name": "Ensure Project",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/project/ensure",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ slug: $('Next Stage').first().json.slug, topic: $('Start').first().json.topic || $('Next Stage').first().json.slug, defaults: $('Start').first().json.defaults || { aspect: '9:16', resolution: '1080p', fps: 45, style: 'midnight', voiceSource: 'user_upload', captions: false } }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "tk-brief",
+      "name": "Agent Brief",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "NySJ0pIZPDHUH08m",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "json",
+          "value": "={{ JSON.stringify({ slug: $('Next Stage').first().json.slug, issues: [] }) }}"
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "tk-facts",
+      "name": "Agent Facts",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "zBL0hldkLFpOcKlr",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "json",
+          "value": "={{ JSON.stringify({ slug: $('Next Stage').first().json.slug, issues: $json.issues || [] }) }}"
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "tk-fact-audit",
+      "name": "Agent Fact Audit",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        260
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "ZtGi1avKIUaFGtgm",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "json",
+          "value": "={{ JSON.stringify({ slug: $('Next Stage').first().json.slug, issues: [] }) }}"
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "tk-facts-verdict",
+      "name": "Facts Verdict",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1040,
+        260
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "pass",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "pass"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "redo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "redo"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "giveup",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "giveup"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "tk-debate",
+      "name": "Agent Debate",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        780,
+        260
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "8kkqCPavau65BoOX",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "json",
+          "value": "={{ JSON.stringify({ slug: $('Next Stage').first().json.slug, issues: [] }) }}"
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "tk-last-beat",
+      "name": "Agent Last Beat",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        520,
+        260
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "yJZk0PCG5vTLtHJE",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "json",
+          "value": "={{ JSON.stringify({ slug: $('Next Stage').first().json.slug, issues: [] }) }}"
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "tk-hooks",
+      "name": "Agent Hooks",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        260,
+        260
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "ie3Jar2XhjAocvsL",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "json",
+          "value": "={{ JSON.stringify({ slug: $('Next Stage').first().json.slug, issues: [] }) }}"
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "tk-script",
+      "name": "Agent Script",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        260
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "TzYPg6PQV7nzCbaE",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "json",
+          "value": "={{ JSON.stringify({ slug: $('Next Stage').first().json.slug, issues: $json.issues || [] }) }}"
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "tk-cues",
+      "name": "Agent Cues",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        520
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "KbqTRzXhOSd9W6Ti",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "json",
+          "value": "={{ JSON.stringify({ slug: $('Next Stage').first().json.slug, issues: [] }) }}"
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "tk-assemble",
+      "name": "Assemble Script",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        520
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/script/assemble",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ slug: $('Next Stage').first().json.slug }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "tk-script-audit",
+      "name": "Agent Script Audit",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        520,
+        520
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "TUHq27zxRUd9u5wv",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "json",
+          "value": "={{ JSON.stringify({ slug: $('Next Stage').first().json.slug, issues: [] }) }}"
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "tk-script-verdict",
+      "name": "Script Verdict",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        780,
+        520
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "pass",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "pass"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "redo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "redo"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "giveup",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "giveup"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "tk-preview",
+      "name": "Preview Script",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        520
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/project/preview",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ what: 'script', slug: $('Next Stage').first().json.slug }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "tk-send-script",
+      "name": "Send Script",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        520
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Start').first().json.chatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {},
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Approve",
+                    "additionalFields": {
+                      "callback_data": "={{ 'ap:' + $('Next Stage').first().json.slug + ':script:' + $json.hash8 }}"
+                    }
+                  },
+                  {
+                    "text": "Changes",
+                    "additionalFields": {
+                      "callback_data": "={{ 'rq:' + $('Next Stage').first().json.slug + ':script' }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "webhookId": "219a4ea5-00bf-4336-a3bb-6db5c2f43415"
+    },
+    {
+      "id": "tk-notify-p2",
+      "name": "Notify Phase 2",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        520,
+        130
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Start').first().json.chatId }}",
+        "text": "={{ 'Script approved. Next stage: ' + $('Next Stage').first().json.stage + ' (built in Phase 2)' }}",
+        "additionalFields": {}
+      },
+      "webhookId": "52dd1376-faf2-45b9-aae0-98a420dff105"
+    },
+    {
+      "id": "tk-notify-done",
+      "name": "Notify Done",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        780,
+        650
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Start').first().json.chatId }}",
+        "text": "={{ 'Project ' + $('Next Stage').first().json.slug + ' is DONE!' }}",
+        "additionalFields": {}
+      },
+      "webhookId": "45023bf6-7429-4bd1-a647-9f615e2450cb"
+    },
+    {
+      "id": "tk-notify-prob",
+      "name": "Notify Problem",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1040,
+        390
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Start').first().json.chatId }}",
+        "text": "={{ 'Pipeline paused (' + $('Next Stage').first().json.phase + ') at stage ' + $('Next Stage').first().json.stage + ': ' + ($('Next Stage').first().json.blocked_by || 'audit giveup') }}",
+        "additionalFields": {}
+      },
+      "webhookId": "49eb11da-4687-40d6-be03-085deae4e909"
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Next Stage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Next Stage": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Notify Problem",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ensure Project",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Agent Brief",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Agent Hooks",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preview Script",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Done",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Phase 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ensure Project": {
+      "main": [
+        [
+          {
+            "node": "Next Stage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Brief": {
+      "main": [
+        [
+          {
+            "node": "Agent Facts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Facts": {
+      "main": [
+        [
+          {
+            "node": "Agent Fact Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Fact Audit": {
+      "main": [
+        [
+          {
+            "node": "Facts Verdict",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facts Verdict": {
+      "main": [
+        [
+          {
+            "node": "Agent Debate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Agent Facts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Debate": {
+      "main": [
+        [
+          {
+            "node": "Agent Last Beat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Last Beat": {
+      "main": [
+        [
+          {
+            "node": "Next Stage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Hooks": {
+      "main": [
+        [
+          {
+            "node": "Agent Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Script": {
+      "main": [
+        [
+          {
+            "node": "Agent Cues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Cues": {
+      "main": [
+        [
+          {
+            "node": "Assemble Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assemble Script": {
+      "main": [
+        [
+          {
+            "node": "Agent Script Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Script Audit": {
+      "main": [
+        [
+          {
+            "node": "Script Verdict",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Script Verdict": {
+      "main": [
+        [
+          {
+            "node": "Next Stage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Agent Script",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preview Script": {
+      "main": [
+        [
+          {
+            "node": "Send Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "timezone": "Asia/Kolkata",
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": null,
+  "meta": null,
+  "tags": [
+    {
+      "id": "ewONlpxQ5yyZSv7I",
+      "name": "yt-flow",
+      "createdAt": "2026-12-06T13:21:04.187Z",
+      "updatedAt": "2026-12-06T13:21:04.187Z"
+    }
+  ],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "Yj4SsrRdei2jPkB7",
+      "projectId": "tfKI6pEfMpaHJ7wg",
+      "project": {
+        "id": "tfKI6pEfMpaHJ7wg",
+        "name": "Abhijeet Lahade <abhijeetlahade90619@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "customTelemetryTags": [],
+        "creatorId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
+        "createdAt": "2026-12-06T08:05:24.073Z",
+        "updatedAt": "2026-12-06T08:06:42.004Z"
+      },
+      "createdAt": "2026-12-06T13:21:57.821Z",
+      "updatedAt": "2026-12-06T13:21:57.821Z"
+    }
+  ],
+  "activeVersion": null,
+  "parentFolder": null
+}
