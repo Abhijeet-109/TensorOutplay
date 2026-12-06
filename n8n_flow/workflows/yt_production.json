@@ -5,10 +5,10 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-06T18:05:38.257Z",
-  "updatedAt": "2026-12-06T18:05:38.257Z",
+  "updatedAt": "2026-12-06T18:35:08.141Z",
   "isArchived": false,
-  "versionId": "1fa35428-4520-48e8-8a58-ba9361b5a7f7",
-  "versionCounter": 1,
+  "versionId": "29656732-c278-48f8-ad60-0753a6de7af5",
+  "versionCounter": 17,
   "sourceWorkflowId": null,
   "triggerCount": 0,
   "nodes": [
@@ -56,7 +56,7 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ slug: $json.slug, reset: $json.reset ?? false }) }}",
+        "jsonBody": "={{ JSON.stringify({ slug: $json.slug, reset: $prevNode.name === 'Start' }) }}",
         "options": {}
       },
       "credentials": {
@@ -188,13 +188,37 @@
       }
     },
     {
+      "id": "pr-notify-prob",
+      "name": "Notify Problem",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Start').first().json.chatId }}",
+        "text": "={{ 'Pipeline paused (' + $('Next Stage').first().json.phase + ') at stage ' + $('Next Stage').first().json.stage + ': ' + ($('Next Stage').first().json.blocked_by || 'stuck') }}",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "nQxyPJn2AZB39aOa",
+          "name": "Telegram Bot"
+        }
+      },
+      "webhookId": "d4286d38-f65d-4e39-9edc-9201cee85ce8"
+    },
+    {
       "id": "pr-ensure",
       "name": "Ensure Project",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
         780,
-        0
+        130
       ],
       "parameters": {
         "method": "POST",
@@ -219,8 +243,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1040,
-        0
+        780,
+        390
       ],
       "parameters": {
         "method": "POST",
@@ -240,13 +264,61 @@
       }
     },
     {
+      "id": "pr-notify-done",
+      "name": "Notify Done",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        780,
+        520
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Start').first().json.chatId }}",
+        "text": "={{ 'Project ' + $('Next Stage').first().json.slug + ' is DONE!' }}",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "nQxyPJn2AZB39aOa",
+          "name": "Telegram Bot"
+        }
+      },
+      "webhookId": "af7e3558-85a7-4d91-a981-8f499b0931b6"
+    },
+    {
+      "id": "pr-notify-p2",
+      "name": "Notify Phase 2",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        780,
+        700
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Start').first().json.chatId }}",
+        "text": "={{ 'Script approved. Next stage: ' + $('Next Stage').first().json.stage + ' (built in Phase 2)' }}",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "nQxyPJn2AZB39aOa",
+          "name": "Telegram Bot"
+        }
+      },
+      "webhookId": "5c7ab488-ee68-4861-83f0-e7b9d947aa25"
+    },
+    {
       "id": "pr-send-script",
       "name": "Send Script",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1300,
-        0
+        1040,
+        390
       ],
       "parameters": {
         "resource": "message",
@@ -284,79 +356,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "07ad6f0e-0f01-422f-9d8e-6532839edc8f"
-    },
-    {
-      "id": "pr-notify-done",
-      "name": "Notify Done",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        260,
-        170
-      ],
-      "parameters": {
-        "resource": "message",
-        "operation": "sendMessage",
-        "chatId": "={{ $('Start').first().json.chatId }}",
-        "text": "={{ 'Project ' + $('Next Stage').first().json.slug + ' is DONE!' }}",
-        "additionalFields": {}
-      },
-      "credentials": {
-        "telegramApi": {
-          "id": "nQxyPJn2AZB39aOa",
-          "name": "Telegram Bot"
-        }
-      },
-      "webhookId": "030d827e-8790-4521-b2dc-52d958f29122"
-    },
-    {
-      "id": "pr-notify-p2",
-      "name": "Notify Phase 2",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        520,
-        170
-      ],
-      "parameters": {
-        "resource": "message",
-        "operation": "sendMessage",
-        "chatId": "={{ $('Start').first().json.chatId }}",
-        "text": "={{ 'Script approved. Next stage: ' + $('Next Stage').first().json.stage + ' (built in Phase 2)' }}",
-        "additionalFields": {}
-      },
-      "credentials": {
-        "telegramApi": {
-          "id": "nQxyPJn2AZB39aOa",
-          "name": "Telegram Bot"
-        }
-      },
-      "webhookId": "14e838df-60c0-4e6c-9173-25b1df7b73fe"
-    },
-    {
-      "id": "pr-notify-prob",
-      "name": "Notify Problem",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        780,
-        170
-      ],
-      "parameters": {
-        "resource": "message",
-        "operation": "sendMessage",
-        "chatId": "={{ $('Start').first().json.chatId }}",
-        "text": "={{ 'Pipeline paused (' + $('Next Stage').first().json.phase + ') at stage ' + $('Next Stage').first().json.stage + ': ' + ($('Next Stage').first().json.blocked_by || ($json.errors || []).join('; ') || 'audit giveup') }}",
-        "additionalFields": {}
-      },
-      "credentials": {
-        "telegramApi": {
-          "id": "nQxyPJn2AZB39aOa",
-          "name": "Telegram Bot"
-        }
-      },
-      "webhookId": "9d5019eb-58cc-4865-b680-a2b388b8c618"
+      "webhookId": "47ecd2fa-64e4-40e1-8018-33792f37bc76"
     },
     {
       "id": "sticky-brief",
@@ -365,10 +365,10 @@
       "typeVersion": 1,
       "position": [
         -360,
-        520
+        900
       ],
       "parameters": {
-        "content": "## FACTS - Brief\nmodels: OpenAI / Gemini",
+        "content": "## FACTS - Brief\nmodel: OpenAI",
         "width": 300,
         "height": 160
       }
@@ -379,8 +379,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1300,
-        520
+        0,
+        900
       ],
       "parameters": {
         "method": "POST",
@@ -405,13 +405,13 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        1040,
-        520
+        260,
+        900
       ],
       "parameters": {
         "promptType": "define",
         "text": "={{ $json.user }}",
-        "needsFallback": true,
+        "needsFallback": false,
         "options": {
           "systemMessage": "={{ $json.system }}"
         }
@@ -423,8 +423,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        780,
-        520
+        520,
+        900
       ],
       "parameters": {
         "method": "POST",
@@ -449,8 +449,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        520,
-        520
+        780,
+        900
       ],
       "parameters": {
         "rules": {
@@ -512,42 +512,39 @@
       }
     },
     {
-      "id": "pr-m1-brief",
-      "name": "Model Brief Primary",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
+      "id": "pr-fl-brief",
+      "name": "Fail Brief",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
       "position": [
-        970,
-        760
+        780,
+        1090
       ],
       "parameters": {
-        "model": {
-          "__rl": true,
-          "mode": "list",
-          "value": "gpt-5-mini"
-        },
-        "options": {
-          "temperature": 0.4,
-          "maxTokens": 1200,
-          "timeout": 90000,
-          "maxRetries": 1
-        }
+        "errorType": "errorMessage",
+        "errorMessage": "={{ 'Brief failed: ' + (($json.errors||[]).join('; ') || $json.route || 'unknown') }}"
       }
     },
     {
-      "id": "pr-m2-brief",
-      "name": "Model Brief Fallback",
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1.2,
+      "id": "pr-m-brief",
+      "name": "Model Brief",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
       "position": [
-        1110,
-        760
+        260,
+        1140
       ],
       "parameters": {
-        "modelName": "models/gemini-3-flash-preview",
         "options": {
-          "temperature": 0.4,
-          "maxOutputTokens": 1200
+          "maxTokens": 2000,
+          "timeout": 90000,
+          "maxRetries": 1
+        }
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "7HDExLBhcLCf0j1U",
+          "name": "OpenAI account"
         }
       }
     },
@@ -558,10 +555,10 @@
       "typeVersion": 1,
       "position": [
         -360,
-        1040
+        1380
       ],
       "parameters": {
-        "content": "## FACTS - Facts\nmodels: Gemini / OpenRouter",
+        "content": "## FACTS - Facts\nmodel: Gemini",
         "width": 300,
         "height": 160
       }
@@ -573,7 +570,7 @@
       "typeVersion": 4.2,
       "position": [
         0,
-        1040
+        1380
       ],
       "parameters": {
         "method": "POST",
@@ -599,12 +596,12 @@
       "typeVersion": 3.1,
       "position": [
         260,
-        1040
+        1380
       ],
       "parameters": {
         "promptType": "define",
         "text": "={{ $json.user }}",
-        "needsFallback": true,
+        "needsFallback": false,
         "options": {
           "systemMessage": "={{ $json.system }}"
         }
@@ -617,7 +614,7 @@
       "typeVersion": 4.2,
       "position": [
         520,
-        1040
+        1380
       ],
       "parameters": {
         "method": "POST",
@@ -643,7 +640,7 @@
       "typeVersion": 3.2,
       "position": [
         780,
-        1040
+        1380
       ],
       "parameters": {
         "rules": {
@@ -705,38 +702,38 @@
       }
     },
     {
-      "id": "pr-m1-facts",
-      "name": "Model Facts Primary",
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1.2,
+      "id": "pr-fl-facts",
+      "name": "Fail Facts",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
       "position": [
-        190,
-        1280
+        780,
+        1570
       ],
       "parameters": {
-        "modelName": "models/gemini-3-flash-preview",
-        "options": {
-          "temperature": 0.2,
-          "maxOutputTokens": 2000
-        }
+        "errorType": "errorMessage",
+        "errorMessage": "={{ 'Facts failed: ' + (($json.errors||[]).join('; ') || $json.route || 'unknown') }}"
       }
     },
     {
-      "id": "pr-m2-facts",
-      "name": "Model Facts Fallback",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
-      "typeVersion": 1,
+      "id": "pr-m-facts",
+      "name": "Model Facts",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
       "position": [
-        330,
-        1280
+        260,
+        1620
       ],
       "parameters": {
-        "model": "openai/gpt-4.1-mini",
         "options": {
-          "temperature": 0.2,
-          "maxTokens": 2000,
-          "timeout": 90000,
-          "maxRetries": 1
+          "temperature": 0.4,
+          "maxOutputTokens": 3000
+        }
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "klm4qXa7bA47kDBK",
+          "name": "Google Gemini(PaLM) Api account"
         }
       }
     },
@@ -747,10 +744,10 @@
       "typeVersion": 1,
       "position": [
         -360,
-        1560
+        1860
       ],
       "parameters": {
-        "content": "## FACTS - Fact Audit\nmodels: Groq / OpenAI",
+        "content": "## FACTS - Fact Audit\nmodel: Groq",
         "width": 300,
         "height": 160
       }
@@ -761,8 +758,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1300,
-        1560
+        0,
+        1860
       ],
       "parameters": {
         "method": "POST",
@@ -787,13 +784,13 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        1040,
-        1560
+        260,
+        1860
       ],
       "parameters": {
         "promptType": "define",
         "text": "={{ $json.user }}",
-        "needsFallback": true,
+        "needsFallback": false,
         "options": {
           "systemMessage": "={{ $json.system }}"
         }
@@ -805,8 +802,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        780,
-        1560
+        520,
+        1860
       ],
       "parameters": {
         "method": "POST",
@@ -831,8 +828,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        520,
-        1560
+        780,
+        1860
       ],
       "parameters": {
         "rules": {
@@ -928,42 +925,38 @@
       }
     },
     {
-      "id": "pr-m1-fact_audit",
-      "name": "Model Fact Audit Primary",
-      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "id": "pr-fl-fact_audit",
+      "name": "Fail Fact Audit",
+      "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        970,
-        1800
+        780,
+        2050
       ],
       "parameters": {
-        "model": "llama3-8b-8192",
-        "options": {
-          "temperature": 0.1,
-          "maxTokensToSample": 1200
-        }
+        "errorType": "errorMessage",
+        "errorMessage": "={{ 'Fact Audit failed: ' + (($json.errors||[]).join('; ') || $json.route || 'unknown') }}"
       }
     },
     {
-      "id": "pr-m2-fact_audit",
-      "name": "Model Fact Audit Fallback",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
+      "id": "pr-m-fact_audit",
+      "name": "Model Fact Audit",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
       "position": [
-        1110,
-        1800
+        260,
+        2100
       ],
       "parameters": {
-        "model": {
-          "__rl": true,
-          "mode": "list",
-          "value": "gpt-5-mini"
-        },
         "options": {
           "temperature": 0.1,
-          "maxTokens": 1200,
-          "timeout": 90000,
-          "maxRetries": 1
+          "maxTokensToSample": 2000
+        }
+      },
+      "credentials": {
+        "groqApi": {
+          "id": "tpHanM6HPmorBofN",
+          "name": "Groq account"
         }
       }
     },
@@ -974,10 +967,10 @@
       "typeVersion": 1,
       "position": [
         -360,
-        2080
+        2340
       ],
       "parameters": {
-        "content": "## FACTS - Debate\nmodels: OpenAI / Gemini",
+        "content": "## FACTS - Debate\nmodel: OpenAI",
         "width": 300,
         "height": 160
       }
@@ -989,7 +982,7 @@
       "typeVersion": 4.2,
       "position": [
         0,
-        2080
+        2340
       ],
       "parameters": {
         "method": "POST",
@@ -1015,12 +1008,12 @@
       "typeVersion": 3.1,
       "position": [
         260,
-        2080
+        2340
       ],
       "parameters": {
         "promptType": "define",
         "text": "={{ $json.user }}",
-        "needsFallback": true,
+        "needsFallback": false,
         "options": {
           "systemMessage": "={{ $json.system }}"
         }
@@ -1033,7 +1026,7 @@
       "typeVersion": 4.2,
       "position": [
         520,
-        2080
+        2340
       ],
       "parameters": {
         "method": "POST",
@@ -1059,7 +1052,7 @@
       "typeVersion": 3.2,
       "position": [
         780,
-        2080
+        2340
       ],
       "parameters": {
         "rules": {
@@ -1121,42 +1114,39 @@
       }
     },
     {
-      "id": "pr-m1-debate",
-      "name": "Model Debate Primary",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
+      "id": "pr-fl-debate",
+      "name": "Fail Debate",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
       "position": [
-        190,
-        2320
+        780,
+        2530
       ],
       "parameters": {
-        "model": {
-          "__rl": true,
-          "mode": "list",
-          "value": "gpt-5-mini"
-        },
-        "options": {
-          "temperature": 0.5,
-          "maxTokens": 1400,
-          "timeout": 90000,
-          "maxRetries": 1
-        }
+        "errorType": "errorMessage",
+        "errorMessage": "={{ 'Debate failed: ' + (($json.errors||[]).join('; ') || $json.route || 'unknown') }}"
       }
     },
     {
-      "id": "pr-m2-debate",
-      "name": "Model Debate Fallback",
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1.2,
+      "id": "pr-m-debate",
+      "name": "Model Debate",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
       "position": [
-        330,
-        2320
+        260,
+        2580
       ],
       "parameters": {
-        "modelName": "models/gemini-3-flash-preview",
         "options": {
-          "temperature": 0.5,
-          "maxOutputTokens": 1400
+          "maxTokens": 2000,
+          "timeout": 90000,
+          "maxRetries": 1
+        }
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "7HDExLBhcLCf0j1U",
+          "name": "OpenAI account"
         }
       }
     },
@@ -1167,10 +1157,10 @@
       "typeVersion": 1,
       "position": [
         -360,
-        2600
+        2820
       ],
       "parameters": {
-        "content": "## FACTS - Last Beat\nmodels: OpenAI / Gemini",
+        "content": "## FACTS - Last Beat\nmodel: OpenAI",
         "width": 300,
         "height": 160
       }
@@ -1181,8 +1171,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1300,
-        2600
+        0,
+        2820
       ],
       "parameters": {
         "method": "POST",
@@ -1207,13 +1197,13 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        1040,
-        2600
+        260,
+        2820
       ],
       "parameters": {
         "promptType": "define",
         "text": "={{ $json.user }}",
-        "needsFallback": true,
+        "needsFallback": false,
         "options": {
           "systemMessage": "={{ $json.system }}"
         }
@@ -1225,8 +1215,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        780,
-        2600
+        520,
+        2820
       ],
       "parameters": {
         "method": "POST",
@@ -1251,8 +1241,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        520,
-        2600
+        780,
+        2820
       ],
       "parameters": {
         "rules": {
@@ -1314,42 +1304,39 @@
       }
     },
     {
-      "id": "pr-m1-last_beat",
-      "name": "Model Last Beat Primary",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
+      "id": "pr-fl-last_beat",
+      "name": "Fail Last Beat",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
       "position": [
-        970,
-        2840
+        780,
+        3010
       ],
       "parameters": {
-        "model": {
-          "__rl": true,
-          "mode": "list",
-          "value": "gpt-5-mini"
-        },
-        "options": {
-          "temperature": 0.5,
-          "maxTokens": 1400,
-          "timeout": 90000,
-          "maxRetries": 1
-        }
+        "errorType": "errorMessage",
+        "errorMessage": "={{ 'Last Beat failed: ' + (($json.errors||[]).join('; ') || $json.route || 'unknown') }}"
       }
     },
     {
-      "id": "pr-m2-last_beat",
-      "name": "Model Last Beat Fallback",
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1.2,
+      "id": "pr-m-last_beat",
+      "name": "Model Last Beat",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
       "position": [
-        1110,
-        2840
+        260,
+        3060
       ],
       "parameters": {
-        "modelName": "models/gemini-3-flash-preview",
         "options": {
-          "temperature": 0.5,
-          "maxOutputTokens": 1400
+          "maxTokens": 2000,
+          "timeout": 90000,
+          "maxRetries": 1
+        }
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "7HDExLBhcLCf0j1U",
+          "name": "OpenAI account"
         }
       }
     },
@@ -1360,10 +1347,10 @@
       "typeVersion": 1,
       "position": [
         -360,
-        3120
+        3300
       ],
       "parameters": {
-        "content": "## SCRIPT - Hooks\nmodels: OpenAI / Gemini",
+        "content": "## SCRIPT - Hooks\nmodel: OpenAI",
         "width": 300,
         "height": 160
       }
@@ -1375,7 +1362,7 @@
       "typeVersion": 4.2,
       "position": [
         0,
-        3120
+        3300
       ],
       "parameters": {
         "method": "POST",
@@ -1401,12 +1388,12 @@
       "typeVersion": 3.1,
       "position": [
         260,
-        3120
+        3300
       ],
       "parameters": {
         "promptType": "define",
         "text": "={{ $json.user }}",
-        "needsFallback": true,
+        "needsFallback": false,
         "options": {
           "systemMessage": "={{ $json.system }}"
         }
@@ -1419,7 +1406,7 @@
       "typeVersion": 4.2,
       "position": [
         520,
-        3120
+        3300
       ],
       "parameters": {
         "method": "POST",
@@ -1445,7 +1432,7 @@
       "typeVersion": 3.2,
       "position": [
         780,
-        3120
+        3300
       ],
       "parameters": {
         "rules": {
@@ -1507,42 +1494,39 @@
       }
     },
     {
-      "id": "pr-m1-hooks",
-      "name": "Model Hooks Primary",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
+      "id": "pr-fl-hooks",
+      "name": "Fail Hooks",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
       "position": [
-        190,
-        3360
+        780,
+        3490
       ],
       "parameters": {
-        "model": {
-          "__rl": true,
-          "mode": "list",
-          "value": "gpt-5-mini"
-        },
-        "options": {
-          "temperature": 0.7,
-          "maxTokens": 1400,
-          "timeout": 90000,
-          "maxRetries": 1
-        }
+        "errorType": "errorMessage",
+        "errorMessage": "={{ 'Hooks failed: ' + (($json.errors||[]).join('; ') || $json.route || 'unknown') }}"
       }
     },
     {
-      "id": "pr-m2-hooks",
-      "name": "Model Hooks Fallback",
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1.2,
+      "id": "pr-m-hooks",
+      "name": "Model Hooks",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
       "position": [
-        330,
-        3360
+        260,
+        3540
       ],
       "parameters": {
-        "modelName": "models/gemini-3-flash-preview",
         "options": {
-          "temperature": 0.7,
-          "maxOutputTokens": 1400
+          "maxTokens": 2000,
+          "timeout": 90000,
+          "maxRetries": 1
+        }
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "7HDExLBhcLCf0j1U",
+          "name": "OpenAI account"
         }
       }
     },
@@ -1553,10 +1537,10 @@
       "typeVersion": 1,
       "position": [
         -360,
-        3640
+        3780
       ],
       "parameters": {
-        "content": "## SCRIPT - Script\nmodels: OpenAI / Gemini",
+        "content": "## SCRIPT - Script\nmodel: OpenAI",
         "width": 300,
         "height": 160
       }
@@ -1567,8 +1551,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1300,
-        3640
+        0,
+        3780
       ],
       "parameters": {
         "method": "POST",
@@ -1593,13 +1577,13 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        1040,
-        3640
+        260,
+        3780
       ],
       "parameters": {
         "promptType": "define",
         "text": "={{ $json.user }}",
-        "needsFallback": true,
+        "needsFallback": false,
         "options": {
           "systemMessage": "={{ $json.system }}"
         }
@@ -1611,8 +1595,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        780,
-        3640
+        520,
+        3780
       ],
       "parameters": {
         "method": "POST",
@@ -1637,8 +1621,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        520,
-        3640
+        780,
+        3780
       ],
       "parameters": {
         "rules": {
@@ -1700,42 +1684,39 @@
       }
     },
     {
-      "id": "pr-m1-script",
-      "name": "Model Script Primary",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
+      "id": "pr-fl-script",
+      "name": "Fail Script",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
       "position": [
-        970,
-        3880
+        780,
+        3970
       ],
       "parameters": {
-        "model": {
-          "__rl": true,
-          "mode": "list",
-          "value": "gpt-5-mini"
-        },
-        "options": {
-          "temperature": 0.6,
-          "maxTokens": 1600,
-          "timeout": 90000,
-          "maxRetries": 1
-        }
+        "errorType": "errorMessage",
+        "errorMessage": "={{ 'Script failed: ' + (($json.errors||[]).join('; ') || $json.route || 'unknown') }}"
       }
     },
     {
-      "id": "pr-m2-script",
-      "name": "Model Script Fallback",
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1.2,
+      "id": "pr-m-script",
+      "name": "Model Script",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
       "position": [
-        1110,
-        3880
+        260,
+        4020
       ],
       "parameters": {
-        "modelName": "models/gemini-3-flash-preview",
         "options": {
-          "temperature": 0.6,
-          "maxOutputTokens": 1600
+          "maxTokens": 2000,
+          "timeout": 90000,
+          "maxRetries": 1
+        }
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "7HDExLBhcLCf0j1U",
+          "name": "OpenAI account"
         }
       }
     },
@@ -1746,10 +1727,10 @@
       "typeVersion": 1,
       "position": [
         -360,
-        4160
+        4260
       ],
       "parameters": {
-        "content": "## SCRIPT - Cues\nmodels: Gemini / OpenRouter",
+        "content": "## SCRIPT - Cues\nmodel: Gemini",
         "width": 300,
         "height": 160
       }
@@ -1761,7 +1742,7 @@
       "typeVersion": 4.2,
       "position": [
         0,
-        4160
+        4260
       ],
       "parameters": {
         "method": "POST",
@@ -1787,12 +1768,12 @@
       "typeVersion": 3.1,
       "position": [
         260,
-        4160
+        4260
       ],
       "parameters": {
         "promptType": "define",
         "text": "={{ $json.user }}",
-        "needsFallback": true,
+        "needsFallback": false,
         "options": {
           "systemMessage": "={{ $json.system }}"
         }
@@ -1805,7 +1786,7 @@
       "typeVersion": 4.2,
       "position": [
         520,
-        4160
+        4260
       ],
       "parameters": {
         "method": "POST",
@@ -1831,7 +1812,7 @@
       "typeVersion": 3.2,
       "position": [
         780,
-        4160
+        4260
       ],
       "parameters": {
         "rules": {
@@ -1893,38 +1874,38 @@
       }
     },
     {
-      "id": "pr-m1-cues",
-      "name": "Model Cues Primary",
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1.2,
+      "id": "pr-fl-cues",
+      "name": "Fail Cues",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
       "position": [
-        190,
-        4400
+        780,
+        4450
       ],
       "parameters": {
-        "modelName": "models/gemini-3-flash-preview",
-        "options": {
-          "temperature": 0.4,
-          "maxOutputTokens": 3200
-        }
+        "errorType": "errorMessage",
+        "errorMessage": "={{ 'Cues failed: ' + (($json.errors||[]).join('; ') || $json.route || 'unknown') }}"
       }
     },
     {
-      "id": "pr-m2-cues",
-      "name": "Model Cues Fallback",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
-      "typeVersion": 1,
+      "id": "pr-m-cues",
+      "name": "Model Cues",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
       "position": [
-        330,
-        4400
+        260,
+        4500
       ],
       "parameters": {
-        "model": "openai/gpt-4.1-mini",
         "options": {
           "temperature": 0.4,
-          "maxTokens": 3200,
-          "timeout": 90000,
-          "maxRetries": 1
+          "maxOutputTokens": 6000
+        }
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "klm4qXa7bA47kDBK",
+          "name": "Google Gemini(PaLM) Api account"
         }
       }
     },
@@ -1935,10 +1916,10 @@
       "typeVersion": 1,
       "position": [
         -360,
-        4680
+        4740
       ],
       "parameters": {
-        "content": "## SCRIPT - Script Audit\nmodels: Groq / OpenAI",
+        "content": "## SCRIPT - Script Audit\nmodel: Groq",
         "width": 300,
         "height": 160
       }
@@ -1949,8 +1930,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1300,
-        4680
+        0,
+        4740
       ],
       "parameters": {
         "method": "POST",
@@ -1975,13 +1956,13 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        1040,
-        4680
+        260,
+        4740
       ],
       "parameters": {
         "promptType": "define",
         "text": "={{ $json.user }}",
-        "needsFallback": true,
+        "needsFallback": false,
         "options": {
           "systemMessage": "={{ $json.system }}"
         }
@@ -1993,8 +1974,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        780,
-        4680
+        520,
+        4740
       ],
       "parameters": {
         "method": "POST",
@@ -2019,8 +2000,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        520,
-        4680
+        780,
+        4740
       ],
       "parameters": {
         "rules": {
@@ -2116,42 +2097,38 @@
       }
     },
     {
-      "id": "pr-m1-script_audit",
-      "name": "Model Script Audit Primary",
-      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "id": "pr-fl-script_audit",
+      "name": "Fail Script Audit",
+      "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        970,
-        4920
+        780,
+        4930
       ],
       "parameters": {
-        "model": "llama3-8b-8192",
-        "options": {
-          "temperature": 0.1,
-          "maxTokensToSample": 1600
-        }
+        "errorType": "errorMessage",
+        "errorMessage": "={{ 'Script Audit failed: ' + (($json.errors||[]).join('; ') || $json.route || 'unknown') }}"
       }
     },
     {
-      "id": "pr-m2-script_audit",
-      "name": "Model Script Audit Fallback",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
+      "id": "pr-m-script_audit",
+      "name": "Model Script Audit",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
       "position": [
-        1110,
-        4920
+        260,
+        4980
       ],
       "parameters": {
-        "model": {
-          "__rl": true,
-          "mode": "list",
-          "value": "gpt-5-mini"
-        },
         "options": {
           "temperature": 0.1,
-          "maxTokens": 1600,
-          "timeout": 90000,
-          "maxRetries": 1
+          "maxTokensToSample": 2000
+        }
+      },
+      "credentials": {
+        "groqApi": {
+          "id": "tpHanM6HPmorBofN",
+          "name": "Groq account"
         }
       }
     },
@@ -2162,7 +2139,7 @@
       "typeVersion": 4.2,
       "position": [
         1040,
-        4160
+        4260
       ],
       "parameters": {
         "method": "POST",
@@ -2280,28 +2257,6 @@
         ]
       ]
     },
-    "Model Brief Primary": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Brief",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Model Brief Fallback": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Brief",
-            "type": "ai_languageModel",
-            "index": 1
-          }
-        ]
-      ]
-    },
     "Ctx Brief": {
       "main": [
         [
@@ -2335,6 +2290,17 @@
         ]
       ]
     },
+    "Model Brief": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Brief",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Route Brief": {
       "main": [
         [
@@ -2353,31 +2319,9 @@
         ],
         [
           {
-            "node": "Notify Problem",
+            "node": "Fail Brief",
             "type": "main",
             "index": 0
-          }
-        ]
-      ]
-    },
-    "Model Facts Primary": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Facts",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Model Facts Fallback": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Facts",
-            "type": "ai_languageModel",
-            "index": 1
           }
         ]
       ]
@@ -2415,6 +2359,17 @@
         ]
       ]
     },
+    "Model Facts": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Facts",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Route Facts": {
       "main": [
         [
@@ -2433,31 +2388,9 @@
         ],
         [
           {
-            "node": "Notify Problem",
+            "node": "Fail Facts",
             "type": "main",
             "index": 0
-          }
-        ]
-      ]
-    },
-    "Model Fact Audit Primary": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Fact Audit",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Model Fact Audit Fallback": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Fact Audit",
-            "type": "ai_languageModel",
-            "index": 1
           }
         ]
       ]
@@ -2495,6 +2428,17 @@
         ]
       ]
     },
+    "Model Fact Audit": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Fact Audit",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Route Fact Audit": {
       "main": [
         [
@@ -2520,38 +2464,16 @@
         ],
         [
           {
-            "node": "Notify Problem",
+            "node": "Fail Fact Audit",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Notify Problem",
+            "node": "Fail Fact Audit",
             "type": "main",
             "index": 0
-          }
-        ]
-      ]
-    },
-    "Model Debate Primary": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Debate",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Model Debate Fallback": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Debate",
-            "type": "ai_languageModel",
-            "index": 1
           }
         ]
       ]
@@ -2589,6 +2511,17 @@
         ]
       ]
     },
+    "Model Debate": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Debate",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Route Debate": {
       "main": [
         [
@@ -2607,31 +2540,9 @@
         ],
         [
           {
-            "node": "Notify Problem",
+            "node": "Fail Debate",
             "type": "main",
             "index": 0
-          }
-        ]
-      ]
-    },
-    "Model Last Beat Primary": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Last Beat",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Model Last Beat Fallback": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Last Beat",
-            "type": "ai_languageModel",
-            "index": 1
           }
         ]
       ]
@@ -2669,6 +2580,17 @@
         ]
       ]
     },
+    "Model Last Beat": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Last Beat",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Route Last Beat": {
       "main": [
         [
@@ -2687,31 +2609,9 @@
         ],
         [
           {
-            "node": "Notify Problem",
+            "node": "Fail Last Beat",
             "type": "main",
             "index": 0
-          }
-        ]
-      ]
-    },
-    "Model Hooks Primary": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Hooks",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Model Hooks Fallback": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Hooks",
-            "type": "ai_languageModel",
-            "index": 1
           }
         ]
       ]
@@ -2749,6 +2649,17 @@
         ]
       ]
     },
+    "Model Hooks": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Hooks",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Route Hooks": {
       "main": [
         [
@@ -2767,31 +2678,9 @@
         ],
         [
           {
-            "node": "Notify Problem",
+            "node": "Fail Hooks",
             "type": "main",
             "index": 0
-          }
-        ]
-      ]
-    },
-    "Model Script Primary": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Script",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Model Script Fallback": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Script",
-            "type": "ai_languageModel",
-            "index": 1
           }
         ]
       ]
@@ -2829,6 +2718,17 @@
         ]
       ]
     },
+    "Model Script": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Script",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Route Script": {
       "main": [
         [
@@ -2847,31 +2747,9 @@
         ],
         [
           {
-            "node": "Notify Problem",
+            "node": "Fail Script",
             "type": "main",
             "index": 0
-          }
-        ]
-      ]
-    },
-    "Model Cues Primary": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Cues",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Model Cues Fallback": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Cues",
-            "type": "ai_languageModel",
-            "index": 1
           }
         ]
       ]
@@ -2909,6 +2787,17 @@
         ]
       ]
     },
+    "Model Cues": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Cues",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Route Cues": {
       "main": [
         [
@@ -2927,31 +2816,9 @@
         ],
         [
           {
-            "node": "Notify Problem",
+            "node": "Fail Cues",
             "type": "main",
             "index": 0
-          }
-        ]
-      ]
-    },
-    "Model Script Audit Primary": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Script Audit",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Model Script Audit Fallback": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Agent Script Audit",
-            "type": "ai_languageModel",
-            "index": 1
           }
         ]
       ]
@@ -2989,6 +2856,17 @@
         ]
       ]
     },
+    "Model Script Audit": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Script Audit",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Route Script Audit": {
       "main": [
         [
@@ -3014,14 +2892,14 @@
         ],
         [
           {
-            "node": "Notify Problem",
+            "node": "Fail Script Audit",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Notify Problem",
+            "node": "Fail Script Audit",
             "type": "main",
             "index": 0
           }
@@ -3045,11 +2923,14 @@
     "errorWorkflow": "og21jKRAP0a58Dcl",
     "timezone": "Asia/Kolkata",
     "executionOrder": "v1",
-    "availableInMCP": true
+    "availableInMCP": true,
+    "binaryMode": "separate"
   },
   "staticData": null,
-  "pinData": null,
-  "meta": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
   "tags": [
     {
       "id": "ewONlpxQ5yyZSv7I",

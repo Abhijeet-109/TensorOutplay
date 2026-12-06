@@ -114,19 +114,15 @@ Create these credentials in the n8n UI and assign them to the nodes below:
 
 ## 6. Consolidated `YT - Production` (`xyrLfK3KH9ZYGZY4`)
 
-`YT - Production` consolidates the 9 `YT - Agent - *` workflows and `YT - Tick` into a single 74-node workflow (`64` non-sticky + `10` left-gutter sticky notes) using n8n's AI Agent node (`@n8n/n8n-nodes-langchain.agent` v3.1, `needsFallback: true`):
+`YT - Production` consolidates the pipeline into a single 74-node workflow (`64` non-sticky + `10` left-gutter sticky notes) using n8n's AI Agent node (`@n8n/n8n-nodes-langchain.agent` v3.1, `needsFallback: false`), local `Fail <Role>` (`stopAndError`) nodes, and single primary chat models (node default model names):
 
-| Roles | Primary Chat Model (Default) | Fallback Chat Model (Default) |
-|---|---|---|
-| `facts`, `cues` | Google Gemini (`models/gemini-3-flash-preview`) | OpenRouter (`openai/gpt-4.1-mini`) |
-| `brief`, `debate`, `last_beat`, `hooks`, `script` | OpenAI (`gpt-5-mini`) | Google Gemini (`models/gemini-3-flash-preview`) |
-| `fact_audit`, `script_audit` | Groq (`llama3-8b-8192`) | OpenAI (`gpt-5-mini`) |
+| Roles | Chat Model Node | Credential Assigned | Options |
+|---|---|---|---|
+| `brief`, `debate`, `last_beat`, `hooks`, `script` | `lmChatOpenAi` | `OpenAI account` (`7HDExLBhcLCf0j1U`) | `timeout: 90000`, `maxRetries: 1`, `maxTokens: 2000` (no `temperature`) |
+| `facts`, `cues` | `lmChatGoogleGemini` | `Google Gemini(PaLM) Api account` (`klm4qXa7bA47kDBK`) | `temperature: 0.4`, `maxOutputTokens: 3000` (`facts`) / `6000` (`cues`) |
+| `fact_audit`, `script_audit` | `lmChatGroq` | `Groq account` (`tpHanM6HPmorBofN`) | `temperature: 0.1`, `maxTokensToSample: 2000` |
 
-**To switch `YT - Inbox` over to `YT - Production`:**
-1. Create and assign the 4 missing native LLM credentials in n8n UI: `openAiApi`, `googlePalmApi`, `openRouterApi`, `groqApi` on the 18 model sub-nodes in `YT - Production` (`xyrLfK3KH9ZYGZY4`).
-2. Publish `YT - Production`.
-3. In `YT - Inbox` (`5wPZwjKnP26j0rfO`), point `Run Tick` to `YT - Production` (`xyrLfK3KH9ZYGZY4`) and save.
-4. Deactivate and archive the legacy 10 workflows (`NySJ0pIZPDHUH08m`, `zBL0hldkLFpOcKlr`, `ZtGi1avKIUaFGtgm`, `8kkqCPavau65BoOX`, `yJZk0PCG5vTLtHJE`, `ie3Jar2XhjAocvsL`, `TzYPg6PQV7nzCbaE`, `KbqTRzXhOSd9W6Ti`, `TUHq27zxRUd9u5wv`, `Yj4SsrRdei2jPkB7`).
+Both `YT - Production` (`xyrLfK3KH9ZYGZY4`) and `YT - Inbox` (`5wPZwjKnP26j0rfO`, `Run Tick` -> `xyrLfK3KH9ZYGZY4`) are published (`active: true`), and all 10 legacy workflows (`NySJ0pIZPDHUH08m`, `zBL0hldkLFpOcKlr`, `ZtGi1avKIUaFGtgm`, `8kkqCPavau65BoOX`, `yJZk0PCG5vTLtHJE`, `ie3Jar2XhjAocvsL`, `TzYPg6PQV7nzCbaE`, `KbqTRzXhOSd9W6Ti`, `TUHq27zxRUd9u5wv`, `Yj4SsrRdei2jPkB7`) are deactivated and archived.
 
 ---
 

@@ -3,14 +3,14 @@
   "name": "YT - Inbox",
   "description": null,
   "active": true,
-  "activeVersionId": "0d5819b5-c108-4715-a4e2-4962d501aa8c",
+  "activeVersionId": "00b4c79a-91c3-4284-adbb-0d1673d1e91a",
   "createdAt": "2026-12-06T13:21:58.147Z",
-  "updatedAt": "2026-12-06T14:33:57.044Z",
+  "updatedAt": "2026-12-06T18:35:11.850Z",
   "isArchived": false,
-  "versionId": "0d5819b5-c108-4715-a4e2-4962d501aa8c",
-  "versionCounter": 19,
+  "versionId": "00b4c79a-91c3-4284-adbb-0d1673d1e91a",
+  "versionCounter": 20,
   "sourceWorkflowId": null,
-  "triggerCount": 0,
+  "triggerCount": 1,
   "nodes": [
     {
       "id": "sticky-row-0",
@@ -874,7 +874,7 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
-          "value": "Yj4SsrRdei2jPkB7",
+          "value": "xyrLfK3KH9ZYGZY4",
           "mode": "id"
         },
         "workflowInputs": {
@@ -1192,7 +1192,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "0d5819b5-c108-4715-a4e2-4962d501aa8c",
+    "versionId": "00b4c79a-91c3-4284-adbb-0d1673d1e91a",
     "workflowId": "5wPZwjKnP26j0rfO",
     "nodes": [
       {
@@ -2057,7 +2057,7 @@
         "parameters": {
           "workflowId": {
             "__rl": true,
-            "value": "Yj4SsrRdei2jPkB7",
+            "value": "xyrLfK3KH9ZYGZY4",
             "mode": "id"
           },
           "workflowInputs": {
@@ -2338,16 +2338,32 @@
     "name": null,
     "description": null,
     "autosaved": false,
-    "createdAt": "2026-12-06T14:33:54.631Z",
-    "updatedAt": "2026-12-06T14:33:54.631Z",
+    "createdAt": "2026-12-06T18:05:38.695Z",
+    "updatedAt": "2026-12-06T18:05:38.695Z",
     "workflowPublishHistory": [
       {
-        "id": 30,
+        "id": 35,
         "workflowId": "5wPZwjKnP26j0rfO",
-        "versionId": "0d5819b5-c108-4715-a4e2-4962d501aa8c",
+        "versionId": "00b4c79a-91c3-4284-adbb-0d1673d1e91a",
         "event": "activated",
         "userId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
-        "createdAt": "2026-12-06T14:33:58.855Z"
+        "createdAt": "2026-12-06T18:35:12.253Z"
+      },
+      {
+        "id": 36,
+        "workflowId": "5wPZwjKnP26j0rfO",
+        "versionId": "00b4c79a-91c3-4284-adbb-0d1673d1e91a",
+        "event": "deactivated",
+        "userId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
+        "createdAt": "2026-12-06T18:35:12.843Z"
+      },
+      {
+        "id": 37,
+        "workflowId": "5wPZwjKnP26j0rfO",
+        "versionId": "00b4c79a-91c3-4284-adbb-0d1673d1e91a",
+        "event": "activated",
+        "userId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
+        "createdAt": "2026-12-06T18:35:12.844Z"
       }
     ]
   },
