@@ -480,11 +480,13 @@ export function createApp(overrides = {}) {
         const projDir = projectDirFor(slug);
         const val = validateRoleOutput({ role, raw, repoRoot: REPO_ROOT, projectDir: projDir });
         if (!val.ok) {
+          const retry = Number(attempt) < 3;
           return {
             ok: false,
             errors: val.errors,
-            retry: Number(attempt) < 3,
+            retry,
             nextAttempt: Number(attempt) + 1,
+            route: retry ? 'retry' : 'fail',
           };
         }
 
@@ -515,10 +517,11 @@ export function createApp(overrides = {}) {
             pass: Boolean(audit.pass),
             issues: audit.issues || [],
             verdict,
+            route: audit.pass ? 'next' : verdict,
           };
         }
 
-        return { ok: true, path: relOut };
+        return { ok: true, path: relOut, route: 'next' };
       });
       res.json(result);
     } catch (e) {

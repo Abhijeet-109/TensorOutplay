@@ -230,3 +230,48 @@ test('New-project case: /pipeline/next and /pipeline/status for valid nonexisten
     server.close();
   }
 });
+
+test('STEP 0: /agent/commit route field for writers (next/retry/fail) and audits (next/redo/giveup/retry/fail)', async () => {
+  const { server, baseUrl } = await startTestServer();
+  const slug = 'zz-test-route';
+  const scratchDir = path.join(REPO_ROOT, 'aitrends-2d-studio', 'projects', slug);
+  try {
+    await req(baseUrl, '/project/ensure', {
+      slug,
+      topic: 'Route field test',
+      defaults: { aspect: '9:16', resolution: '1080p', fps: 45, style: 'midnight', voiceSource: 'user_upload', captions: false },
+    });
+    await req(baseUrl, '/pipeline/next', { slug, reset: true });
+
+    // Writer: pass -> next, bad attempt 1 -> retry, bad attempt 3 -> fail
+    const wNext = await req(baseUrl, '/agent/commit', { role: 'brief', slug, attempt: 1, raw: GOOD_FIXTURES.brief });
+    assert.equal(wNext.data.route, 'next');
+
+    const wRetry = await req(baseUrl, '/agent/commit', { role: 'brief', slug, attempt: 1, raw: 'bad' });
+    assert.equal(wRetry.data.route, 'retry');
+
+    const wFail = await req(baseUrl, '/agent/commit', { role: 'brief', slug, attempt: 3, raw: 'bad' });
+    assert.equal(wFail.data.route, 'fail');
+
+    // Audit: bad JSON attempt 1 -> retry, attempt 3 -> fail
+    const aRetry = await req(baseUrl, '/agent/commit', { role: 'fact_audit', slug, attempt: 1, raw: 'bad' });
+    assert.equal(aRetry.data.route, 'retry');
+
+    const aFail = await req(baseUrl, '/agent/commit', { role: 'fact_audit', slug, attempt: 3, raw: 'bad' });
+    assert.equal(aFail.data.route, 'fail');
+
+    // Audit: pass=false round 1 -> redo, round 2 -> giveup, pass=true -> next
+    const failAudit = '=====BEGIN=====\n{"pass": false, "issues": [{"claim": "x", "problem": "y", "fix": "z"}]}\n=====END=====';
+    const aRedo = await req(baseUrl, '/agent/commit', { role: 'fact_audit', slug, attempt: 1, raw: failAudit });
+    assert.equal(aRedo.data.route, 'redo');
+
+    const aGiveup = await req(baseUrl, '/agent/commit', { role: 'fact_audit', slug, attempt: 1, raw: failAudit });
+    assert.equal(aGiveup.data.route, 'giveup');
+
+    const aNext = await req(baseUrl, '/agent/commit', { role: 'fact_audit', slug, attempt: 1, raw: GOOD_FIXTURES.fact_audit });
+    assert.equal(aNext.data.route, 'next');
+  } finally {
+    if (fs.existsSync(scratchDir)) fs.rmSync(scratchDir, { recursive: true, force: true });
+    server.close();
+  }
+});
