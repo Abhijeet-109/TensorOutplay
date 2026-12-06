@@ -1,0 +1,14 @@
+{
+  "name": "yt-flow-v1-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "YT Flow v1 PC Worker (Express + Python pipeline/approval bridges)",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/worker.test.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
