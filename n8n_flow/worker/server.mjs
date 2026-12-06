@@ -455,7 +455,7 @@ export function createApp(overrides = {}) {
 
       const result = await withSlugLock(slug, async () => {
         const projDir = projectDirFor(slug);
-        const val = validateRoleOutput({ role, raw, repoRoot: REPO_ROOT, projectDir });
+        const val = validateRoleOutput({ role, raw, repoRoot: REPO_ROOT, projectDir: projDir });
         if (!val.ok) {
           return {
             ok: false,

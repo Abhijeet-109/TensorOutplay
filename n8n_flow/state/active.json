@@ -1,0 +1,16 @@
+{
+  "slug": null,
+  "chatId": null,
+  "awaiting": null,
+  "stuck": {
+    "earth-stops-5s-v2": {
+      "key": "intake|config.json needs voice_source chosen by the user in Phase 1",
+      "count": 1
+    },
+    "zz-test-flow": {
+      "key": "voice|timeline/words.json missing (user's audio not transcribed)",
+      "count": 1
+    }
+  },
+  "auditRounds": {}
+}
