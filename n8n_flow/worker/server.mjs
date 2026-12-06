@@ -291,6 +291,20 @@ export function createApp(overrides = {}) {
     try {
       const { slug: rawSlug, reset = false } = req.body || {};
       const slug = resolveSlug(rawSlug);
+      const projDir = projectDirFor(slug);
+      if (!fs.existsSync(projDir)) {
+        return res.json({
+          ok: true,
+          slug,
+          stage: 'intake',
+          blocked_by: 'project folder missing',
+          instructions: 'Create the project with /project/ensure.',
+          required_skills: [],
+          phase: 'work',
+          kind: null,
+          hash8: null,
+        });
+      }
       const out = execFileSync('python', ['pipeline.py', 'next', '--project', slug, '--json'], {
         cwd: REPO_ROOT,
         encoding: 'utf8',
@@ -366,6 +380,15 @@ export function createApp(overrides = {}) {
   app.post('/pipeline/status', (req, res) => {
     try {
       const slug = resolveSlug(req.body?.slug);
+      const projDir = projectDirFor(slug);
+      if (!fs.existsSync(projDir)) {
+        return res.json({
+          ok: true,
+          slug,
+          stages: [],
+          summary: 'Project folder not created yet',
+        });
+      }
       const out = execFileSync('python', ['pipeline.py', 'status', '--project', slug, '--json'], {
         cwd: REPO_ROOT,
         encoding: 'utf8',

@@ -192,3 +192,41 @@ test('M4.2 Scratch project zz-test-flow lifecycle, /approve hash8 check, cleanup
     server.close();
   }
 });
+
+test('New-project case: /pipeline/next and /pipeline/status for valid nonexistent slug', async () => {
+  const { server, baseUrl } = await startTestServer();
+  const missingSlug = 'zz-nonexistent-1206';
+  const missingDir = path.join(REPO_ROOT, 'aitrends-2d-studio', 'projects', missingSlug);
+  try {
+    assert.equal(fs.existsSync(missingDir), false);
+
+    const n = await req(baseUrl, '/pipeline/next', { slug: missingSlug });
+    assert.equal(n.status, 200);
+    assert.deepEqual(n.data, {
+      ok: true,
+      slug: missingSlug,
+      stage: 'intake',
+      blocked_by: 'project folder missing',
+      instructions: 'Create the project with /project/ensure.',
+      required_skills: [],
+      phase: 'work',
+      kind: null,
+      hash8: null,
+    });
+
+    const st = await req(baseUrl, '/pipeline/status', { slug: missingSlug });
+    assert.equal(st.status, 200);
+    assert.equal(st.data.ok, true);
+    assert.equal(st.data.slug, missingSlug);
+    assert.equal(st.data.summary, 'Project folder not created yet');
+
+    // Invalid slug still returns 400
+    const bad = await req(baseUrl, '/pipeline/next', { slug: '../bad' });
+    assert.equal(bad.status, 400);
+
+    // Ensure no folder was created
+    assert.equal(fs.existsSync(missingDir), false);
+  } finally {
+    server.close();
+  }
+});
