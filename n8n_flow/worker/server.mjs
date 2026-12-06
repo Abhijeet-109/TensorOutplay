@@ -457,6 +457,7 @@ export function createApp(overrides = {}) {
         ok: true,
         role,
         slug,
+        attempt: Number(attempt),
         system,
         user,
         outputPath: roleSpec.outputPath,

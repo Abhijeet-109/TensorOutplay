@@ -244,6 +244,14 @@ test('STEP 0: /agent/commit route field for writers (next/retry/fail) and audits
     await req(baseUrl, '/pipeline/next', { slug, reset: true });
 
     // Writer: pass -> next, bad attempt 1 -> retry, bad attempt 3 -> fail
+    const ctx1 = await req(baseUrl, '/agent/context', { role: 'brief', slug });
+    assert.equal(ctx1.status, 200);
+    assert.equal(ctx1.data.attempt, 1);
+
+    const ctx2 = await req(baseUrl, '/agent/context', { role: 'brief', slug, attempt: 2 });
+    assert.equal(ctx2.status, 200);
+    assert.equal(ctx2.data.attempt, 2);
+
     const wNext = await req(baseUrl, '/agent/commit', { role: 'brief', slug, attempt: 1, raw: GOOD_FIXTURES.brief });
     assert.equal(wNext.data.route, 'next');
 
