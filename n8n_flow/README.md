@@ -61,18 +61,18 @@ Minimal, worker-backed n8n automation for the `aitrends-2d-studio` YouTube Short
 
 Create these credentials in the n8n UI and assign them to the nodes below:
 
-1. **Worker Token** (`Header Auth` / `httpHeaderAuth`: Name `x-worker-token`, Value `<WORKER_TOKEN>`):
+1. **Worker Token** (`UyP7AYtvie7SEDIW` — `httpHeaderAuth`):
    - All 9 `YT - Agent - *` workflows: `Context`, `Commit`
    - `YT - Tick`: `Next Stage`, `Ensure Project`, `Assemble Script`, `Preview Script`
    - `YT - Inbox`: `Make Slug`, `Save Active`, `Status`, `Await Feedback`, `Save Feedback`
-2. **Approve Token** (`Header Auth` / `httpHeaderAuth`: Name `x-worker-token`, Value `<APPROVE_SECRET>` — **separate from Worker Token**):
+2. **Approve Token** (`UwXCkC88uuAztu97` — `httpHeaderAuth`, **separate from Worker Token**):
    - `YT - Inbox`: `Approve`
-3. **Telegram** (`Telegram API` / `telegramApi`):
+3. **Telegram Bot** (`nQxyPJn2AZB39aOa` — `telegramApi`, `chatId: 1506559474`):
    - `YT - Error`: `Send Error`
    - `YT - Tick`: `Send Script`, `Notify Phase 2`, `Notify Done`, `Notify Problem`
    - `YT - Inbox`: `Telegram Trigger`, `Ack New`, `Send Status`, `Ack Continue`, `Send Help`, `Answer Approved`, `Answer Stale`, `Msg Approved`, `Answer Changes`, `Ask Feedback`, `Ack Feedback`, `Reply Unknown`, `Reply Phase 2`
-4. **9 LLM Keys** (`Header Auth` / `httpHeaderAuth`: Name `Authorization`, Value `Bearer <API_KEY>`):
-   - Each `YT - Agent - <Role>` workflow: `LLM` node (also set `baseUrl` and `model` in `Settings` node).
+4. **LLM Key** (`c8st2gOO4pJIJzeh` — `httpHeaderAuth`, `baseUrl: https://integrate.api.nvidia.com/v1`, `model: nvidia/nemotron-3-ultra-550b-a55b`):
+   - Each `YT - Agent - <Role>` workflow: `LLM` node (wired) + `Settings` node (configured).
 
 ---
 

@@ -2,13 +2,13 @@
   "id": "8kkqCPavau65BoOX",
   "name": "YT - Agent - Debate",
   "description": null,
-  "active": false,
-  "activeVersionId": null,
+  "active": true,
+  "activeVersionId": "872735c0-473a-4c9b-beec-82b17d102721",
   "createdAt": "2026-12-06T13:21:06.173Z",
-  "updatedAt": "2026-12-06T13:21:06.173Z",
+  "updatedAt": "2026-12-06T14:33:55.963Z",
   "isArchived": false,
-  "versionId": "f64184a1-899b-4af7-9d3e-9b75a46a3577",
-  "versionCounter": 1,
+  "versionId": "872735c0-473a-4c9b-beec-82b17d102721",
+  "versionCounter": 3,
   "sourceWorkflowId": null,
   "triggerCount": 0,
   "nodes": [
@@ -73,13 +73,13 @@
             {
               "id": "ag-settings-a-0",
               "name": "baseUrl",
-              "value": "REPLACE_ME",
+              "value": "https://integrate.api.nvidia.com/v1",
               "type": "string"
             },
             {
               "id": "ag-settings-a-1",
               "name": "model",
-              "value": "REPLACE_ME",
+              "value": "nvidia/nemotron-3-ultra-550b-a55b",
               "type": "string"
             },
             {
@@ -117,6 +117,12 @@
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ role: \"debate\", slug: $('Start').first().json.slug, attempt: $json.nextAttempt ?? 1, issues: $json.errors ?? $('Start').first().json.issues ?? [] }) }}",
         "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
       }
     },
     {
@@ -142,6 +148,12 @@
         "options": {
           "timeout": 180000
         }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "c8st2gOO4pJIJzeh",
+          "name": "LLM Key"
+        }
       }
     },
     {
@@ -162,6 +174,12 @@
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ role: \"debate\", slug: $('Start').first().json.slug, attempt: $('Context').first().json.attempt ?? 1, raw: $json.choices?.[0]?.message?.content ?? '' }) }}",
         "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
       }
     },
     {
@@ -396,7 +414,8 @@
   "settings": {
     "timezone": "Asia/Kolkata",
     "executionOrder": "v1",
-    "availableInMCP": true
+    "availableInMCP": true,
+    "errorWorkflow": "og21jKRAP0a58Dcl"
   },
   "staticData": null,
   "pinData": null,
@@ -429,6 +448,425 @@
       "updatedAt": "2026-12-06T13:21:06.238Z"
     }
   ],
-  "activeVersion": null,
+  "activeVersion": {
+    "versionId": "872735c0-473a-4c9b-beec-82b17d102721",
+    "workflowId": "8kkqCPavau65BoOX",
+    "nodes": [
+      {
+        "id": "sticky-row-0",
+        "name": "Lane 1",
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          -20,
+          -120
+        ],
+        "parameters": {
+          "content": "## 1 AGENT FLOW (debate)",
+          "width": 1560,
+          "height": 80
+        }
+      },
+      {
+        "id": "sticky-row-1",
+        "name": "Lane 2",
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          -20,
+          140
+        ],
+        "parameters": {
+          "content": "## 2 COMMIT & RETRY | 1) Settings: baseUrl + model  2) LLM node: pick your Header Auth credential (Authorization: Bearer <key>)  3) Worker nodes: pick 'Worker Token'",
+          "width": 1560,
+          "height": 80
+        }
+      },
+      {
+        "id": "ag-start",
+        "name": "Start",
+        "type": "n8n-nodes-base.executeWorkflowTrigger",
+        "typeVersion": 1.1,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "inputSource": "passthrough"
+        }
+      },
+      {
+        "id": "ag-settings",
+        "name": "Settings",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          260,
+          0
+        ],
+        "parameters": {
+          "mode": "manual",
+          "duplicateItem": false,
+          "includeOtherFields": true,
+          "assignments": {
+            "assignments": [
+              {
+                "id": "ag-settings-a-0",
+                "name": "baseUrl",
+                "value": "https://integrate.api.nvidia.com/v1",
+                "type": "string"
+              },
+              {
+                "id": "ag-settings-a-1",
+                "name": "model",
+                "value": "nvidia/nemotron-3-ultra-550b-a55b",
+                "type": "string"
+              },
+              {
+                "id": "ag-settings-a-2",
+                "name": "temperature",
+                "value": 0.5,
+                "type": "number"
+              },
+              {
+                "id": "ag-settings-a-3",
+                "name": "maxTokens",
+                "value": 1400,
+                "type": "number"
+              }
+            ]
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "ag-context",
+        "name": "Context",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          520,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://host.docker.internal:8787/agent/context",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ role: \"debate\", slug: $('Start').first().json.slug, attempt: $json.nextAttempt ?? 1, issues: $json.errors ?? $('Start').first().json.issues ?? [] }) }}",
+          "options": {}
+        },
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "UyP7AYtvie7SEDIW",
+            "name": "Worker Token"
+          }
+        }
+      },
+      {
+        "id": "ag-llm",
+        "name": "LLM",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "retryOnFail": true,
+        "maxTries": 3,
+        "waitBetweenTries": 4000,
+        "position": [
+          780,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "={{ $('Settings').first().json.baseUrl + '/chat/completions' }}",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ model: $('Settings').first().json.model, temperature: $('Settings').first().json.temperature, max_tokens: $('Settings').first().json.maxTokens, stream: false, messages: [{ role: 'system', content: $json.system }, { role: 'user', content: $json.user }] }) }}",
+          "options": {
+            "timeout": 180000
+          }
+        },
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "c8st2gOO4pJIJzeh",
+            "name": "LLM Key"
+          }
+        }
+      },
+      {
+        "id": "ag-commit",
+        "name": "Commit",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1040,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://host.docker.internal:8787/agent/commit",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ role: \"debate\", slug: $('Start').first().json.slug, attempt: $('Context').first().json.attempt ?? 1, raw: $json.choices?.[0]?.message?.content ?? '' }) }}",
+          "options": {}
+        },
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "UyP7AYtvie7SEDIW",
+            "name": "Worker Token"
+          }
+        }
+      },
+      {
+        "id": "ag-ok",
+        "name": "OK?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          1300,
+          0
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose"
+            },
+            "conditions": [
+              {
+                "id": "ag-ok-c0",
+                "leftValue": "={{ $json.ok }}",
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "ag-done",
+        "name": "Done",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          1300,
+          260
+        ],
+        "parameters": {
+          "mode": "manual",
+          "duplicateItem": false,
+          "includeOtherFields": false,
+          "assignments": {
+            "assignments": [
+              {
+                "id": "ag-done-a-0",
+                "name": "ok",
+                "value": "={{ $json.ok }}",
+                "type": "boolean"
+              },
+              {
+                "id": "ag-done-a-1",
+                "name": "role",
+                "value": "debate",
+                "type": "string"
+              },
+              {
+                "id": "ag-done-a-2",
+                "name": "path",
+                "value": "={{ $json.path }}",
+                "type": "string"
+              },
+              {
+                "id": "ag-done-a-3",
+                "name": "pass",
+                "value": "={{ $json.pass ?? true }}",
+                "type": "boolean"
+              },
+              {
+                "id": "ag-done-a-4",
+                "name": "issues",
+                "value": "={{ $json.issues ?? [] }}",
+                "type": "array"
+              },
+              {
+                "id": "ag-done-a-5",
+                "name": "verdict",
+                "value": "={{ $json.verdict ?? \"pass\" }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "ag-retry",
+        "name": "Retry?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          1040,
+          260
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose"
+            },
+            "conditions": [
+              {
+                "id": "ag-retry-c0",
+                "leftValue": "={{ $json.retry }}",
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "ag-fail",
+        "name": "Fail",
+        "type": "n8n-nodes-base.stopAndError",
+        "typeVersion": 1,
+        "position": [
+          1040,
+          390
+        ],
+        "parameters": {
+          "errorType": "errorMessage",
+          "errorMessage": "={{ ($json.errors || ['Agent failed']).join('; ') }}"
+        }
+      }
+    ],
+    "connections": {
+      "Start": {
+        "main": [
+          [
+            {
+              "node": "Settings",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Settings": {
+        "main": [
+          [
+            {
+              "node": "Context",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Context": {
+        "main": [
+          [
+            {
+              "node": "LLM",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "LLM": {
+        "main": [
+          [
+            {
+              "node": "Commit",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Commit": {
+        "main": [
+          [
+            {
+              "node": "OK?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "OK?": {
+        "main": [
+          [
+            {
+              "node": "Done",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Retry?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Retry?": {
+        "main": [
+          [
+            {
+              "node": "Context",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Fail",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "Abhijeet Lahade",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "createdAt": "2026-12-06T14:31:56.822Z",
+    "updatedAt": "2026-12-06T14:31:56.822Z",
+    "workflowPublishHistory": [
+      {
+        "id": 23,
+        "workflowId": "8kkqCPavau65BoOX",
+        "versionId": "872735c0-473a-4c9b-beec-82b17d102721",
+        "event": "activated",
+        "userId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
+        "createdAt": "2026-12-06T14:33:57.683Z"
+      }
+    ]
+  },
   "parentFolder": null
 }

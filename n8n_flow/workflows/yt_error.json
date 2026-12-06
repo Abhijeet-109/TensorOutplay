@@ -2,13 +2,13 @@
   "id": "og21jKRAP0a58Dcl",
   "name": "YT - Error",
   "description": null,
-  "active": false,
-  "activeVersionId": null,
+  "active": true,
+  "activeVersionId": "c9215594-fc56-4039-9495-83d757e6cefa",
   "createdAt": "2026-12-06T13:21:09.310Z",
-  "updatedAt": "2026-12-06T13:21:09.310Z",
+  "updatedAt": "2026-12-06T14:33:54.181Z",
   "isArchived": false,
-  "versionId": "84629768-0d97-4c7c-a7c6-82b256e23e63",
-  "versionCounter": 1,
+  "versionId": "c9215594-fc56-4039-9495-83d757e6cefa",
+  "versionCounter": 5,
   "sourceWorkflowId": null,
   "triggerCount": 0,
   "nodes": [
@@ -18,13 +18,13 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -20,
-        -120
+        -16,
+        -112
       ],
       "parameters": {
         "content": "## 1 ERROR NOTIFY",
-        "width": 1560,
-        "height": 80
+        "height": 80,
+        "width": 1560
       }
     },
     {
@@ -44,43 +44,45 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        260,
+        256,
         0
       ],
       "parameters": {
-        "mode": "manual",
-        "duplicateItem": false,
-        "includeOtherFields": true,
         "assignments": {
           "assignments": [
             {
               "id": "err-cfg-a-0",
               "name": "chatId",
-              "value": "REPLACE_ME",
-              "type": "string"
+              "value": 1506559474,
+              "type": "number"
             }
           ]
         },
+        "includeOtherFields": true,
         "options": {}
       }
     },
     {
       "id": "err-tg",
       "name": "Send Error",
+      "webhookId": "7fbe6a30-e369-4643-bec8-b6aa344c5de8",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        520,
+        528,
         0
       ],
       "parameters": {
-        "resource": "message",
-        "operation": "sendMessage",
         "chatId": "={{ $('CONFIG').first().json.chatId }}",
         "text": "={{ 'YT Flow Error\\nWorkflow: ' + ($('Error Trigger').first().json.workflow?.name || 'unknown') + '\\nNode: ' + ($('Error Trigger').first().json.execution?.lastNodeExecuted || 'unknown') + '\\nMessage: ' + ($('Error Trigger').first().json.execution?.error?.message || 'unknown') }}",
         "additionalFields": {}
       },
-      "webhookId": "7fbe6a30-e369-4643-bec8-b6aa344c5de8"
+      "credentials": {
+        "telegramApi": {
+          "id": "nQxyPJn2AZB39aOa",
+          "name": "Telegram Bot"
+        }
+      }
     }
   ],
   "connections": {
@@ -111,11 +113,14 @@
   "settings": {
     "timezone": "Asia/Kolkata",
     "executionOrder": "v1",
-    "availableInMCP": true
+    "availableInMCP": true,
+    "binaryMode": "separate"
   },
   "staticData": null,
-  "pinData": null,
-  "meta": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
   "tags": [
     {
       "id": "ewONlpxQ5yyZSv7I",
@@ -144,6 +149,172 @@
       "updatedAt": "2026-12-06T13:21:09.316Z"
     }
   ],
-  "activeVersion": null,
+  "activeVersion": {
+    "versionId": "c9215594-fc56-4039-9495-83d757e6cefa",
+    "workflowId": "og21jKRAP0a58Dcl",
+    "nodes": [
+      {
+        "id": "sticky-row-0",
+        "name": "Lane 1",
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          -16,
+          -112
+        ],
+        "parameters": {
+          "content": "## 1 ERROR NOTIFY",
+          "height": 80,
+          "width": 1560
+        }
+      },
+      {
+        "id": "err-trig",
+        "name": "Error Trigger",
+        "type": "n8n-nodes-base.errorTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {}
+      },
+      {
+        "id": "err-cfg",
+        "name": "CONFIG",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          256,
+          0
+        ],
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "err-cfg-a-0",
+                "name": "chatId",
+                "value": 1506559474,
+                "type": "number"
+              }
+            ]
+          },
+          "includeOtherFields": true,
+          "options": {}
+        }
+      },
+      {
+        "id": "err-tg",
+        "name": "Send Error",
+        "webhookId": "7fbe6a30-e369-4643-bec8-b6aa344c5de8",
+        "type": "n8n-nodes-base.telegram",
+        "typeVersion": 1.2,
+        "position": [
+          528,
+          0
+        ],
+        "parameters": {
+          "chatId": "={{ $('CONFIG').first().json.chatId }}",
+          "text": "={{ 'YT Flow Error\\nWorkflow: ' + ($('Error Trigger').first().json.workflow?.name || 'unknown') + '\\nNode: ' + ($('Error Trigger').first().json.execution?.lastNodeExecuted || 'unknown') + '\\nMessage: ' + ($('Error Trigger').first().json.execution?.error?.message || 'unknown') }}",
+          "additionalFields": {}
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "nQxyPJn2AZB39aOa",
+            "name": "Telegram Bot"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Error Trigger": {
+        "main": [
+          [
+            {
+              "node": "CONFIG",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "CONFIG": {
+        "main": [
+          [
+            {
+              "node": "Send Error",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "Abhijeet Lahade",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "createdAt": "2026-12-06T14:31:58.226Z",
+    "updatedAt": "2026-12-06T14:31:58.226Z",
+    "workflowPublishHistory": [
+      {
+        "id": 6,
+        "workflowId": "og21jKRAP0a58Dcl",
+        "versionId": "c9215594-fc56-4039-9495-83d757e6cefa",
+        "event": "activated",
+        "userId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
+        "createdAt": "2026-12-06T14:31:58.352Z"
+      },
+      {
+        "id": 9,
+        "workflowId": "og21jKRAP0a58Dcl",
+        "versionId": "c9215594-fc56-4039-9495-83d757e6cefa",
+        "event": "deactivated",
+        "userId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
+        "createdAt": "2026-12-06T14:32:48.448Z"
+      },
+      {
+        "id": 10,
+        "workflowId": "og21jKRAP0a58Dcl",
+        "versionId": "c9215594-fc56-4039-9495-83d757e6cefa",
+        "event": "activated",
+        "userId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
+        "createdAt": "2026-12-06T14:32:48.449Z"
+      },
+      {
+        "id": 13,
+        "workflowId": "og21jKRAP0a58Dcl",
+        "versionId": "c9215594-fc56-4039-9495-83d757e6cefa",
+        "event": "deactivated",
+        "userId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
+        "createdAt": "2026-12-06T14:33:54.283Z"
+      },
+      {
+        "id": 14,
+        "workflowId": "og21jKRAP0a58Dcl",
+        "versionId": "c9215594-fc56-4039-9495-83d757e6cefa",
+        "event": "activated",
+        "userId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
+        "createdAt": "2026-12-06T14:33:54.284Z"
+      },
+      {
+        "id": 15,
+        "workflowId": "og21jKRAP0a58Dcl",
+        "versionId": "c9215594-fc56-4039-9495-83d757e6cefa",
+        "event": "deactivated",
+        "userId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
+        "createdAt": "2026-12-06T14:33:55.341Z"
+      },
+      {
+        "id": 16,
+        "workflowId": "og21jKRAP0a58Dcl",
+        "versionId": "c9215594-fc56-4039-9495-83d757e6cefa",
+        "event": "activated",
+        "userId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
+        "createdAt": "2026-12-06T14:33:55.343Z"
+      }
+    ]
+  },
   "parentFolder": null
 }

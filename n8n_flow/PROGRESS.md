@@ -6,5 +6,7 @@
 - [x] **M3: N8N WORKFLOWS (`n8n_flow/workflows/`)**: Created 9 `YT - Agent - *`, `YT - Error` (`og21jKRAP0a58Dcl`), `YT - Tick` (`Yj4SsrRdei2jPkB7`), `YT - Inbox` (`5wPZwjKnP26j0rfO`) — all inactive, tagged `yt-flow`, snake layout, empty credentials, exported JSONs.
 - [x] **M4: VERIFY & DOCUMENT**: Worker unit/security tests (`node --test`: 3/3 pass), scratch project `zz-test-flow` lifecycle + cleanup verified, all 12 n8n workflows structurally verified, container `/health` 200 verified, `n8n_flow/README.md` written.
 
+- [x] **M5: WIRE & PUBLISH**: Wired `Worker Token` (`UyP7AYtvie7SEDIW`), `LLM Key` (`c8st2gOO4pJIJzeh`), `Approve Token` (`UwXCkC88uuAztu97`), `Telegram Bot` (`nQxyPJn2AZB39aOa`), `chatId=1506559474`, `baseUrl=https://integrate.api.nvidia.com/v1`, `model=nvidia/nemotron-3-ultra-550b-a55b`; linked `errorWorkflow=og21jKRAP0a58Dcl` on all 11 workflows; published all 12 workflows (`active=true`); refreshed exports.
+
 ## Rule 6 Stops / Notes
-- **M3 `settings.errorWorkflow`:** n8n API (`PUT /workflows/:id`) rejects setting `settings.errorWorkflow` (`400: The selected error workflow has no published version`) while `YT - Error` (`og21jKRAP0a58Dcl`) is inactive/unpublished. Per Hard Rule 1 ("Activate nothing"), `YT - Error` was kept inactive and `errorWorkflow` assignment was deferred to activation time (see `n8n_flow/README.md`).
+- Resolved at M5: `YT - Error` (`og21jKRAP0a58Dcl`) was published first, then `settings.errorWorkflow` was wired onto all 11 remaining workflows.
