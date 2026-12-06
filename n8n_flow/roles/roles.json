@@ -1,0 +1,134 @@
+{
+  "version": "1.0.0",
+  "cast": ["HERO", "JAKE", "MAYA"],
+  "roles": {
+    "brief": {
+      "id": "brief",
+      "inputs": [
+        { "path": "story/00_topic.txt", "required": true }
+      ],
+      "skills": ["viral-script-architect"],
+      "rules": [],
+      "outputPath": "story/00_brief.md",
+      "format": "md",
+      "validators": ["nonEmpty", "sections:Angle,Honest-hook promise,Audience,Target length,Cast", "targetLength40to55"],
+      "defaults": { "temperature": 0.4, "maxTokens": 1200 }
+    },
+    "facts": {
+      "id": "facts",
+      "inputs": [
+        { "path": "story/00_topic.txt", "required": true },
+        { "path": "story/00_brief.md", "required": true },
+        { "path": "story/_audit_facts.json", "required": false }
+      ],
+      "skills": [],
+      "rules": [],
+      "outputPath": "story/FACTS.md",
+      "format": "md",
+      "validators": ["nonEmpty", "claimNumberUnitSource", "section:FALSE CLAIMS TO AVOID"],
+      "defaults": { "temperature": 0.2, "maxTokens": 2000 }
+    },
+    "fact_audit": {
+      "id": "fact_audit",
+      "inputs": [
+        { "path": "story/00_brief.md", "required": true },
+        { "path": "story/FACTS.md", "required": true }
+      ],
+      "skills": [],
+      "rules": [],
+      "outputPath": "story/_audit_facts.json",
+      "format": "json",
+      "validators": ["auditJsonSchema"],
+      "defaults": { "temperature": 0.1, "maxTokens": 1200 }
+    },
+    "debate": {
+      "id": "debate",
+      "inputs": [
+        { "path": "story/00_brief.md", "required": true },
+        { "path": "story/FACTS.md", "required": true }
+      ],
+      "skills": ["hook-director"],
+      "rules": [],
+      "outputPath": "story/01_debate.md",
+      "format": "md",
+      "validators": ["nonEmpty", "hasQuestionMark"],
+      "defaults": { "temperature": 0.5, "maxTokens": 1400 }
+    },
+    "last_beat": {
+      "id": "last_beat",
+      "inputs": [
+        { "path": "story/00_brief.md", "required": true },
+        { "path": "story/FACTS.md", "required": true },
+        { "path": "story/01_debate.md", "required": true }
+      ],
+      "skills": ["hook-director"],
+      "rules": [],
+      "outputPath": "story/02_last_beat.md",
+      "format": "md",
+      "validators": ["nonEmpty", "noClosureWords"],
+      "defaults": { "temperature": 0.5, "maxTokens": 1400 }
+    },
+    "hooks": {
+      "id": "hooks",
+      "inputs": [
+        { "path": "story/00_brief.md", "required": true },
+        { "path": "story/FACTS.md", "required": true },
+        { "path": "story/01_debate.md", "required": true },
+        { "path": "story/02_last_beat.md", "required": true }
+      ],
+      "skills": ["hook-director", "viral-script-architect"],
+      "rules": [],
+      "outputPath": "story/_hooks.md",
+      "format": "md",
+      "validators": ["nonEmpty", "threeOpenersPlusChosen"],
+      "defaults": { "temperature": 0.7, "maxTokens": 1400 }
+    },
+    "script": {
+      "id": "script",
+      "inputs": [
+        { "path": "story/00_brief.md", "required": true },
+        { "path": "story/FACTS.md", "required": true },
+        { "path": "story/01_debate.md", "required": true },
+        { "path": "story/02_last_beat.md", "required": true },
+        { "path": "story/_hooks.md", "required": true },
+        { "path": "story/feedback_script.md", "required": false }
+      ],
+      "skills": ["viral-script-architect", "viral-dilemma-script"],
+      "rules": [],
+      "outputPath": "story/_draft_vo.md",
+      "format": "md",
+      "validators": ["noDigitsOutsideTags", "wordCount100to160", "firstLineChosenHook", "endsOnQuestion", "noClosureWords"],
+      "defaults": { "temperature": 0.6, "maxTokens": 1600 }
+    },
+    "cues": {
+      "id": "cues",
+      "inputs": [
+        { "path": "story/_draft_vo.md", "required": true },
+        { "path": "story/FACTS.md", "required": true },
+        { "path": "story/02_last_beat.md", "required": true }
+      ],
+      "skills": ["shot-director", "motion-doctrine", "cut-the-curve"],
+      "rules": ["cues_expr_hud_orbit.md"],
+      "outputPath": "story/_draft_cues.md",
+      "format": "md",
+      "validators": ["min20Beats", "contiguousFromZero", "exprLowercaseInRig2d", "noExprObjectRef", "castSubsetHeroJakeMaya", "cameraSeamSfxPerBeat"],
+      "defaults": { "temperature": 0.4, "maxTokens": 3200 }
+    },
+    "script_audit": {
+      "id": "script_audit",
+      "inputs": [
+        { "path": "story/FACTS.md", "required": true },
+        { "path": "story/_draft_vo.md", "required": true },
+        { "path": "story/_draft_cues.md", "required": true },
+        { "path": "story/01_debate.md", "required": true },
+        { "path": "story/02_last_beat.md", "required": true }
+      ],
+      "skills": ["hook-director"],
+      "rules": [],
+      "outputPath": "story/_audit_script.json",
+      "format": "json",
+      "validators": ["auditJsonSchema"],
+      "defaults": { "temperature": 0.1, "maxTokens": 1600 }
+    }
+  }
+}
