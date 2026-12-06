@@ -1,6 +1,6 @@
 {
-  "slug": null,
-  "chatId": null,
+  "slug": "what-if-you-drink-ocea-1206",
+  "chatId": "1506559474",
   "awaiting": null,
   "stuck": {
     "earth-stops-5s-v2": {
@@ -10,7 +10,19 @@
     "zz-test-flow": {
       "key": "voice|timeline/words.json missing (user's audio not transcribed)",
       "count": 1
+    },
+    "what-if-you-drink-ocea-1206": {
+      "key": "facts|missing/stub: FACTS.md, 01_debate.md, 02_last_beat.md",
+      "count": 2
+    },
+    "zz-test-route": {
+      "key": "facts|missing/stub: FACTS.md, 01_debate.md, 02_last_beat.md",
+      "count": 1
     }
   },
-  "auditRounds": {}
+  "auditRounds": {
+    "zz-test-route": {
+      "fact_audit": 2
+    }
+  }
 }

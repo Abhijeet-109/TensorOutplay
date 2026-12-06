@@ -1,0 +1,3083 @@
+{
+  "id": "xyrLfK3KH9ZYGZY4",
+  "name": "YT - Production",
+  "description": null,
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-06T18:05:38.257Z",
+  "updatedAt": "2026-12-06T18:05:38.257Z",
+  "isArchived": false,
+  "versionId": "1fa35428-4520-48e8-8a58-ba9361b5a7f7",
+  "versionCounter": 1,
+  "sourceWorkflowId": null,
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "id": "sticky-ctrl",
+      "name": "Lane Control",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -360,
+        0
+      ],
+      "parameters": {
+        "content": "## CONTROL & HUMAN GATE\nIntake, Router, Preview & Notifications",
+        "width": 300,
+        "height": 160
+      }
+    },
+    {
+      "id": "pr-start",
+      "name": "Start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "pr-next",
+      "name": "Next Stage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/pipeline/next",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ slug: $json.slug, reset: $json.reset ?? false }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-route",
+      "name": "Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.phase }}",
+                    "rightValue": "stuck",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "stuck"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.stage }}",
+                    "rightValue": "intake",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "intake"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.stage }}",
+                    "rightValue": "facts",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "facts"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.stage + \":\" + $json.phase }}",
+                    "rightValue": "script:work",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "script-work"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.stage + \":\" + $json.phase }}",
+                    "rightValue": "script:await_human",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "script-wait"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.phase }}",
+                    "rightValue": "done",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "done"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      }
+    },
+    {
+      "id": "pr-ensure",
+      "name": "Ensure Project",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/project/ensure",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ slug: $('Next Stage').first().json.slug, topic: $('Start').first().json.topic || $('Next Stage').first().json.slug, defaults: $('Start').first().json.defaults || { aspect: '9:16', resolution: '1080p', fps: 45, style: 'midnight', voiceSource: 'user_upload', captions: false } }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-preview",
+      "name": "Preview Script",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/project/preview",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ what: 'script', slug: $('Next Stage').first().json.slug }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-send-script",
+      "name": "Send Script",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Start').first().json.chatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {},
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Approve",
+                    "additionalFields": {
+                      "callback_data": "={{ 'ap:' + $('Next Stage').first().json.slug + ':script:' + $json.hash8 }}"
+                    }
+                  },
+                  {
+                    "text": "Changes",
+                    "additionalFields": {
+                      "callback_data": "={{ 'rq:' + $('Next Stage').first().json.slug + ':script' }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "nQxyPJn2AZB39aOa",
+          "name": "Telegram Bot"
+        }
+      },
+      "webhookId": "07ad6f0e-0f01-422f-9d8e-6532839edc8f"
+    },
+    {
+      "id": "pr-notify-done",
+      "name": "Notify Done",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        260,
+        170
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Start').first().json.chatId }}",
+        "text": "={{ 'Project ' + $('Next Stage').first().json.slug + ' is DONE!' }}",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "nQxyPJn2AZB39aOa",
+          "name": "Telegram Bot"
+        }
+      },
+      "webhookId": "030d827e-8790-4521-b2dc-52d958f29122"
+    },
+    {
+      "id": "pr-notify-p2",
+      "name": "Notify Phase 2",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        520,
+        170
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Start').first().json.chatId }}",
+        "text": "={{ 'Script approved. Next stage: ' + $('Next Stage').first().json.stage + ' (built in Phase 2)' }}",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "nQxyPJn2AZB39aOa",
+          "name": "Telegram Bot"
+        }
+      },
+      "webhookId": "14e838df-60c0-4e6c-9173-25b1df7b73fe"
+    },
+    {
+      "id": "pr-notify-prob",
+      "name": "Notify Problem",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        780,
+        170
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Start').first().json.chatId }}",
+        "text": "={{ 'Pipeline paused (' + $('Next Stage').first().json.phase + ') at stage ' + $('Next Stage').first().json.stage + ': ' + ($('Next Stage').first().json.blocked_by || ($json.errors || []).join('; ') || 'audit giveup') }}",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "nQxyPJn2AZB39aOa",
+          "name": "Telegram Bot"
+        }
+      },
+      "webhookId": "9d5019eb-58cc-4865-b680-a2b388b8c618"
+    },
+    {
+      "id": "sticky-brief",
+      "name": "Lane Brief",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -360,
+        520
+      ],
+      "parameters": {
+        "content": "## FACTS - Brief\nmodels: OpenAI / Gemini",
+        "width": 300,
+        "height": 160
+      }
+    },
+    {
+      "id": "pr-ctx-brief",
+      "name": "Ctx Brief",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1300,
+        520
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/context",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"brief\", slug: $('Next Stage').first().json.slug, attempt: $json.nextAttempt ?? 1, issues: $json.errors ?? $json.issues ?? [] }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-ag-brief",
+      "name": "Agent Brief",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1040,
+        520
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.user }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "={{ $json.system }}"
+        }
+      }
+    },
+    {
+      "id": "pr-com-brief",
+      "name": "Commit Brief",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        520
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/commit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"brief\", slug: $('Next Stage').first().json.slug, attempt: $('Ctx Brief').first().json.attempt ?? 1, raw: $json.output ?? '' }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-rt-brief",
+      "name": "Route Brief",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        520,
+        520
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "next",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "next"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "retry",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "retry"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "fail",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "fail"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "pr-m1-brief",
+      "name": "Model Brief Primary",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        970,
+        760
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "options": {
+          "temperature": 0.4,
+          "maxTokens": 1200,
+          "timeout": 90000,
+          "maxRetries": 1
+        }
+      }
+    },
+    {
+      "id": "pr-m2-brief",
+      "name": "Model Brief Fallback",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1110,
+        760
+      ],
+      "parameters": {
+        "modelName": "models/gemini-3-flash-preview",
+        "options": {
+          "temperature": 0.4,
+          "maxOutputTokens": 1200
+        }
+      }
+    },
+    {
+      "id": "sticky-facts",
+      "name": "Lane Facts",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -360,
+        1040
+      ],
+      "parameters": {
+        "content": "## FACTS - Facts\nmodels: Gemini / OpenRouter",
+        "width": 300,
+        "height": 160
+      }
+    },
+    {
+      "id": "pr-ctx-facts",
+      "name": "Ctx Facts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        1040
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/context",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"facts\", slug: $('Next Stage').first().json.slug, attempt: $json.nextAttempt ?? 1, issues: $json.errors ?? $json.issues ?? [] }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-ag-facts",
+      "name": "Agent Facts",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        260,
+        1040
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.user }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "={{ $json.system }}"
+        }
+      }
+    },
+    {
+      "id": "pr-com-facts",
+      "name": "Commit Facts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        1040
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/commit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"facts\", slug: $('Next Stage').first().json.slug, attempt: $('Ctx Facts').first().json.attempt ?? 1, raw: $json.output ?? '' }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-rt-facts",
+      "name": "Route Facts",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        780,
+        1040
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "next",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "next"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "retry",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "retry"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "fail",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "fail"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "pr-m1-facts",
+      "name": "Model Facts Primary",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        190,
+        1280
+      ],
+      "parameters": {
+        "modelName": "models/gemini-3-flash-preview",
+        "options": {
+          "temperature": 0.2,
+          "maxOutputTokens": 2000
+        }
+      }
+    },
+    {
+      "id": "pr-m2-facts",
+      "name": "Model Facts Fallback",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        330,
+        1280
+      ],
+      "parameters": {
+        "model": "openai/gpt-4.1-mini",
+        "options": {
+          "temperature": 0.2,
+          "maxTokens": 2000,
+          "timeout": 90000,
+          "maxRetries": 1
+        }
+      }
+    },
+    {
+      "id": "sticky-fact_audit",
+      "name": "Lane Fact Audit",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -360,
+        1560
+      ],
+      "parameters": {
+        "content": "## FACTS - Fact Audit\nmodels: Groq / OpenAI",
+        "width": 300,
+        "height": 160
+      }
+    },
+    {
+      "id": "pr-ctx-fact_audit",
+      "name": "Ctx Fact Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1300,
+        1560
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/context",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"fact_audit\", slug: $('Next Stage').first().json.slug, attempt: $json.nextAttempt ?? 1, issues: $json.errors ?? $json.issues ?? [] }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-ag-fact_audit",
+      "name": "Agent Fact Audit",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1040,
+        1560
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.user }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "={{ $json.system }}"
+        }
+      }
+    },
+    {
+      "id": "pr-com-fact_audit",
+      "name": "Commit Fact Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        1560
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/commit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"fact_audit\", slug: $('Next Stage').first().json.slug, attempt: $('Ctx Fact Audit').first().json.attempt ?? 1, raw: $json.output ?? '' }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-rt-fact_audit",
+      "name": "Route Fact Audit",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        520,
+        1560
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "next",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "next"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "redo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "redo"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "retry",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "retry"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "giveup",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "giveup"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "fail",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "fail"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "pr-m1-fact_audit",
+      "name": "Model Fact Audit Primary",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        970,
+        1800
+      ],
+      "parameters": {
+        "model": "llama3-8b-8192",
+        "options": {
+          "temperature": 0.1,
+          "maxTokensToSample": 1200
+        }
+      }
+    },
+    {
+      "id": "pr-m2-fact_audit",
+      "name": "Model Fact Audit Fallback",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1110,
+        1800
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "options": {
+          "temperature": 0.1,
+          "maxTokens": 1200,
+          "timeout": 90000,
+          "maxRetries": 1
+        }
+      }
+    },
+    {
+      "id": "sticky-debate",
+      "name": "Lane Debate",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -360,
+        2080
+      ],
+      "parameters": {
+        "content": "## FACTS - Debate\nmodels: OpenAI / Gemini",
+        "width": 300,
+        "height": 160
+      }
+    },
+    {
+      "id": "pr-ctx-debate",
+      "name": "Ctx Debate",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        2080
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/context",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"debate\", slug: $('Next Stage').first().json.slug, attempt: $json.nextAttempt ?? 1, issues: $json.errors ?? $json.issues ?? [] }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-ag-debate",
+      "name": "Agent Debate",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        260,
+        2080
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.user }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "={{ $json.system }}"
+        }
+      }
+    },
+    {
+      "id": "pr-com-debate",
+      "name": "Commit Debate",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        2080
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/commit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"debate\", slug: $('Next Stage').first().json.slug, attempt: $('Ctx Debate').first().json.attempt ?? 1, raw: $json.output ?? '' }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-rt-debate",
+      "name": "Route Debate",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        780,
+        2080
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "next",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "next"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "retry",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "retry"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "fail",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "fail"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "pr-m1-debate",
+      "name": "Model Debate Primary",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        190,
+        2320
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "options": {
+          "temperature": 0.5,
+          "maxTokens": 1400,
+          "timeout": 90000,
+          "maxRetries": 1
+        }
+      }
+    },
+    {
+      "id": "pr-m2-debate",
+      "name": "Model Debate Fallback",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        330,
+        2320
+      ],
+      "parameters": {
+        "modelName": "models/gemini-3-flash-preview",
+        "options": {
+          "temperature": 0.5,
+          "maxOutputTokens": 1400
+        }
+      }
+    },
+    {
+      "id": "sticky-last_beat",
+      "name": "Lane Last Beat",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -360,
+        2600
+      ],
+      "parameters": {
+        "content": "## FACTS - Last Beat\nmodels: OpenAI / Gemini",
+        "width": 300,
+        "height": 160
+      }
+    },
+    {
+      "id": "pr-ctx-last_beat",
+      "name": "Ctx Last Beat",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1300,
+        2600
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/context",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"last_beat\", slug: $('Next Stage').first().json.slug, attempt: $json.nextAttempt ?? 1, issues: $json.errors ?? $json.issues ?? [] }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-ag-last_beat",
+      "name": "Agent Last Beat",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1040,
+        2600
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.user }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "={{ $json.system }}"
+        }
+      }
+    },
+    {
+      "id": "pr-com-last_beat",
+      "name": "Commit Last Beat",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        2600
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/commit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"last_beat\", slug: $('Next Stage').first().json.slug, attempt: $('Ctx Last Beat').first().json.attempt ?? 1, raw: $json.output ?? '' }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-rt-last_beat",
+      "name": "Route Last Beat",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        520,
+        2600
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "next",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "next"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "retry",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "retry"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "fail",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "fail"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "pr-m1-last_beat",
+      "name": "Model Last Beat Primary",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        970,
+        2840
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "options": {
+          "temperature": 0.5,
+          "maxTokens": 1400,
+          "timeout": 90000,
+          "maxRetries": 1
+        }
+      }
+    },
+    {
+      "id": "pr-m2-last_beat",
+      "name": "Model Last Beat Fallback",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1110,
+        2840
+      ],
+      "parameters": {
+        "modelName": "models/gemini-3-flash-preview",
+        "options": {
+          "temperature": 0.5,
+          "maxOutputTokens": 1400
+        }
+      }
+    },
+    {
+      "id": "sticky-hooks",
+      "name": "Lane Hooks",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -360,
+        3120
+      ],
+      "parameters": {
+        "content": "## SCRIPT - Hooks\nmodels: OpenAI / Gemini",
+        "width": 300,
+        "height": 160
+      }
+    },
+    {
+      "id": "pr-ctx-hooks",
+      "name": "Ctx Hooks",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        3120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/context",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"hooks\", slug: $('Next Stage').first().json.slug, attempt: $json.nextAttempt ?? 1, issues: $json.errors ?? $json.issues ?? [] }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-ag-hooks",
+      "name": "Agent Hooks",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        260,
+        3120
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.user }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "={{ $json.system }}"
+        }
+      }
+    },
+    {
+      "id": "pr-com-hooks",
+      "name": "Commit Hooks",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        3120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/commit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"hooks\", slug: $('Next Stage').first().json.slug, attempt: $('Ctx Hooks').first().json.attempt ?? 1, raw: $json.output ?? '' }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-rt-hooks",
+      "name": "Route Hooks",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        780,
+        3120
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "next",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "next"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "retry",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "retry"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "fail",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "fail"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "pr-m1-hooks",
+      "name": "Model Hooks Primary",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        190,
+        3360
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "options": {
+          "temperature": 0.7,
+          "maxTokens": 1400,
+          "timeout": 90000,
+          "maxRetries": 1
+        }
+      }
+    },
+    {
+      "id": "pr-m2-hooks",
+      "name": "Model Hooks Fallback",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        330,
+        3360
+      ],
+      "parameters": {
+        "modelName": "models/gemini-3-flash-preview",
+        "options": {
+          "temperature": 0.7,
+          "maxOutputTokens": 1400
+        }
+      }
+    },
+    {
+      "id": "sticky-script",
+      "name": "Lane Script",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -360,
+        3640
+      ],
+      "parameters": {
+        "content": "## SCRIPT - Script\nmodels: OpenAI / Gemini",
+        "width": 300,
+        "height": 160
+      }
+    },
+    {
+      "id": "pr-ctx-script",
+      "name": "Ctx Script",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1300,
+        3640
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/context",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"script\", slug: $('Next Stage').first().json.slug, attempt: $json.nextAttempt ?? 1, issues: $json.errors ?? $json.issues ?? [] }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-ag-script",
+      "name": "Agent Script",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1040,
+        3640
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.user }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "={{ $json.system }}"
+        }
+      }
+    },
+    {
+      "id": "pr-com-script",
+      "name": "Commit Script",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        3640
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/commit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"script\", slug: $('Next Stage').first().json.slug, attempt: $('Ctx Script').first().json.attempt ?? 1, raw: $json.output ?? '' }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-rt-script",
+      "name": "Route Script",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        520,
+        3640
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "next",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "next"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "retry",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "retry"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "fail",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "fail"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "pr-m1-script",
+      "name": "Model Script Primary",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        970,
+        3880
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "options": {
+          "temperature": 0.6,
+          "maxTokens": 1600,
+          "timeout": 90000,
+          "maxRetries": 1
+        }
+      }
+    },
+    {
+      "id": "pr-m2-script",
+      "name": "Model Script Fallback",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1110,
+        3880
+      ],
+      "parameters": {
+        "modelName": "models/gemini-3-flash-preview",
+        "options": {
+          "temperature": 0.6,
+          "maxOutputTokens": 1600
+        }
+      }
+    },
+    {
+      "id": "sticky-cues",
+      "name": "Lane Cues",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -360,
+        4160
+      ],
+      "parameters": {
+        "content": "## SCRIPT - Cues\nmodels: Gemini / OpenRouter",
+        "width": 300,
+        "height": 160
+      }
+    },
+    {
+      "id": "pr-ctx-cues",
+      "name": "Ctx Cues",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        4160
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/context",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"cues\", slug: $('Next Stage').first().json.slug, attempt: $json.nextAttempt ?? 1, issues: $json.errors ?? $json.issues ?? [] }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-ag-cues",
+      "name": "Agent Cues",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        260,
+        4160
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.user }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "={{ $json.system }}"
+        }
+      }
+    },
+    {
+      "id": "pr-com-cues",
+      "name": "Commit Cues",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        4160
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/commit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"cues\", slug: $('Next Stage').first().json.slug, attempt: $('Ctx Cues').first().json.attempt ?? 1, raw: $json.output ?? '' }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-rt-cues",
+      "name": "Route Cues",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        780,
+        4160
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "next",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "next"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "retry",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "retry"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "fail",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "fail"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "pr-m1-cues",
+      "name": "Model Cues Primary",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        190,
+        4400
+      ],
+      "parameters": {
+        "modelName": "models/gemini-3-flash-preview",
+        "options": {
+          "temperature": 0.4,
+          "maxOutputTokens": 3200
+        }
+      }
+    },
+    {
+      "id": "pr-m2-cues",
+      "name": "Model Cues Fallback",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        330,
+        4400
+      ],
+      "parameters": {
+        "model": "openai/gpt-4.1-mini",
+        "options": {
+          "temperature": 0.4,
+          "maxTokens": 3200,
+          "timeout": 90000,
+          "maxRetries": 1
+        }
+      }
+    },
+    {
+      "id": "sticky-script_audit",
+      "name": "Lane Script Audit",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -360,
+        4680
+      ],
+      "parameters": {
+        "content": "## SCRIPT - Script Audit\nmodels: Groq / OpenAI",
+        "width": 300,
+        "height": 160
+      }
+    },
+    {
+      "id": "pr-ctx-script_audit",
+      "name": "Ctx Script Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1300,
+        4680
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/context",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"script_audit\", slug: $('Next Stage').first().json.slug, attempt: $json.nextAttempt ?? 1, issues: $json.errors ?? $json.issues ?? [] }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-ag-script_audit",
+      "name": "Agent Script Audit",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1040,
+        4680
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.user }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "={{ $json.system }}"
+        }
+      }
+    },
+    {
+      "id": "pr-com-script_audit",
+      "name": "Commit Script Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        4680
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/agent/commit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ role: \"script_audit\", slug: $('Next Stage').first().json.slug, attempt: $('Ctx Script Audit').first().json.attempt ?? 1, raw: $json.output ?? '' }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "pr-rt-script_audit",
+      "name": "Route Script Audit",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        520,
+        4680
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "next",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "next"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "redo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "redo"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "retry",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "retry"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "giveup",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "giveup"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "fail",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "fail"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "pr-m1-script_audit",
+      "name": "Model Script Audit Primary",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        970,
+        4920
+      ],
+      "parameters": {
+        "model": "llama3-8b-8192",
+        "options": {
+          "temperature": 0.1,
+          "maxTokensToSample": 1600
+        }
+      }
+    },
+    {
+      "id": "pr-m2-script_audit",
+      "name": "Model Script Audit Fallback",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1110,
+        4920
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "options": {
+          "temperature": 0.1,
+          "maxTokens": 1600,
+          "timeout": 90000,
+          "maxRetries": 1
+        }
+      }
+    },
+    {
+      "id": "pr-assemble",
+      "name": "Assemble Script",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        4160
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/script/assemble",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ slug: $('Next Stage').first().json.slug }) }}",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Next Stage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Next Stage": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Notify Problem",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ensure Project",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ctx Brief",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ctx Hooks",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preview Script",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Done",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Phase 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ensure Project": {
+      "main": [
+        [
+          {
+            "node": "Next Stage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preview Script": {
+      "main": [
+        [
+          {
+            "node": "Send Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Brief Primary": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Brief",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Brief Fallback": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Brief",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Ctx Brief": {
+      "main": [
+        [
+          {
+            "node": "Agent Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Brief": {
+      "main": [
+        [
+          {
+            "node": "Commit Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit Brief": {
+      "main": [
+        [
+          {
+            "node": "Route Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Brief": {
+      "main": [
+        [
+          {
+            "node": "Ctx Facts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ctx Brief",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Facts Primary": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Facts",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Facts Fallback": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Facts",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Ctx Facts": {
+      "main": [
+        [
+          {
+            "node": "Agent Facts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Facts": {
+      "main": [
+        [
+          {
+            "node": "Commit Facts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit Facts": {
+      "main": [
+        [
+          {
+            "node": "Route Facts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Facts": {
+      "main": [
+        [
+          {
+            "node": "Ctx Fact Audit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ctx Facts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Fact Audit Primary": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Fact Audit",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Fact Audit Fallback": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Fact Audit",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Ctx Fact Audit": {
+      "main": [
+        [
+          {
+            "node": "Agent Fact Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Fact Audit": {
+      "main": [
+        [
+          {
+            "node": "Commit Fact Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit Fact Audit": {
+      "main": [
+        [
+          {
+            "node": "Route Fact Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Fact Audit": {
+      "main": [
+        [
+          {
+            "node": "Ctx Debate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ctx Facts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ctx Fact Audit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Problem",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Debate Primary": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Debate",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Debate Fallback": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Debate",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Ctx Debate": {
+      "main": [
+        [
+          {
+            "node": "Agent Debate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Debate": {
+      "main": [
+        [
+          {
+            "node": "Commit Debate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit Debate": {
+      "main": [
+        [
+          {
+            "node": "Route Debate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Debate": {
+      "main": [
+        [
+          {
+            "node": "Ctx Last Beat",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ctx Debate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Last Beat Primary": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Last Beat",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Last Beat Fallback": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Last Beat",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Ctx Last Beat": {
+      "main": [
+        [
+          {
+            "node": "Agent Last Beat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Last Beat": {
+      "main": [
+        [
+          {
+            "node": "Commit Last Beat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit Last Beat": {
+      "main": [
+        [
+          {
+            "node": "Route Last Beat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Last Beat": {
+      "main": [
+        [
+          {
+            "node": "Next Stage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ctx Last Beat",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Hooks Primary": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Hooks",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Hooks Fallback": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Hooks",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Ctx Hooks": {
+      "main": [
+        [
+          {
+            "node": "Agent Hooks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Hooks": {
+      "main": [
+        [
+          {
+            "node": "Commit Hooks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit Hooks": {
+      "main": [
+        [
+          {
+            "node": "Route Hooks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Hooks": {
+      "main": [
+        [
+          {
+            "node": "Ctx Script",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ctx Hooks",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Script Primary": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Script",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Script Fallback": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Script",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Ctx Script": {
+      "main": [
+        [
+          {
+            "node": "Agent Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Script": {
+      "main": [
+        [
+          {
+            "node": "Commit Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit Script": {
+      "main": [
+        [
+          {
+            "node": "Route Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Script": {
+      "main": [
+        [
+          {
+            "node": "Ctx Cues",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ctx Script",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Cues Primary": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Cues",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Cues Fallback": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Cues",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Ctx Cues": {
+      "main": [
+        [
+          {
+            "node": "Agent Cues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Cues": {
+      "main": [
+        [
+          {
+            "node": "Commit Cues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit Cues": {
+      "main": [
+        [
+          {
+            "node": "Route Cues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Cues": {
+      "main": [
+        [
+          {
+            "node": "Assemble Script",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ctx Cues",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Script Audit Primary": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Script Audit",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Script Audit Fallback": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Script Audit",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Ctx Script Audit": {
+      "main": [
+        [
+          {
+            "node": "Agent Script Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Script Audit": {
+      "main": [
+        [
+          {
+            "node": "Commit Script Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit Script Audit": {
+      "main": [
+        [
+          {
+            "node": "Route Script Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Script Audit": {
+      "main": [
+        [
+          {
+            "node": "Next Stage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ctx Script",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ctx Script Audit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Problem",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assemble Script": {
+      "main": [
+        [
+          {
+            "node": "Ctx Script Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "errorWorkflow": "og21jKRAP0a58Dcl",
+    "timezone": "Asia/Kolkata",
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": null,
+  "meta": null,
+  "tags": [
+    {
+      "id": "ewONlpxQ5yyZSv7I",
+      "name": "yt-flow",
+      "createdAt": "2026-12-06T13:21:04.187Z",
+      "updatedAt": "2026-12-06T13:21:04.187Z"
+    }
+  ],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "xyrLfK3KH9ZYGZY4",
+      "projectId": "tfKI6pEfMpaHJ7wg",
+      "project": {
+        "id": "tfKI6pEfMpaHJ7wg",
+        "name": "Abhijeet Lahade <abhijeetlahade90619@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "customTelemetryTags": [],
+        "creatorId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
+        "createdAt": "2026-12-06T08:05:24.073Z",
+        "updatedAt": "2026-12-06T08:06:42.004Z"
+      },
+      "createdAt": "2026-12-06T18:05:38.278Z",
+      "updatedAt": "2026-12-06T18:05:38.278Z"
+    }
+  ],
+  "activeVersion": null,
+  "parentFolder": null
+}
