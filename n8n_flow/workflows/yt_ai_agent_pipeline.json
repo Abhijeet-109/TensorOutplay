@@ -5,10 +5,10 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-07T19:54:21.834Z",
-  "updatedAt": "2026-12-07T19:54:21.834Z",
+  "updatedAt": "2026-12-07T19:57:55.059Z",
   "isArchived": false,
-  "versionId": "8c3d7a26-0891-4e1e-aa23-cc49cbb7615d",
-  "versionCounter": 1,
+  "versionId": "ac33e82c-2d29-4091-98b3-780281b5cbe9",
+  "versionCounter": 3,
   "sourceWorkflowId": null,
   "triggerCount": 0,
   "nodes": [
@@ -18,13 +18,13 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -340,
+        -300,
         0
       ],
       "parameters": {
-        "content": "## ROW 1 (L -> R)\nStart, Research & Topic Approval",
-        "width": 280,
-        "height": 140
+        "content": "### 1. Research (L→R)",
+        "width": 220,
+        "height": 72
       }
     },
     {
@@ -33,13 +33,13 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -340,
-        340
+        -300,
+        480
       ],
       "parameters": {
-        "content": "## ROW 2 (R -> L)\nGate 1, Hook Director & Script Writer",
-        "width": 280,
-        "height": 140
+        "content": "### 2. Gate 1 & Script (R→L)",
+        "width": 220,
+        "height": 72
       }
     },
     {
@@ -48,13 +48,13 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -340,
-        680
+        -300,
+        960
       ],
       "parameters": {
-        "content": "## ROW 3 (L -> R)\nGate 2, Script Approval & Storyboard",
-        "width": 280,
-        "height": 140
+        "content": "### 3. Gate 2 & Board (L→R)",
+        "width": 220,
+        "height": 72
       }
     },
     {
@@ -63,13 +63,13 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -340,
-        1020
+        -300,
+        1440
       ],
       "parameters": {
-        "content": "## ROW 4 (R -> L)\nAsset Manager, Creator, Micro-Detail & Asset Gate",
-        "width": 280,
-        "height": 140
+        "content": "### 4. Assets (R→L)",
+        "width": 220,
+        "height": 72
       }
     },
     {
@@ -78,13 +78,13 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -340,
-        1360
+        -300,
+        1920
       ],
       "parameters": {
-        "content": "## ROW 5 (L -> R)\nFinal Production Handoff",
-        "width": 280,
-        "height": 140
+        "content": "### 5. Handoff (L→R)",
+        "width": 220,
+        "height": 72
       }
     },
     {
@@ -106,7 +106,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        280,
+        480,
         0
       ],
       "parameters": {
@@ -186,7 +186,7 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        560,
+        960,
         0
       ],
       "parameters": {
@@ -202,7 +202,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "46790612-f692-4683-94c4-c13a82844d1c"
+      "webhookId": "f742dcaf-ce6d-423f-9488-b6c155c50f91"
     },
     {
       "id": "ap-research",
@@ -210,7 +210,7 @@
       "type": "n8n-nodes-base.messageAnAgent",
       "typeVersion": 3.1,
       "position": [
-        840,
+        1440,
         0
       ],
       "parameters": {
@@ -233,7 +233,7 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1120,
+        1920,
         0
       ],
       "parameters": {
@@ -257,7 +257,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "e5a7f9fa-85c1-48e5-ad76-faf05f81de7c"
+      "webhookId": "86b374fc-a306-4a1e-842c-f726ca962594"
     },
     {
       "id": "ap-topic-ok",
@@ -265,8 +265,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1120,
-        340
+        1920,
+        480
       ],
       "parameters": {
         "conditions": {
@@ -297,8 +297,8 @@
       "type": "n8n-nodes-base.messageAnAgent",
       "typeVersion": 3.1,
       "position": [
-        840,
-        340
+        1440,
+        480
       ],
       "parameters": {
         "agentId": {
@@ -320,8 +320,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        560,
-        340
+        960,
+        480
       ],
       "parameters": {
         "conditions": {
@@ -352,8 +352,8 @@
       "type": "n8n-nodes-base.messageAnAgent",
       "typeVersion": 3.1,
       "position": [
-        280,
-        340
+        480,
+        480
       ],
       "parameters": {
         "agentId": {
@@ -376,7 +376,7 @@
       "typeVersion": 3.1,
       "position": [
         0,
-        340
+        480
       ],
       "parameters": {
         "agentId": {
@@ -399,7 +399,7 @@
       "typeVersion": 3.1,
       "position": [
         0,
-        680
+        960
       ],
       "parameters": {
         "agentId": {
@@ -421,8 +421,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        280,
-        680
+        480,
+        960
       ],
       "parameters": {
         "conditions": {
@@ -453,8 +453,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        560,
-        680
+        960,
+        960
       ],
       "parameters": {
         "resource": "message",
@@ -477,7 +477,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "024bf0c0-2474-455a-a86b-b7c1105f8ec4"
+      "webhookId": "b943d876-21fe-49ec-868f-1dc02e31af93"
     },
     {
       "id": "ap-script-ok",
@@ -485,8 +485,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        840,
-        680
+        1440,
+        960
       ],
       "parameters": {
         "conditions": {
@@ -517,8 +517,8 @@
       "type": "n8n-nodes-base.messageAnAgent",
       "typeVersion": 3.1,
       "position": [
-        1120,
-        680
+        1920,
+        960
       ],
       "parameters": {
         "agentId": {
@@ -540,8 +540,8 @@
       "type": "n8n-nodes-base.messageAnAgent",
       "typeVersion": 3.1,
       "position": [
-        1120,
-        1020
+        1920,
+        1440
       ],
       "parameters": {
         "agentId": {
@@ -563,8 +563,8 @@
       "type": "n8n-nodes-base.messageAnAgent",
       "typeVersion": 3.1,
       "position": [
-        840,
-        1020
+        1440,
+        1440
       ],
       "parameters": {
         "agentId": {
@@ -586,8 +586,8 @@
       "type": "n8n-nodes-base.messageAnAgent",
       "typeVersion": 3.1,
       "position": [
-        560,
-        1020
+        960,
+        1440
       ],
       "parameters": {
         "agentId": {
@@ -609,8 +609,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        280,
-        1020
+        480,
+        1440
       ],
       "parameters": {
         "resource": "message",
@@ -633,7 +633,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "762bbfd3-cf59-4bab-9d33-6f8fb1f850f4"
+      "webhookId": "dc58908d-02df-4432-a491-a89ef75ca339"
     },
     {
       "id": "ap-asset-ok",
@@ -642,7 +642,7 @@
       "typeVersion": 2.2,
       "position": [
         0,
-        1020
+        1440
       ],
       "parameters": {
         "conditions": {
@@ -674,7 +674,7 @@
       "typeVersion": 1.2,
       "position": [
         0,
-        1360
+        1920
       ],
       "parameters": {
         "resource": "message",
@@ -689,7 +689,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "5e8ea2d6-0b95-44ba-bd8f-30865c08c425"
+      "webhookId": "9d223089-c5bd-4a12-bc5b-e3978d1de35a"
     },
     {
       "id": "ap-handoff",
@@ -697,8 +697,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        280,
-        1360
+        480,
+        1920
       ],
       "parameters": {
         "mode": "manual",
@@ -783,8 +783,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1120,
-        490
+        1920,
+        700
       ],
       "parameters": {
         "mode": "manual",
@@ -815,8 +815,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        560,
-        490
+        960,
+        700
       ],
       "parameters": {
         "conditions": {
@@ -847,8 +847,8 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        800,
-        490
+        1220,
+        700
       ],
       "parameters": {
         "errorType": "errorMessage",
@@ -861,8 +861,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        280,
-        830
+        480,
+        1180
       ],
       "parameters": {
         "conditions": {
@@ -893,8 +893,8 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        520,
-        830
+        740,
+        1180
       ],
       "parameters": {
         "errorType": "errorMessage",
@@ -907,8 +907,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        840,
-        830
+        1440,
+        1180
       ],
       "parameters": {
         "mode": "manual",
@@ -940,7 +940,7 @@
       "typeVersion": 3.4,
       "position": [
         0,
-        1170
+        1660
       ],
       "parameters": {
         "mode": "manual",
@@ -1302,32 +1302,12 @@
     "errorWorkflow": "og21jKRAP0a58Dcl",
     "timezone": "Asia/Kolkata",
     "executionOrder": "v1",
-    "availableInMCP": true
+    "availableInMCP": true,
+    "binaryMode": "separate"
   },
   "staticData": null,
-  "pinData": null,
+  "pinData": {},
   "meta": null,
   "tags": [],
-  "shared": [
-    {
-      "role": "workflow:owner",
-      "workflowId": "R2fVcVbINjqSmipi",
-      "projectId": "tfKI6pEfMpaHJ7wg",
-      "project": {
-        "id": "tfKI6pEfMpaHJ7wg",
-        "name": "Abhijeet Lahade <abhijeetlahade90619@gmail.com>",
-        "type": "personal",
-        "icon": null,
-        "description": null,
-        "customTelemetryTags": [],
-        "creatorId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
-        "createdAt": "2026-12-06T08:05:24.073Z",
-        "updatedAt": "2026-12-06T08:06:42.004Z"
-      },
-      "createdAt": "2026-12-07T19:54:21.850Z",
-      "updatedAt": "2026-12-07T19:54:21.850Z"
-    }
-  ],
-  "activeVersion": null,
-  "parentFolder": null
+  "activeVersion": null
 }

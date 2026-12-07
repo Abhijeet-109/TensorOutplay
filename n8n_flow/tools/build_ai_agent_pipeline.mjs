@@ -22,8 +22,8 @@ const AGENTS = {
 };
 
 const COLS = 5;
-const DX = 280;
-const DY = 340;
+const DX = 480;
+const DY = 480;
 
 function snakePos(i) {
   const row = Math.floor(i / COLS);
@@ -177,13 +177,13 @@ function buildWorkflow() {
   const nodes = [];
   const conns = {};
 
-  // Left-gutter row labels
+  // Left-gutter row labels (compact, few words)
   const rowLabels = [
-    'ROW 1 (L -> R)\nStart, Research & Topic Approval',
-    'ROW 2 (R -> L)\nGate 1, Hook Director & Script Writer',
-    'ROW 3 (L -> R)\nGate 2, Script Approval & Storyboard',
-    'ROW 4 (R -> L)\nAsset Manager, Creator, Micro-Detail & Asset Gate',
-    'ROW 5 (L -> R)\nFinal Production Handoff',
+    '1. Research (L→R)',
+    '2. Gate 1 & Script (R→L)',
+    '3. Gate 2 & Board (L→R)',
+    '4. Assets (R→L)',
+    '5. Handoff (L→R)',
   ];
   rowLabels.forEach((txt, r) => {
     nodes.push({
@@ -191,8 +191,8 @@ function buildWorkflow() {
       name: `Row ${r + 1}`,
       type: 'n8n-nodes-base.stickyNote',
       typeVersion: 1,
-      position: [-340, r * DY],
-      parameters: { content: `## ${txt}`, width: 280, height: 140 },
+      position: [-300, r * DY],
+      parameters: { content: `### ${txt}`, width: 220, height: 72 },
     });
   });
 
@@ -286,29 +286,29 @@ function buildWorkflow() {
 
   const sideNodes = [
     // Topic rejected -> retry Research (with bounded check)
-    setNode('ap-topic-fb', 'Prepare Topic Revision', [pTopicOk[0], pTopicOk[1] + 150], [
+    setNode('ap-topic-fb', 'Prepare Topic Revision', [pTopicOk[0], pTopicOk[1] + 220], [
       { name: 'researchFeedback', value: "={{ $json.data?.feedback || $json.feedback || 'Topic rejected by owner. Propose a stronger angle.' }}", type: 'string' },
       { name: 'gate1Retries', value: "={{ ($('Init Production').first().json.gate1Retries || 0) + 1 }}", type: 'number' },
     ], true),
     // Gate 1 rejected -> bounded retry check -> Research or Stop
-    ifNode('ap-g1-retry', 'Gate 1 Retry < Max?', [pG1Ok[0], pG1Ok[1] + 150],
+    ifNode('ap-g1-retry', 'Gate 1 Retry < Max?', [pG1Ok[0], pG1Ok[1] + 220],
       "={{ $('Init Production').first().json.gate1Retries }}",
       "={{ $('Init Production').first().json.maxRetries }}", 'lt', 'number'),
-    stopErrorNode('ap-g1-stop', 'Stop Gate 1 Limit', [pG1Ok[0] + 240, pG1Ok[1] + 150],
+    stopErrorNode('ap-g1-stop', 'Stop Gate 1 Limit', [pG1Ok[0] + 260, pG1Ok[1] + 220],
       "={{ $('Init Production').first().json.productionId + ' | Fact Verification Gate 1 | Retry limit reached' }}"),
     // Gate 2 rejected -> bounded retry check -> Script Writer or Stop
-    ifNode('ap-g2-retry', 'Gate 2 Retry < Max?', [pG2Ok[0], pG2Ok[1] + 150],
+    ifNode('ap-g2-retry', 'Gate 2 Retry < Max?', [pG2Ok[0], pG2Ok[1] + 220],
       "={{ $('Init Production').first().json.gate2Retries }}",
       "={{ $('Init Production').first().json.maxRetries }}", 'lt', 'number'),
-    stopErrorNode('ap-g2-stop', 'Stop Gate 2 Limit', [pG2Ok[0] + 240, pG2Ok[1] + 150],
+    stopErrorNode('ap-g2-stop', 'Stop Gate 2 Limit', [pG2Ok[0] + 260, pG2Ok[1] + 220],
       "={{ $('Init Production').first().json.productionId + ' | Fact Verification Gate 2 | Retry limit reached' }}"),
     // Script rejected by human -> Script Writer with feedback
-    setNode('ap-script-fb', 'Prepare Script Revision', [pScriptOk[0], pScriptOk[1] + 150], [
+    setNode('ap-script-fb', 'Prepare Script Revision', [pScriptOk[0], pScriptOk[1] + 220], [
       { name: 'scriptFeedback', value: "={{ $json.data?.feedback || $json.feedback || 'Owner requested script revision.' }}", type: 'string' },
       { name: 'gate2Retries', value: "={{ ($('Init Production').first().json.gate2Retries || 0) + 1 }}", type: 'number' },
     ], true),
     // Assets rejected by human -> Asset Creator with feedback
-    setNode('ap-asset-fb', 'Prepare Asset Revision', [pAssetOk[0], pAssetOk[1] + 150], [
+    setNode('ap-asset-fb', 'Prepare Asset Revision', [pAssetOk[0], pAssetOk[1] + 220], [
       { name: 'assetFeedback', value: "={{ $json.data?.feedback || $json.feedback || 'Owner requested visual asset changes.' }}", type: 'string' },
     ], true),
   ];
@@ -383,10 +383,10 @@ async function main() {
   }
 
   const wf = buildWorkflow();
-  const res = await api('POST', '/workflows', wf);
-  if (!res.ok) throw new Error(`POST failed: ${res.status} ${res.text}`);
+  const res = await api('PUT', '/workflows/R2fVcVbINjqSmipi', wf);
+  if (!res.ok) throw new Error(`PUT failed: ${res.status} ${res.text}`);
   const created = res.data;
-  console.log('Created:', created.name, '=> ID:', created.id, 'nodes:', created.nodes.length, 'active:', created.active);
+  console.log('Updated:', created.name, '=> ID:', created.id, 'nodes:', created.nodes.length, 'active:', created.active);
 
   // Verify all 8 agents invoked via Message an Agent (and Fact Verification twice)
   const maNodes = created.nodes.filter((n) => n.type === 'n8n-nodes-base.messageAnAgent');
