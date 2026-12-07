@@ -1,0 +1,1333 @@
+{
+  "id": "R2fVcVbINjqSmipi",
+  "name": "YT - AI Agent Pipeline",
+  "description": null,
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-07T19:54:21.834Z",
+  "updatedAt": "2026-12-07T19:54:21.834Z",
+  "isArchived": false,
+  "versionId": "8c3d7a26-0891-4e1e-aa23-cc49cbb7615d",
+  "versionCounter": 1,
+  "sourceWorkflowId": null,
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "id": "ap-sticky-0",
+      "name": "Row 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -340,
+        0
+      ],
+      "parameters": {
+        "content": "## ROW 1 (L -> R)\nStart, Research & Topic Approval",
+        "width": 280,
+        "height": 140
+      }
+    },
+    {
+      "id": "ap-sticky-1",
+      "name": "Row 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -340,
+        340
+      ],
+      "parameters": {
+        "content": "## ROW 2 (R -> L)\nGate 1, Hook Director & Script Writer",
+        "width": 280,
+        "height": 140
+      }
+    },
+    {
+      "id": "ap-sticky-2",
+      "name": "Row 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -340,
+        680
+      ],
+      "parameters": {
+        "content": "## ROW 3 (L -> R)\nGate 2, Script Approval & Storyboard",
+        "width": 280,
+        "height": 140
+      }
+    },
+    {
+      "id": "ap-sticky-3",
+      "name": "Row 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -340,
+        1020
+      ],
+      "parameters": {
+        "content": "## ROW 4 (R -> L)\nAsset Manager, Creator, Micro-Detail & Asset Gate",
+        "width": 280,
+        "height": 140
+      }
+    },
+    {
+      "id": "ap-sticky-4",
+      "name": "Row 5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -340,
+        1360
+      ],
+      "parameters": {
+        "content": "## ROW 5 (L -> R)\nFinal Production Handoff",
+        "width": 280,
+        "height": 140
+      }
+    },
+    {
+      "id": "ap-start",
+      "name": "Start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "ap-init",
+      "name": "Init Production",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        280,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ap-init-a-0",
+              "name": "productionId",
+              "value": "={{ $json.productionId || ('prod-' + $now.toFormat('yyyyMMdd-HHmmss')) }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-init-a-1",
+              "name": "topic",
+              "value": "={{ $json.topic || 'Untitled Topic' }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-init-a-2",
+              "name": "chatId",
+              "value": "={{ $json.chatId ?? 1506559474 }}",
+              "type": "number"
+            },
+            {
+              "id": "ap-init-a-3",
+              "name": "gate1Retries",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "ap-init-a-4",
+              "name": "gate2Retries",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "ap-init-a-5",
+              "name": "assetRetries",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "ap-init-a-6",
+              "name": "maxRetries",
+              "value": 3,
+              "type": "number"
+            },
+            {
+              "id": "ap-init-a-7",
+              "name": "researchFeedback",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "ap-init-a-8",
+              "name": "scriptFeedback",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "ap-init-a-9",
+              "name": "assetFeedback",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ap-notify-start",
+      "name": "Notify Production Started",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        560,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Init Production').first().json.chatId }}",
+        "text": "={{ $('Init Production').first().json.productionId + ' | Intake | Started | Research Agent\\nTopic: ' + $('Init Production').first().json.topic }}",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "nQxyPJn2AZB39aOa",
+          "name": "Telegram Bot"
+        }
+      },
+      "webhookId": "46790612-f692-4683-94c4-c13a82844d1c"
+    },
+    {
+      "id": "ap-research",
+      "name": "Research Agent",
+      "type": "n8n-nodes-base.messageAnAgent",
+      "typeVersion": 3.1,
+      "position": [
+        840,
+        0
+      ],
+      "parameters": {
+        "agentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "Hk3Omz9IGSXH1Ydw",
+          "cachedResultName": "Research Agent"
+        },
+        "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\nFeedback/Corrections: ' + ($json.researchFeedback || $('Init Production').first().json.researchFeedback || 'None') + '\\nReturn structured research with claims, numbers, units, sources, and story angles.' }}",
+        "advanced": {
+          "enableStreaming": false,
+          "allowOtherNodesData": true
+        }
+      }
+    },
+    {
+      "id": "ap-topic-wait",
+      "name": "Telegram: Topic Approval",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1120,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendAndWait",
+        "chatId": "={{ $('Init Production').first().json.chatId }}",
+        "message": "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Topic Selection Approval\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nResearch Preview:\\n' + String($json.output || $json.text || '').slice(0, 1500) + '\\n\\nApprove this topic & research angle?' }}",
+        "responseType": "approval",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Approve",
+            "disapproveLabel": "Reject / Request Changes"
+          }
+        },
+        "options": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "nQxyPJn2AZB39aOa",
+          "name": "Telegram Bot"
+        }
+      },
+      "webhookId": "e5a7f9fa-85c1-48e5-ad76-faf05f81de7c"
+    },
+    {
+      "id": "ap-topic-ok",
+      "name": "Topic Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        340
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "ap-topic-ok-c0",
+              "leftValue": "={{ $json.data?.approved ?? $json.approved ?? false }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ap-gate1",
+      "name": "Fact Verification Agent (Gate 1)",
+      "type": "n8n-nodes-base.messageAnAgent",
+      "typeVersion": 3.1,
+      "position": [
+        840,
+        340
+      ],
+      "parameters": {
+        "agentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "iyLmg4KR5cNSwLCi",
+          "cachedResultName": "Fact Verification Agent"
+        },
+        "message": "={{ 'GATE 1 - RESEARCH VERIFICATION\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerify every claim in this research package independently. Start response with APPROVED or REJECTED and list verified claims vs flagged claims:\\n\\n' + ($('Research Agent').first().json.output || $('Research Agent').first().json.text || '') }}",
+        "advanced": {
+          "enableStreaming": false,
+          "allowOtherNodesData": true
+        }
+      }
+    },
+    {
+      "id": "ap-g1-ok",
+      "name": "Gate 1 Passed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        340
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "ap-g1-ok-c0",
+              "leftValue": "={{ /^\\s*APPROVED\\b/i.test(String($json.output || $json.text || '')) }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ap-hook",
+      "name": "Hook Director",
+      "type": "n8n-nodes-base.messageAnAgent",
+      "typeVersion": 3.1,
+      "position": [
+        280,
+        340
+      ],
+      "parameters": {
+        "agentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "RX8fa174OKcqhv4y",
+          "cachedResultName": "Hook Director"
+        },
+        "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Research:\\n' + ($('Research Agent').first().json.output || $('Research Agent').first().json.text || '') + '\\n\\nVerified Claims (Gate 1):\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') }}",
+        "advanced": {
+          "enableStreaming": false,
+          "allowOtherNodesData": true
+        }
+      }
+    },
+    {
+      "id": "ap-script",
+      "name": "Script Writer Agent",
+      "type": "n8n-nodes-base.messageAnAgent",
+      "typeVersion": 3.1,
+      "position": [
+        0,
+        340
+      ],
+      "parameters": {
+        "agentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "LyVoGScIeyR95Yd4",
+          "cachedResultName": "Script Writer Agent"
+        },
+        "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerified Claims (Gate 1):\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') + '\\n\\nHook Director Handoff:\\n' + ($('Hook Director').first().json.output || $('Hook Director').first().json.text || '') + '\\n\\nRevision Feedback:\\n' + ($json.scriptFeedback || $('Init Production').first().json.scriptFeedback || 'None') }}",
+        "advanced": {
+          "enableStreaming": false,
+          "allowOtherNodesData": true
+        }
+      }
+    },
+    {
+      "id": "ap-gate2",
+      "name": "Fact Verification Agent (Gate 2)",
+      "type": "n8n-nodes-base.messageAnAgent",
+      "typeVersion": 3.1,
+      "position": [
+        0,
+        680
+      ],
+      "parameters": {
+        "agentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "iyLmg4KR5cNSwLCi",
+          "cachedResultName": "Fact Verification Agent"
+        },
+        "message": "={{ 'GATE 2 - COMPLETED SCRIPT VERIFICATION (LINE BY LINE)\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerified Facts (Gate 1):\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') + '\\n\\nCompleted Script to Verify:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nStart response with APPROVED or REJECTED and list any flagged claims and corrections.' }}",
+        "advanced": {
+          "enableStreaming": false,
+          "allowOtherNodesData": true
+        }
+      }
+    },
+    {
+      "id": "ap-g2-ok",
+      "name": "Gate 2 Passed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        280,
+        680
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "ap-g2-ok-c0",
+              "leftValue": "={{ /^\\s*APPROVED\\b/i.test(String($json.output || $json.text || '')) }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ap-script-wait",
+      "name": "Telegram: Script Approval",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        560,
+        680
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendAndWait",
+        "chatId": "={{ $('Init Production').first().json.chatId }}",
+        "message": "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Completed Script Approval (Gate 2 Passed)\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nScript Preview:\\n' + String($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '').slice(0, 2000) + '\\n\\nApprove this script?' }}",
+        "responseType": "approval",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Approve",
+            "disapproveLabel": "Reject / Request Changes"
+          }
+        },
+        "options": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "nQxyPJn2AZB39aOa",
+          "name": "Telegram Bot"
+        }
+      },
+      "webhookId": "024bf0c0-2474-455a-a86b-b7c1105f8ec4"
+    },
+    {
+      "id": "ap-script-ok",
+      "name": "Script Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        840,
+        680
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "ap-script-ok-c0",
+              "leftValue": "={{ $json.data?.approved ?? $json.approved ?? false }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ap-storyboard",
+      "name": "Storyboard Director",
+      "type": "n8n-nodes-base.messageAnAgent",
+      "typeVersion": 3.1,
+      "position": [
+        1120,
+        680
+      ],
+      "parameters": {
+        "agentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "2Fp51LdyVLxuAvg6",
+          "cachedResultName": "Storyboard Director Agent"
+        },
+        "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Script:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nVerified Claims:\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') + '\\n\\nHook Director Handoff:\\n' + ($('Hook Director').first().json.output || $('Hook Director').first().json.text || '') }}",
+        "advanced": {
+          "enableStreaming": false,
+          "allowOtherNodesData": true
+        }
+      }
+    },
+    {
+      "id": "ap-asset-mgr",
+      "name": "Asset Manager Agent",
+      "type": "n8n-nodes-base.messageAnAgent",
+      "typeVersion": 3.1,
+      "position": [
+        1120,
+        1020
+      ],
+      "parameters": {
+        "agentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "Gv4n73CI3GdB6ZUA",
+          "cachedResultName": "Asset Manager Agent"
+        },
+        "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Storyboard (preserve all shot IDs & scene references):\\n' + ($('Storyboard Director').first().json.output || $('Storyboard Director').first().json.text || '') }}",
+        "advanced": {
+          "enableStreaming": false,
+          "allowOtherNodesData": true
+        }
+      }
+    },
+    {
+      "id": "ap-asset-creator",
+      "name": "Asset Creator Agent",
+      "type": "n8n-nodes-base.messageAnAgent",
+      "typeVersion": 3.1,
+      "position": [
+        840,
+        1020
+      ],
+      "parameters": {
+        "agentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "4jAVqsmY7ZGWdojM",
+          "cachedResultName": "Asset Creator Agent"
+        },
+        "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Storyboard:\\n' + ($('Storyboard Director').first().json.output || $('Storyboard Director').first().json.text || '') + '\\n\\nAsset Manager Manifest & IDs:\\n' + ($('Asset Manager Agent').first().json.output || $('Asset Manager Agent').first().json.text || '') + '\\n\\nRevision Feedback:\\n' + ($json.assetFeedback || $('Init Production').first().json.assetFeedback || 'None') }}",
+        "advanced": {
+          "enableStreaming": false,
+          "allowOtherNodesData": true
+        }
+      }
+    },
+    {
+      "id": "ap-micro",
+      "name": "Micro-Detailing Agent",
+      "type": "n8n-nodes-base.messageAnAgent",
+      "typeVersion": 3.1,
+      "position": [
+        560,
+        1020
+      ],
+      "parameters": {
+        "agentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "omIhueKyhWtdg0wU",
+          "cachedResultName": "Micro-Detailing Agent"
+        },
+        "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nAsset Manager IDs:\\n' + ($('Asset Manager Agent').first().json.output || $('Asset Manager Agent').first().json.text || '') + '\\n\\nCreated Assets:\\n' + ($('Asset Creator Agent').first().json.output || $('Asset Creator Agent').first().json.text || '') }}",
+        "advanced": {
+          "enableStreaming": false,
+          "allowOtherNodesData": true
+        }
+      }
+    },
+    {
+      "id": "ap-asset-wait",
+      "name": "Telegram: Final Asset Approval",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        280,
+        1020
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendAndWait",
+        "chatId": "={{ $('Init Production').first().json.chatId }}",
+        "message": "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Final Visual Asset Handoff Approval\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nMicro-Detailing Preview:\\n' + String($('Micro-Detailing Agent').first().json.output || $('Micro-Detailing Agent').first().json.text || '').slice(0, 1800) + '\\n\\nApprove final visual assets?' }}",
+        "responseType": "approval",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Approve",
+            "disapproveLabel": "Reject / Request Changes"
+          }
+        },
+        "options": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "nQxyPJn2AZB39aOa",
+          "name": "Telegram Bot"
+        }
+      },
+      "webhookId": "762bbfd3-cf59-4bab-9d33-6f8fb1f850f4"
+    },
+    {
+      "id": "ap-asset-ok",
+      "name": "Assets Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        1020
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "ap-asset-ok-c0",
+              "leftValue": "={{ $json.data?.approved ?? $json.approved ?? false }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ap-notify-done",
+      "name": "Notify Handoff Complete",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        1360
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Init Production').first().json.chatId }}",
+        "text": "={{ $('Init Production').first().json.chatId }}",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "nQxyPJn2AZB39aOa",
+          "name": "Telegram Bot"
+        }
+      },
+      "webhookId": "5e8ea2d6-0b95-44ba-bd8f-30865c08c425"
+    },
+    {
+      "id": "ap-handoff",
+      "name": "Final Production Handoff",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        280,
+        1360
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ap-handoff-a-0",
+              "name": "productionId",
+              "value": "={{ $('Init Production').first().json.productionId }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-handoff-a-1",
+              "name": "topic",
+              "value": "={{ $('Init Production').first().json.topic }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-handoff-a-2",
+              "name": "approvedResearch",
+              "value": "={{ $('Research Agent').first().json.output || $('Research Agent').first().json.text || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-handoff-a-3",
+              "name": "verifiedClaims",
+              "value": "={{ $('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-handoff-a-4",
+              "name": "hookHandoff",
+              "value": "={{ $('Hook Director').first().json.output || $('Hook Director').first().json.text || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-handoff-a-5",
+              "name": "approvedScript",
+              "value": "={{ $('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-handoff-a-6",
+              "name": "gate2Verification",
+              "value": "={{ $('Fact Verification Agent (Gate 2)').first().json.output || $('Fact Verification Agent (Gate 2)').first().json.text || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-handoff-a-7",
+              "name": "approvedStoryboard",
+              "value": "={{ $('Storyboard Director').first().json.output || $('Storyboard Director').first().json.text || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-handoff-a-8",
+              "name": "assetManifest",
+              "value": "={{ $('Asset Manager Agent').first().json.output || $('Asset Manager Agent').first().json.text || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-handoff-a-9",
+              "name": "createdAssets",
+              "value": "={{ $('Asset Creator Agent').first().json.output || $('Asset Creator Agent').first().json.text || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-handoff-a-10",
+              "name": "microDetailingResults",
+              "value": "={{ $('Micro-Detailing Agent').first().json.output || $('Micro-Detailing Agent').first().json.text || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ap-topic-fb",
+      "name": "Prepare Topic Revision",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1120,
+        490
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ap-topic-fb-a-0",
+              "name": "researchFeedback",
+              "value": "={{ $json.data?.feedback || $json.feedback || 'Topic rejected by owner. Propose a stronger angle.' }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-topic-fb-a-1",
+              "name": "gate1Retries",
+              "value": "={{ ($('Init Production').first().json.gate1Retries || 0) + 1 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ap-g1-retry",
+      "name": "Gate 1 Retry < Max?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        490
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "ap-g1-retry-c0",
+              "leftValue": "={{ $('Init Production').first().json.gate1Retries }}",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              },
+              "rightValue": "={{ $('Init Production').first().json.maxRetries }}"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ap-g1-stop",
+      "name": "Stop Gate 1 Limit",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        800,
+        490
+      ],
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "={{ $('Init Production').first().json.productionId + ' | Fact Verification Gate 1 | Retry limit reached' }}"
+      }
+    },
+    {
+      "id": "ap-g2-retry",
+      "name": "Gate 2 Retry < Max?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        280,
+        830
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "ap-g2-retry-c0",
+              "leftValue": "={{ $('Init Production').first().json.gate2Retries }}",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              },
+              "rightValue": "={{ $('Init Production').first().json.maxRetries }}"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ap-g2-stop",
+      "name": "Stop Gate 2 Limit",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        520,
+        830
+      ],
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "={{ $('Init Production').first().json.productionId + ' | Fact Verification Gate 2 | Retry limit reached' }}"
+      }
+    },
+    {
+      "id": "ap-script-fb",
+      "name": "Prepare Script Revision",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        840,
+        830
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ap-script-fb-a-0",
+              "name": "scriptFeedback",
+              "value": "={{ $json.data?.feedback || $json.feedback || 'Owner requested script revision.' }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-script-fb-a-1",
+              "name": "gate2Retries",
+              "value": "={{ ($('Init Production').first().json.gate2Retries || 0) + 1 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ap-asset-fb",
+      "name": "Prepare Asset Revision",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        1170
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ap-asset-fb-a-0",
+              "name": "assetFeedback",
+              "value": "={{ $json.data?.feedback || $json.feedback || 'Owner requested visual asset changes.' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Init Production",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Init Production": {
+      "main": [
+        [
+          {
+            "node": "Notify Production Started",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Production Started": {
+      "main": [
+        [
+          {
+            "node": "Research Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research Agent": {
+      "main": [
+        [
+          {
+            "node": "Telegram: Topic Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram: Topic Approval": {
+      "main": [
+        [
+          {
+            "node": "Topic Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Topic Approved?": {
+      "main": [
+        [
+          {
+            "node": "Fact Verification Agent (Gate 1)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Topic Revision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Topic Revision": {
+      "main": [
+        [
+          {
+            "node": "Research Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fact Verification Agent (Gate 1)": {
+      "main": [
+        [
+          {
+            "node": "Gate 1 Passed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate 1 Passed?": {
+      "main": [
+        [
+          {
+            "node": "Hook Director",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gate 1 Retry < Max?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate 1 Retry < Max?": {
+      "main": [
+        [
+          {
+            "node": "Research Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop Gate 1 Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hook Director": {
+      "main": [
+        [
+          {
+            "node": "Script Writer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Script Writer Agent": {
+      "main": [
+        [
+          {
+            "node": "Fact Verification Agent (Gate 2)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fact Verification Agent (Gate 2)": {
+      "main": [
+        [
+          {
+            "node": "Gate 2 Passed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate 2 Passed?": {
+      "main": [
+        [
+          {
+            "node": "Telegram: Script Approval",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gate 2 Retry < Max?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate 2 Retry < Max?": {
+      "main": [
+        [
+          {
+            "node": "Script Writer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop Gate 2 Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram: Script Approval": {
+      "main": [
+        [
+          {
+            "node": "Script Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Script Approved?": {
+      "main": [
+        [
+          {
+            "node": "Storyboard Director",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Script Revision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Script Revision": {
+      "main": [
+        [
+          {
+            "node": "Script Writer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Storyboard Director": {
+      "main": [
+        [
+          {
+            "node": "Asset Manager Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Asset Manager Agent": {
+      "main": [
+        [
+          {
+            "node": "Asset Creator Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Asset Creator Agent": {
+      "main": [
+        [
+          {
+            "node": "Micro-Detailing Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Micro-Detailing Agent": {
+      "main": [
+        [
+          {
+            "node": "Telegram: Final Asset Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram: Final Asset Approval": {
+      "main": [
+        [
+          {
+            "node": "Assets Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assets Approved?": {
+      "main": [
+        [
+          {
+            "node": "Notify Handoff Complete",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Asset Revision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Asset Revision": {
+      "main": [
+        [
+          {
+            "node": "Asset Creator Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Handoff Complete": {
+      "main": [
+        [
+          {
+            "node": "Final Production Handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "errorWorkflow": "og21jKRAP0a58Dcl",
+    "timezone": "Asia/Kolkata",
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": null,
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "R2fVcVbINjqSmipi",
+      "projectId": "tfKI6pEfMpaHJ7wg",
+      "project": {
+        "id": "tfKI6pEfMpaHJ7wg",
+        "name": "Abhijeet Lahade <abhijeetlahade90619@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "customTelemetryTags": [],
+        "creatorId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
+        "createdAt": "2026-12-06T08:05:24.073Z",
+        "updatedAt": "2026-12-06T08:06:42.004Z"
+      },
+      "createdAt": "2026-12-07T19:54:21.850Z",
+      "updatedAt": "2026-12-07T19:54:21.850Z"
+    }
+  ],
+  "activeVersion": null,
+  "parentFolder": null
+}
