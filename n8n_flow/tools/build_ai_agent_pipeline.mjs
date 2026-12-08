@@ -7,7 +7,9 @@ const envTxt = fs.readFileSync(path.join(REPO_ROOT, '.env'), 'utf8');
 const N8N_URL = envTxt.match(/^\s*N8N_URL\s*=\s*(.+?)\s*$/m)[1].replace(/^['"]|['"]$/g, '').replace(/\/+$/, '');
 const N8N_API_KEY = envTxt.match(/^\s*N8N_API_KEY\s*=\s*(.+?)\s*$/m)[1].replace(/^['"]|['"]$/g, '');
 
+const PIPELINE_ID   = 'R2fVcVbINjqSmipi';
 const TELEGRAM_CRED = { id: 'nQxyPJn2AZB39aOa', name: 'Telegram Bot' };
+const WORKER_CRED   = { id: 'UyP7AYtvie7SEDIW', name: 'Worker Token' };
 const ERROR_WF_ID   = 'og21jKRAP0a58Dcl';
 
 const AGENTS = {
@@ -19,6 +21,10 @@ const AGENTS = {
   assetManager:     { id: 'Gv4n73CI3GdB6ZUA', name: 'Asset Manager Agent' },
   assetCreator:     { id: '4jAVqsmY7ZGWdojM', name: 'Asset Creator Agent' },
   microDetailing:   { id: 'omIhueKyhWtdg0wU', name: 'Micro-Detailing Agent' },
+  animationBuilder: { id: 's2Krm6ST6sE8njdL', name: 'Animation / Scene Builder Agent' },
+  voiceAudio:       { id: 'ovkeO5wfD4d1Ryse', name: 'Voice & Audio Director' },
+  qualityControl:   { id: 'S40fXxHPzEPtHQR3', name: 'Quality Control Agent' },
+  youtubePackaging: { id: 'HtYpB3wPCtg7yKv3', name: 'YouTube Packaging Agent' },
 };
 
 const COLS = 5;
@@ -42,21 +48,12 @@ function link(conns, from, to, out = 0) {
 
 function setNode(id, name, pos, assignments, includeOtherFields = true) {
   return {
-    id,
-    name,
-    type: 'n8n-nodes-base.set',
-    typeVersion: 3.4,
-    position: pos,
+    id, name, type: 'n8n-nodes-base.set', typeVersion: 3.4, position: pos,
     parameters: {
-      mode: 'manual',
-      duplicateItem: false,
-      includeOtherFields,
+      mode: 'manual', duplicateItem: false, includeOtherFields,
       assignments: {
         assignments: assignments.map((a, idx) => ({
-          id: `${id}-a-${idx}`,
-          name: a.name,
-          value: a.value,
-          type: a.type || 'string',
+          id: `${id}-a-${idx}`, name: a.name, value: a.value, type: a.type || 'string',
         })),
       },
       options: {},
@@ -66,94 +63,81 @@ function setNode(id, name, pos, assignments, includeOtherFields = true) {
 
 function messageAgentNode(id, name, pos, agent, messageExpr) {
   return {
-    id,
-    name,
-    type: 'n8n-nodes-base.messageAnAgent',
-    typeVersion: 3.1,
-    position: pos,
+    id, name, type: 'n8n-nodes-base.messageAnAgent', typeVersion: 3.1, position: pos,
     parameters: {
-      agentId: {
-        __rl: true,
-        mode: 'list',
-        value: agent.id,
-        cachedResultName: agent.name,
-      },
+      agentId: { __rl: true, mode: 'list', value: agent.id, cachedResultName: agent.name },
       message: messageExpr,
-      advanced: {
-        enableStreaming: false,
-        allowOtherNodesData: true,
-      },
+      advanced: { enableStreaming: false, allowOtherNodesData: true },
     },
   };
 }
 
 function tgSendNode(id, name, pos, textExpr) {
   return {
-    id,
-    name,
-    type: 'n8n-nodes-base.telegram',
-    typeVersion: 1.2,
-    position: pos,
+    id, name, type: 'n8n-nodes-base.telegram', typeVersion: 1.2, position: pos,
     credentials: { telegramApi: TELEGRAM_CRED },
     parameters: {
-      resource: 'message',
-      operation: 'sendMessage',
+      resource: 'message', operation: 'sendMessage',
       chatId: "={{ $('Init Production').first().json.chatId }}",
-      text: textExpr,
-      additionalFields: {},
+      text: textExpr, additionalFields: {},
+    },
+  };
+}
+
+function tgSendVideoNode(id, name, pos, captionExpr) {
+  return {
+    id, name, type: 'n8n-nodes-base.telegram', typeVersion: 1.2, position: pos,
+    credentials: { telegramApi: TELEGRAM_CRED },
+    parameters: {
+      resource: 'message', operation: 'sendVideo',
+      chatId: "={{ $('Init Production').first().json.chatId }}",
+      binaryData: true,
+      binaryPropertyName: 'data',
+      additionalFields: { caption: captionExpr },
     },
   };
 }
 
 function tgSendAndWaitNode(id, name, pos, messageExpr) {
   return {
-    id,
-    name,
-    type: 'n8n-nodes-base.telegram',
-    typeVersion: 1.2,
-    position: pos,
+    id, name, type: 'n8n-nodes-base.telegram', typeVersion: 1.2, position: pos,
     credentials: { telegramApi: TELEGRAM_CRED },
     parameters: {
-      resource: 'message',
-      operation: 'sendAndWait',
+      resource: 'message', operation: 'sendAndWait',
       chatId: "={{ $('Init Production').first().json.chatId }}",
-      message: messageExpr,
-      responseType: 'approval',
+      message: messageExpr, responseType: 'approval',
       approvalOptions: {
-        values: {
-          approvalType: 'double',
-          approveLabel: 'Approve',
-          disapproveLabel: 'Reject / Request Changes',
-        },
+        values: { approvalType: 'double', approveLabel: 'Approve', disapproveLabel: 'Reject / Request Changes' },
       },
       options: {},
     },
   };
 }
 
-function ifNode(id, name, pos, leftValue, rightValue, operation = 'equals', type = 'string') {
-  const cond = {
-    id: `${id}-c0`,
-    leftValue,
-    operator: { type, operation },
-  };
-  if (operation !== 'true' && operation !== 'false') {
-    cond.rightValue = rightValue;
-  } else {
-    cond.operator.singleValue = true;
-  }
+function httpWorkerFileNode(id, name, pos) {
   return {
-    id,
-    name,
-    type: 'n8n-nodes-base.if',
-    typeVersion: 2.2,
-    position: pos,
+    id, name, type: 'n8n-nodes-base.httpRequest', typeVersion: 4.2, position: pos,
+    credentials: { httpHeaderAuth: WORKER_CRED },
     parameters: {
-      conditions: {
-        options: { caseSensitive: false, leftValue: '', typeValidation: 'loose' },
-        conditions: [cond],
-        combinator: 'and',
-      },
+      method: 'POST',
+      url: 'http://host.docker.internal:8787/project/file',
+      authentication: 'genericCredentialType',
+      genericAuthType: 'httpHeaderAuth',
+      sendBody: true, specifyBody: 'json',
+      jsonBody: "={{ JSON.stringify({ slug: $('Init Production').first().json.productionId, what: 'video' }) }}",
+      options: { response: { response: { responseFormat: 'file', outputPropertyName: 'data' } } },
+    },
+  };
+}
+
+function ifNode(id, name, pos, leftValue, rightValue, operation = 'equals', type = 'string') {
+  const cond = { id: `${id}-c0`, leftValue, operator: { type, operation } };
+  if (operation !== 'true' && operation !== 'false') cond.rightValue = rightValue;
+  else cond.operator.singleValue = true;
+  return {
+    id, name, type: 'n8n-nodes-base.if', typeVersion: 2.2, position: pos,
+    parameters: {
+      conditions: { options: { caseSensitive: false, leftValue: '', typeValidation: 'loose' }, conditions: [cond], combinator: 'and' },
       options: {},
     },
   };
@@ -161,15 +145,8 @@ function ifNode(id, name, pos, leftValue, rightValue, operation = 'equals', type
 
 function stopErrorNode(id, name, pos, msgExpr) {
   return {
-    id,
-    name,
-    type: 'n8n-nodes-base.stopAndError',
-    typeVersion: 1,
-    position: pos,
-    parameters: {
-      errorType: 'errorMessage',
-      errorMessage: msgExpr,
-    },
+    id, name, type: 'n8n-nodes-base.stopAndError', typeVersion: 1, position: pos,
+    parameters: { errorType: 'errorMessage', errorMessage: msgExpr },
   };
 }
 
@@ -177,26 +154,22 @@ function buildWorkflow() {
   const nodes = [];
   const conns = {};
 
-  // Left-gutter row labels (compact, few words)
   const rowLabels = [
     '1. Research (L→R)',
     '2. Gate 1 & Script (R→L)',
     '3. Gate 2 & Board (L→R)',
-    '4. Assets (R→L)',
-    '5. Handoff (L→R)',
+    '4. Assets & Build (R→L)',
+    '5. Render & QC (L→R)',
+    '6. Package & Send (R→L)',
   ];
   rowLabels.forEach((txt, r) => {
     nodes.push({
-      id: `ap-sticky-${r}`,
-      name: `Row ${r + 1}`,
-      type: 'n8n-nodes-base.stickyNote',
-      typeVersion: 1,
+      id: `ap-sticky-${r}`, name: `Row ${r + 1}`, type: 'n8n-nodes-base.stickyNote', typeVersion: 1,
       position: [-300, r * DY],
       parameters: { content: `### ${txt}`, width: 220, height: 72 },
     });
   });
 
-  // Main snake nodes (0..21)
   const mainNodes = [
     // Row 0 (0..4) L -> R
     {
@@ -209,11 +182,11 @@ function buildWorkflow() {
       { name: 'chatId', value: '={{ $json.chatId ?? 1506559474 }}', type: 'number' },
       { name: 'gate1Retries', value: 0, type: 'number' },
       { name: 'gate2Retries', value: 0, type: 'number' },
-      { name: 'assetRetries', value: 0, type: 'number' },
+      { name: 'qcRetries', value: 0, type: 'number' },
       { name: 'maxRetries', value: 3, type: 'number' },
       { name: 'researchFeedback', value: '', type: 'string' },
       { name: 'scriptFeedback', value: '', type: 'string' },
-      { name: 'assetFeedback', value: '', type: 'string' },
+      { name: 'sceneFeedback', value: '', type: 'string' },
     ], true),
     tgSendNode('ap-notify-start', 'Notify Production Started', snakePos(2),
       "={{ $('Init Production').first().json.productionId + ' | Intake | Started | Research Agent\\nTopic: ' + $('Init Production').first().json.topic }}"),
@@ -226,7 +199,7 @@ function buildWorkflow() {
     ifNode('ap-topic-ok', 'Topic Approved?', snakePos(5),
       '={{ $json.data?.approved ?? $json.approved ?? false }}', true, 'true', 'boolean'),
     messageAgentNode('ap-gate1', 'Fact Verification Agent (Gate 1)', snakePos(6), AGENTS.factVerification,
-      "={{ 'GATE 1 - RESEARCH VERIFICATION\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerify every claim in this research package independently. Start response with APPROVED or REJECTED and list verified claims vs flagged claims:\\n\\n' + ($('Research Agent').first().json.output || $('Research Agent').first().json.text || '') }}"),
+      "={{ 'GATE 1 - RESEARCH VERIFICATION\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerify every claim independently. Start response with APPROVED or REJECTED:\\n\\n' + ($('Research Agent').first().json.output || $('Research Agent').first().json.text || '') }}"),
     ifNode('ap-g1-ok', 'Gate 1 Passed?', snakePos(7),
       "={{ /^\\s*APPROVED\\b/i.test(String($json.output || $json.text || '')) }}", true, 'true', 'boolean'),
     messageAgentNode('ap-hook', 'Hook Director', snakePos(8), AGENTS.hookDirector,
@@ -236,7 +209,7 @@ function buildWorkflow() {
 
     // Row 2 (10..14) L -> R
     messageAgentNode('ap-gate2', 'Fact Verification Agent (Gate 2)', snakePos(10), AGENTS.factVerification,
-      "={{ 'GATE 2 - COMPLETED SCRIPT VERIFICATION (LINE BY LINE)\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerified Facts (Gate 1):\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') + '\\n\\nCompleted Script to Verify:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nStart response with APPROVED or REJECTED and list any flagged claims and corrections.' }}"),
+      "={{ 'GATE 2 - COMPLETED SCRIPT VERIFICATION (LINE BY LINE)\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerified Facts (Gate 1):\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') + '\\n\\nCompleted Script:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nStart response with APPROVED or REJECTED.' }}"),
     ifNode('ap-g2-ok', 'Gate 2 Passed?', snakePos(11),
       "={{ /^\\s*APPROVED\\b/i.test(String($json.output || $json.text || '')) }}", true, 'true', 'boolean'),
     tgSendAndWaitNode('ap-script-wait', 'Telegram: Script Approval', snakePos(12),
@@ -250,72 +223,75 @@ function buildWorkflow() {
     messageAgentNode('ap-asset-mgr', 'Asset Manager Agent', snakePos(15), AGENTS.assetManager,
       "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Storyboard (preserve all shot IDs & scene references):\\n' + ($('Storyboard Director').first().json.output || $('Storyboard Director').first().json.text || '') }}"),
     messageAgentNode('ap-asset-creator', 'Asset Creator Agent', snakePos(16), AGENTS.assetCreator,
-      "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Storyboard:\\n' + ($('Storyboard Director').first().json.output || $('Storyboard Director').first().json.text || '') + '\\n\\nAsset Manager Manifest & IDs:\\n' + ($('Asset Manager Agent').first().json.output || $('Asset Manager Agent').first().json.text || '') + '\\n\\nRevision Feedback:\\n' + ($json.assetFeedback || $('Init Production').first().json.assetFeedback || 'None') }}"),
+      "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Storyboard:\\n' + ($('Storyboard Director').first().json.output || $('Storyboard Director').first().json.text || '') + '\\n\\nAsset Manager Manifest & IDs:\\n' + ($('Asset Manager Agent').first().json.output || $('Asset Manager Agent').first().json.text || '') }}"),
     messageAgentNode('ap-micro', 'Micro-Detailing Agent', snakePos(17), AGENTS.microDetailing,
       "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nAsset Manager IDs:\\n' + ($('Asset Manager Agent').first().json.output || $('Asset Manager Agent').first().json.text || '') + '\\n\\nCreated Assets:\\n' + ($('Asset Creator Agent').first().json.output || $('Asset Creator Agent').first().json.text || '') }}"),
-    tgSendAndWaitNode('ap-asset-wait', 'Telegram: Final Asset Approval', snakePos(18),
-      "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Final Visual Asset Handoff Approval\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nMicro-Detailing Preview:\\n' + String($('Micro-Detailing Agent').first().json.output || $('Micro-Detailing Agent').first().json.text || '').slice(0, 1800) + '\\n\\nApprove final visual assets?' }}"),
-    ifNode('ap-asset-ok', 'Assets Approved?', snakePos(19),
+    messageAgentNode('ap-anim', 'Animation / Scene Builder Agent', snakePos(18), AGENTS.animationBuilder,
+      "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Storyboard:\\n' + ($('Storyboard Director').first().json.output || $('Storyboard Director').first().json.text || '') + '\\n\\nRefined Assets:\\n' + ($('Micro-Detailing Agent').first().json.output || $('Micro-Detailing Agent').first().json.text || '') + '\\n\\nQC/Owner Feedback:\\n' + ($json.sceneFeedback || $('Init Production').first().json.sceneFeedback || 'None') }}"),
+    messageAgentNode('ap-voice', 'Voice & Audio Director', snakePos(19), AGENTS.voiceAudio,
+      "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Script:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nScene Timing / Shots:\\n' + ($('Animation / Scene Builder Agent').first().json.output || $('Animation / Scene Builder Agent').first().json.text || '') }}"),
+
+    // Row 4 (20..24) L -> R
+    tgSendNode('ap-notify-render', 'Notify Render & Mix', snakePos(20),
+      "={{ $('Init Production').first().json.productionId + ' | Render & Audio | Completed | Quality Control Agent' }}"),
+    messageAgentNode('ap-qc', 'Quality Control Agent', snakePos(21), AGENTS.qualityControl,
+      "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nAnimation / Scene Output:\\n' + ($('Animation / Scene Builder Agent').first().json.output || $('Animation / Scene Builder Agent').first().json.text || '') + '\\n\\nVoice & Audio Output:\\n' + ($('Voice & Audio Director').first().json.output || $('Voice & Audio Director').first().json.text || '') + '\\n\\nStart response with APPROVED or REJECTED and list any QC defects.' }}"),
+    ifNode('ap-qc-ok', 'QC Passed?', snakePos(22),
+      "={{ /^\\s*APPROVED\\b/i.test(String($json.output || $json.text || '')) }}", true, 'true', 'boolean'),
+    tgSendAndWaitNode('ap-video-wait', 'Telegram: Final Video Approval', snakePos(23),
+      "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Final QC-Approved Video Approval\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nQC Summary:\\n' + String($('Quality Control Agent').first().json.output || $('Quality Control Agent').first().json.text || '').slice(0, 1500) + '\\n\\nApprove final video for packaging & delivery?' }}"),
+    ifNode('ap-video-ok', 'Video Approved?', snakePos(24),
       '={{ $json.data?.approved ?? $json.approved ?? false }}', true, 'true', 'boolean'),
 
-    // Row 4 (20..21) L -> R
-    tgSendNode('ap-notify-done', 'Notify Handoff Complete', snakePos(20),
-      "={{ $('Init Production').first().json.chatId }}",
-      "={{ $('Init Production').first().json.productionId + ' | Micro-Detailing | Approved | Ready for Animation / Scene Builder' }}"),
-    setNode('ap-handoff', 'Final Production Handoff', snakePos(21), [
-      { name: 'productionId', value: "={{ $('Init Production').first().json.productionId }}", type: 'string' },
-      { name: 'topic', value: "={{ $('Init Production').first().json.topic }}", type: 'string' },
-      { name: 'approvedResearch', value: "={{ $('Research Agent').first().json.output || $('Research Agent').first().json.text || '' }}", type: 'string' },
-      { name: 'verifiedClaims', value: "={{ $('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '' }}", type: 'string' },
-      { name: 'hookHandoff', value: "={{ $('Hook Director').first().json.output || $('Hook Director').first().json.text || '' }}", type: 'string' },
-      { name: 'approvedScript', value: "={{ $('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '' }}", type: 'string' },
-      { name: 'gate2Verification', value: "={{ $('Fact Verification Agent (Gate 2)').first().json.output || $('Fact Verification Agent (Gate 2)').first().json.text || '' }}", type: 'string' },
-      { name: 'approvedStoryboard', value: "={{ $('Storyboard Director').first().json.output || $('Storyboard Director').first().json.text || '' }}", type: 'string' },
-      { name: 'assetManifest', value: "={{ $('Asset Manager Agent').first().json.output || $('Asset Manager Agent').first().json.text || '' }}", type: 'string' },
-      { name: 'createdAssets', value: "={{ $('Asset Creator Agent').first().json.output || $('Asset Creator Agent').first().json.text || '' }}", type: 'string' },
-      { name: 'microDetailingResults', value: "={{ $('Micro-Detailing Agent').first().json.output || $('Micro-Detailing Agent').first().json.text || '' }}", type: 'string' },
-    ], false),
+    // Row 5 (25..28) R -> L
+    messageAgentNode('ap-pkg', 'YouTube Packaging Agent', snakePos(25), AGENTS.youtubePackaging,
+      "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Script:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nVerified Facts:\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') }}"),
+    httpWorkerFileNode('ap-fetch-mp4', 'Fetch Final MP4', snakePos(26)),
+    tgSendVideoNode('ap-send-video', 'Telegram: Send Final MP4', snakePos(27),
+      "={{ $('Init Production').first().json.topic + '\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nStatus: Delivered (Private Test — Not published to YouTube)' }}"),
+    tgSendNode('ap-notify-done', 'Notify Video Delivered', snakePos(28),
+      "={{ $('Init Production').first().json.productionId + ' | Delivery | MP4 Sent to Telegram | Complete' }}"),
   ];
 
-  // Side branch nodes placed cleanly below their parent decision nodes (y + 150)
+  // Side branch nodes cleanly below parents (y + 220)
   const pTopicOk = snakePos(5);
   const pG1Ok = snakePos(7);
   const pG2Ok = snakePos(11);
   const pScriptOk = snakePos(13);
-  const pAssetOk = snakePos(19);
+  const pQcOk = snakePos(22);
+  const pVideoOk = snakePos(24);
 
   const sideNodes = [
-    // Topic rejected -> retry Research (with bounded check)
     setNode('ap-topic-fb', 'Prepare Topic Revision', [pTopicOk[0], pTopicOk[1] + 220], [
-      { name: 'researchFeedback', value: "={{ $json.data?.feedback || $json.feedback || 'Topic rejected by owner. Propose a stronger angle.' }}", type: 'string' },
+      { name: 'researchFeedback', value: "={{ $json.data?.feedback || $json.feedback || 'Topic rejected by owner.' }}", type: 'string' },
       { name: 'gate1Retries', value: "={{ ($('Init Production').first().json.gate1Retries || 0) + 1 }}", type: 'number' },
     ], true),
-    // Gate 1 rejected -> bounded retry check -> Research or Stop
     ifNode('ap-g1-retry', 'Gate 1 Retry < Max?', [pG1Ok[0], pG1Ok[1] + 220],
       "={{ $('Init Production').first().json.gate1Retries }}",
       "={{ $('Init Production').first().json.maxRetries }}", 'lt', 'number'),
     stopErrorNode('ap-g1-stop', 'Stop Gate 1 Limit', [pG1Ok[0] + 260, pG1Ok[1] + 220],
-      "={{ $('Init Production').first().json.productionId + ' | Fact Verification Gate 1 | Retry limit reached' }}"),
-    // Gate 2 rejected -> bounded retry check -> Script Writer or Stop
+      "={{ $('Init Production').first().json.productionId + ' | Gate 1 | Retry limit reached' }}"),
     ifNode('ap-g2-retry', 'Gate 2 Retry < Max?', [pG2Ok[0], pG2Ok[1] + 220],
       "={{ $('Init Production').first().json.gate2Retries }}",
       "={{ $('Init Production').first().json.maxRetries }}", 'lt', 'number'),
     stopErrorNode('ap-g2-stop', 'Stop Gate 2 Limit', [pG2Ok[0] + 260, pG2Ok[1] + 220],
-      "={{ $('Init Production').first().json.productionId + ' | Fact Verification Gate 2 | Retry limit reached' }}"),
-    // Script rejected by human -> Script Writer with feedback
+      "={{ $('Init Production').first().json.productionId + ' | Gate 2 | Retry limit reached' }}"),
     setNode('ap-script-fb', 'Prepare Script Revision', [pScriptOk[0], pScriptOk[1] + 220], [
       { name: 'scriptFeedback', value: "={{ $json.data?.feedback || $json.feedback || 'Owner requested script revision.' }}", type: 'string' },
       { name: 'gate2Retries', value: "={{ ($('Init Production').first().json.gate2Retries || 0) + 1 }}", type: 'number' },
     ], true),
-    // Assets rejected by human -> Asset Creator with feedback
-    setNode('ap-asset-fb', 'Prepare Asset Revision', [pAssetOk[0], pAssetOk[1] + 220], [
-      { name: 'assetFeedback', value: "={{ $json.data?.feedback || $json.feedback || 'Owner requested visual asset changes.' }}", type: 'string' },
+    ifNode('ap-qc-retry', 'QC Retry < Max?', [pQcOk[0], pQcOk[1] + 220],
+      "={{ $('Init Production').first().json.qcRetries }}",
+      "={{ $('Init Production').first().json.maxRetries }}", 'lt', 'number'),
+    stopErrorNode('ap-qc-stop', 'Stop QC Limit', [pQcOk[0] + 260, pQcOk[1] + 220],
+      "={{ $('Init Production').first().json.productionId + ' | QC | Retry limit reached' }}"),
+    setNode('ap-video-fb', 'Prepare Scene Revision', [pVideoOk[0], pVideoOk[1] + 220], [
+      { name: 'sceneFeedback', value: "={{ $json.data?.feedback || $json.feedback || 'Owner requested video changes.' }}", type: 'string' },
     ], true),
   ];
 
   nodes.push(...mainNodes, ...sideNodes);
 
-  // Main forward & approval/rejection connections
   link(conns, 'Start', 'Init Production');
   link(conns, 'Init Production', 'Notify Production Started');
   link(conns, 'Notify Production Started', 'Research Agent');
@@ -348,12 +324,25 @@ function buildWorkflow() {
   link(conns, 'Storyboard Director', 'Asset Manager Agent');
   link(conns, 'Asset Manager Agent', 'Asset Creator Agent');
   link(conns, 'Asset Creator Agent', 'Micro-Detailing Agent');
-  link(conns, 'Micro-Detailing Agent', 'Telegram: Final Asset Approval');
-  link(conns, 'Telegram: Final Asset Approval', 'Assets Approved?');
-  link(conns, 'Assets Approved?', 'Notify Handoff Complete', 0);
-  link(conns, 'Assets Approved?', 'Prepare Asset Revision', 1);
-  link(conns, 'Prepare Asset Revision', 'Asset Creator Agent');
-  link(conns, 'Notify Handoff Complete', 'Final Production Handoff');
+  link(conns, 'Micro-Detailing Agent', 'Animation / Scene Builder Agent');
+  link(conns, 'Animation / Scene Builder Agent', 'Voice & Audio Director');
+  link(conns, 'Voice & Audio Director', 'Notify Render & Mix');
+  link(conns, 'Notify Render & Mix', 'Quality Control Agent');
+  link(conns, 'Quality Control Agent', 'QC Passed?');
+
+  link(conns, 'QC Passed?', 'Telegram: Final Video Approval', 0);
+  link(conns, 'QC Passed?', 'QC Retry < Max?', 1);
+  link(conns, 'QC Retry < Max?', 'Animation / Scene Builder Agent', 0);
+  link(conns, 'QC Retry < Max?', 'Stop QC Limit', 1);
+
+  link(conns, 'Telegram: Final Video Approval', 'Video Approved?');
+  link(conns, 'Video Approved?', 'YouTube Packaging Agent', 0);
+  link(conns, 'Video Approved?', 'Prepare Scene Revision', 1);
+  link(conns, 'Prepare Scene Revision', 'Animation / Scene Builder Agent');
+
+  link(conns, 'YouTube Packaging Agent', 'Fetch Final MP4');
+  link(conns, 'Fetch Final MP4', 'Telegram: Send Final MP4');
+  link(conns, 'Telegram: Send Final MP4', 'Notify Video Delivered');
 
   return {
     name: 'YT - AI Agent Pipeline',
@@ -374,7 +363,6 @@ async function api(method, p, body) {
 }
 
 async function main() {
-  // Snapshot existing 3 workflows BEFORE creating new one
   const existingIds = ['xyrLfK3KH9ZYGZY4', '5wPZwjKnP26j0rfO', 'og21jKRAP0a58Dcl'];
   const beforeSnap = {};
   for (const id of existingIds) {
@@ -383,25 +371,23 @@ async function main() {
   }
 
   const wf = buildWorkflow();
-  const res = await api('PUT', '/workflows/R2fVcVbINjqSmipi', wf);
+  const res = await api('PUT', `/workflows/${PIPELINE_ID}`, wf);
   if (!res.ok) throw new Error(`PUT failed: ${res.status} ${res.text}`);
-  const created = res.data;
-  console.log('Updated:', created.name, '=> ID:', created.id, 'nodes:', created.nodes.length, 'active:', created.active);
+  const updated = res.data;
 
-  // Verify all 8 agents invoked via Message an Agent (and Fact Verification twice)
-  const maNodes = created.nodes.filter((n) => n.type === 'n8n-nodes-base.messageAnAgent');
-  console.log('Message an Agent nodes:', maNodes.length);
+  const maNodes = updated.nodes.filter((n) => n.type === 'n8n-nodes-base.messageAnAgent');
+  console.log(`Updated: ${updated.name} (${updated.id}) | totalNodes=${updated.nodes.length} | messageAnAgent=${maNodes.length} | active=${updated.active}`);
   for (const m of maNodes) {
     console.log(`  ${m.name} -> ${m.parameters.agentId.value} (${m.parameters.agentId.cachedResultName})`);
   }
 
-  // Verify reachability & zero overlaps
-  const nonSticky = created.nodes.filter((n) => n.type !== 'n8n-nodes-base.stickyNote');
+  // Verify reachability & existing 3 workflows untouched
+  const nonSticky = updated.nodes.filter((n) => n.type !== 'n8n-nodes-base.stickyNote');
   const visited = new Set(['Start']);
   const queue = ['Start'];
   while (queue.length) {
     const cur = queue.shift();
-    for (const b of created.connections?.[cur]?.main || []) {
+    for (const b of updated.connections?.[cur]?.main || []) {
       for (const e of b || []) {
         if (!visited.has(e.node)) { visited.add(e.node); queue.push(e.node); }
       }
@@ -410,15 +396,13 @@ async function main() {
   const unreachable = nonSticky.filter((n) => !visited.has(n.name)).map((n) => n.name);
   assert.deepEqual(unreachable, [], `Unreachable: ${unreachable.join(', ')}`);
 
-  // Verify existing 3 workflows untouched
   for (const id of existingIds) {
     const w = (await api('GET', `/workflows/${id}`)).data;
-    const after = JSON.stringify({ nodes: w.nodes, connections: w.connections, active: w.active });
-    assert.equal(after, beforeSnap[id], `Existing workflow ${id} was modified!`);
+    assert.equal(JSON.stringify({ nodes: w.nodes, connections: w.connections, active: w.active }), beforeSnap[id], `Existing workflow ${id} changed!`);
   }
   console.log('Verified: all 3 existing workflows unchanged, 100% reachable, 0 unreachable.');
 
-  fs.writeFileSync(path.join(REPO_ROOT, 'n8n_flow', 'workflows', 'yt_ai_agent_pipeline.json'), JSON.stringify(created, null, 2), 'utf8');
+  fs.writeFileSync(path.join(REPO_ROOT, 'n8n_flow', 'workflows', 'yt_ai_agent_pipeline.json'), JSON.stringify(updated, null, 2), 'utf8');
 }
 
 main().catch((e) => {
