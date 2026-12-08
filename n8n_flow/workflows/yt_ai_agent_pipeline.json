@@ -3,12 +3,12 @@
   "name": "YT - AI Agent Pipeline",
   "description": null,
   "active": true,
-  "activeVersionId": "62320e93-8e07-499b-b6d7-22e29b0e9c5c",
+  "activeVersionId": "8d2e7e23-b4f2-408b-9181-23dbd491def4",
   "createdAt": "2026-12-07T19:54:21.834Z",
-  "updatedAt": "2026-12-08T06:59:15.049Z",
+  "updatedAt": "2026-12-08T07:15:24.113Z",
   "isArchived": false,
-  "versionId": "62320e93-8e07-499b-b6d7-22e29b0e9c5c",
-  "versionCounter": 18,
+  "versionId": "8d2e7e23-b4f2-408b-9181-23dbd491def4",
+  "versionCounter": 24,
   "sourceWorkflowId": null,
   "triggerCount": 0,
   "nodes": [
@@ -217,7 +217,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "05cf915c-f785-44be-85a7-6be52affee6d"
+      "webhookId": "50e88c84-b2be-4a0c-a6e6-a3da417ada63"
     },
     {
       "id": "ap-research",
@@ -238,7 +238,7 @@
         "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\nFeedback/Corrections: ' + ($json.researchFeedback || $('Init Production').first().json.researchFeedback || 'None') + '\\nReturn structured research with claims, numbers, units, sources, and story angles.' }}",
         "advanced": {
           "enableStreaming": false,
-          "allowOtherNodesData": true
+          "allowOtherNodesData": false
         }
       }
     },
@@ -272,7 +272,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "368bfb53-f9b7-44b0-8426-abd637aebb52"
+      "webhookId": "0d140e31-52df-4f30-8847-2755e236d763"
     },
     {
       "id": "ap-topic-ok",
@@ -322,10 +322,10 @@
           "value": "iyLmg4KR5cNSwLCi",
           "cachedResultName": "Fact Verification Agent"
         },
-        "message": "={{ 'GATE 1 - RESEARCH VERIFICATION\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerify every claim independently. Start response with APPROVED or REJECTED:\\n\\n' + ($('Research Agent').first().json.output || $('Research Agent').first().json.text || '') }}",
+        "message": "={{ 'GATE 1 - RESEARCH VERIFICATION\\nProduction ID: ' + $json.productionId + '\\nTopic: ' + $json.topic + '\\n\\nVerify every claim independently. Start response with APPROVED or REJECTED:\\n\\n' + $json.researchText }}",
         "advanced": {
           "enableStreaming": false,
-          "allowOtherNodesData": true
+          "allowOtherNodesData": false
         }
       }
     },
@@ -377,10 +377,10 @@
           "value": "RX8fa174OKcqhv4y",
           "cachedResultName": "Hook Director"
         },
-        "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Research:\\n' + ($('Research Agent').first().json.output || $('Research Agent').first().json.text || '') + '\\n\\nVerified Claims (Gate 1):\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') }}",
+        "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Research:\\n' + String($('Research Agent').first().json.text || '').slice(0, 5000) + '\\n\\nVerified Claims (Gate 1):\\n' + String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 4000) }}",
         "advanced": {
           "enableStreaming": false,
-          "allowOtherNodesData": true
+          "allowOtherNodesData": false
         }
       }
     },
@@ -400,10 +400,10 @@
           "value": "LyVoGScIeyR95Yd4",
           "cachedResultName": "Script Writer Agent"
         },
-        "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerified Claims (Gate 1):\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') + '\\n\\nHook Director Handoff:\\n' + ($('Hook Director').first().json.output || $('Hook Director').first().json.text || '') + '\\n\\nRevision Feedback:\\n' + ($json.scriptFeedback || $('Init Production').first().json.scriptFeedback || 'None') }}",
+        "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerified Claims (Gate 1):\\n' + String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 4000) + '\\n\\nHook Director Handoff:\\n' + String($('Hook Director').first().json.text || '').slice(0, 3000) + '\\n\\nRevision Feedback:\\n' + ($json.scriptFeedback || $('Init Production').first().json.scriptFeedback || 'None') }}",
         "advanced": {
           "enableStreaming": false,
-          "allowOtherNodesData": true
+          "allowOtherNodesData": false
         }
       }
     },
@@ -423,10 +423,10 @@
           "value": "iyLmg4KR5cNSwLCi",
           "cachedResultName": "Fact Verification Agent"
         },
-        "message": "={{ 'GATE 2 - COMPLETED SCRIPT VERIFICATION (LINE BY LINE)\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerified Facts (Gate 1):\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') + '\\n\\nCompleted Script:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nStart response with APPROVED or REJECTED.' }}",
+        "message": "={{ 'GATE 2 - COMPLETED SCRIPT VERIFICATION (LINE BY LINE)\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerified Facts (Gate 1):\\n' + String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 3500) + '\\n\\nCompleted Script:\\n' + String($('Script Writer Agent').first().json.text || '').slice(0, 3500) + '\\n\\nStart response with APPROVED or REJECTED.' }}",
         "advanced": {
           "enableStreaming": false,
-          "allowOtherNodesData": true
+          "allowOtherNodesData": false
         }
       }
     },
@@ -475,7 +475,7 @@
         "resource": "message",
         "operation": "sendAndWait",
         "chatId": "={{ $('Init Production').first().json.chatId }}",
-        "message": "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Completed Script Approval (Gate 2 Passed)\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nScript Preview:\\n' + String($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '').slice(0, 2000) + '\\n\\nApprove this script?' }}",
+        "message": "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Completed Script Approval (Gate 2 Passed)\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nScript Preview:\\n' + String($('Script Writer Agent').first().json.text || '').slice(0, 2000) + '\\n\\nApprove this script?' }}",
         "responseType": "approval",
         "approvalOptions": {
           "values": {
@@ -492,7 +492,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "01ad9955-c791-4e52-aa78-80607cf638ba"
+      "webhookId": "5a6029ab-49be-4224-bee1-8717154a9049"
     },
     {
       "id": "ap-script-ok",
@@ -542,10 +542,10 @@
           "value": "2Fp51LdyVLxuAvg6",
           "cachedResultName": "Storyboard Director Agent"
         },
-        "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Script:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nVerified Claims:\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') + '\\n\\nHook Director Handoff:\\n' + ($('Hook Director').first().json.output || $('Hook Director').first().json.text || '') }}",
+        "message": "={{ 'Production ID: ' + $json.productionId + '\\nTopic: ' + $json.topic + '\\n\\nApproved Script:\\n' + $json.approvedScript + '\\n\\nVerified Claims:\\n' + $json.verifiedClaims + '\\n\\nHook Director Handoff:\\n' + $json.hookHandoff }}",
         "advanced": {
           "enableStreaming": false,
-          "allowOtherNodesData": true
+          "allowOtherNodesData": false
         }
       }
     },
@@ -568,7 +568,7 @@
         "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Storyboard (preserve all shot IDs & scene references):\\n' + ($('Storyboard Director').first().json.output || $('Storyboard Director').first().json.text || '') }}",
         "advanced": {
           "enableStreaming": false,
-          "allowOtherNodesData": true
+          "allowOtherNodesData": false
         }
       }
     },
@@ -591,7 +591,7 @@
         "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Storyboard:\\n' + ($('Storyboard Director').first().json.output || $('Storyboard Director').first().json.text || '') + '\\n\\nAsset Manager Manifest & IDs:\\n' + ($('Asset Manager Agent').first().json.output || $('Asset Manager Agent').first().json.text || '') }}",
         "advanced": {
           "enableStreaming": false,
-          "allowOtherNodesData": true
+          "allowOtherNodesData": false
         }
       }
     },
@@ -614,7 +614,7 @@
         "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nAsset Manager IDs:\\n' + ($('Asset Manager Agent').first().json.output || $('Asset Manager Agent').first().json.text || '') + '\\n\\nCreated Assets:\\n' + ($('Asset Creator Agent').first().json.output || $('Asset Creator Agent').first().json.text || '') }}",
         "advanced": {
           "enableStreaming": false,
-          "allowOtherNodesData": true
+          "allowOtherNodesData": false
         }
       }
     },
@@ -637,7 +637,7 @@
         "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Storyboard:\\n' + ($('Storyboard Director').first().json.output || $('Storyboard Director').first().json.text || '') + '\\n\\nRefined Assets:\\n' + ($('Micro-Detailing Agent').first().json.output || $('Micro-Detailing Agent').first().json.text || '') + '\\n\\nQC/Owner Feedback:\\n' + ($json.sceneFeedback || $('Init Production').first().json.sceneFeedback || 'None') }}",
         "advanced": {
           "enableStreaming": false,
-          "allowOtherNodesData": true
+          "allowOtherNodesData": false
         }
       }
     },
@@ -660,7 +660,7 @@
         "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Script:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nScene Timing / Shots:\\n' + ($('Animation / Scene Builder Agent').first().json.output || $('Animation / Scene Builder Agent').first().json.text || '') }}",
         "advanced": {
           "enableStreaming": false,
-          "allowOtherNodesData": true
+          "allowOtherNodesData": false
         }
       }
     },
@@ -686,7 +686,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "44c9db0d-bddc-46ff-ae4f-52b6c23eaeca"
+      "webhookId": "ef7a963a-e0ea-4d2e-bd09-0f3999c99436"
     },
     {
       "id": "ap-qc",
@@ -707,7 +707,7 @@
         "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nAnimation / Scene Output:\\n' + ($('Animation / Scene Builder Agent').first().json.output || $('Animation / Scene Builder Agent').first().json.text || '') + '\\n\\nVoice & Audio Output:\\n' + ($('Voice & Audio Director').first().json.output || $('Voice & Audio Director').first().json.text || '') + '\\n\\nStart response with APPROVED or REJECTED and list any QC defects.' }}",
         "advanced": {
           "enableStreaming": false,
-          "allowOtherNodesData": true
+          "allowOtherNodesData": false
         }
       }
     },
@@ -773,7 +773,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "b2e7c475-dde9-4a22-80c0-d463a66bc867"
+      "webhookId": "b95b2ecf-804f-48ee-a39a-bb97a9253b69"
     },
     {
       "id": "ap-video-ok",
@@ -823,10 +823,10 @@
           "value": "HtYpB3wPCtg7yKv3",
           "cachedResultName": "YouTube Packaging Agent"
         },
-        "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Script:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nVerified Facts:\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') }}",
+        "message": "={{ 'Production ID: ' + $json.productionId + '\\nTopic: ' + $json.topic + '\\n\\nApproved Script:\\n' + $json.approvedScript + '\\n\\nVerified Facts:\\n' + $json.verifiedClaims }}",
         "advanced": {
           "enableStreaming": false,
-          "allowOtherNodesData": true
+          "allowOtherNodesData": false
         }
       }
     },
@@ -888,7 +888,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "9a7409dc-0dc4-435c-8727-4b5f218ceb67"
+      "webhookId": "7a4e659c-0d6d-4e40-b343-9957e9592115"
     },
     {
       "id": "ap-notify-done",
@@ -912,7 +912,45 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "b94f26ad-0279-407e-aaa3-06c7ffedbbbc"
+      "webhookId": "39ac37ad-5c3b-4baf-85b1-73aaff47644b"
+    },
+    {
+      "id": "ap-pass-research",
+      "name": "Pass Research to Gate 1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1680,
+        300
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ap-pass-research-a-0",
+              "name": "productionId",
+              "value": "={{ $('Init Production').first().json.productionId }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-pass-research-a-1",
+              "name": "topic",
+              "value": "={{ $('Init Production').first().json.topic }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-pass-research-a-2",
+              "name": "researchText",
+              "value": "={{ String($('Research Agent').first().json.text || '').slice(0, 6500) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
     },
     {
       "id": "ap-topic-fb",
@@ -938,7 +976,7 @@
             {
               "id": "ap-topic-fb-a-1",
               "name": "gate1Retries",
-              "value": "={{ ($('Init Production').first().json.gate1Retries || 0) + 1 }}",
+              "value": "={{ ($json.gate1Retries ?? $('Init Production').first().json.gate1Retries ?? 0) + 1 }}",
               "type": "number"
             }
           ]
@@ -965,7 +1003,7 @@
           "conditions": [
             {
               "id": "ap-g1-retry-c0",
-              "leftValue": "={{ $('Init Production').first().json.gate1Retries }}",
+              "leftValue": "={{ $json.gate1Retries ?? $('Init Production').first().json.gate1Retries ?? 0 }}",
               "operator": {
                 "type": "number",
                 "operation": "lt"
@@ -974,6 +1012,38 @@
             }
           ],
           "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ap-g1-inc",
+      "name": "Inc Gate 1 Retry",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        700
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ap-g1-inc-a-0",
+              "name": "gate1Retries",
+              "value": "={{ ($json.gate1Retries ?? $('Init Production').first().json.gate1Retries ?? 0) + 1 }}",
+              "type": "number"
+            },
+            {
+              "id": "ap-g1-inc-a-1",
+              "name": "researchFeedback",
+              "value": "={{ 'Gate 1 Fact Check Rejected: ' + String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 1500) }}",
+              "type": "string"
+            }
+          ]
         },
         "options": {}
       }
@@ -1011,7 +1081,7 @@
           "conditions": [
             {
               "id": "ap-g2-retry-c0",
-              "leftValue": "={{ $('Init Production').first().json.gate2Retries }}",
+              "leftValue": "={{ $json.gate2Retries ?? $('Init Production').first().json.gate2Retries ?? 0 }}",
               "operator": {
                 "type": "number",
                 "operation": "lt"
@@ -1020,6 +1090,38 @@
             }
           ],
           "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ap-g2-inc",
+      "name": "Inc Gate 2 Retry",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        1180
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ap-g2-inc-a-0",
+              "name": "gate2Retries",
+              "value": "={{ ($json.gate2Retries ?? $('Init Production').first().json.gate2Retries ?? 0) + 1 }}",
+              "type": "number"
+            },
+            {
+              "id": "ap-g2-inc-a-1",
+              "name": "scriptFeedback",
+              "value": "={{ 'Gate 2 Fact Check Rejected: ' + String($('Fact Verification Agent (Gate 2)').first().json.text || '').slice(0, 1500) }}",
+              "type": "string"
+            }
+          ]
         },
         "options": {}
       }
@@ -1036,6 +1138,56 @@
       "parameters": {
         "errorType": "errorMessage",
         "errorMessage": "={{ $('Init Production').first().json.productionId + ' | Gate 2 | Retry limit reached' }}"
+      }
+    },
+    {
+      "id": "ap-pass-script",
+      "name": "Pass Script to Storyboard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1680,
+        780
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ap-pass-script-a-0",
+              "name": "productionId",
+              "value": "={{ $('Init Production').first().json.productionId }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-pass-script-a-1",
+              "name": "topic",
+              "value": "={{ $('Init Production').first().json.topic }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-pass-script-a-2",
+              "name": "approvedScript",
+              "value": "={{ String($('Script Writer Agent').first().json.text || '').slice(0, 6000) }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-pass-script-a-3",
+              "name": "verifiedClaims",
+              "value": "={{ String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 4000) }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-pass-script-a-4",
+              "name": "hookHandoff",
+              "value": "={{ String($('Hook Director').first().json.text || '').slice(0, 3000) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
       }
     },
     {
@@ -1062,7 +1214,7 @@
             {
               "id": "ap-script-fb-a-1",
               "name": "gate2Retries",
-              "value": "={{ ($('Init Production').first().json.gate2Retries || 0) + 1 }}",
+              "value": "={{ ($json.gate2Retries ?? $('Init Production').first().json.gate2Retries ?? 0) + 1 }}",
               "type": "number"
             }
           ]
@@ -1089,7 +1241,7 @@
           "conditions": [
             {
               "id": "ap-qc-retry-c0",
-              "leftValue": "={{ $('Init Production').first().json.qcRetries }}",
+              "leftValue": "={{ $json.qcRetries ?? $('Init Production').first().json.qcRetries ?? 0 }}",
               "operator": {
                 "type": "number",
                 "operation": "lt"
@@ -1098,6 +1250,38 @@
             }
           ],
           "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ap-qc-inc",
+      "name": "Inc QC Retry",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        2140
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ap-qc-inc-a-0",
+              "name": "qcRetries",
+              "value": "={{ ($json.qcRetries ?? $('Init Production').first().json.qcRetries ?? 0) + 1 }}",
+              "type": "number"
+            },
+            {
+              "id": "ap-qc-inc-a-1",
+              "name": "sceneFeedback",
+              "value": "={{ 'QC Rejected: ' + String($('Quality Control Agent').first().json.text || '').slice(0, 1500) }}",
+              "type": "string"
+            }
+          ]
         },
         "options": {}
       }
@@ -1114,6 +1298,50 @@
       "parameters": {
         "errorType": "errorMessage",
         "errorMessage": "={{ $('Init Production').first().json.productionId + ' | QC | Retry limit reached' }}"
+      }
+    },
+    {
+      "id": "ap-pass-video",
+      "name": "Pass Video to Packaging",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2160,
+        1740
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ap-pass-video-a-0",
+              "name": "productionId",
+              "value": "={{ $('Init Production').first().json.productionId }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-pass-video-a-1",
+              "name": "topic",
+              "value": "={{ $('Init Production').first().json.topic }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-pass-video-a-2",
+              "name": "approvedScript",
+              "value": "={{ String($('Script Writer Agent').first().json.text || '').slice(0, 5000) }}",
+              "type": "string"
+            },
+            {
+              "id": "ap-pass-video-a-3",
+              "name": "verifiedClaims",
+              "value": "={{ String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 4000) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
       }
     },
     {
@@ -1203,7 +1431,7 @@
       "main": [
         [
           {
-            "node": "Fact Verification Agent (Gate 1)",
+            "node": "Pass Research to Gate 1",
             "type": "main",
             "index": 0
           }
@@ -1211,6 +1439,17 @@
         [
           {
             "node": "Prepare Topic Revision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pass Research to Gate 1": {
+      "main": [
+        [
+          {
+            "node": "Fact Verification Agent (Gate 1)",
             "type": "main",
             "index": 0
           }
@@ -1261,7 +1500,7 @@
       "main": [
         [
           {
-            "node": "Research Agent",
+            "node": "Inc Gate 1 Retry",
             "type": "main",
             "index": 0
           }
@@ -1269,6 +1508,17 @@
         [
           {
             "node": "Stop Gate 1 Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inc Gate 1 Retry": {
+      "main": [
+        [
+          {
+            "node": "Research Agent",
             "type": "main",
             "index": 0
           }
@@ -1330,7 +1580,7 @@
       "main": [
         [
           {
-            "node": "Script Writer Agent",
+            "node": "Inc Gate 2 Retry",
             "type": "main",
             "index": 0
           }
@@ -1338,6 +1588,17 @@
         [
           {
             "node": "Stop Gate 2 Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inc Gate 2 Retry": {
+      "main": [
+        [
+          {
+            "node": "Script Writer Agent",
             "type": "main",
             "index": 0
           }
@@ -1359,7 +1620,7 @@
       "main": [
         [
           {
-            "node": "Storyboard Director",
+            "node": "Pass Script to Storyboard",
             "type": "main",
             "index": 0
           }
@@ -1367,6 +1628,17 @@
         [
           {
             "node": "Prepare Script Revision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pass Script to Storyboard": {
+      "main": [
+        [
+          {
+            "node": "Storyboard Director",
             "type": "main",
             "index": 0
           }
@@ -1494,7 +1766,7 @@
       "main": [
         [
           {
-            "node": "Animation / Scene Builder Agent",
+            "node": "Inc QC Retry",
             "type": "main",
             "index": 0
           }
@@ -1502,6 +1774,17 @@
         [
           {
             "node": "Stop QC Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inc QC Retry": {
+      "main": [
+        [
+          {
+            "node": "Animation / Scene Builder Agent",
             "type": "main",
             "index": 0
           }
@@ -1523,7 +1806,7 @@
       "main": [
         [
           {
-            "node": "YouTube Packaging Agent",
+            "node": "Pass Video to Packaging",
             "type": "main",
             "index": 0
           }
@@ -1531,6 +1814,17 @@
         [
           {
             "node": "Prepare Scene Revision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pass Video to Packaging": {
+      "main": [
+        [
+          {
+            "node": "YouTube Packaging Agent",
             "type": "main",
             "index": 0
           }
@@ -1595,7 +1889,7 @@
   "meta": null,
   "tags": [],
   "activeVersion": {
-    "versionId": "62320e93-8e07-499b-b6d7-22e29b0e9c5c",
+    "versionId": "8d2e7e23-b4f2-408b-9181-23dbd491def4",
     "workflowId": "R2fVcVbINjqSmipi",
     "nodes": [
       {
@@ -1803,7 +2097,7 @@
             "name": "Telegram Bot"
           }
         },
-        "webhookId": "05cf915c-f785-44be-85a7-6be52affee6d"
+        "webhookId": "50e88c84-b2be-4a0c-a6e6-a3da417ada63"
       },
       {
         "id": "ap-research",
@@ -1824,7 +2118,7 @@
           "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\nFeedback/Corrections: ' + ($json.researchFeedback || $('Init Production').first().json.researchFeedback || 'None') + '\\nReturn structured research with claims, numbers, units, sources, and story angles.' }}",
           "advanced": {
             "enableStreaming": false,
-            "allowOtherNodesData": true
+            "allowOtherNodesData": false
           }
         }
       },
@@ -1858,7 +2152,7 @@
             "name": "Telegram Bot"
           }
         },
-        "webhookId": "368bfb53-f9b7-44b0-8426-abd637aebb52"
+        "webhookId": "0d140e31-52df-4f30-8847-2755e236d763"
       },
       {
         "id": "ap-topic-ok",
@@ -1908,10 +2202,10 @@
             "value": "iyLmg4KR5cNSwLCi",
             "cachedResultName": "Fact Verification Agent"
           },
-          "message": "={{ 'GATE 1 - RESEARCH VERIFICATION\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerify every claim independently. Start response with APPROVED or REJECTED:\\n\\n' + ($('Research Agent').first().json.output || $('Research Agent').first().json.text || '') }}",
+          "message": "={{ 'GATE 1 - RESEARCH VERIFICATION\\nProduction ID: ' + $json.productionId + '\\nTopic: ' + $json.topic + '\\n\\nVerify every claim independently. Start response with APPROVED or REJECTED:\\n\\n' + $json.researchText }}",
           "advanced": {
             "enableStreaming": false,
-            "allowOtherNodesData": true
+            "allowOtherNodesData": false
           }
         }
       },
@@ -1963,10 +2257,10 @@
             "value": "RX8fa174OKcqhv4y",
             "cachedResultName": "Hook Director"
           },
-          "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Research:\\n' + ($('Research Agent').first().json.output || $('Research Agent').first().json.text || '') + '\\n\\nVerified Claims (Gate 1):\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') }}",
+          "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Research:\\n' + String($('Research Agent').first().json.text || '').slice(0, 5000) + '\\n\\nVerified Claims (Gate 1):\\n' + String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 4000) }}",
           "advanced": {
             "enableStreaming": false,
-            "allowOtherNodesData": true
+            "allowOtherNodesData": false
           }
         }
       },
@@ -1986,10 +2280,10 @@
             "value": "LyVoGScIeyR95Yd4",
             "cachedResultName": "Script Writer Agent"
           },
-          "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerified Claims (Gate 1):\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') + '\\n\\nHook Director Handoff:\\n' + ($('Hook Director').first().json.output || $('Hook Director').first().json.text || '') + '\\n\\nRevision Feedback:\\n' + ($json.scriptFeedback || $('Init Production').first().json.scriptFeedback || 'None') }}",
+          "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerified Claims (Gate 1):\\n' + String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 4000) + '\\n\\nHook Director Handoff:\\n' + String($('Hook Director').first().json.text || '').slice(0, 3000) + '\\n\\nRevision Feedback:\\n' + ($json.scriptFeedback || $('Init Production').first().json.scriptFeedback || 'None') }}",
           "advanced": {
             "enableStreaming": false,
-            "allowOtherNodesData": true
+            "allowOtherNodesData": false
           }
         }
       },
@@ -2009,10 +2303,10 @@
             "value": "iyLmg4KR5cNSwLCi",
             "cachedResultName": "Fact Verification Agent"
           },
-          "message": "={{ 'GATE 2 - COMPLETED SCRIPT VERIFICATION (LINE BY LINE)\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerified Facts (Gate 1):\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') + '\\n\\nCompleted Script:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nStart response with APPROVED or REJECTED.' }}",
+          "message": "={{ 'GATE 2 - COMPLETED SCRIPT VERIFICATION (LINE BY LINE)\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerified Facts (Gate 1):\\n' + String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 3500) + '\\n\\nCompleted Script:\\n' + String($('Script Writer Agent').first().json.text || '').slice(0, 3500) + '\\n\\nStart response with APPROVED or REJECTED.' }}",
           "advanced": {
             "enableStreaming": false,
-            "allowOtherNodesData": true
+            "allowOtherNodesData": false
           }
         }
       },
@@ -2061,7 +2355,7 @@
           "resource": "message",
           "operation": "sendAndWait",
           "chatId": "={{ $('Init Production').first().json.chatId }}",
-          "message": "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Completed Script Approval (Gate 2 Passed)\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nScript Preview:\\n' + String($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '').slice(0, 2000) + '\\n\\nApprove this script?' }}",
+          "message": "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Completed Script Approval (Gate 2 Passed)\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nScript Preview:\\n' + String($('Script Writer Agent').first().json.text || '').slice(0, 2000) + '\\n\\nApprove this script?' }}",
           "responseType": "approval",
           "approvalOptions": {
             "values": {
@@ -2078,7 +2372,7 @@
             "name": "Telegram Bot"
           }
         },
-        "webhookId": "01ad9955-c791-4e52-aa78-80607cf638ba"
+        "webhookId": "5a6029ab-49be-4224-bee1-8717154a9049"
       },
       {
         "id": "ap-script-ok",
@@ -2128,10 +2422,10 @@
             "value": "2Fp51LdyVLxuAvg6",
             "cachedResultName": "Storyboard Director Agent"
           },
-          "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Script:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nVerified Claims:\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') + '\\n\\nHook Director Handoff:\\n' + ($('Hook Director').first().json.output || $('Hook Director').first().json.text || '') }}",
+          "message": "={{ 'Production ID: ' + $json.productionId + '\\nTopic: ' + $json.topic + '\\n\\nApproved Script:\\n' + $json.approvedScript + '\\n\\nVerified Claims:\\n' + $json.verifiedClaims + '\\n\\nHook Director Handoff:\\n' + $json.hookHandoff }}",
           "advanced": {
             "enableStreaming": false,
-            "allowOtherNodesData": true
+            "allowOtherNodesData": false
           }
         }
       },
@@ -2154,7 +2448,7 @@
           "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Storyboard (preserve all shot IDs & scene references):\\n' + ($('Storyboard Director').first().json.output || $('Storyboard Director').first().json.text || '') }}",
           "advanced": {
             "enableStreaming": false,
-            "allowOtherNodesData": true
+            "allowOtherNodesData": false
           }
         }
       },
@@ -2177,7 +2471,7 @@
           "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Storyboard:\\n' + ($('Storyboard Director').first().json.output || $('Storyboard Director').first().json.text || '') + '\\n\\nAsset Manager Manifest & IDs:\\n' + ($('Asset Manager Agent').first().json.output || $('Asset Manager Agent').first().json.text || '') }}",
           "advanced": {
             "enableStreaming": false,
-            "allowOtherNodesData": true
+            "allowOtherNodesData": false
           }
         }
       },
@@ -2200,7 +2494,7 @@
           "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nAsset Manager IDs:\\n' + ($('Asset Manager Agent').first().json.output || $('Asset Manager Agent').first().json.text || '') + '\\n\\nCreated Assets:\\n' + ($('Asset Creator Agent').first().json.output || $('Asset Creator Agent').first().json.text || '') }}",
           "advanced": {
             "enableStreaming": false,
-            "allowOtherNodesData": true
+            "allowOtherNodesData": false
           }
         }
       },
@@ -2223,7 +2517,7 @@
           "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Storyboard:\\n' + ($('Storyboard Director').first().json.output || $('Storyboard Director').first().json.text || '') + '\\n\\nRefined Assets:\\n' + ($('Micro-Detailing Agent').first().json.output || $('Micro-Detailing Agent').first().json.text || '') + '\\n\\nQC/Owner Feedback:\\n' + ($json.sceneFeedback || $('Init Production').first().json.sceneFeedback || 'None') }}",
           "advanced": {
             "enableStreaming": false,
-            "allowOtherNodesData": true
+            "allowOtherNodesData": false
           }
         }
       },
@@ -2246,7 +2540,7 @@
           "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Script:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nScene Timing / Shots:\\n' + ($('Animation / Scene Builder Agent').first().json.output || $('Animation / Scene Builder Agent').first().json.text || '') }}",
           "advanced": {
             "enableStreaming": false,
-            "allowOtherNodesData": true
+            "allowOtherNodesData": false
           }
         }
       },
@@ -2272,7 +2566,7 @@
             "name": "Telegram Bot"
           }
         },
-        "webhookId": "44c9db0d-bddc-46ff-ae4f-52b6c23eaeca"
+        "webhookId": "ef7a963a-e0ea-4d2e-bd09-0f3999c99436"
       },
       {
         "id": "ap-qc",
@@ -2293,7 +2587,7 @@
           "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nAnimation / Scene Output:\\n' + ($('Animation / Scene Builder Agent').first().json.output || $('Animation / Scene Builder Agent').first().json.text || '') + '\\n\\nVoice & Audio Output:\\n' + ($('Voice & Audio Director').first().json.output || $('Voice & Audio Director').first().json.text || '') + '\\n\\nStart response with APPROVED or REJECTED and list any QC defects.' }}",
           "advanced": {
             "enableStreaming": false,
-            "allowOtherNodesData": true
+            "allowOtherNodesData": false
           }
         }
       },
@@ -2359,7 +2653,7 @@
             "name": "Telegram Bot"
           }
         },
-        "webhookId": "b2e7c475-dde9-4a22-80c0-d463a66bc867"
+        "webhookId": "b95b2ecf-804f-48ee-a39a-bb97a9253b69"
       },
       {
         "id": "ap-video-ok",
@@ -2409,10 +2703,10 @@
             "value": "HtYpB3wPCtg7yKv3",
             "cachedResultName": "YouTube Packaging Agent"
           },
-          "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Script:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nVerified Facts:\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') }}",
+          "message": "={{ 'Production ID: ' + $json.productionId + '\\nTopic: ' + $json.topic + '\\n\\nApproved Script:\\n' + $json.approvedScript + '\\n\\nVerified Facts:\\n' + $json.verifiedClaims }}",
           "advanced": {
             "enableStreaming": false,
-            "allowOtherNodesData": true
+            "allowOtherNodesData": false
           }
         }
       },
@@ -2474,7 +2768,7 @@
             "name": "Telegram Bot"
           }
         },
-        "webhookId": "9a7409dc-0dc4-435c-8727-4b5f218ceb67"
+        "webhookId": "7a4e659c-0d6d-4e40-b343-9957e9592115"
       },
       {
         "id": "ap-notify-done",
@@ -2498,7 +2792,45 @@
             "name": "Telegram Bot"
           }
         },
-        "webhookId": "b94f26ad-0279-407e-aaa3-06c7ffedbbbc"
+        "webhookId": "39ac37ad-5c3b-4baf-85b1-73aaff47644b"
+      },
+      {
+        "id": "ap-pass-research",
+        "name": "Pass Research to Gate 1",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          1680,
+          300
+        ],
+        "parameters": {
+          "mode": "manual",
+          "duplicateItem": false,
+          "includeOtherFields": false,
+          "assignments": {
+            "assignments": [
+              {
+                "id": "ap-pass-research-a-0",
+                "name": "productionId",
+                "value": "={{ $('Init Production').first().json.productionId }}",
+                "type": "string"
+              },
+              {
+                "id": "ap-pass-research-a-1",
+                "name": "topic",
+                "value": "={{ $('Init Production').first().json.topic }}",
+                "type": "string"
+              },
+              {
+                "id": "ap-pass-research-a-2",
+                "name": "researchText",
+                "value": "={{ String($('Research Agent').first().json.text || '').slice(0, 6500) }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        }
       },
       {
         "id": "ap-topic-fb",
@@ -2524,7 +2856,7 @@
               {
                 "id": "ap-topic-fb-a-1",
                 "name": "gate1Retries",
-                "value": "={{ ($('Init Production').first().json.gate1Retries || 0) + 1 }}",
+                "value": "={{ ($json.gate1Retries ?? $('Init Production').first().json.gate1Retries ?? 0) + 1 }}",
                 "type": "number"
               }
             ]
@@ -2551,7 +2883,7 @@
             "conditions": [
               {
                 "id": "ap-g1-retry-c0",
-                "leftValue": "={{ $('Init Production').first().json.gate1Retries }}",
+                "leftValue": "={{ $json.gate1Retries ?? $('Init Production').first().json.gate1Retries ?? 0 }}",
                 "operator": {
                   "type": "number",
                   "operation": "lt"
@@ -2560,6 +2892,38 @@
               }
             ],
             "combinator": "and"
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "ap-g1-inc",
+        "name": "Inc Gate 1 Retry",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          720,
+          700
+        ],
+        "parameters": {
+          "mode": "manual",
+          "duplicateItem": false,
+          "includeOtherFields": true,
+          "assignments": {
+            "assignments": [
+              {
+                "id": "ap-g1-inc-a-0",
+                "name": "gate1Retries",
+                "value": "={{ ($json.gate1Retries ?? $('Init Production').first().json.gate1Retries ?? 0) + 1 }}",
+                "type": "number"
+              },
+              {
+                "id": "ap-g1-inc-a-1",
+                "name": "researchFeedback",
+                "value": "={{ 'Gate 1 Fact Check Rejected: ' + String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 1500) }}",
+                "type": "string"
+              }
+            ]
           },
           "options": {}
         }
@@ -2597,7 +2961,7 @@
             "conditions": [
               {
                 "id": "ap-g2-retry-c0",
-                "leftValue": "={{ $('Init Production').first().json.gate2Retries }}",
+                "leftValue": "={{ $json.gate2Retries ?? $('Init Production').first().json.gate2Retries ?? 0 }}",
                 "operator": {
                   "type": "number",
                   "operation": "lt"
@@ -2606,6 +2970,38 @@
               }
             ],
             "combinator": "and"
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "ap-g2-inc",
+        "name": "Inc Gate 2 Retry",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          240,
+          1180
+        ],
+        "parameters": {
+          "mode": "manual",
+          "duplicateItem": false,
+          "includeOtherFields": true,
+          "assignments": {
+            "assignments": [
+              {
+                "id": "ap-g2-inc-a-0",
+                "name": "gate2Retries",
+                "value": "={{ ($json.gate2Retries ?? $('Init Production').first().json.gate2Retries ?? 0) + 1 }}",
+                "type": "number"
+              },
+              {
+                "id": "ap-g2-inc-a-1",
+                "name": "scriptFeedback",
+                "value": "={{ 'Gate 2 Fact Check Rejected: ' + String($('Fact Verification Agent (Gate 2)').first().json.text || '').slice(0, 1500) }}",
+                "type": "string"
+              }
+            ]
           },
           "options": {}
         }
@@ -2622,6 +3018,56 @@
         "parameters": {
           "errorType": "errorMessage",
           "errorMessage": "={{ $('Init Production').first().json.productionId + ' | Gate 2 | Retry limit reached' }}"
+        }
+      },
+      {
+        "id": "ap-pass-script",
+        "name": "Pass Script to Storyboard",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          1680,
+          780
+        ],
+        "parameters": {
+          "mode": "manual",
+          "duplicateItem": false,
+          "includeOtherFields": false,
+          "assignments": {
+            "assignments": [
+              {
+                "id": "ap-pass-script-a-0",
+                "name": "productionId",
+                "value": "={{ $('Init Production').first().json.productionId }}",
+                "type": "string"
+              },
+              {
+                "id": "ap-pass-script-a-1",
+                "name": "topic",
+                "value": "={{ $('Init Production').first().json.topic }}",
+                "type": "string"
+              },
+              {
+                "id": "ap-pass-script-a-2",
+                "name": "approvedScript",
+                "value": "={{ String($('Script Writer Agent').first().json.text || '').slice(0, 6000) }}",
+                "type": "string"
+              },
+              {
+                "id": "ap-pass-script-a-3",
+                "name": "verifiedClaims",
+                "value": "={{ String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 4000) }}",
+                "type": "string"
+              },
+              {
+                "id": "ap-pass-script-a-4",
+                "name": "hookHandoff",
+                "value": "={{ String($('Hook Director').first().json.text || '').slice(0, 3000) }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
         }
       },
       {
@@ -2648,7 +3094,7 @@
               {
                 "id": "ap-script-fb-a-1",
                 "name": "gate2Retries",
-                "value": "={{ ($('Init Production').first().json.gate2Retries || 0) + 1 }}",
+                "value": "={{ ($json.gate2Retries ?? $('Init Production').first().json.gate2Retries ?? 0) + 1 }}",
                 "type": "number"
               }
             ]
@@ -2675,7 +3121,7 @@
             "conditions": [
               {
                 "id": "ap-qc-retry-c0",
-                "leftValue": "={{ $('Init Production').first().json.qcRetries }}",
+                "leftValue": "={{ $json.qcRetries ?? $('Init Production').first().json.qcRetries ?? 0 }}",
                 "operator": {
                   "type": "number",
                   "operation": "lt"
@@ -2684,6 +3130,38 @@
               }
             ],
             "combinator": "and"
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "ap-qc-inc",
+        "name": "Inc QC Retry",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          720,
+          2140
+        ],
+        "parameters": {
+          "mode": "manual",
+          "duplicateItem": false,
+          "includeOtherFields": true,
+          "assignments": {
+            "assignments": [
+              {
+                "id": "ap-qc-inc-a-0",
+                "name": "qcRetries",
+                "value": "={{ ($json.qcRetries ?? $('Init Production').first().json.qcRetries ?? 0) + 1 }}",
+                "type": "number"
+              },
+              {
+                "id": "ap-qc-inc-a-1",
+                "name": "sceneFeedback",
+                "value": "={{ 'QC Rejected: ' + String($('Quality Control Agent').first().json.text || '').slice(0, 1500) }}",
+                "type": "string"
+              }
+            ]
           },
           "options": {}
         }
@@ -2700,6 +3178,50 @@
         "parameters": {
           "errorType": "errorMessage",
           "errorMessage": "={{ $('Init Production').first().json.productionId + ' | QC | Retry limit reached' }}"
+        }
+      },
+      {
+        "id": "ap-pass-video",
+        "name": "Pass Video to Packaging",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          2160,
+          1740
+        ],
+        "parameters": {
+          "mode": "manual",
+          "duplicateItem": false,
+          "includeOtherFields": false,
+          "assignments": {
+            "assignments": [
+              {
+                "id": "ap-pass-video-a-0",
+                "name": "productionId",
+                "value": "={{ $('Init Production').first().json.productionId }}",
+                "type": "string"
+              },
+              {
+                "id": "ap-pass-video-a-1",
+                "name": "topic",
+                "value": "={{ $('Init Production').first().json.topic }}",
+                "type": "string"
+              },
+              {
+                "id": "ap-pass-video-a-2",
+                "name": "approvedScript",
+                "value": "={{ String($('Script Writer Agent').first().json.text || '').slice(0, 5000) }}",
+                "type": "string"
+              },
+              {
+                "id": "ap-pass-video-a-3",
+                "name": "verifiedClaims",
+                "value": "={{ String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 4000) }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
         }
       },
       {
@@ -2789,7 +3311,7 @@
         "main": [
           [
             {
-              "node": "Fact Verification Agent (Gate 1)",
+              "node": "Pass Research to Gate 1",
               "type": "main",
               "index": 0
             }
@@ -2797,6 +3319,17 @@
           [
             {
               "node": "Prepare Topic Revision",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Pass Research to Gate 1": {
+        "main": [
+          [
+            {
+              "node": "Fact Verification Agent (Gate 1)",
               "type": "main",
               "index": 0
             }
@@ -2847,7 +3380,7 @@
         "main": [
           [
             {
-              "node": "Research Agent",
+              "node": "Inc Gate 1 Retry",
               "type": "main",
               "index": 0
             }
@@ -2855,6 +3388,17 @@
           [
             {
               "node": "Stop Gate 1 Limit",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Inc Gate 1 Retry": {
+        "main": [
+          [
+            {
+              "node": "Research Agent",
               "type": "main",
               "index": 0
             }
@@ -2916,7 +3460,7 @@
         "main": [
           [
             {
-              "node": "Script Writer Agent",
+              "node": "Inc Gate 2 Retry",
               "type": "main",
               "index": 0
             }
@@ -2924,6 +3468,17 @@
           [
             {
               "node": "Stop Gate 2 Limit",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Inc Gate 2 Retry": {
+        "main": [
+          [
+            {
+              "node": "Script Writer Agent",
               "type": "main",
               "index": 0
             }
@@ -2945,7 +3500,7 @@
         "main": [
           [
             {
-              "node": "Storyboard Director",
+              "node": "Pass Script to Storyboard",
               "type": "main",
               "index": 0
             }
@@ -2953,6 +3508,17 @@
           [
             {
               "node": "Prepare Script Revision",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Pass Script to Storyboard": {
+        "main": [
+          [
+            {
+              "node": "Storyboard Director",
               "type": "main",
               "index": 0
             }
@@ -3080,7 +3646,7 @@
         "main": [
           [
             {
-              "node": "Animation / Scene Builder Agent",
+              "node": "Inc QC Retry",
               "type": "main",
               "index": 0
             }
@@ -3088,6 +3654,17 @@
           [
             {
               "node": "Stop QC Limit",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Inc QC Retry": {
+        "main": [
+          [
+            {
+              "node": "Animation / Scene Builder Agent",
               "type": "main",
               "index": 0
             }
@@ -3109,7 +3686,7 @@
         "main": [
           [
             {
-              "node": "YouTube Packaging Agent",
+              "node": "Pass Video to Packaging",
               "type": "main",
               "index": 0
             }
@@ -3117,6 +3694,17 @@
           [
             {
               "node": "Prepare Scene Revision",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Pass Video to Packaging": {
+        "main": [
+          [
+            {
+              "node": "YouTube Packaging Agent",
               "type": "main",
               "index": 0
             }
@@ -3173,16 +3761,16 @@
     "name": null,
     "description": null,
     "autosaved": false,
-    "createdAt": "2026-12-08T06:59:15.081Z",
-    "updatedAt": "2026-12-08T06:59:15.081Z",
+    "createdAt": "2026-12-08T07:15:24.122Z",
+    "updatedAt": "2026-12-08T07:15:24.122Z",
     "workflowPublishHistory": [
       {
-        "id": 56,
+        "id": 58,
         "workflowId": "R2fVcVbINjqSmipi",
-        "versionId": "62320e93-8e07-499b-b6d7-22e29b0e9c5c",
+        "versionId": "8d2e7e23-b4f2-408b-9181-23dbd491def4",
         "event": "activated",
         "userId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
-        "createdAt": "2026-12-08T06:59:15.510Z"
+        "createdAt": "2026-12-08T07:15:24.479Z"
       }
     ]
   }

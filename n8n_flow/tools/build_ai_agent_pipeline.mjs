@@ -67,7 +67,7 @@ function messageAgentNode(id, name, pos, agent, messageExpr) {
     parameters: {
       agentId: { __rl: true, mode: 'list', value: agent.id, cachedResultName: agent.name },
       message: messageExpr,
-      advanced: { enableStreaming: false, allowOtherNodesData: true },
+      advanced: { enableStreaming: false, allowOtherNodesData: false },
     },
   };
 }
@@ -199,25 +199,25 @@ function buildWorkflow() {
     ifNode('ap-topic-ok', 'Topic Approved?', snakePos(5),
       '={{ $json.data?.approved ?? $json.approved ?? false }}', true, 'true', 'boolean'),
     messageAgentNode('ap-gate1', 'Fact Verification Agent (Gate 1)', snakePos(6), AGENTS.factVerification,
-      "={{ 'GATE 1 - RESEARCH VERIFICATION\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerify every claim independently. Start response with APPROVED or REJECTED:\\n\\n' + ($('Research Agent').first().json.output || $('Research Agent').first().json.text || '') }}"),
+      "={{ 'GATE 1 - RESEARCH VERIFICATION\\nProduction ID: ' + $json.productionId + '\\nTopic: ' + $json.topic + '\\n\\nVerify every claim independently. Start response with APPROVED or REJECTED:\\n\\n' + $json.researchText }}"),
     ifNode('ap-g1-ok', 'Gate 1 Passed?', snakePos(7),
       "={{ /^\\s*APPROVED\\b/i.test(String($json.output || $json.text || '')) }}", true, 'true', 'boolean'),
     messageAgentNode('ap-hook', 'Hook Director', snakePos(8), AGENTS.hookDirector,
-      "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Research:\\n' + ($('Research Agent').first().json.output || $('Research Agent').first().json.text || '') + '\\n\\nVerified Claims (Gate 1):\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') }}"),
+      "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Research:\\n' + String($('Research Agent').first().json.text || '').slice(0, 5000) + '\\n\\nVerified Claims (Gate 1):\\n' + String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 4000) }}"),
     messageAgentNode('ap-script', 'Script Writer Agent', snakePos(9), AGENTS.scriptWriter,
-      "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerified Claims (Gate 1):\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') + '\\n\\nHook Director Handoff:\\n' + ($('Hook Director').first().json.output || $('Hook Director').first().json.text || '') + '\\n\\nRevision Feedback:\\n' + ($json.scriptFeedback || $('Init Production').first().json.scriptFeedback || 'None') }}"),
+      "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerified Claims (Gate 1):\\n' + String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 4000) + '\\n\\nHook Director Handoff:\\n' + String($('Hook Director').first().json.text || '').slice(0, 3000) + '\\n\\nRevision Feedback:\\n' + ($json.scriptFeedback || $('Init Production').first().json.scriptFeedback || 'None') }}"),
 
     // Row 2 (10..14) L -> R
     messageAgentNode('ap-gate2', 'Fact Verification Agent (Gate 2)', snakePos(10), AGENTS.factVerification,
-      "={{ 'GATE 2 - COMPLETED SCRIPT VERIFICATION (LINE BY LINE)\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerified Facts (Gate 1):\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') + '\\n\\nCompleted Script:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nStart response with APPROVED or REJECTED.' }}"),
+      "={{ 'GATE 2 - COMPLETED SCRIPT VERIFICATION (LINE BY LINE)\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nVerified Facts (Gate 1):\\n' + String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 3500) + '\\n\\nCompleted Script:\\n' + String($('Script Writer Agent').first().json.text || '').slice(0, 3500) + '\\n\\nStart response with APPROVED or REJECTED.' }}"),
     ifNode('ap-g2-ok', 'Gate 2 Passed?', snakePos(11),
       "={{ /^\\s*APPROVED\\b/i.test(String($json.output || $json.text || '')) }}", true, 'true', 'boolean'),
     tgSendAndWaitNode('ap-script-wait', 'Telegram: Script Approval', snakePos(12),
-      "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Completed Script Approval (Gate 2 Passed)\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nScript Preview:\\n' + String($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '').slice(0, 2000) + '\\n\\nApprove this script?' }}"),
+      "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Completed Script Approval (Gate 2 Passed)\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nScript Preview:\\n' + String($('Script Writer Agent').first().json.text || '').slice(0, 2000) + '\\n\\nApprove this script?' }}"),
     ifNode('ap-script-ok', 'Script Approved?', snakePos(13),
       '={{ $json.data?.approved ?? $json.approved ?? false }}', true, 'true', 'boolean'),
     messageAgentNode('ap-storyboard', 'Storyboard Director', snakePos(14), AGENTS.storyboard,
-      "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Script:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nVerified Claims:\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') + '\\n\\nHook Director Handoff:\\n' + ($('Hook Director').first().json.output || $('Hook Director').first().json.text || '') }}"),
+      "={{ 'Production ID: ' + $json.productionId + '\\nTopic: ' + $json.topic + '\\n\\nApproved Script:\\n' + $json.approvedScript + '\\n\\nVerified Claims:\\n' + $json.verifiedClaims + '\\n\\nHook Director Handoff:\\n' + $json.hookHandoff }}"),
 
     // Row 3 (15..19) R -> L
     messageAgentNode('ap-asset-mgr', 'Asset Manager Agent', snakePos(15), AGENTS.assetManager,
@@ -245,7 +245,7 @@ function buildWorkflow() {
 
     // Row 5 (25..28) R -> L
     messageAgentNode('ap-pkg', 'YouTube Packaging Agent', snakePos(25), AGENTS.youtubePackaging,
-      "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Script:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nVerified Facts:\\n' + ($('Fact Verification Agent (Gate 1)').first().json.output || $('Fact Verification Agent (Gate 1)').first().json.text || '') }}"),
+      "={{ 'Production ID: ' + $json.productionId + '\\nTopic: ' + $json.topic + '\\n\\nApproved Script:\\n' + $json.approvedScript + '\\n\\nVerified Facts:\\n' + $json.verifiedClaims }}"),
     httpWorkerFileNode('ap-fetch-mp4', 'Fetch Final MP4', snakePos(26)),
     tgSendVideoNode('ap-send-video', 'Telegram: Send Final MP4', snakePos(27),
       "={{ $('Init Production').first().json.topic + '\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nStatus: Delivered (Private Test — Not published to YouTube)' }}"),
@@ -262,29 +262,59 @@ function buildWorkflow() {
   const pVideoOk = snakePos(24);
 
   const sideNodes = [
+    setNode('ap-pass-research', 'Pass Research to Gate 1', [pTopicOk[0] - 240, pTopicOk[1] - 180], [
+      { name: 'productionId', value: "={{ $('Init Production').first().json.productionId }}", type: 'string' },
+      { name: 'topic', value: "={{ $('Init Production').first().json.topic }}", type: 'string' },
+      { name: 'researchText', value: "={{ String($('Research Agent').first().json.text || '').slice(0, 6500) }}", type: 'string' },
+    ], false),
     setNode('ap-topic-fb', 'Prepare Topic Revision', [pTopicOk[0], pTopicOk[1] + 220], [
       { name: 'researchFeedback', value: "={{ $json.data?.feedback || $json.feedback || 'Topic rejected by owner.' }}", type: 'string' },
-      { name: 'gate1Retries', value: "={{ ($('Init Production').first().json.gate1Retries || 0) + 1 }}", type: 'number' },
+      { name: 'gate1Retries', value: "={{ ($json.gate1Retries ?? $('Init Production').first().json.gate1Retries ?? 0) + 1 }}", type: 'number' },
     ], true),
     ifNode('ap-g1-retry', 'Gate 1 Retry < Max?', [pG1Ok[0], pG1Ok[1] + 220],
-      "={{ $('Init Production').first().json.gate1Retries }}",
+      "={{ $json.gate1Retries ?? $('Init Production').first().json.gate1Retries ?? 0 }}",
       "={{ $('Init Production').first().json.maxRetries }}", 'lt', 'number'),
+    setNode('ap-g1-inc', 'Inc Gate 1 Retry', [pG1Ok[0] - 240, pG1Ok[1] + 220], [
+      { name: 'gate1Retries', value: "={{ ($json.gate1Retries ?? $('Init Production').first().json.gate1Retries ?? 0) + 1 }}", type: 'number' },
+      { name: 'researchFeedback', value: "={{ 'Gate 1 Fact Check Rejected: ' + String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 1500) }}", type: 'string' },
+    ], true),
     stopErrorNode('ap-g1-stop', 'Stop Gate 1 Limit', [pG1Ok[0] + 260, pG1Ok[1] + 220],
       "={{ $('Init Production').first().json.productionId + ' | Gate 1 | Retry limit reached' }}"),
     ifNode('ap-g2-retry', 'Gate 2 Retry < Max?', [pG2Ok[0], pG2Ok[1] + 220],
-      "={{ $('Init Production').first().json.gate2Retries }}",
+      "={{ $json.gate2Retries ?? $('Init Production').first().json.gate2Retries ?? 0 }}",
       "={{ $('Init Production').first().json.maxRetries }}", 'lt', 'number'),
+    setNode('ap-g2-inc', 'Inc Gate 2 Retry', [pG2Ok[0] - 240, pG2Ok[1] + 220], [
+      { name: 'gate2Retries', value: "={{ ($json.gate2Retries ?? $('Init Production').first().json.gate2Retries ?? 0) + 1 }}", type: 'number' },
+      { name: 'scriptFeedback', value: "={{ 'Gate 2 Fact Check Rejected: ' + String($('Fact Verification Agent (Gate 2)').first().json.text || '').slice(0, 1500) }}", type: 'string' },
+    ], true),
     stopErrorNode('ap-g2-stop', 'Stop Gate 2 Limit', [pG2Ok[0] + 260, pG2Ok[1] + 220],
       "={{ $('Init Production').first().json.productionId + ' | Gate 2 | Retry limit reached' }}"),
+    setNode('ap-pass-script', 'Pass Script to Storyboard', [pScriptOk[0] + 240, pScriptOk[1] - 180], [
+      { name: 'productionId', value: "={{ $('Init Production').first().json.productionId }}", type: 'string' },
+      { name: 'topic', value: "={{ $('Init Production').first().json.topic }}", type: 'string' },
+      { name: 'approvedScript', value: "={{ String($('Script Writer Agent').first().json.text || '').slice(0, 6000) }}", type: 'string' },
+      { name: 'verifiedClaims', value: "={{ String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 4000) }}", type: 'string' },
+      { name: 'hookHandoff', value: "={{ String($('Hook Director').first().json.text || '').slice(0, 3000) }}", type: 'string' },
+    ], false),
     setNode('ap-script-fb', 'Prepare Script Revision', [pScriptOk[0], pScriptOk[1] + 220], [
       { name: 'scriptFeedback', value: "={{ $json.data?.feedback || $json.feedback || 'Owner requested script revision.' }}", type: 'string' },
-      { name: 'gate2Retries', value: "={{ ($('Init Production').first().json.gate2Retries || 0) + 1 }}", type: 'number' },
+      { name: 'gate2Retries', value: "={{ ($json.gate2Retries ?? $('Init Production').first().json.gate2Retries ?? 0) + 1 }}", type: 'number' },
     ], true),
     ifNode('ap-qc-retry', 'QC Retry < Max?', [pQcOk[0], pQcOk[1] + 220],
-      "={{ $('Init Production').first().json.qcRetries }}",
+      "={{ $json.qcRetries ?? $('Init Production').first().json.qcRetries ?? 0 }}",
       "={{ $('Init Production').first().json.maxRetries }}", 'lt', 'number'),
+    setNode('ap-qc-inc', 'Inc QC Retry', [pQcOk[0] - 240, pQcOk[1] + 220], [
+      { name: 'qcRetries', value: "={{ ($json.qcRetries ?? $('Init Production').first().json.qcRetries ?? 0) + 1 }}", type: 'number' },
+      { name: 'sceneFeedback', value: "={{ 'QC Rejected: ' + String($('Quality Control Agent').first().json.text || '').slice(0, 1500) }}", type: 'string' },
+    ], true),
     stopErrorNode('ap-qc-stop', 'Stop QC Limit', [pQcOk[0] + 260, pQcOk[1] + 220],
       "={{ $('Init Production').first().json.productionId + ' | QC | Retry limit reached' }}"),
+    setNode('ap-pass-video', 'Pass Video to Packaging', [pVideoOk[0] + 240, pVideoOk[1] - 180], [
+      { name: 'productionId', value: "={{ $('Init Production').first().json.productionId }}", type: 'string' },
+      { name: 'topic', value: "={{ $('Init Production').first().json.topic }}", type: 'string' },
+      { name: 'approvedScript', value: "={{ String($('Script Writer Agent').first().json.text || '').slice(0, 5000) }}", type: 'string' },
+      { name: 'verifiedClaims', value: "={{ String($('Fact Verification Agent (Gate 1)').first().json.text || '').slice(0, 4000) }}", type: 'string' },
+    ], false),
     setNode('ap-video-fb', 'Prepare Scene Revision', [pVideoOk[0], pVideoOk[1] + 220], [
       { name: 'sceneFeedback', value: "={{ $json.data?.feedback || $json.feedback || 'Owner requested video changes.' }}", type: 'string' },
     ], true),
@@ -298,14 +328,16 @@ function buildWorkflow() {
   link(conns, 'Research Agent', 'Telegram: Topic Approval');
   link(conns, 'Telegram: Topic Approval', 'Topic Approved?');
 
-  link(conns, 'Topic Approved?', 'Fact Verification Agent (Gate 1)', 0);
+  link(conns, 'Topic Approved?', 'Pass Research to Gate 1', 0);
+  link(conns, 'Pass Research to Gate 1', 'Fact Verification Agent (Gate 1)');
   link(conns, 'Topic Approved?', 'Prepare Topic Revision', 1);
   link(conns, 'Prepare Topic Revision', 'Research Agent');
 
   link(conns, 'Fact Verification Agent (Gate 1)', 'Gate 1 Passed?');
   link(conns, 'Gate 1 Passed?', 'Hook Director', 0);
   link(conns, 'Gate 1 Passed?', 'Gate 1 Retry < Max?', 1);
-  link(conns, 'Gate 1 Retry < Max?', 'Research Agent', 0);
+  link(conns, 'Gate 1 Retry < Max?', 'Inc Gate 1 Retry', 0);
+  link(conns, 'Inc Gate 1 Retry', 'Research Agent');
   link(conns, 'Gate 1 Retry < Max?', 'Stop Gate 1 Limit', 1);
 
   link(conns, 'Hook Director', 'Script Writer Agent');
@@ -313,11 +345,13 @@ function buildWorkflow() {
   link(conns, 'Fact Verification Agent (Gate 2)', 'Gate 2 Passed?');
   link(conns, 'Gate 2 Passed?', 'Telegram: Script Approval', 0);
   link(conns, 'Gate 2 Passed?', 'Gate 2 Retry < Max?', 1);
-  link(conns, 'Gate 2 Retry < Max?', 'Script Writer Agent', 0);
+  link(conns, 'Gate 2 Retry < Max?', 'Inc Gate 2 Retry', 0);
+  link(conns, 'Inc Gate 2 Retry', 'Script Writer Agent');
   link(conns, 'Gate 2 Retry < Max?', 'Stop Gate 2 Limit', 1);
 
   link(conns, 'Telegram: Script Approval', 'Script Approved?');
-  link(conns, 'Script Approved?', 'Storyboard Director', 0);
+  link(conns, 'Script Approved?', 'Pass Script to Storyboard', 0);
+  link(conns, 'Pass Script to Storyboard', 'Storyboard Director');
   link(conns, 'Script Approved?', 'Prepare Script Revision', 1);
   link(conns, 'Prepare Script Revision', 'Script Writer Agent');
 
@@ -332,11 +366,13 @@ function buildWorkflow() {
 
   link(conns, 'QC Passed?', 'Telegram: Final Video Approval', 0);
   link(conns, 'QC Passed?', 'QC Retry < Max?', 1);
-  link(conns, 'QC Retry < Max?', 'Animation / Scene Builder Agent', 0);
+  link(conns, 'QC Retry < Max?', 'Inc QC Retry', 0);
+  link(conns, 'Inc QC Retry', 'Animation / Scene Builder Agent');
   link(conns, 'QC Retry < Max?', 'Stop QC Limit', 1);
 
   link(conns, 'Telegram: Final Video Approval', 'Video Approved?');
-  link(conns, 'Video Approved?', 'YouTube Packaging Agent', 0);
+  link(conns, 'Video Approved?', 'Pass Video to Packaging', 0);
+  link(conns, 'Pass Video to Packaging', 'YouTube Packaging Agent');
   link(conns, 'Video Approved?', 'Prepare Scene Revision', 1);
   link(conns, 'Prepare Scene Revision', 'Animation / Scene Builder Agent');
 
