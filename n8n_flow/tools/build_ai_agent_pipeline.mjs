@@ -222,7 +222,7 @@ function buildWorkflow() {
     messageAgentNode('ap-research', 'Research Agent', snakePos(3), AGENTS.research,
       "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\nFeedback/Corrections: ' + ($json.researchFeedback || $('Init Production').first().json.researchFeedback || 'None') + '\\nReturn structured research with claims, numbers, units, sources, and story angles.' }}"),
     tgSendAndWaitNode('ap-topic-wait', 'Telegram: Topic Approval', snakePos(4),
-      "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Topic Selection Approval\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nResearch Preview:\\n' + String($json.output || $json.text || '').slice(0, 1500) + '\\n\\nApprove this topic & research angle?' }}"),
+      "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Topic Selection Approval\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nResearch Preview:\\n' + String($json.output || $json.text || '').replace(/[*_`\\[\\]]/g, '').slice(0, 1500) + '\\n\\nApprove this topic & research angle?' }}"),
 
     // Row 1 (5..9) R -> L
     ifNode('ap-topic-ok', 'Topic Approved?', snakePos(5),
@@ -242,7 +242,7 @@ function buildWorkflow() {
     ifNode('ap-g2-ok', 'Gate 2 Passed?', snakePos(11),
       "={{ /^\\s*APPROVED\\b/i.test(String($json.output || $json.text || '')) }}", true, 'true', 'boolean'),
     tgSendAndWaitNode('ap-script-wait', 'Telegram: Script Approval', snakePos(12),
-      "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Completed Script Approval (Gate 2 Passed)\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nScript Preview:\\n' + String($('Script Writer Agent').first().json.text || '').slice(0, 2000) + '\\n\\nApprove this script?' }}"),
+      "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Completed Script Approval (Gate 2 Passed)\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nScript Preview:\\n' + String($('Script Writer Agent').first().json.text || '').replace(/[*_`\\[\\]]/g, '').slice(0, 2000) + '\\n\\nApprove this script?' }}"),
     ifNode('ap-script-ok', 'Script Approved?', snakePos(13),
       '={{ $json.data?.approved ?? $json.approved ?? false }}', true, 'true', 'boolean'),
     messageAgentNode('ap-storyboard', 'Storyboard Director', snakePos(14), AGENTS.storyboard,
@@ -284,7 +284,7 @@ function buildWorkflow() {
     ifNode('ap-qc-ok', 'QC Passed?', snakePos(30),
       "={{ /^\\s*APPROVED\\b/i.test(String($json.output || $json.text || '')) }}", true, 'true', 'boolean'),
     tgSendAndWaitNode('ap-video-wait', 'Telegram: Final Video Approval', snakePos(31),
-      "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Final QC-Approved Video Approval\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nQC Summary:\\n' + String($('Quality Control Agent').first().json.text || '').slice(0, 1500) + '\\n\\nApprove final video for packaging & delivery?' }}"),
+      "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Final QC-Approved Video Approval\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nQC Summary:\\n' + String($('Quality Control Agent').first().json.text || '').replace(/[*_`\\[\\]]/g, '').slice(0, 1500) + '\\n\\nApprove final video for packaging & delivery?' }}"),
     ifNode('ap-video-ok', 'Video Approved?', snakePos(32),
       '={{ $json.data?.approved ?? $json.approved ?? false }}', true, 'true', 'boolean'),
     messageAgentNode('ap-pkg', 'YouTube Packaging Agent', snakePos(33), AGENTS.youtubePackaging,
