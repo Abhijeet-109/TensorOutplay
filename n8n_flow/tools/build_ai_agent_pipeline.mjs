@@ -114,6 +114,33 @@ function tgSendAndWaitNode(id, name, pos, messageExpr) {
   };
 }
 
+function httpWorkerJsonNode(id, name, pos, route, bodyExpr, method = 'POST') {
+  const params = {
+    method,
+    url: `http://host.docker.internal:8787${route}`,
+    authentication: 'genericCredentialType',
+    genericAuthType: 'httpHeaderAuth',
+    options: {},
+  };
+  if (method === 'POST') {
+    params.sendBody = true;
+    params.specifyBody = 'json';
+    params.jsonBody = bodyExpr;
+  }
+  return {
+    id, name, type: 'n8n-nodes-base.httpRequest', typeVersion: 4.2, position: pos,
+    credentials: { httpHeaderAuth: WORKER_CRED },
+    parameters: params,
+  };
+}
+
+function waitSecNode(id, name, pos, seconds) {
+  return {
+    id, name, type: 'n8n-nodes-base.wait', typeVersion: 1.1, position: pos,
+    parameters: { resume: 'timeInterval', amount: seconds, unit: 'seconds' },
+  };
+}
+
 function httpWorkerFileNode(id, name, pos) {
   return {
     id, name, type: 'n8n-nodes-base.httpRequest', typeVersion: 4.2, position: pos,
@@ -159,8 +186,10 @@ function buildWorkflow() {
     '2. Gate 1 & Script (R→L)',
     '3. Gate 2 & Board (L→R)',
     '4. Assets & Build (R→L)',
-    '5. Render & QC (L→R)',
-    '6. Package & Send (R→L)',
+    '5. Stage & Render (L→R)',
+    '6. Mix & QC (R→L)',
+    '7. Video Gate & Pkg (L→R)',
+    '8. MP4 Delivery (R→L)',
   ];
   rowLabels.forEach((txt, r) => {
     nodes.push({
@@ -231,25 +260,41 @@ function buildWorkflow() {
     messageAgentNode('ap-voice', 'Voice & Audio Director', snakePos(19), AGENTS.voiceAudio,
       "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nApproved Script:\\n' + ($('Script Writer Agent').first().json.output || $('Script Writer Agent').first().json.text || '') + '\\n\\nScene Timing / Shots:\\n' + ($('Animation / Scene Builder Agent').first().json.output || $('Animation / Scene Builder Agent').first().json.text || '') }}"),
 
-    // Row 4 (20..24) L -> R
-    tgSendNode('ap-notify-render', 'Notify Render & Mix', snakePos(20),
-      "={{ $('Init Production').first().json.productionId + ' | Render & Audio | Completed | Quality Control Agent' }}"),
-    messageAgentNode('ap-qc', 'Quality Control Agent', snakePos(21), AGENTS.qualityControl,
-      "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nAnimation / Scene Output:\\n' + ($('Animation / Scene Builder Agent').first().json.output || $('Animation / Scene Builder Agent').first().json.text || '') + '\\n\\nVoice & Audio Output:\\n' + ($('Voice & Audio Director').first().json.output || $('Voice & Audio Director').first().json.text || '') + '\\n\\nStart response with APPROVED or REJECTED and list any QC defects.' }}"),
-    ifNode('ap-qc-ok', 'QC Passed?', snakePos(22),
-      "={{ /^\\s*APPROVED\\b/i.test(String($json.output || $json.text || '')) }}", true, 'true', 'boolean'),
-    tgSendAndWaitNode('ap-video-wait', 'Telegram: Final Video Approval', snakePos(23),
-      "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Final QC-Approved Video Approval\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nQC Summary:\\n' + String($('Quality Control Agent').first().json.output || $('Quality Control Agent').first().json.text || '').slice(0, 1500) + '\\n\\nApprove final video for packaging & delivery?' }}"),
-    ifNode('ap-video-ok', 'Video Approved?', snakePos(24),
-      '={{ $json.data?.approved ?? $json.approved ?? false }}', true, 'true', 'boolean'),
+    // Row 4 (20..24) L -> R: Stage files & Render job
+    httpWorkerJsonNode('ap-stage-files', 'Stage Scene Files', snakePos(20), '/project/stage-files',
+      "={{ JSON.stringify({ slug: $('Init Production').first().json.productionId, topic: $('Init Production').first().json.topic, files: [{ relPath: 'VO_SCRIPT.md', content: String($('Script Writer Agent').first().json.text || '') }, { relPath: 'story/FACTS.md', content: String($('Fact Verification Agent (Gate 1)').first().json.text || '') }, { relPath: 'scenes/shots/01_main.js', content: String($('Animation / Scene Builder Agent').first().json.text || '') }] }) }}"),
+    httpWorkerJsonNode('ap-render-start', 'Start Render Job', snakePos(21), '/run',
+      "={{ JSON.stringify({ name: 'full_render', args: ['--project', 'projects/' + $('Init Production').first().json.productionId] }) }}"),
+    waitSecNode('ap-render-wait', 'Wait Render (20s)', snakePos(22), 20),
+    httpWorkerJsonNode('ap-render-poll', 'Poll Render Job', snakePos(23), "/job/{{ $('Start Render Job').first().json.jobId }}", null, 'GET'),
+    ifNode('ap-render-done', 'Render Running?', snakePos(24),
+      '={{ $json.status }}', 'running', 'equals', 'string'),
 
-    // Row 5 (25..28) R -> L
-    messageAgentNode('ap-pkg', 'YouTube Packaging Agent', snakePos(25), AGENTS.youtubePackaging,
+    // Row 5 (25..29) R -> L: Mix job & QC
+    httpWorkerJsonNode('ap-mix-start', 'Start Mix Job', snakePos(25), '/run',
+      "={{ JSON.stringify({ name: 'audio_mix', args: ['--project', 'projects/' + $('Init Production').first().json.productionId] }) }}"),
+    waitSecNode('ap-mix-wait', 'Wait Mix (10s)', snakePos(26), 10),
+    httpWorkerJsonNode('ap-mix-poll', 'Poll Mix Job', snakePos(27), "/job/{{ $('Start Mix Job').first().json.jobId }}", null, 'GET'),
+    ifNode('ap-mix-done', 'Mix Running?', snakePos(28),
+      '={{ $json.status }}', 'running', 'equals', 'string'),
+    messageAgentNode('ap-qc', 'Quality Control Agent', snakePos(29), AGENTS.qualityControl,
+      "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nAnimation / Scene Output:\\n' + String($('Animation / Scene Builder Agent').first().json.text || '').slice(0, 3500) + '\\n\\nVoice & Audio Output:\\n' + String($('Voice & Audio Director').first().json.text || '').slice(0, 2500) + '\\n\\nStart response with APPROVED or REJECTED and list any QC defects.' }}"),
+
+    // Row 6 (30..34) L -> R: QC Gate, Final Video Gate & Packaging
+    ifNode('ap-qc-ok', 'QC Passed?', snakePos(30),
+      "={{ /^\\s*APPROVED\\b/i.test(String($json.output || $json.text || '')) }}", true, 'true', 'boolean'),
+    tgSendAndWaitNode('ap-video-wait', 'Telegram: Final Video Approval', snakePos(31),
+      "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Final QC-Approved Video Approval\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nQC Summary:\\n' + String($('Quality Control Agent').first().json.text || '').slice(0, 1500) + '\\n\\nApprove final video for packaging & delivery?' }}"),
+    ifNode('ap-video-ok', 'Video Approved?', snakePos(32),
+      '={{ $json.data?.approved ?? $json.approved ?? false }}', true, 'true', 'boolean'),
+    messageAgentNode('ap-pkg', 'YouTube Packaging Agent', snakePos(33), AGENTS.youtubePackaging,
       "={{ 'Production ID: ' + $json.productionId + '\\nTopic: ' + $json.topic + '\\n\\nApproved Script:\\n' + $json.approvedScript + '\\n\\nVerified Facts:\\n' + $json.verifiedClaims }}"),
-    httpWorkerFileNode('ap-fetch-mp4', 'Fetch Final MP4', snakePos(26)),
-    tgSendVideoNode('ap-send-video', 'Telegram: Send Final MP4', snakePos(27),
+    httpWorkerFileNode('ap-fetch-mp4', 'Fetch Final MP4', snakePos(34)),
+
+    // Row 7 (35..36) R -> L: Telegram MP4 Delivery
+    tgSendVideoNode('ap-send-video', 'Telegram: Send Final MP4', snakePos(35),
       "={{ $('Init Production').first().json.topic + '\\nProduction ID: ' + $('Init Production').first().json.productionId + '\\nStatus: Delivered (Private Test — Not published to YouTube)' }}"),
-    tgSendNode('ap-notify-done', 'Notify Video Delivered', snakePos(28),
+    tgSendNode('ap-notify-done', 'Notify Video Delivered', snakePos(36),
       "={{ $('Init Production').first().json.productionId + ' | Delivery | MP4 Sent to Telegram | Complete' }}"),
   ];
 
@@ -258,8 +303,8 @@ function buildWorkflow() {
   const pG1Ok = snakePos(7);
   const pG2Ok = snakePos(11);
   const pScriptOk = snakePos(13);
-  const pQcOk = snakePos(22);
-  const pVideoOk = snakePos(24);
+  const pQcOk = snakePos(30);
+  const pVideoOk = snakePos(32);
 
   const sideNodes = [
     setNode('ap-pass-research', 'Pass Research to Gate 1', [pTopicOk[0] - 240, pTopicOk[1] - 180], [
@@ -360,8 +405,19 @@ function buildWorkflow() {
   link(conns, 'Asset Creator Agent', 'Micro-Detailing Agent');
   link(conns, 'Micro-Detailing Agent', 'Animation / Scene Builder Agent');
   link(conns, 'Animation / Scene Builder Agent', 'Voice & Audio Director');
-  link(conns, 'Voice & Audio Director', 'Notify Render & Mix');
-  link(conns, 'Notify Render & Mix', 'Quality Control Agent');
+  link(conns, 'Voice & Audio Director', 'Stage Scene Files');
+  link(conns, 'Stage Scene Files', 'Start Render Job');
+  link(conns, 'Start Render Job', 'Wait Render (20s)');
+  link(conns, 'Wait Render (20s)', 'Poll Render Job');
+  link(conns, 'Poll Render Job', 'Render Running?');
+  link(conns, 'Render Running?', 'Wait Render (20s)', 0);
+  link(conns, 'Render Running?', 'Start Mix Job', 1);
+
+  link(conns, 'Start Mix Job', 'Wait Mix (10s)');
+  link(conns, 'Wait Mix (10s)', 'Poll Mix Job');
+  link(conns, 'Poll Mix Job', 'Mix Running?');
+  link(conns, 'Mix Running?', 'Wait Mix (10s)', 0);
+  link(conns, 'Mix Running?', 'Quality Control Agent', 1);
   link(conns, 'Quality Control Agent', 'QC Passed?');
 
   link(conns, 'QC Passed?', 'Telegram: Final Video Approval', 0);

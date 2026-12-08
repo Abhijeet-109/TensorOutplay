@@ -706,6 +706,146 @@ export function createApp(overrides = {}) {
     res.status(202).json({ ok: true, jobId, status: 'running' });
   });
 
+  app.post('/project/upload', express.raw({ type: '*/*', limit: '30mb' }), async (req, res) => {
+    try {
+      const slug = assertSlug(String(req.query?.slug || ''));
+      const rawName = String(req.query?.name || 'voiceover.mp3');
+      const ext = path.extname(rawName).toLowerCase();
+      if (!['.mp3', '.wav', '.m4a', '.aac', '.ogg'].includes(ext)) {
+        return res.status(400).json({ ok: false, error: `Unsupported audio extension: ${ext || '(none)'}` });
+      }
+      if (!Buffer.isBuffer(req.body) || req.body.length === 0) {
+        return res.status(400).json({ ok: false, error: 'Empty audio upload' });
+      }
+      const result = await withSlugLock(slug, async () => {
+        const projDir = projectDirFor(slug);
+        if (!fs.existsSync(projDir)) {
+          return { status: 404, body: { ok: false, error: `Project missing: ${slug}` } };
+        }
+        const relVoice = `input/voiceover${ext}`;
+        const absVoice = path.join(projDir, relVoice);
+        fs.mkdirSync(path.dirname(absVoice), { recursive: true });
+        fs.writeFileSync(absVoice, req.body);
+        const cfgPath = path.join(projDir, 'config.json');
+        if (fs.existsSync(cfgPath)) {
+          const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+          cfg.voiceover = relVoice;
+          cfg.voice_source = cfg.voice_source || 'user_upload';
+          fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2), 'utf8');
+        }
+        return { status: 200, body: { ok: true, slug, path: relVoice, bytes: req.body.length } };
+      });
+      res.status(result.status).json(result.body);
+    } catch (e) {
+      res.status(400).json({ ok: false, error: e.message });
+    }
+  });
+
+  const ALLOWED_STAGE_FILE_RE = /^(?:story\/(?:shots\.json|FACTS\.md)|VO_SCRIPT\.md|scenes\/(?:sets|shots)\/[a-zA-Z0-9_-]+\.js)$/;
+
+  app.post('/project/stage-files', async (req, res) => {
+    try {
+      const { slug: rawSlug, topic, files = [] } = req.body || {};
+      const slug = assertSlug(rawSlug);
+      if (!Array.isArray(files) || files.length === 0) {
+        return res.status(400).json({ ok: false, error: 'files array is required' });
+      }
+      for (const f of files) {
+        if (!f || typeof f.relPath !== 'string' || !ALLOWED_STAGE_FILE_RE.test(f.relPath) || typeof f.content !== 'string') {
+          return res.status(400).json({ ok: false, error: `Disallowed or invalid stage file: ${f?.relPath}` });
+        }
+      }
+      const result = await withSlugLock(slug, async () => {
+        const projDir = projectDirFor(slug);
+        for (const sub of ['input', 'timeline', 'story', 'scenes/sets', 'scenes/shots', 'build', 'out', 'audio']) {
+          fs.mkdirSync(path.join(projDir, sub), { recursive: true });
+        }
+        const castPath = path.join(projDir, 'scenes', 'cast.js');
+        if (!fs.existsSync(castPath)) {
+          fs.writeFileSync(castPath, "export * from '/shared_assets/cast/cast_CANONICAL.js';\n", 'utf8');
+        }
+        const cfgPath = path.join(projDir, 'config.json');
+        if (!fs.existsSync(cfgPath)) {
+          fs.writeFileSync(cfgPath, JSON.stringify({
+            title: String(topic || slug),
+            aspect: '9:16',
+            resolution: '1080p',
+            fps: 30,
+            style: 'dusk',
+            voice_source: 'elevenlabs',
+            voiceover: null,
+            duration: 0,
+            captions: false,
+            music: { enabled: true, gainDb: -17 },
+            sfx: { enabled: true, gainDb: -6 },
+            loudness: -14,
+          }, null, 2), 'utf8');
+        }
+        const written = [];
+        for (const f of files) {
+          const abs = path.resolve(projDir, f.relPath);
+          if (!abs.startsWith(projDir + path.sep)) throw new Error('Path traversal rejected');
+          fs.mkdirSync(path.dirname(abs), { recursive: true });
+          fs.writeFileSync(abs, f.content, 'utf8');
+          written.push(f.relPath);
+        }
+        return { ok: true, slug, written };
+      });
+      res.json(result);
+    } catch (e) {
+      res.status(400).json({ ok: false, error: e.message });
+    }
+  });
+
+  app.post('/project/file', (req, res) => {
+    try {
+      const { slug: rawSlug, what = 'video' } = req.body || {};
+      const slug = assertSlug(rawSlug);
+      const projDir = projectDirFor(slug);
+      if (!fs.existsSync(projDir)) {
+        return res.status(404).json({ ok: false, error: `Project missing: ${slug}` });
+      }
+      let target = null;
+      let mime = 'application/octet-stream';
+      if (what === 'video') {
+        const outDir = path.join(projDir, 'out');
+        const mp4s = fs.existsSync(outDir)
+          ? fs.readdirSync(outDir).filter((f) => f.toLowerCase().endsWith('.mp4')).sort()
+          : [];
+        if (mp4s.length > 0) target = path.join(outDir, mp4s[0]);
+        else if (fs.existsSync(path.join(projDir, 'build', 'video_silent.mp4'))) {
+          target = path.join(projDir, 'build', 'video_silent.mp4');
+        }
+        mime = 'video/mp4';
+      } else if (what === 'sheet') {
+        const p = path.join(projDir, 'build', 'sheets', 'sheet_01.png');
+        if (fs.existsSync(p)) target = p;
+        mime = 'image/png';
+      } else if (what === 'thumbnail') {
+        const outDir = path.join(projDir, 'out');
+        const thumbs = fs.existsSync(outDir)
+          ? fs.readdirSync(outDir).filter((f) => /^thumb_.*\.png$/i.test(f)).sort()
+          : [];
+        if (thumbs.length > 0) target = path.join(outDir, thumbs[0]);
+        mime = 'image/png';
+      } else {
+        return res.status(400).json({ ok: false, error: `Unsupported file type: ${what}` });
+      }
+      if (!target || !fs.existsSync(target)) {
+        return res.status(404).json({ ok: false, error: `File not found for what=${what}` });
+      }
+      const stat = fs.statSync(target);
+      if (what === 'video' && stat.size > 49 * 1024 * 1024) {
+        return res.status(413).json({ ok: false, tooBig: true, path: target, bytes: stat.size });
+      }
+      res.setHeader('Content-Type', mime);
+      res.setHeader('Content-Disposition', `attachment; filename="${path.basename(target)}"`);
+      fs.createReadStream(target).pipe(res);
+    } catch (e) {
+      res.status(400).json({ ok: false, error: e.message });
+    }
+  });
+
   app.get('/job/:id', (req, res) => {
     const job = jobs.get(req.params.id);
     if (!job) return res.status(404).json({ ok: false, error: 'Job not found' });

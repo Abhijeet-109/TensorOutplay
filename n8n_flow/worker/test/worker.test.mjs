@@ -283,3 +283,62 @@ test('STEP 0: /agent/commit route field for writers (next/retry/fail) and audits
     server.close();
   }
 });
+
+test('Worker render-bridge routes: /project/stage-files, /project/upload, /project/file', async () => {
+  const { server, baseUrl } = await startTestServer();
+  const slug = 'zz-test-bridge';
+  const scratchDir = path.join(REPO_ROOT, 'aitrends-2d-studio', 'projects', slug);
+  try {
+    // 1. /project/stage-files creates project and writes allowlisted files
+    const sf = await req(baseUrl, '/project/stage-files', {
+      slug,
+      topic: 'Bridge test',
+      files: [
+        { relPath: 'story/shots.json', content: JSON.stringify({ title: 'Bridge test', duration: 2.0, shots: [] }) },
+        { relPath: 'scenes/shots/01_hook.js', content: 'export const ok = true;\n' },
+      ],
+    });
+    assert.equal(sf.status, 200);
+    assert.equal(sf.data.ok, true);
+    assert.equal(sf.data.written.length, 2);
+
+    // Rejects disallowed relPath
+    const badPath = await req(baseUrl, '/project/stage-files', {
+      slug,
+      files: [{ relPath: 'approvals.json', content: '{}' }],
+    });
+    assert.equal(badPath.status, 400);
+
+    // 2. /project/upload accepts audio bytes and rejects non-audio extensions
+    const badExt = await fetch(`${baseUrl}/project/upload?slug=${slug}&name=bad.txt`, {
+      method: 'POST',
+      headers: { 'x-worker-token': WORKER_TOKEN, 'Content-Type': 'application/octet-stream' },
+      body: Buffer.from('hello'),
+    });
+    assert.equal(badExt.status, 400);
+
+    const up = await fetch(`${baseUrl}/project/upload?slug=${slug}&name=vo.mp3`, {
+      method: 'POST',
+      headers: { 'x-worker-token': WORKER_TOKEN, 'Content-Type': 'audio/mpeg' },
+      body: Buffer.from('ID3FAKEAUDIO'),
+    });
+    assert.equal(up.status, 200);
+    const upJson = await up.json();
+    assert.equal(upJson.path, 'input/voiceover.mp3');
+
+    // 3. /project/file streams binary mp4
+    fs.writeFileSync(path.join(scratchDir, 'out', 'final.mp4'), Buffer.from('FAKE_MP4_BYTES'));
+    const fRes = await fetch(`${baseUrl}/project/file`, {
+      method: 'POST',
+      headers: { 'x-worker-token': WORKER_TOKEN, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ slug, what: 'video' }),
+    });
+    assert.equal(fRes.status, 200);
+    assert.equal(fRes.headers.get('content-type'), 'video/mp4');
+    const buf = Buffer.from(await fRes.arrayBuffer());
+    assert.equal(buf.toString(), 'FAKE_MP4_BYTES');
+  } finally {
+    if (fs.existsSync(scratchDir)) fs.rmSync(scratchDir, { recursive: true, force: true });
+    server.close();
+  }
+});

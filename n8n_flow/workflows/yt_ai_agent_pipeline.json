@@ -3,12 +3,12 @@
   "name": "YT - AI Agent Pipeline",
   "description": null,
   "active": true,
-  "activeVersionId": "8d2e7e23-b4f2-408b-9181-23dbd491def4",
+  "activeVersionId": "54328425-25ed-47d6-ad0b-285e4019d9d5",
   "createdAt": "2026-12-07T19:54:21.834Z",
-  "updatedAt": "2026-12-08T07:15:24.113Z",
+  "updatedAt": "2026-12-08T09:49:24.098Z",
   "isArchived": false,
-  "versionId": "8d2e7e23-b4f2-408b-9181-23dbd491def4",
-  "versionCounter": 24,
+  "versionId": "54328425-25ed-47d6-ad0b-285e4019d9d5",
+  "versionCounter": 25,
   "sourceWorkflowId": null,
   "triggerCount": 0,
   "nodes": [
@@ -82,7 +82,7 @@
         1920
       ],
       "parameters": {
-        "content": "### 5. Render & QC (L→R)",
+        "content": "### 5. Stage & Render (L→R)",
         "width": 220,
         "height": 72
       }
@@ -97,7 +97,37 @@
         2400
       ],
       "parameters": {
-        "content": "### 6. Package & Send (R→L)",
+        "content": "### 6. Mix & QC (R→L)",
+        "width": 220,
+        "height": 72
+      }
+    },
+    {
+      "id": "ap-sticky-6",
+      "name": "Row 7",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -300,
+        2880
+      ],
+      "parameters": {
+        "content": "### 7. Video Gate & Pkg (L→R)",
+        "width": 220,
+        "height": 72
+      }
+    },
+    {
+      "id": "ap-sticky-7",
+      "name": "Row 8",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -300,
+        3360
+      ],
+      "parameters": {
+        "content": "### 8. MP4 Delivery (R→L)",
         "width": 220,
         "height": 72
       }
@@ -217,7 +247,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "50e88c84-b2be-4a0c-a6e6-a3da417ada63"
+      "webhookId": "e783da56-2d49-4876-943b-bae9f5fae9dc"
     },
     {
       "id": "ap-research",
@@ -272,7 +302,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "0d140e31-52df-4f30-8847-2755e236d763"
+      "webhookId": "7dc34e5e-5a05-4d76-bf97-e8df4d1bd785"
     },
     {
       "id": "ap-topic-ok",
@@ -492,7 +522,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "5a6029ab-49be-4224-bee1-8717154a9049"
+      "webhookId": "0557b73a-7218-4fce-a040-24f3f29e6db0"
     },
     {
       "id": "ap-script-ok",
@@ -665,28 +695,224 @@
       }
     },
     {
-      "id": "ap-notify-render",
-      "name": "Notify Render & Mix",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
+      "id": "ap-stage-files",
+      "name": "Stage Scene Files",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
       "position": [
         0,
         1920
       ],
       "parameters": {
-        "resource": "message",
-        "operation": "sendMessage",
-        "chatId": "={{ $('Init Production').first().json.chatId }}",
-        "text": "={{ $('Init Production').first().json.productionId + ' | Render & Audio | Completed | Quality Control Agent' }}",
-        "additionalFields": {}
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/project/stage-files",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ slug: $('Init Production').first().json.productionId, topic: $('Init Production').first().json.topic, files: [{ relPath: 'VO_SCRIPT.md', content: String($('Script Writer Agent').first().json.text || '') }, { relPath: 'story/FACTS.md', content: String($('Fact Verification Agent (Gate 1)').first().json.text || '') }, { relPath: 'scenes/shots/01_main.js', content: String($('Animation / Scene Builder Agent').first().json.text || '') }] }) }}"
       },
       "credentials": {
-        "telegramApi": {
-          "id": "nQxyPJn2AZB39aOa",
-          "name": "Telegram Bot"
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
         }
+      }
+    },
+    {
+      "id": "ap-render-start",
+      "name": "Start Render Job",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        1920
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: 'full_render', args: ['--project', 'projects/' + $('Init Production').first().json.productionId] }) }}"
       },
-      "webhookId": "ef7a963a-e0ea-4d2e-bd09-0f3999c99436"
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "ap-render-wait",
+      "name": "Wait Render (20s)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        1920
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 20,
+        "unit": "seconds"
+      },
+      "webhookId": "274adc41-19e2-4a74-824e-9ec99ca5f40e"
+    },
+    {
+      "id": "ap-render-poll",
+      "name": "Poll Render Job",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        1920
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "http://host.docker.internal:8787/job/{{ $('Start Render Job').first().json.jobId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "ap-render-done",
+      "name": "Render Running?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1920,
+        1920
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "ap-render-done-c0",
+              "leftValue": "={{ $json.status }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "running"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ap-mix-start",
+      "name": "Start Mix Job",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1920,
+        2400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: 'audio_mix', args: ['--project', 'projects/' + $('Init Production').first().json.productionId] }) }}"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "ap-mix-wait",
+      "name": "Wait Mix (10s)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        2400
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "webhookId": "f673122a-32b2-4a48-9a10-d78ce5e12501"
+    },
+    {
+      "id": "ap-mix-poll",
+      "name": "Poll Mix Job",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        2400
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "http://host.docker.internal:8787/job/{{ $('Start Mix Job').first().json.jobId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "UyP7AYtvie7SEDIW",
+          "name": "Worker Token"
+        }
+      }
+    },
+    {
+      "id": "ap-mix-done",
+      "name": "Mix Running?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        2400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "ap-mix-done-c0",
+              "leftValue": "={{ $json.status }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "running"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
     },
     {
       "id": "ap-qc",
@@ -694,8 +920,8 @@
       "type": "n8n-nodes-base.messageAnAgent",
       "typeVersion": 3.1,
       "position": [
-        480,
-        1920
+        0,
+        2400
       ],
       "parameters": {
         "agentId": {
@@ -704,7 +930,7 @@
           "value": "S40fXxHPzEPtHQR3",
           "cachedResultName": "Quality Control Agent"
         },
-        "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nAnimation / Scene Output:\\n' + ($('Animation / Scene Builder Agent').first().json.output || $('Animation / Scene Builder Agent').first().json.text || '') + '\\n\\nVoice & Audio Output:\\n' + ($('Voice & Audio Director').first().json.output || $('Voice & Audio Director').first().json.text || '') + '\\n\\nStart response with APPROVED or REJECTED and list any QC defects.' }}",
+        "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nAnimation / Scene Output:\\n' + String($('Animation / Scene Builder Agent').first().json.text || '').slice(0, 3500) + '\\n\\nVoice & Audio Output:\\n' + String($('Voice & Audio Director').first().json.text || '').slice(0, 2500) + '\\n\\nStart response with APPROVED or REJECTED and list any QC defects.' }}",
         "advanced": {
           "enableStreaming": false,
           "allowOtherNodesData": false
@@ -717,8 +943,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        960,
-        1920
+        0,
+        2880
       ],
       "parameters": {
         "conditions": {
@@ -749,14 +975,14 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1440,
-        1920
+        480,
+        2880
       ],
       "parameters": {
         "resource": "message",
         "operation": "sendAndWait",
         "chatId": "={{ $('Init Production').first().json.chatId }}",
-        "message": "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Final QC-Approved Video Approval\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nQC Summary:\\n' + String($('Quality Control Agent').first().json.output || $('Quality Control Agent').first().json.text || '').slice(0, 1500) + '\\n\\nApprove final video for packaging & delivery?' }}",
+        "message": "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Final QC-Approved Video Approval\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nQC Summary:\\n' + String($('Quality Control Agent').first().json.text || '').slice(0, 1500) + '\\n\\nApprove final video for packaging & delivery?' }}",
         "responseType": "approval",
         "approvalOptions": {
           "values": {
@@ -773,7 +999,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "b95b2ecf-804f-48ee-a39a-bb97a9253b69"
+      "webhookId": "d63fc096-9b5d-4843-9c33-696e1eac5906"
     },
     {
       "id": "ap-video-ok",
@@ -781,8 +1007,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1920,
-        1920
+        960,
+        2880
       ],
       "parameters": {
         "conditions": {
@@ -813,8 +1039,8 @@
       "type": "n8n-nodes-base.messageAnAgent",
       "typeVersion": 3.1,
       "position": [
-        1920,
-        2400
+        1440,
+        2880
       ],
       "parameters": {
         "agentId": {
@@ -836,8 +1062,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1440,
-        2400
+        1920,
+        2880
       ],
       "parameters": {
         "method": "POST",
@@ -869,8 +1095,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        960,
-        2400
+        1920,
+        3360
       ],
       "parameters": {
         "resource": "message",
@@ -888,7 +1114,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "7a4e659c-0d6d-4e40-b343-9957e9592115"
+      "webhookId": "f5471328-8720-4082-b740-a2aeaa6ac52e"
     },
     {
       "id": "ap-notify-done",
@@ -896,8 +1122,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        480,
-        2400
+        1440,
+        3360
       ],
       "parameters": {
         "resource": "message",
@@ -912,7 +1138,7 @@
           "name": "Telegram Bot"
         }
       },
-      "webhookId": "39ac37ad-5c3b-4baf-85b1-73aaff47644b"
+      "webhookId": "ba8fa9eb-338d-47e6-beb2-56101b574b88"
     },
     {
       "id": "ap-pass-research",
@@ -1228,8 +1454,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        960,
-        2140
+        0,
+        3100
       ],
       "parameters": {
         "conditions": {
@@ -1260,8 +1486,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        720,
-        2140
+        -240,
+        3100
       ],
       "parameters": {
         "mode": "manual",
@@ -1292,8 +1518,8 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        1220,
-        2140
+        260,
+        3100
       ],
       "parameters": {
         "errorType": "errorMessage",
@@ -1306,8 +1532,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2160,
-        1740
+        1200,
+        2700
       ],
       "parameters": {
         "mode": "manual",
@@ -1350,8 +1576,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1920,
-        2140
+        960,
+        3100
       ],
       "parameters": {
         "mode": "manual",
@@ -1715,15 +1941,117 @@
       "main": [
         [
           {
-            "node": "Notify Render & Mix",
+            "node": "Stage Scene Files",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Notify Render & Mix": {
+    "Stage Scene Files": {
       "main": [
+        [
+          {
+            "node": "Start Render Job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Render Job": {
+      "main": [
+        [
+          {
+            "node": "Wait Render (20s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Render (20s)": {
+      "main": [
+        [
+          {
+            "node": "Poll Render Job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll Render Job": {
+      "main": [
+        [
+          {
+            "node": "Render Running?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render Running?": {
+      "main": [
+        [
+          {
+            "node": "Wait Render (20s)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Start Mix Job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Mix Job": {
+      "main": [
+        [
+          {
+            "node": "Wait Mix (10s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Mix (10s)": {
+      "main": [
+        [
+          {
+            "node": "Poll Mix Job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll Mix Job": {
+      "main": [
+        [
+          {
+            "node": "Mix Running?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mix Running?": {
+      "main": [
+        [
+          {
+            "node": "Wait Mix (10s)",
+            "type": "main",
+            "index": 0
+          }
+        ],
         [
           {
             "node": "Quality Control Agent",
@@ -1889,7 +2217,7 @@
   "meta": null,
   "tags": [],
   "activeVersion": {
-    "versionId": "8d2e7e23-b4f2-408b-9181-23dbd491def4",
+    "versionId": "54328425-25ed-47d6-ad0b-285e4019d9d5",
     "workflowId": "R2fVcVbINjqSmipi",
     "nodes": [
       {
@@ -1962,7 +2290,7 @@
           1920
         ],
         "parameters": {
-          "content": "### 5. Render & QC (L→R)",
+          "content": "### 5. Stage & Render (L→R)",
           "width": 220,
           "height": 72
         }
@@ -1977,7 +2305,37 @@
           2400
         ],
         "parameters": {
-          "content": "### 6. Package & Send (R→L)",
+          "content": "### 6. Mix & QC (R→L)",
+          "width": 220,
+          "height": 72
+        }
+      },
+      {
+        "id": "ap-sticky-6",
+        "name": "Row 7",
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          -300,
+          2880
+        ],
+        "parameters": {
+          "content": "### 7. Video Gate & Pkg (L→R)",
+          "width": 220,
+          "height": 72
+        }
+      },
+      {
+        "id": "ap-sticky-7",
+        "name": "Row 8",
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          -300,
+          3360
+        ],
+        "parameters": {
+          "content": "### 8. MP4 Delivery (R→L)",
           "width": 220,
           "height": 72
         }
@@ -2097,7 +2455,7 @@
             "name": "Telegram Bot"
           }
         },
-        "webhookId": "50e88c84-b2be-4a0c-a6e6-a3da417ada63"
+        "webhookId": "e783da56-2d49-4876-943b-bae9f5fae9dc"
       },
       {
         "id": "ap-research",
@@ -2152,7 +2510,7 @@
             "name": "Telegram Bot"
           }
         },
-        "webhookId": "0d140e31-52df-4f30-8847-2755e236d763"
+        "webhookId": "7dc34e5e-5a05-4d76-bf97-e8df4d1bd785"
       },
       {
         "id": "ap-topic-ok",
@@ -2372,7 +2730,7 @@
             "name": "Telegram Bot"
           }
         },
-        "webhookId": "5a6029ab-49be-4224-bee1-8717154a9049"
+        "webhookId": "0557b73a-7218-4fce-a040-24f3f29e6db0"
       },
       {
         "id": "ap-script-ok",
@@ -2545,28 +2903,224 @@
         }
       },
       {
-        "id": "ap-notify-render",
-        "name": "Notify Render & Mix",
-        "type": "n8n-nodes-base.telegram",
-        "typeVersion": 1.2,
+        "id": "ap-stage-files",
+        "name": "Stage Scene Files",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
         "position": [
           0,
           1920
         ],
         "parameters": {
-          "resource": "message",
-          "operation": "sendMessage",
-          "chatId": "={{ $('Init Production').first().json.chatId }}",
-          "text": "={{ $('Init Production').first().json.productionId + ' | Render & Audio | Completed | Quality Control Agent' }}",
-          "additionalFields": {}
+          "method": "POST",
+          "url": "http://host.docker.internal:8787/project/stage-files",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "options": {},
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ slug: $('Init Production').first().json.productionId, topic: $('Init Production').first().json.topic, files: [{ relPath: 'VO_SCRIPT.md', content: String($('Script Writer Agent').first().json.text || '') }, { relPath: 'story/FACTS.md', content: String($('Fact Verification Agent (Gate 1)').first().json.text || '') }, { relPath: 'scenes/shots/01_main.js', content: String($('Animation / Scene Builder Agent').first().json.text || '') }] }) }}"
         },
         "credentials": {
-          "telegramApi": {
-            "id": "nQxyPJn2AZB39aOa",
-            "name": "Telegram Bot"
+          "httpHeaderAuth": {
+            "id": "UyP7AYtvie7SEDIW",
+            "name": "Worker Token"
           }
+        }
+      },
+      {
+        "id": "ap-render-start",
+        "name": "Start Render Job",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          480,
+          1920
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://host.docker.internal:8787/run",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "options": {},
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ name: 'full_render', args: ['--project', 'projects/' + $('Init Production').first().json.productionId] }) }}"
         },
-        "webhookId": "ef7a963a-e0ea-4d2e-bd09-0f3999c99436"
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "UyP7AYtvie7SEDIW",
+            "name": "Worker Token"
+          }
+        }
+      },
+      {
+        "id": "ap-render-wait",
+        "name": "Wait Render (20s)",
+        "type": "n8n-nodes-base.wait",
+        "typeVersion": 1.1,
+        "position": [
+          960,
+          1920
+        ],
+        "parameters": {
+          "resume": "timeInterval",
+          "amount": 20,
+          "unit": "seconds"
+        },
+        "webhookId": "274adc41-19e2-4a74-824e-9ec99ca5f40e"
+      },
+      {
+        "id": "ap-render-poll",
+        "name": "Poll Render Job",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1440,
+          1920
+        ],
+        "parameters": {
+          "method": "GET",
+          "url": "http://host.docker.internal:8787/job/{{ $('Start Render Job').first().json.jobId }}",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "options": {}
+        },
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "UyP7AYtvie7SEDIW",
+            "name": "Worker Token"
+          }
+        }
+      },
+      {
+        "id": "ap-render-done",
+        "name": "Render Running?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          1920,
+          1920
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": false,
+              "leftValue": "",
+              "typeValidation": "loose"
+            },
+            "conditions": [
+              {
+                "id": "ap-render-done-c0",
+                "leftValue": "={{ $json.status }}",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                },
+                "rightValue": "running"
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "ap-mix-start",
+        "name": "Start Mix Job",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1920,
+          2400
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://host.docker.internal:8787/run",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "options": {},
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ name: 'audio_mix', args: ['--project', 'projects/' + $('Init Production').first().json.productionId] }) }}"
+        },
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "UyP7AYtvie7SEDIW",
+            "name": "Worker Token"
+          }
+        }
+      },
+      {
+        "id": "ap-mix-wait",
+        "name": "Wait Mix (10s)",
+        "type": "n8n-nodes-base.wait",
+        "typeVersion": 1.1,
+        "position": [
+          1440,
+          2400
+        ],
+        "parameters": {
+          "resume": "timeInterval",
+          "amount": 10,
+          "unit": "seconds"
+        },
+        "webhookId": "f673122a-32b2-4a48-9a10-d78ce5e12501"
+      },
+      {
+        "id": "ap-mix-poll",
+        "name": "Poll Mix Job",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          960,
+          2400
+        ],
+        "parameters": {
+          "method": "GET",
+          "url": "http://host.docker.internal:8787/job/{{ $('Start Mix Job').first().json.jobId }}",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "options": {}
+        },
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "UyP7AYtvie7SEDIW",
+            "name": "Worker Token"
+          }
+        }
+      },
+      {
+        "id": "ap-mix-done",
+        "name": "Mix Running?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          480,
+          2400
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": false,
+              "leftValue": "",
+              "typeValidation": "loose"
+            },
+            "conditions": [
+              {
+                "id": "ap-mix-done-c0",
+                "leftValue": "={{ $json.status }}",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                },
+                "rightValue": "running"
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        }
       },
       {
         "id": "ap-qc",
@@ -2574,8 +3128,8 @@
         "type": "n8n-nodes-base.messageAnAgent",
         "typeVersion": 3.1,
         "position": [
-          480,
-          1920
+          0,
+          2400
         ],
         "parameters": {
           "agentId": {
@@ -2584,7 +3138,7 @@
             "value": "S40fXxHPzEPtHQR3",
             "cachedResultName": "Quality Control Agent"
           },
-          "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nAnimation / Scene Output:\\n' + ($('Animation / Scene Builder Agent').first().json.output || $('Animation / Scene Builder Agent').first().json.text || '') + '\\n\\nVoice & Audio Output:\\n' + ($('Voice & Audio Director').first().json.output || $('Voice & Audio Director').first().json.text || '') + '\\n\\nStart response with APPROVED or REJECTED and list any QC defects.' }}",
+          "message": "={{ 'Production ID: ' + $('Init Production').first().json.productionId + '\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nAnimation / Scene Output:\\n' + String($('Animation / Scene Builder Agent').first().json.text || '').slice(0, 3500) + '\\n\\nVoice & Audio Output:\\n' + String($('Voice & Audio Director').first().json.text || '').slice(0, 2500) + '\\n\\nStart response with APPROVED or REJECTED and list any QC defects.' }}",
           "advanced": {
             "enableStreaming": false,
             "allowOtherNodesData": false
@@ -2597,8 +3151,8 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.2,
         "position": [
-          960,
-          1920
+          0,
+          2880
         ],
         "parameters": {
           "conditions": {
@@ -2629,14 +3183,14 @@
         "type": "n8n-nodes-base.telegram",
         "typeVersion": 1.2,
         "position": [
-          1440,
-          1920
+          480,
+          2880
         ],
         "parameters": {
           "resource": "message",
           "operation": "sendAndWait",
           "chatId": "={{ $('Init Production').first().json.chatId }}",
-          "message": "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Final QC-Approved Video Approval\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nQC Summary:\\n' + String($('Quality Control Agent').first().json.output || $('Quality Control Agent').first().json.text || '').slice(0, 1500) + '\\n\\nApprove final video for packaging & delivery?' }}",
+          "message": "={{ 'Production: ' + $('Init Production').first().json.productionId + '\\nStage: Final QC-Approved Video Approval\\nTopic: ' + $('Init Production').first().json.topic + '\\n\\nQC Summary:\\n' + String($('Quality Control Agent').first().json.text || '').slice(0, 1500) + '\\n\\nApprove final video for packaging & delivery?' }}",
           "responseType": "approval",
           "approvalOptions": {
             "values": {
@@ -2653,7 +3207,7 @@
             "name": "Telegram Bot"
           }
         },
-        "webhookId": "b95b2ecf-804f-48ee-a39a-bb97a9253b69"
+        "webhookId": "d63fc096-9b5d-4843-9c33-696e1eac5906"
       },
       {
         "id": "ap-video-ok",
@@ -2661,8 +3215,8 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.2,
         "position": [
-          1920,
-          1920
+          960,
+          2880
         ],
         "parameters": {
           "conditions": {
@@ -2693,8 +3247,8 @@
         "type": "n8n-nodes-base.messageAnAgent",
         "typeVersion": 3.1,
         "position": [
-          1920,
-          2400
+          1440,
+          2880
         ],
         "parameters": {
           "agentId": {
@@ -2716,8 +3270,8 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.2,
         "position": [
-          1440,
-          2400
+          1920,
+          2880
         ],
         "parameters": {
           "method": "POST",
@@ -2749,8 +3303,8 @@
         "type": "n8n-nodes-base.telegram",
         "typeVersion": 1.2,
         "position": [
-          960,
-          2400
+          1920,
+          3360
         ],
         "parameters": {
           "resource": "message",
@@ -2768,7 +3322,7 @@
             "name": "Telegram Bot"
           }
         },
-        "webhookId": "7a4e659c-0d6d-4e40-b343-9957e9592115"
+        "webhookId": "f5471328-8720-4082-b740-a2aeaa6ac52e"
       },
       {
         "id": "ap-notify-done",
@@ -2776,8 +3330,8 @@
         "type": "n8n-nodes-base.telegram",
         "typeVersion": 1.2,
         "position": [
-          480,
-          2400
+          1440,
+          3360
         ],
         "parameters": {
           "resource": "message",
@@ -2792,7 +3346,7 @@
             "name": "Telegram Bot"
           }
         },
-        "webhookId": "39ac37ad-5c3b-4baf-85b1-73aaff47644b"
+        "webhookId": "ba8fa9eb-338d-47e6-beb2-56101b574b88"
       },
       {
         "id": "ap-pass-research",
@@ -3108,8 +3662,8 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.2,
         "position": [
-          960,
-          2140
+          0,
+          3100
         ],
         "parameters": {
           "conditions": {
@@ -3140,8 +3694,8 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.4,
         "position": [
-          720,
-          2140
+          -240,
+          3100
         ],
         "parameters": {
           "mode": "manual",
@@ -3172,8 +3726,8 @@
         "type": "n8n-nodes-base.stopAndError",
         "typeVersion": 1,
         "position": [
-          1220,
-          2140
+          260,
+          3100
         ],
         "parameters": {
           "errorType": "errorMessage",
@@ -3186,8 +3740,8 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.4,
         "position": [
-          2160,
-          1740
+          1200,
+          2700
         ],
         "parameters": {
           "mode": "manual",
@@ -3230,8 +3784,8 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.4,
         "position": [
-          1920,
-          2140
+          960,
+          3100
         ],
         "parameters": {
           "mode": "manual",
@@ -3595,15 +4149,117 @@
         "main": [
           [
             {
-              "node": "Notify Render & Mix",
+              "node": "Stage Scene Files",
               "type": "main",
               "index": 0
             }
           ]
         ]
       },
-      "Notify Render & Mix": {
+      "Stage Scene Files": {
         "main": [
+          [
+            {
+              "node": "Start Render Job",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Start Render Job": {
+        "main": [
+          [
+            {
+              "node": "Wait Render (20s)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Wait Render (20s)": {
+        "main": [
+          [
+            {
+              "node": "Poll Render Job",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Poll Render Job": {
+        "main": [
+          [
+            {
+              "node": "Render Running?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Render Running?": {
+        "main": [
+          [
+            {
+              "node": "Wait Render (20s)",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Start Mix Job",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Start Mix Job": {
+        "main": [
+          [
+            {
+              "node": "Wait Mix (10s)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Wait Mix (10s)": {
+        "main": [
+          [
+            {
+              "node": "Poll Mix Job",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Poll Mix Job": {
+        "main": [
+          [
+            {
+              "node": "Mix Running?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Mix Running?": {
+        "main": [
+          [
+            {
+              "node": "Wait Mix (10s)",
+              "type": "main",
+              "index": 0
+            }
+          ],
           [
             {
               "node": "Quality Control Agent",
@@ -3761,16 +4417,16 @@
     "name": null,
     "description": null,
     "autosaved": false,
-    "createdAt": "2026-12-08T07:15:24.122Z",
-    "updatedAt": "2026-12-08T07:15:24.122Z",
+    "createdAt": "2026-12-08T09:49:24.155Z",
+    "updatedAt": "2026-12-08T09:49:24.155Z",
     "workflowPublishHistory": [
       {
-        "id": 58,
+        "id": 60,
         "workflowId": "R2fVcVbINjqSmipi",
-        "versionId": "8d2e7e23-b4f2-408b-9181-23dbd491def4",
+        "versionId": "54328425-25ed-47d6-ad0b-285e4019d9d5",
         "event": "activated",
         "userId": "d302f553-7d17-46e2-a082-42760e8bdeaa",
-        "createdAt": "2026-12-08T07:15:24.479Z"
+        "createdAt": "2026-12-08T09:49:25.006Z"
       }
     ]
   }
