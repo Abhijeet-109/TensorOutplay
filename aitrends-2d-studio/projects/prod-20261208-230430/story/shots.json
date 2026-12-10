@@ -1,0 +1,486 @@
+{
+  "title": "What if gravity reversed for 5 seconds?",
+  "duration": 50,
+  "music": [
+    {
+      "start": 0,
+      "end": 50,
+      "mood": "tension",
+      "intensity": 0.65
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "start": 0,
+      "end": 2,
+      "in": {
+        "type": "cut"
+      },
+      "line": "5 SEC",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": [
+        {
+          "name": "impact",
+          "at": 0,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "start": 2,
+      "end": 3.6,
+      "in": {
+        "type": "cutCurve",
+        "dur": 0.2
+      },
+      "line": "9.81 m/s²",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "start": 3.6,
+      "end": 5.2,
+      "in": {
+        "type": "flash",
+        "dur": 0.2
+      },
+      "line": "UP=DOWN",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S04",
+      "start": 5.2,
+      "end": 6.8,
+      "in": {
+        "type": "whip",
+        "dur": 0.2
+      },
+      "line": "NO WAY BACK",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S05",
+      "start": 6.8,
+      "end": 8.4,
+      "in": {
+        "type": "cut"
+      },
+      "line": "687 N",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S06",
+      "start": 8.4,
+      "end": 10,
+      "in": {
+        "type": "zoom",
+        "dur": 0.2
+      },
+      "line": "AIRBORNE",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S07",
+      "start": 10,
+      "end": 11.6,
+      "in": {
+        "type": "cutCurve",
+        "dur": 0.2
+      },
+      "line": "OCEAN RISES",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": [
+        {
+          "name": "wind",
+          "at": 0,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "start": 11.6,
+      "end": 13.2,
+      "in": {
+        "type": "whip",
+        "dur": 0.2
+      },
+      "line": "DEBRIS",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S09",
+      "start": 13.2,
+      "end": 14.8,
+      "in": {
+        "type": "flash",
+        "dur": 0.2
+      },
+      "line": "49 m/s",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": [
+        {
+          "name": "wind",
+          "at": 0,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "start": 14.8,
+      "end": 16.4,
+      "in": {
+        "type": "zoomThrough",
+        "dur": 0.2
+      },
+      "line": "POP",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "start": 16.4,
+      "end": 18,
+      "in": {
+        "type": "dipWhite",
+        "dur": 0.2
+      },
+      "line": "5.0 s",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S12",
+      "start": 18,
+      "end": 19.6,
+      "in": {
+        "type": "cut"
+      },
+      "line": "CITY BELOW",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S13",
+      "start": 21.2,
+      "end": 22.8,
+      "in": {
+        "type": "inverseZoom",
+        "dur": 0.2
+      },
+      "line": "SNAP BACK",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": [
+        {
+          "name": "thunder",
+          "at": 0,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "start": 22.8,
+      "end": 24.4,
+      "in": {
+        "type": "flash",
+        "dur": 0.2
+      },
+      "line": "FALLING",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": [
+        {
+          "name": "wind",
+          "at": 0,
+          "gain": -6
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "start": 24.4,
+      "end": 26,
+      "in": {
+        "type": "cutCurve",
+        "dur": 0.2
+      },
+      "line": "THE RISE",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S16",
+      "start": 26,
+      "end": 27.6,
+      "in": {
+        "type": "rackFocus",
+        "dur": 0.2
+      },
+      "line": "CHOOSE",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S17",
+      "start": 27.6,
+      "end": 29.2,
+      "in": {
+        "type": "zoom",
+        "dur": 0.2
+      },
+      "line": "",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S18",
+      "start": 27.6,
+      "end": 29.2,
+      "in": {
+        "type": "cut"
+      },
+      "line": "GONE",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S19",
+      "start": 29.2,
+      "end": 30.8,
+      "in": {
+        "type": "fade",
+        "dur": 0.2
+      },
+      "line": "HERE",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S20",
+      "start": 30.8,
+      "end": 32.4,
+      "in": {
+        "type": "cutCurve",
+        "dur": 0.2
+      },
+      "line": "GRAVITY",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S21",
+      "start": 32.4,
+      "end": 34,
+      "in": {
+        "type": "zoomThrough",
+        "dur": 0.2
+      },
+      "line": "5 SEC",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S22",
+      "start": 34,
+      "end": 35.6,
+      "in": {
+        "type": "inverseZoom",
+        "dur": 0.2
+      },
+      "line": "RIPPLE",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S23",
+      "start": 35.6,
+      "end": 37.2,
+      "in": {
+        "type": "cut"
+      },
+      "line": "SOLAR",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S24",
+      "start": 37.2,
+      "end": 38.8,
+      "in": {
+        "type": "whip",
+        "dur": 0.2
+      },
+      "line": "QUANTUM",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S25a",
+      "start": 38.8,
+      "end": 41.04,
+      "in": {
+        "type": "zoomThrough",
+        "dur": 0.2
+      },
+      "line": "TENSOR OUTPLAY",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S25b",
+      "start": 41.04,
+      "end": 43.28,
+      "in": {
+        "type": "fade",
+        "dur": 0.2
+      },
+      "line": "TENSOR OUTPLAY",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S25c",
+      "start": 43.28,
+      "end": 45.52,
+      "in": {
+        "type": "fade",
+        "dur": 0.2
+      },
+      "line": "TENSOR OUTPLAY",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S25d",
+      "start": 45.52,
+      "end": 47.76,
+      "in": {
+        "type": "fade",
+        "dur": 0.2
+      },
+      "line": "TENSOR OUTPLAY",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    },
+    {
+      "id": "S25e",
+      "start": 47.76,
+      "end": 50,
+      "in": {
+        "type": "fade",
+        "dur": 0.2
+      },
+      "line": "TENSOR OUTPLAY",
+      "amb": {
+        "name": "hum",
+        "gain": -24
+      },
+      "sfx": []
+    }
+  ]
+}

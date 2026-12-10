@@ -1,18 +1,24 @@
 # BOOT (read first, obey always)
-You do not decide the sequence. The pipeline does.
-1. Before ANY action on a video: `python pipeline.py next --project <slug>` and do only what it prints.
-2. After finishing a stage, run it again. Never start a stage it has not offered.
-3. Human gates (script, assets, sheet): present the evidence, then STOP. Only the user runs `python approve.py`.
-4. You may not edit pipeline.py, approve.py, lint_project.py, render.mjs gate lines, or approvals.json.
-5. "Done" is allowed only when `python pipeline.py next` prints ALL STAGES PASS.
-6. A complaint from the user = add a lesson (tools/add_lesson.py), fix, show a still. Never apologise instead.
+You do not decide the sequence. `pipeline.py` does.
+
+1. **Always Run `pipeline.py next --project <slug>` First:** Whether the user supplies a **topic**, a **scene**, OR a **script**, immediately scaffold/select the project and run `python pipeline.py next --project <slug>`. Execute ONLY the stage it prints, then run it again — never skip or reorder phases.
+2. **Grill-Me Interactive Approval (No Terminal `approve.py`):**
+   - At human gates (`script`, `asset_sheet`, `sheet`), present the evidence (`VO_SCRIPT.md` with ElevenLabs `[emotion]` + `[PAUSE]` tags, `assets_sheet.png`, `sheet_01.png` + `loop_preview.mp4`) and use **`ask_question`** (`Approve & proceed` vs `Request changes`).
+   - If the user requests changes, wait for their edits, fix them, and re-verify before moving on. Only write the SHA hash into `approvals.json` *after* the user explicitly approves in chat.
+3. **Zero Re-Render Standard & Pre-Flight Craft Gate:**
+   - Never guess engine APIs: verify `cameraRig(..., { amt })`, `cam.x/y/z/r`, `facing:` (never `dir:`), `posesAt` / `walkCycle` (never static `POSES.*`), `bigFace(g, cx, cy, r, opts)`, and `(info?.globalT ?? lt)`.
+   - Never use empty dark void backgrounds (`drawFlashbackRoom` must have architecture/props/grounding) and never cover character faces with papers/HUDs.
+   - For loops, keep the final beat in the **same standing environment** (`garden -> garden`) before cutting to Frame 0.
+4. **Real SFX Mastery (`02_Studio_Core/SFX_LIBRARY_GUIDE.md`):**
+   - Always select, trim leading silence, and copy real SFX from `E:\Youtube\Sound Effects\` (`SFX_CATALOG.json`) into `input/sfx/*.mp3` so transients land frame-exact on Frame 0, impacts, risers, and twists.
+5. **Strict Packaging Compliance (`tensor-outplay-packaging/SKILL.md`):**
+   - Always read `.agents/skills/tensor-outplay-packaging/SKILL.md` before writing `youtube.md` and `instagram.md`. Never improvise headers, titles, or tag counts.
+6. **Penalty & Learning Scoreboard (`02_Studio_Core/LEARNING_SCOREBOARD.md`):**
+   - Every mistake or broken rule = **`-5 pts`** logged to `LEARNING_SCOREBOARD.md` + `tools/add_lesson.py`.
+   - Every previously logged mistake avoided on the next completed video = **`+5 pts`**.
 
 # Workspace Master Producer Guide
-
-When starting any new video request in this workspace (`e:\Youtube\Stick Man Story Generation`):
-- **Always follow `.agents/rules/youtube_producer_workflow.md`** from Turn 1: run interactive intake questions (topic or 10 viral ideas, Short-Form vs Long-Form, aspect ratio, standalone vs series, visual style, voiceover source), deliver a **copy-ready punctuated VO script + paired scene blueprint** first, and check in frequently on preview duration, captions, style, physics, biological diagrams (`@iconify-json/healthicons` + `longform.js`), kinetic motions, HyperFrames seams, and relative element binding.
-- **Voiceover Generation:** User may supply ElevenLabs audio, use our lightweight local cloner (`Launch_Voice_Cloner.bat` / `02_Studio_Core/voice_clone.py`), or resume `Voice Studio\` Phase 2–4 UI build when ready.
-- **Dual Telemetry Retrieval:** Live analytics available via `yt_analytics.py` (YouTube Analytics API) and `ig_analytics.py` (Meta Graph API v27.0). Always pull fresh telemetry and present structured KPI cards + tables when asked for platform stats.
-- **Shared Memory:** Check [SESSION_HANDOFF.md](file:///e:/Youtube/Stick%20Man%20Story%20Generation/02_Studio_Core/SESSION_HANDOFF.md) for current project state, deferred tasks, and saved voice paths.
-- **Short-Form (`9:16` / `16:9`):** Follow `aitrends-2d-studio` (`make-2d-video`, `new-video`, `render-video`, `video-sound`, `video-styles`).
-- **Long-Form (`7–12 min` 16:9):** Follow `tensor-longform-studio` (`make-longform-video`, `longform-story-architect`, `longform-world-builder`, `longform-render-and-qc`).
+- **Workflow Authority:** `.agents/rules/youtube_producer_workflow.md` (Single Source of Truth — zero conflicting rules).
+- **Analytics:** `yt_analytics.py` & `ig_analytics.py`.
+- **Short-Form (`9:16` / `16:9`):** `aitrends-2d-studio` (`make-2d-video`, `new-video`, `render-video`, `video-sound`, `video-styles`).
+- **Long-Form (`7–12 min` 16:9):** `tensor-longform-studio` (`make-longform-video`, `longform-story-architect`, `longform-world-builder`, `longform-render-and-qc`).

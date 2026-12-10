@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "The Last Seat on the Bunker",
+    "platform": "youtube_shorts",
+    "target_duration_s": 54,
+    "language": "en",
+    "fiction_label_needed": true,
+    "niche_tags": ["moral_dilemma", "bunker", "survival", "countdown"]
+  },
+  "hook": {
+    "variants": [
+      {
+        "line": "You hear the bunker siren hit ten seconds, and one seat is left inside.",
+        "archetype": "last_seat",
+        "score": 9.4
+      },
+      {
+        "line": "One seat inside the bunker. Your best friend and girlfriend are both outside.",
+        "archetype": "last_seat",
+        "score": 8.9
+      },
+      {
+        "line": "Ten seconds until the blast door locks forever. Only one person fits.",
+        "archetype": "ticking_offer",
+        "score": 8.5
+      }
+    ],
+    "line": "You hear the bunker siren hit ten seconds, and one seat is left inside.",
+    "archetype": "last_seat",
+    "first_frame": {
+      "subject": "HERO at glowing steel bunker hatch",
+      "object": "Red 00:10 siren light + O2: 1 SEAT gauge",
+      "contrast": "Dark steel + bright red emergency strobe",
+      "text": "1 SEAT LEFT",
+      "motion": "DollyIn onto hatch"
+    },
+    "on_screen_text": "1 SEAT LEFT",
+    "open_loop": "Who is standing outside the bunker door?",
+    "stakes_named_at_s": 15,
+    "score": 9.4
+  },
+  "dilemma": {
+    "premise_object": "A heavy steel bunker blast door with 1 oxygen seat",
+    "the_person": "Best friend Jake vs Girlfriend Sara",
+    "option_a": { "label": "SAVE JAKE", "gain": "100% survival for your day-one best friend", "cost": "Sara is locked outside at impact (0%)" },
+    "option_b": { "label": "SAVE SARA", "gain": "100% survival for your girlfriend Sara", "cost": "Jake is locked outside at impact (0%)" },
+    "rules": [
+      "The bunker oxygen tank supports strictly one extra person.",
+      "Squeezing two people drops oxygen to zero before sunrise.",
+      "The blast door auto-seals when the 10-second siren hits zero."
+    ],
+    "escape_hatches_closed": [
+      "Cannot squeeze both inside (oxygen monitor drops to 0% for all)",
+      "Cannot give up your own seat (only 1 spot left inside, door locks from control panel)",
+      "10-second siren auto-seals the steel door"
+    ],
+    "timer_s": 10,
+    "defense_a": "Bros before everything — Jake has had my back since childhood.",
+    "defense_b": "You protect your partner and future family first.",
+    "split_estimate": "50/50"
+  },
+  "beats": [
+    {
+      "role": "hook", "t_start": 0, "t_end": 6,
+      "narration": "You hear the bunker siren hit ten seconds, and one seat is left inside.",
+      "visual": "Red strobe bunker hatch; HERO looking at O2: 1 SEAT LEFT panel.",
+      "on_screen_text": "1 SEAT LEFT", "emotion": "curiosity", "valence": -1, "intensity": 5
+    },
+    {
+      "role": "rules", "t_start": 6, "t_end": 15,
+      "narration": "You finally made it down the ladder. Thick steel walls. Clean air. You think you are safe.",
+      "visual": "HERO inside warm lit bunker breathing relief.",
+      "on_screen_text": "SAFE INSIDE", "emotion": "joy", "valence": 2, "intensity": 6
+    },
+    {
+      "role": "turn", "t_start": 15, "t_end": 32,
+      "narration": "Then two people run up to the hatch. Your best friend Jake. And your girlfriend Sara. One rule. Squeezing both drops oxygen to zero. You cannot swap places before the lock.",
+      "visual": "Jake and Sara outside hatch; O2 gauge drops to 0% if 2 enter; rules crossed out.",
+      "on_screen_text": "JAKE vs SARA", "emotion": "shock", "valence": -2, "intensity": 8,
+      "micro_interrupts": ["18s: Jake & Sara arrive at hatch", "25s: O2 gauge drops to 0%"]
+    },
+    {
+      "role": "temptation", "t_start": 32, "t_end": 40,
+      "narration": "Jake jokes, bro, she is going to kill us both. Sara grabs your hand and says, please.",
+      "visual": "Jake cracking nervous joke vs Sara pleading calmly.",
+      "on_screen_text": "1 SEAT | 2 PEOPLE", "emotion": "guilt", "valence": 1, "intensity": 8
+    },
+    {
+      "role": "clock", "t_start": 40, "t_end": 48,
+      "narration": "The steel door starts closing. Ten. Nine. Eight. Save Jake. Or save Sara. Three. Two. One.",
+      "visual": "Giant 10..1 red blast-door countdown; intercut Jake & Sara.",
+      "on_screen_text": "10... 9... 8...", "emotion": "panic", "valence": -2, "intensity": 10
+    },
+    {
+      "role": "locked_question", "t_start": 48, "t_end": 54,
+      "narration": "Send this to both and see who answers first. Do you pull Jake inside, or save Sara?",
+      "visual": "SAVE JAKE? / OR SAVE SARA + share prompt.",
+      "on_screen_text": "SAVE JAKE? / OR SAVE SARA", "emotion": "tension", "valence": -1, "intensity": 9
+    }
+  ],
+  "cta": {
+    "question": "Do you pull Jake inside, or save Sara?",
+    "binary_labels": ["SAVE JAKE?", "OR SAVE SARA"],
+    "ending": "freeze"
+  }
+}

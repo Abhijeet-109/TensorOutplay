@@ -1,0 +1,26 @@
+{
+  "title": "Falling Into Jupiter",
+  "duration": 44.36,
+  "music": [
+    { "start": 0.00, "end": 25.04, "mood": "tension", "intensity": 0.72 },
+    { "start": 25.04, "end": 44.36, "mood": "dread", "intensity": 0.80 }
+  ],
+  "shots": [
+    { "id": "s001", "start": 0.00, "end": 3.10, "mood": "tension", "in": { "type": "cut" }, "line": "This is what would happen if you fell into Jupiter.", "amb": { "name": "hum", "gain": -25 }, "sfx": [{ "name": "riser", "at": 1.60, "gain": -10, "dur": 1.40 }] },
+    { "id": "s002", "start": 3.10, "end": 5.55, "mood": "tension", "in": { "type": "zoomThrough", "dur": 0.08 }, "line": "In the first second, Jupiter's gravity yanks you down", "amb": { "name": "wind", "gain": -23 }, "sfx": [{ "name": "impact", "at": 0.04, "gain": -7, "dur": 0.85 }] },
+    { "id": "s003", "start": 5.55, "end": 8.40, "mood": "dread", "in": { "type": "cut" }, "line": "at 2.5 times Earth's pull.", "amb": { "name": "wind", "gain": -22 }, "sfx": [{ "name": "heartbeat", "at": 0.25, "gain": -6, "dur": 0.80 }, { "name": "riser", "at": 1.60, "gain": -9, "dur": 1.15 }] },
+    { "id": "s004", "start": 8.40, "end": 11.45, "mood": "horror", "in": { "type": "whip", "axis": "y", "dir": 1, "dur": 0.08 }, "line": "Within minutes, minus 145 degree ammonia clouds freeze your visor,", "amb": { "name": "wind", "gain": -19 }, "sfx": [{ "name": "wind", "at": 0.15, "gain": -9, "dur": 2.40 }] },
+    { "id": "s005", "start": 11.45, "end": 14.44, "mood": "horror", "in": { "type": "cut" }, "line": "while winds whip past at", "amb": { "name": "wind", "gain": -18 }, "sfx": [{ "name": "buzz", "at": 0.20, "gain": -11, "dur": 1.60 }] },
+    { "id": "s006", "start": 14.44, "end": 16.72, "mood": "horror", "in": { "type": "zoomThrough", "dur": 0.08 }, "line": "600 kilometers an hour.", "amb": { "name": "wind", "gain": -18 }, "sfx": [{ "name": "impact", "at": 0.05, "gain": -7, "dur": 0.90 }, { "name": "heartbeat", "at": 1.10, "gain": -6, "dur": 0.80 }] },
+    { "id": "s007", "start": 16.72, "end": 20.26, "mood": "dread", "in": { "type": "cut" }, "line": "Drop deeper, and sunlight vanishes completely.", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "riser", "at": 1.80, "gain": -9, "dur": 1.40 }] },
+    { "id": "s008", "start": 20.26, "end": 21.32, "mood": "horror", "in": { "type": "cut" }, "line": "Pitch black.", "amb": { "name": "hum", "gain": -26 }, "sfx": [{ "name": "heartbeat", "at": 0.10, "gain": -5, "dur": 0.85 }] },
+    { "id": "s009", "start": 21.32, "end": 25.04, "mood": "horror", "in": { "type": "cut" }, "line": "Except for lightning 10 times stronger than anything on Earth.", "amb": { "name": "wind", "gain": -20 }, "sfx": [{ "name": "thunder", "at": 0.15, "gain": -6, "dur": 1.60 }, { "name": "thunder", "at": 2.00, "gain": -7, "dur": 1.40 }] },
+    { "id": "s010", "start": 25.04, "end": 27.00, "mood": "tension", "in": { "type": "inverseZoom", "dur": 0.10 }, "line": "Now you wait to hit the ground.", "amb": { "name": "wind", "gain": -22 }, "sfx": [{ "name": "heartbeat", "at": 0.25, "gain": -6, "dur": 0.80 }] },
+    { "id": "s011", "start": 27.00, "end": 29.26, "mood": "reveal", "in": { "type": "cut" }, "line": "Except Jupiter doesn't have one.", "amb": { "name": "hum", "gain": -23 }, "sfx": [{ "name": "shimmer", "at": 0.10, "gain": -8, "dur": 1.10 }] },
+    { "id": "s012", "start": 29.26, "end": 33.10, "mood": "horror", "in": { "type": "zoomThrough", "dur": 0.08 }, "line": "At 2 million atmospheres and 10,000 degrees, gas turns into a crushing", "amb": { "name": "hum", "gain": -20 }, "sfx": [{ "name": "buzz", "at": 0.20, "gain": -9, "dur": 1.80 }, { "name": "riser", "at": 2.00, "gain": -8, "dur": 1.60 }] },
+    { "id": "s013", "start": 33.10, "end": 36.64, "mood": "horror", "in": { "type": "cut" }, "line": "ocean of liquid metallic hydrogen", "amb": { "name": "hum", "gain": -19 }, "sfx": [{ "name": "impact", "at": 0.10, "gain": -6, "dur": 1.00 }, { "name": "thunder", "at": 1.40, "gain": -9, "dur": 1.50 }] },
+    { "id": "s014", "start": 36.64, "end": 39.60, "mood": "horror", "in": { "type": "zoomThrough", "dur": 0.08 }, "line": "and you'd be flattened long before you ever reached it.", "amb": { "name": "hum", "gain": -20 }, "sfx": [{ "name": "crash", "at": 0.35, "gain": -7, "dur": 1.10 }, { "name": "heartbeat", "at": 1.60, "gain": -6, "dur": 0.80 }] },
+    { "id": "s015", "start": 39.60, "end": 43.20, "mood": "tension", "in": { "type": "rackFocus", "dur": 0.08 }, "line": "Knowing there's nowhere to land, would you jump in for a billion dollars?", "amb": { "name": "wind", "gain": -23 }, "sfx": [{ "name": "heartbeat", "at": 0.40, "gain": -6, "dur": 0.80 }, { "name": "riser", "at": 2.10, "gain": -9, "dur": 1.30 }] },
+    { "id": "s016", "start": 43.20, "end": 44.36, "mood": "tension", "in": { "type": "cut" }, "line": "Because...", "amb": { "name": "hum", "gain": -25 }, "sfx": [] }
+  ]
+}

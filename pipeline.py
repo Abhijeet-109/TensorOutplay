@@ -32,14 +32,13 @@ HASH_SETS = {  # what each human approval is bound to
     "sheet":  ["scenes/**/*.js", "story/shots.json", "config.json"],
 }
 def approved(proj, kind):
-    try:
-        import owner_gate; fb = owner_gate.feedback_block(proj, kind)
-        if fb: return fb
-    except ImportError: pass
     f = os.path.join(proj, "approvals.json")
-    d = json.load(open(f)) if os.path.exists(f) else {}
-    if kind not in d: return f"user has not approved '{kind}' (Waiting for click in approval dashboard: {os.path.basename(proj)} / {kind})"
-    if d[kind].get("hash") != sha(files(proj, HASH_SETS[kind]), proj): return f"'{kind}' approval is STALE: files changed after you approved. Show it again."
+    d = json.load(open(f, encoding="utf8")) if os.path.exists(f) else {}
+    cur_hash = sha(files(proj, HASH_SETS[kind]), proj)
+    if kind not in d:
+        return f"GRILL-ME APPROVAL REQUIRED for '{kind}' ({os.path.basename(proj)}): present evidence and use ask_question to get explicit user approval before continuing."
+    if d[kind].get("hash") != cur_hash:
+        return f"'{kind}' GRILL-ME APPROVAL STALE: files changed after approval. Re-present evidence and confirm via ask_question."
     return None
 
 def s_intake(p):
@@ -115,17 +114,17 @@ def s_deliver(p):
 STAGES = [
  ("intake", s_intake, "Ask the user Phase 1 questions (voice source included). Write config.json. Do not choose a voice yourself."),
  ("facts", s_facts, "Write FACTS.md, then run hook-director for 01_debate.md + 02_last_beat.md."),
- ("script", s_script, "Write VO_SCRIPT.md with viral-script-architect. STOP. User must run approve.py script."),
+ ("script", s_script, "Write VO_SCRIPT.md with ElevenLabs [emotion] + [PAUSE] tags. Run Grill-Me ask_question approval before voice."),
  ("voice", s_voice, "Wait for the user's audio. Transcribe to timeline/words.json."),
- ("assets", s_assets, "ASSET MANAGER ONLY: audit shared_assets, write assets/ASSET_MANIFEST.json (HAVE/NEED). ASSET MAKER: build every NEED asset at canonical Earth quality (layers, rig, motion). No scene work yet."),
- ("asset_sheet", s_asset_sheet, "Render the asset sheet. Show it. STOP. User must run approve.py assets."),
- ("scenes", s_scenes, "Author scenes using ONLY manifest assets. Run lint --strict until 0 errors."),
- ("sheet", s_sheet, "Render --sheet. Tick 01_REVIEW_CHECKLIST.md. STOP. User must run approve.py sheet."),
- ("render", s_render, "Full render (45fps min)."),
- ("mix", s_mix, "audio/mix.py to out/."),
+ ("assets", s_assets, "ASSET MANAGER ONLY: audit shared_assets, write assets/ASSET_MANIFEST.json (HAVE/NEED). ASSET MAKER: build every NEED asset at canonical quality (real sets, zero black voids, layered props). No scene work yet."),
+ ("asset_sheet", s_asset_sheet, "Render the asset sheet. Show it via read_file. Run Grill-Me ask_question approval before scenes."),
+ ("scenes", s_scenes, "Author scenes using ONLY manifest assets, keyframed posesAt/walkCycle, cameraRig({amt}), facing: (never dir:), and trimmed real SFX from E:\\Youtube\\Sound Effects\\SFX_CATALOG.json into input/sfx/. Run lint --strict until 0 errors + 0 warnings."),
+ ("sheet", s_sheet, "Render --sheet + loop_preview.py. Inspect sheet_01.png via read_file & tick 01_REVIEW_CHECKLIST.md (no face/paper overlap, right facing, garden loop match). Run Grill-Me ask_question approval before render."),
+ ("render", s_render, "Full render (60fps, one pass only after Grill-Me approval)."),
+ ("mix", s_mix, "audio/mix.py to out/ using real SFX from input/sfx/ + multi-mood BGM."),
  ("qa", s_qa, "Run motion_audit.py + qa_ending.py; write out/qa_report.json."),
- ("thumb", s_thumb, "Thumbnail skill. Horror topics: terrified face with eyebrows + pupils."),
- ("package", s_package, "youtube.md (ONE title, lowercase #tags), instagram.md (NLP caption, max 5 tags), captions.srt."),
+ ("thumb", s_thumb, "Thumbnail skill (3-color Anton, border flood-fill cutout, visually verify via read_file)."),
+ ("package", s_package, "Follow tensor-outplay-packaging/SKILL.md STRICTLY for youtube.md, instagram.md, and captions.srt."),
  ("deliver", s_deliver, "Copy deliverables to Exported_Videos/NN_Title. Print the clickable table. Only now say 'done'."),
 ]
 FNS = {n: f for n, f, _ in STAGES}
@@ -181,7 +180,7 @@ def main():
         print(json.dumps({"project": a.project, "stage": cur[0], "blocked_by": cur[1], "instructions": cur[2], "required_skills": req_skills}, indent=2)); return
     print(f"NEXT STAGE: {cur[0]}\nBLOCKED BY: {cur[1]}\nDO: {cur[2]}")
     if cur[0] in ("script", "asset_sheet", "sheet"):
-        print("Owner: open approve.bat")
+        print("GRILL-ME GATE: Present evidence and use ask_question (Approve / Request Changes). Only record approval hash after explicit user confirmation.")
     if req_skills:
         print(f"REQUIRED SKILLS (read & log to build/skill_ledger.json): {', '.join(req_skills)}")
     if cur[0] == "scenes":

@@ -1,7 +1,56 @@
 [
- {"id":"happy_sfx_in_tension","pattern":"['\"](?:pop|ding|swish)['\"]","message":"Upbeat SFX (pop/ding/swish) on a tension/horror video. Use riser, impact, heartbeat, wind, buzz","severity":"ERROR"},
- {"id":"half_cut_figure","pattern":"drawFigure\\w*\\([^)]*\\by\\s*:\\s*(?:[0-9]{1,3}|H\\s*-\\s*[0-9]{1,2})\\b","message":"Figure baseline too high: ground at GY = H - 160, never half-cut","severity":"WARN"},
- {"id":"fountain_wires","pattern":"quadraticCurveTo\\([^)]*gantry","message":"Overhead wires must run parallel to the track toward the vanishing point, not fan out","severity":"WARN"},
- {"id":"steam_on_electric","pattern":"smoke[^\\n]*\\n?[^\\n]*pantograph|pantograph[^\\n]*\\n?[^\\n]*smoke","message":"Electric locomotive has no smoke or connecting rods","severity":"ERROR"},
- {"id":"hand_made_clock","pattern":"toFixed\\(\\s*[012]\\s*\\)\\s*\\+\\s*['\"]s['\"]","message":"Use countdown(t, t0, from, rate) from /engine/core.js instead of ad-hoc timer strings","severity":"ERROR"}
+  {
+    "id": "happy_sfx_in_tension",
+    "pattern": "['\"](?:pop|ding|swish)['\"]",
+    "message": "Upbeat SFX (pop/ding/swish) on a tension/horror video. Use riser, impact, heartbeat, wind, buzz",
+    "severity": "ERROR"
+  },
+  {
+    "id": "half_cut_figure",
+    "pattern": "drawFigure\\w*\\([^)]*\\by\\s*:\\s*(?:[0-9]{1,3}|H\\s*-\\s*[0-9]{1,2})\\b",
+    "message": "Figure baseline too high: ground at GY = H - 160, never half-cut",
+    "severity": "WARN"
+  },
+  {
+    "id": "fountain_wires",
+    "pattern": "quadraticCurveTo\\([^)]*gantry",
+    "message": "Overhead wires must run parallel to the track toward the vanishing point, not fan out",
+    "severity": "WARN"
+  },
+  {
+    "id": "steam_on_electric",
+    "pattern": "smoke[^\\n]*\\n?[^\\n]*pantograph|pantograph[^\\n]*\\n?[^\\n]*smoke",
+    "message": "Electric locomotive has no smoke or connecting rods",
+    "severity": "ERROR"
+  },
+  {
+    "id": "hand_made_clock",
+    "pattern": "toFixed\\(\\s*[012]\\s*\\)\\s*\\+\\s*['\"]s['\"]",
+    "message": "Use countdown(t, t0, from, rate) from /engine/core.js instead of ad-hoc timer strings",
+    "severity": "ERROR"
+  },
+  {
+    "id": "static_pose_no_anim",
+    "pattern": "pose:\\s*POSES\\.(stand|sad|shrug|handsOnHead|point|wave)\\s*[,}]",
+    "message": "Static POSES.* freezes character limbs; interpolate custom local joint keyframes over lt for walking/gesturing/recoil",
+    "severity": "warn",
+    "reason": "owner: static frames of characters, no body language (lose-best-friend-5m-1209, 2026-12-09)",
+    "added": "2026-12-09"
+  },
+  {
+    "id": "camera_rig_bad_args",
+    "pattern": "cameraRig\\([^)]*(zoom|panX|panY)\\s*:",
+    "message": "cameraRig() only reads { amt, drift, focusX, focusY, at }; zoom/panX/panY are silently ignored",
+    "severity": "error",
+    "reason": "owner: no camera movement across 12/12 shots (lose-best-friend-5m-1209, 2026-12-09)",
+    "added": "2026-12-09"
+  },
+  {
+    "id": "facing_not_dir",
+    "pattern": "drawFigure\\([^)]*\\bdir\\s*:",
+    "message": "drawFigure uses facing: 1|-1, never dir: (dir is ignored)",
+    "severity": "error",
+    "reason": "owner: JAKE faced wrong direction in s01-s03 (lose-best-friend-5m-1209, 2026-12-09)",
+    "added": "2026-12-09"
+  }
 ]

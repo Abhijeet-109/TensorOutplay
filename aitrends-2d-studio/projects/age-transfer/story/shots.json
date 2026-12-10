@@ -1,0 +1,22 @@
+{
+  "title": "Age Transfer",
+  "duration": 32.38,
+  "music": [
+    { "start": 0.00, "end": 32.38, "mood": "mystery", "intensity": 0.65 }
+  ],
+  "shots": [
+    { "id": "s001", "start": 0.00, "end": 2.98, "in": { "type": "cut" }, "line": "Would you give 20 years of your life to your mother?", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [] },
+    { "id": "s002", "start": 2.98, "end": 6.10, "in": { "type": "zoomThrough", "dur": 0.22 }, "line": "Because a glowing slider just appeared between you.", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "shimmer", "at": 0.15, "gain": -9 }] },
+    { "id": "s003", "start": 6.10, "end": 9.38, "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.18 }, "line": "Every year you drag sends your youth straight into her.", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "shimmer", "at": 0.35, "gain": -8 }] },
+    { "id": "s004", "start": 9.38, "end": 12.46, "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.18 }, "line": "Slide five years and her walker hits the floor.", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "crash", "at": 1.35, "gain": -6, "pitch": 1.15 }] },
+    { "id": "s005", "start": 12.46, "end": 15.54, "in": { "type": "cutCurve", "axis": "y", "dir": -1, "dur": 0.18 }, "line": "Slide 20 and her gray hair turns black again.", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "shimmer", "at": 0.30, "gain": -7, "pitch": 1.2 }] },
+    { "id": "s006a", "start": 15.54, "end": 17.30, "in": { "type": "inverseZoom", "dur": 0.22 }, "line": "She stands up at 50,", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "ding", "at": 0.20, "gain": -9, "pitch": 1.15 }] },
+    { "id": "s006b", "start": 17.30, "end": 19.20, "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.16 }, "line": "laughing, completely healthy.", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [] },
+    { "id": "s007", "start": 19.20, "end": 21.90, "in": { "type": "rackFocus", "dur": 0.20 }, "line": "Then you catch a reflection in the glass.", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "whoosh", "at": 0.08, "gain": -8, "pitch": 0.8 }] },
+    { "id": "s008", "start": 21.90, "end": 24.12, "in": { "type": "zoomThrough", "dur": 0.20 }, "line": "Deep wrinkles, gray hair.", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "heartbeat", "at": 0.30, "gain": -6 }] },
+    { "id": "s009", "start": 24.12, "end": 26.20, "in": { "type": "cutCurve", "axis": "y", "dir": 1, "dur": 0.16 }, "line": "Your back locks up at 45.", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "hit", "at": 0.45, "gain": -5, "pitch": 0.75 }] },
+    { "id": "s010", "start": 26.20, "end": 28.96, "in": { "type": "rackFocus", "dur": 0.20 }, "line": "Your mother touches your face begging you to pull it back.", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "heartbeat", "at": 0.50, "gain": -7 }] },
+    { "id": "s011", "start": 28.96, "end": 30.60, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.16 }, "line": "But once you slide it, you can't take", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "buzz", "at": 0.65, "gain": -7 }] },
+    { "id": "s012", "start": 30.60, "end": 32.38, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.16 }, "line": "them back, so...", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [] }
+  ]
+}

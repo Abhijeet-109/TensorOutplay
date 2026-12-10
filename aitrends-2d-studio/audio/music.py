@@ -22,6 +22,7 @@ MOODS = {
     "action":   dict(key="E", minor=True,  prog=["i", "bVII", "bVI", "bVII"], bpm=128, bars=1, bright=0.6, layers=dict(pad=0, sub=0, pulse=0, kick=0.3, snare=0.45, hat=0.35, brass=0.7)),
     "wonder":   dict(key="F", minor=False, prog=["I", "V", "vi", "IV"], bpm=80, bars=2, bright=0.6, layers=dict(pad=0, sub=0.2, arp=0.0, bell=0.3, piano=0.5)),
     "hopeful":  dict(key="G", minor=False, prog=["IV", "I", "V", "vi"], bpm=88, bars=1, bright=0.55, layers=dict(pad=0, sub=0, piano=0, arp=0.5, kick=0.7, hat=0.75)),
+    "warm":     dict(key="G", minor=False, prog=["IV", "I", "V", "vi"], bpm=88, bars=1, bright=0.55, layers=dict(pad=0, sub=0, piano=0, arp=0.5, kick=0.7, hat=0.75)),
     "sad":      dict(key="A", minor=True,  prog=["i", "bVI", "bIII", "bVII"], bpm=66, bars=2, bright=0.3, layers=dict(pad=0, sub=0.2, piano=0, bell=0.6)),
     "triumph":  dict(key="D", minor=False, prog=["I", "V", "vi", "IV"], bpm=108, bars=1, bright=0.65, layers=dict(pad=0, sub=0, arp=0.2, kick=0.35, snare=0.5, hat=0.45, brass=0.3)),
     "playful":  dict(key="C", minor=False, prog=["I", "vi", "ii", "V"], bpm=112, bars=1, bright=0.6, layers=dict(pluck=0, bass=0, hat=0.3, clap=0.4, bell=0.6)),

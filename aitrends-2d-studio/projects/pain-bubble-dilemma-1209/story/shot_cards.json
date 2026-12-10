@@ -1,0 +1,345 @@
+{
+  "project": "pain-bubble-dilemma-1209",
+  "cards": [
+    {
+      "id": "s01_night_hook",
+      "line": "Frame 0 3AM agony hook",
+      "mood": "tension",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s02_suffer_alone",
+      "line": "ECU clenched pain",
+      "mood": "tension",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s03_feeling_pain",
+      "line": "Orbiting paw pain bubbles",
+      "mood": "tension",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s04_no_idea_day",
+      "line": "Contrast cut to day clinic",
+      "mood": "hopeful",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s05_pull_pain",
+      "line": "Extracting red pain paw-bubble from JAKE",
+      "mood": "hopeful",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s06_any_injury",
+      "line": "Macro anatomical bone & fever healing",
+      "mood": "hopeful",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s07_line_up_door",
+      "line": "Long patient queue outside clinic",
+      "mood": "hopeful",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s08_broken_bones",
+      "line": "JAKE cast arm + MAYA hand healed",
+      "mood": "hopeful",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s09_back_pain",
+      "line": "Spine straightens & paw bubble rises",
+      "mood": "hopeful",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s10_take_it_away",
+      "line": "HERO soft smile watching paw bubbles drift up",
+      "mood": "hopeful",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s11_hero_god_savior",
+      "line": "Crowd cheers Hero God Savior; smile cracks",
+      "mood": "hopeful",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s12_one_condition",
+      "line": "Twist reveal: one condition",
+      "mood": "tension",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s13_becomes_bubble",
+      "line": "Macro paw bubble swarm fills sky",
+      "mood": "tension",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s14_come_back",
+      "line": "Night descent of paw bubbles into clinic window",
+      "mood": "tension",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s15_absorb_all",
+      "line": "First paw bubble slams chest + meter climbs",
+      "mood": "tension",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s16_it_hurts",
+      "line": "Peak agony ECU + meter hits 100%",
+      "mood": "sad",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s17_almost_quit",
+      "line": "HERO slumped by clinic door handle",
+      "mood": "sad",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s18_blame_me",
+      "line": "Can you blame me? direct eye lock",
+      "mood": "sad",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s19_keep_going",
+      "line": "KEEP GOING vs QUIT decision chips",
+      "mood": "tension",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s20_knowing_loop",
+      "line": "Clock 2:59->3:00 match-cut straight into S01",
+      "mood": "tension",
+      "talk": true,
+      "parallax_layers": [
+        "L0 sky/wall (0.3)",
+        "L1 architecture/window (0.55)",
+        "L2 bubbles/inserts (0.8)",
+        "L3 characters & motes (1.0)"
+      ],
+      "asset_ids": [
+        "canonical_cast",
+        "pain_bubble_world_and_props"
+      ],
+      "cut_reason": "motion"
+    }
+  ]
+}

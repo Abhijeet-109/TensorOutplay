@@ -1,0 +1,63 @@
+units("mm")
+
+# 60% Mechanical Keyboard (61 Keys, 19.05mm Pitch, Sculpted Keycaps)
+p = 19.05
+gap = 1.4
+x0 = -7.5 * p
+y0 = 2.0 * p
+
+# Sculpted keycap via beveled box (crisp chamfer, zero twist on wide keys)
+def keycap(u, h, cx, cy) = box(u * p - gap, p - gap, h, z0=12.0)
+  | bevel(top_rim, 2.0, segs=1)
+  | move(cx, cy, 0)
+
+def kx(col_u, u) = x0 + (col_u + u / 2) * p
+def ky(row) = y0 - row * p
+
+# CNC Anodized Aluminum Case with recessed deck & USB-C port cutout
+case = box(306, 114, 22, z0=0)
+  | bevel(vertical, 4.0, segs=3)
+  | cut(box(290, 99, 16, z0=10))
+  | cut(box(12, 16, 6, at=(-120, 54, 11)))
+  | mat("anodized_slate", color=(0.14, 0.16, 0.20), metallic=0.85, roughness=0.32)
+
+# Brushed Brass Switch Plate inside cavity
+plate = box(288, 97, 2, z0=10)
+  | mat("brushed_brass", color=(0.80, 0.64, 0.28), metallic=0.88, roughness=0.28)
+
+# Alpha Keys (Cream PBT)
+_r0_alphas = [keycap(1.0, 9.5, kx(1 + i, 1.0), ky(0)) for i in range(12)]
+_r1_alphas = [keycap(1.0, 8.5, kx(1.5 + i, 1.0), ky(1)) for i in range(12)]
+_r2_alphas = [keycap(1.0, 8.0, kx(1.75 + i, 1.0), ky(2)) for i in range(11)]
+_r3_alphas = [keycap(1.0, 8.5, kx(2.25 + i, 1.0), ky(3)) for i in range(10)]
+
+alphas = union(_r0_alphas) | add(_r1_alphas) | add(_r2_alphas) | add(_r3_alphas)
+  | mat("pbt_cream", color=(0.88, 0.86, 0.81), metallic=0.0, roughness=0.48)
+
+# Modifier Keys & Spacebar (Charcoal PBT)
+_mods_list = [
+  keycap(2.0, 9.5, kx(13, 2.0), ky(0)),
+  keycap(1.5, 8.5, kx(0, 1.5), ky(1)),
+  keycap(1.5, 8.5, kx(13.5, 1.5), ky(1)),
+  keycap(1.75, 8.0, kx(0, 1.75), ky(2)),
+  keycap(2.25, 8.5, kx(0, 2.25), ky(3)),
+  keycap(2.75, 8.5, kx(12.25, 2.75), ky(3)),
+  keycap(1.25, 9.0, kx(0, 1.25), ky(4)),
+  keycap(1.25, 9.0, kx(1.25, 1.25), ky(4)),
+  keycap(1.25, 9.0, kx(2.5, 1.25), ky(4)),
+  keycap(6.25, 9.0, kx(3.75, 6.25), ky(4)),
+  keycap(1.25, 9.0, kx(10.0, 1.25), ky(4)),
+  keycap(1.25, 9.0, kx(11.25, 1.25), ky(4)),
+  keycap(1.25, 9.0, kx(12.5, 1.25), ky(4)),
+  keycap(1.25, 9.0, kx(13.75, 1.25), ky(4))
+]
+
+mods = union(_mods_list)
+  | mat("pbt_charcoal", color=(0.20, 0.22, 0.26), metallic=0.0, roughness=0.45)
+
+# Accent Keys: Esc & Enter (Burnt Amber PBT)
+accents = union([
+  keycap(1.0, 9.5, kx(0, 1.0), ky(0)),
+  keycap(2.25, 8.0, kx(12.75, 2.25), ky(2))
+])
+  | mat("pbt_amber", color=(0.90, 0.36, 0.12), metallic=0.0, roughness=0.40)

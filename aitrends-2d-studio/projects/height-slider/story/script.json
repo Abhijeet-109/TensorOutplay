@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "The Height Slider",
+    "platform": "youtube_shorts",
+    "target_duration_s": 52,
+    "language": "en",
+    "fiction_label_needed": true,
+    "niche_tags": ["comedy_dilemma", "height", "friends", "share_bait"]
+  },
+  "hook": {
+    "variants": [
+      {
+        "line": "You get a slider that borrows eight centimeters of height from any friend.",
+        "archetype": "impossible_object",
+        "score": 9.1
+      },
+      {
+        "line": "One swipe adds three inches to your height, straight from your best friend.",
+        "archetype": "silent_price",
+        "score": 8.5
+      },
+      {
+        "line": "Ten seconds before your short friend loses eight centimeters forever.",
+        "archetype": "ticking_offer",
+        "score": 8.0
+      }
+    ],
+    "line": "You get a slider that borrows eight centimeters of height from any friend.",
+    "archetype": "impossible_object",
+    "first_frame": {
+      "subject": "HERO next to glowing vertical height ruler slider",
+      "object": "Glowing +8 CM height slider bar",
+      "contrast": "Dark navy + bright gold ruler ticks",
+      "text": "HEIGHT: +8 CM",
+      "motion": "Slider animates upward"
+    },
+    "on_screen_text": "HEIGHT: +8 CM",
+    "open_loop": "Who actually pays for those eight centimeters?",
+    "stakes_named_at_s": 14,
+    "score": 9.1
+  },
+  "dilemma": {
+    "premise_object": "A glowing height slider on your phone",
+    "the_person": "Your best friend Jake",
+    "option_a": { "label": "KEEP 6'2\"", "gain": "+8 cm confidence (6'2\" tall)", "cost": "Jake drops 8 cm forever" },
+    "option_b": { "label": "GIVE BACK", "gain": "Jake gets his 8 cm back", "cost": "You shrink back down right before your date" },
+    "rules": [
+      "Height only transfers from the friend you selected.",
+      "No splitting across multiple people.",
+      "The 10-second timer locks both heights permanently."
+    ],
+    "escape_hatches_closed": [
+      "Cannot spread across strangers (locked to 1 contact)",
+      "Cannot refund after timer hits zero",
+      "10-second lock timer leaves zero time to stall"
+    ],
+    "timer_s": 10,
+    "defense_a": "Eight centimeters won't hurt him, and I finally hit six-foot-two.",
+    "defense_b": "Stealing height from your shortest friend is pure evil.",
+    "split_estimate": "50/50"
+  },
+  "beats": [
+    {
+      "role": "hook", "t_start": 0, "t_end": 6,
+      "narration": "You get a slider that borrows eight centimeters of height from any friend.",
+      "visual": "HERO swipes glowing +8 CM height slider; ruler ticks shoot upward.",
+      "on_screen_text": "HEIGHT: +8 CM", "emotion": "curiosity", "valence": -1, "intensity": 5
+    },
+    {
+      "role": "rules", "t_start": 6, "t_end": 15,
+      "narration": "You slide it up before your date. Instantly, you hit six-foot-two. Clothes fit better. Everyone turns their head.",
+      "visual": "HERO grows tall in golden light; confident strut on city sidewalk.",
+      "on_screen_text": "6'2\" CONFIDENCE", "emotion": "joy", "valence": 2, "intensity": 6
+    },
+    {
+      "role": "turn", "t_start": 15, "t_end": 32,
+      "narration": "Then Jake walks in. His hoodie drags on the floor. One rule. You cannot spread it across strangers. You cannot undo it after midnight. He just dropped eight centimeters below his shelf.",
+      "visual": "Tiny Jake swimming in oversized green hoodie jumping to reach a top shelf; rules crossed out.",
+      "on_screen_text": "JAKE: -8 CM", "emotion": "shock", "valence": -2, "intensity": 8,
+      "micro_interrupts": ["17s: Jake in oversized hoodie", "24s: Jumping for top shelf"]
+    },
+    {
+      "role": "temptation", "t_start": 32, "t_end": 39,
+      "narration": "Six-foot-two for life. Or Jake needing a step stool for the fridge.",
+      "visual": "Split: Tall HERO vs Jake standing on tip-toes by fridge.",
+      "on_screen_text": "+8 CM | -8 CM", "emotion": "guilt", "valence": 1, "intensity": 8
+    },
+    {
+      "role": "clock", "t_start": 39, "t_end": 46,
+      "narration": "The slider flashes red. Ten. Nine. Eight. Keep your height. Or save Jake. Three. Two. One.",
+      "visual": "Red 10..1 countdown locking slider; Jake glaring angrily from below.",
+      "on_screen_text": "10... 9... 8...", "emotion": "panic", "valence": -2, "intensity": 10
+    },
+    {
+      "role": "locked_question", "t_start": 46, "t_end": 52,
+      "narration": "Send this to the short friend you'd never steal a centimeter from. Do you keep the height, or give it back?",
+      "visual": "KEEP 6'2\"? / OR GIVE BACK + share roast prompt.",
+      "on_screen_text": "KEEP 6'2\"? / OR GIVE BACK", "emotion": "tension", "valence": -1, "intensity": 9
+    }
+  ],
+  "cta": {
+    "question": "Do you keep the height, or give it back?",
+    "binary_labels": ["KEEP 6'2\"?", "OR GIVE BACK"],
+    "ending": "freeze"
+  }
+}

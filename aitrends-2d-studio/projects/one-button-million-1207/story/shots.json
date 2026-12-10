@@ -1,0 +1,25 @@
+{
+  "title": "One Button, One Million",
+  "duration": 36.12,
+  "music": [
+    { "start": 0.00, "end": 11.80, "mood": "tension", "intensity": 0.65 },
+    { "start": 11.80, "end": 17.84, "mood": "awe", "intensity": 0.58 },
+    { "start": 17.84, "end": 36.12, "mood": "tension", "intensity": 0.78 }
+  ],
+  "shots": [
+    { "id": "s001", "start": 0.00, "end": 1.36, "mood": "tension", "in": { "type": "cut" }, "line": "Would you still press it?", "amb": { "name": "roomtone", "gain": -25 }, "sfx": [{ "name": "riser", "at": 0.60, "gain": -10, "dur": 0.72 }] },
+    { "id": "s002", "start": 1.36, "end": 3.64, "mood": "tension", "in": { "type": "zoomThrough", "dur": 0.08 }, "line": "One press of this button drops a million dollars", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "heartbeat", "at": 0.20, "gain": -7, "dur": 0.75 }, { "name": "riser", "at": 1.40, "gain": -9, "dur": 0.85 }] },
+    { "id": "s003", "start": 3.64, "end": 5.52, "mood": "reveal", "in": { "type": "cut" }, "line": "straight into your account!", "amb": { "name": "roomtone", "gain": -25 }, "sfx": [{ "name": "shimmer", "at": 0.08, "gain": -8, "dur": 1.10 }] },
+    { "id": "s004", "start": 5.52, "end": 7.38, "mood": "dread", "in": { "type": "rackFocus", "dur": 0.08 }, "line": "There's only one catch.", "amb": { "name": "hum", "gain": -23 }, "sfx": [{ "name": "impact", "at": 0.04, "gain": -7, "dur": 0.90 }, { "name": "heartbeat", "at": 0.85, "gain": -6, "dur": 0.75 }] },
+    { "id": "s005", "start": 7.38, "end": 9.40, "mood": "dread", "in": { "type": "zoomThrough", "dur": 0.08 }, "line": "The exact second you press it,", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "impact", "at": 1.15, "gain": -5, "dur": 0.85 }] },
+    { "id": "s006", "start": 9.40, "end": 11.80, "mood": "horror", "in": { "type": "whip", "axis": "y", "dir": 1, "dur": 0.08 }, "line": "your best friend loses everything.", "amb": { "name": "wind", "gain": -22 }, "sfx": [{ "name": "thunder", "at": 0.12, "gain": -9, "dur": 1.40 }, { "name": "heartbeat", "at": 1.20, "gain": -6, "dur": 0.80 }] },
+    { "id": "s007", "start": 11.80, "end": 14.72, "mood": "awe", "in": { "type": "cut" }, "line": "In one night, every bill you owe disappears.", "amb": { "name": "roomtone", "gain": -25 }, "sfx": [{ "name": "shimmer", "at": 0.15, "gain": -9, "dur": 1.20 }] },
+    { "id": "s008", "start": 14.72, "end": 17.84, "mood": "awe", "in": { "type": "zoomThrough", "dur": 0.08 }, "line": "Your parents retire. You're rich before morning.", "amb": { "name": "roomtone", "gain": -25 }, "sfx": [{ "name": "shimmer", "at": 0.30, "gain": -9, "dur": 1.10 }, { "name": "riser", "at": 2.10, "gain": -10, "dur": 0.95 }] },
+    { "id": "s009", "start": 17.84, "end": 20.62, "mood": "horror", "in": { "type": "cut" }, "line": "Meanwhile, your friend wakes up to a foreclosed house,", "amb": { "name": "wind", "gain": -20 }, "sfx": [{ "name": "impact", "at": 0.04, "gain": -6, "dur": 0.95 }, { "name": "thunder", "at": 0.50, "gain": -10, "dur": 1.40 }] },
+    { "id": "s010", "start": 20.62, "end": 24.42, "mood": "horror", "in": { "type": "zoomThrough", "dur": 0.08 }, "line": "empty bank accounts, and 10 years of his life wiped clean.", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "buzz", "at": 0.18, "gain": -10, "dur": 1.40 }, { "name": "heartbeat", "at": 2.20, "gain": -6, "dur": 0.80 }] },
+    { "id": "s011", "start": 24.42, "end": 28.14, "mood": "dread", "in": { "type": "cut" }, "line": "Try splitting a single dollar with him, and your payout vanishes to zero.", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "hit", "at": 1.45, "gain": -6, "dur": 0.55 }, { "name": "buzz", "at": 1.50, "gain": -9, "dur": 1.20 }] },
+    { "id": "s012", "start": 28.14, "end": 31.30, "mood": "horror", "in": { "type": "zoomThrough", "dur": 0.08 }, "line": "Oh, and his phone tells him you pressed it.", "amb": { "name": "hum", "gain": -21 }, "sfx": [{ "name": "stinger", "at": 0.65, "gain": -7, "dur": 0.90 }, { "name": "heartbeat", "at": 1.80, "gain": -5, "dur": 0.80 }] },
+    { "id": "s013", "start": 31.30, "end": 33.42, "mood": "horror", "in": { "type": "whip", "axis": "y", "dir": -1, "dur": 0.08 }, "line": "The glass case locks in ten seconds.", "amb": { "name": "hum", "gain": -21 }, "sfx": [{ "name": "tick", "at": 0.15, "gain": -6 }, { "name": "tick", "at": 1.15, "gain": -6 }] },
+    { "id": "s014", "start": 33.42, "end": 36.12, "mood": "tension", "in": { "type": "cut" }, "line": "No splitting it, no taking it back. So?", "amb": { "name": "roomtone", "gain": -24 }, "sfx": [{ "name": "tick", "at": 0.08, "gain": -6 }, { "name": "heartbeat", "at": 1.10, "gain": -6, "dur": 0.80 }] }
+  ]
+}

@@ -1,6 +1,10 @@
 # Master YouTube Video Production Workflow (Auto-Active on Every New Conversation)
 
-When the user opens a new chat in `e:\Youtube\Stick Man Story Generation` to create videos (Shorts or Long-Form), **NEVER skip or shortcut any phase or skill below**. Every phase is a mandatory gate.
+When the user opens a new chat in `e:\Youtube\Stick Man Story Generation` to create videos (Shorts or Long-Form) — whether they supply a **topic**, a **scene**, OR a **script** — **NEVER skip, reorder, or break any phase or `pipeline.py next` gate below**. Every phase is mandatory.
+
+> **Mandatory Penalty & Learning Check (`02_Studio_Core/LEARNING_SCOREBOARD.md`):**
+> - **Before Phase 1 & Phase 3:** Read `02_Studio_Core/LEARNING_SCOREBOARD.md` so no previously logged mistake (`M-01`..`M-06`+) is ever repeated.
+> - **After Phase 4 (`deliver`):** Score `+5 pts` for each previously logged mistake avoided on the delivered video, or `-5 pts` for any new mistake or broken workflow rule (logged immediately to `LEARNING_SCOREBOARD.md` + `tools/add_lesson.py`).
 
 ---
 
@@ -55,43 +59,29 @@ Before writing any scene `.js` file, load and obey:
 - **HUD / Progress Bar Placement:** Always place progress/telemetry bars in **empty negative space** (e.g., open sky above solar panels), NEVER covering subjects.
 - **3D Orbital / Velocity Coils:** Must pass **behind** the planet (clipped rear arc) and sweep **across the front face** — never trace the outer circumference.
 - **Physics, Grounding & Anatomy:** Real parabolic arcs, grounded contact shadows (`y + 2`), visible chairs spanning to `clipY` for `drawSeatedFigure`, prop scale `<= 1.0` next to seated characters, `realisticFire()`, `engine/anatomy.js` 8-layer Vitruvian engine for biology (never scaled-up `>110px` `healthicons`), and `>= 30px` sublabels on `9:16`.
-- **Tone-Matched SFX:** Never place upbeat `ding`/`pop`/`swish` on horror/tension shots; use `riser`, `impact`, `thunder`, `heartbeat`, `crash`, `wind`, `buzz`, `glitch`.
+- **Real SFX Mastery (`02_Studio_Core/SFX_LIBRARY_GUIDE.md`):** Always select, trim leading silence, and copy real SFX from `E:\Youtube\Sound Effects\` (`SFX_CATALOG.json`) into `input/sfx/*.mp3` so transients hit frame-exact. Never place upbeat `ding`/`pop`/`swish` on horror/tension shots.
 
 ---
 
-## Phase 3B: MANDATORY QC CONTACT SHEET + HUMAN APPROVAL GATE (HARD STOP)
+## Phase 3B: MANDATORY QC CONTACT SHEET + GRILL-ME APPROVAL GATE (NO TERMINAL `approve.py`)
 
-**PERMANENT RULE — DO NOT BYPASS:**
-1. Run `python tools/lint_project.py --project <slug> --strict` (`0` errors required before contact sheet).
-2. After lint passes, run `--sheet --scale 0.5` Contact Sheet render (`node render.mjs --project projects/<slug> --sheet --scale 0.5`).
-3. Inspect the entire contact sheet (and zoomed anatomy/character crops) with `read_file` and tick every line of `.agents/rules/01_REVIEW_CHECKLIST.md`.
-4. **HARD STOP — ASK FOR HUMAN APPROVAL:** Present the QC contact sheet + checklist to the user and explicitly ask for **approval to proceed to full render** OR **feedback to fix**.
-5. If the user points out issues, log in `FIXLOG.md`, fix them, and re-run `--sheet` until the user explicitly approves.
-6. **NEVER run a full MP4 render (`node render.mjs`) without `python gate_check.py --project <slug>` printing `OK` AND explicit user approval of the QC contact sheet.**
+**PERMANENT RULE — ZERO RE-RENDER WASTE:**
+1. Run `python tools/lint_project.py --project <slug> --strict` (`0` errors and `0` warnings required).
+2. Render full-res contact sheet (`node render.mjs --project projects/<slug> --sheet`) + `loop_preview.py` (for loops, verify `similarity >= 0.85` and that the final beat keeps MC standing in the **same environment** before cutting to Frame 0).
+3. Inspect the entire `sheet_01.png` via `read_file` and tick every line of `.agents/rules/01_REVIEW_CHECKLIST.md` (`facing:` direction, `cameraRig({ amt })`, keyframed `posesAt`/`walkCycle`, real detailed sets, zero paper/HUD overlap on faces).
+4. **GRILL-ME APPROVAL (`ask_question`):** Present `sheet_01.png` + `loop_preview.mp4` and use `ask_question` (`Approve & render` vs `Request changes`).
+   - If the user requests changes, wait for their edits, fix them, and re-run `--sheet`.
+   - Only record the SHA hash in `approvals.json` and run full `60fps` render **after** explicit user approval via `ask_question`.
 
 ---
 
-## Phase 4: Full Render, `qa_ending.py`, Thumbnail & Auto SEO (`desc-seo-packager`)
+## Phase 4: Full Render, QA, Thumbnail & Strict Meta Packaging (`tensor-outplay-packaging`)
 
-**Production Studio Roster:**
-1. **Fact-Check & Hook Lead:** `hook-director` (`.agents/skills/hook-director/SKILL.md`)
-2. **Viral Script & Hook Architect:** `viral-script-architect` (`.agents/skills/viral-script-architect/SKILL.md`)
-3. **Short-Form Video Maker:** `aitrends-2d-studio` (`make-2d-video`)
-4. **Long-Form Video Maker:** `tensor-longform-studio` (`make-longform-video`)
-5. **Thumbnail Maker:** `tensor-outplay-thumbnail` (`make_thumbnail.py`)
-6. **Desc & SEO Maker:** `desc-seo-packager` subagent (`.agents/skills/tensor-outplay-packaging/SKILL.md`)
-7. **Channel Analytics & Craft Leads:** `yt-analytics`, `ig-analytics`, `tensor-outplay-micro-detail`, `voice-cloner`
-
-**Post-Approval Execution Order:**
-1. Run full frame render + `python audio/mix.py --project <proj>`.
-2. Run `hook-director/scripts/qa_ending.py` to verify opening frame, ending hold, audio tail, and zero black frames.
-3. Generate thumbnail via `.agents/skills/tensor-outplay-thumbnail/scripts/make_thumbnail.py`:
-   - On horror/disaster topics, MC **MUST** show terrified/shocked reaction with **visible eyebrows + pupils** (never smiling, never 3-dot bowling ball). Check at `120px` phone-feed preview.
-4. **Automatically invoke `desc-seo-packager`** after thumbnail verification (with mandatory **2026 Meta & Risk Evaluation Gate**):
-   - **Live Research & Telemetry:** Verify fresh `yt_analytics_28d.json` / `ig_analytics_28d.json` AND run `search_web` for verified niche/topic tags (never self-make `#fyp`/`#viral` spam tags).
-   - **YouTube (`youtube.md`):** **ONE** optimal title (`40–50` chars, frontloaded stakes, zero `#hashtags`, never `"What If..."`, zero jargon), Description Line 1 **strictly correlated** with Title keywords + `⏱ TIMESTAMPS` (`shots.json`) + `🎭 STORY & FORMAT` / `🧠 SOURCES & SCIENCE` + **2–4 targeted lowercase hashtags** (`#shorts` + 2–3 verified tags), **15–20 verified backend tags + `tensor outplay` (`420–490` / `500` chars)**, numbered `📌 PINNED COMMENT` vote, and `01:00 UTC (6:30 AM IST)` primary slot.
-   - **Instagram (`instagram.md`):** `< 100`-char NLP keyword Line 1 hook + story stakes + explicit **DM Send Trigger** + **strictly 3–5 verified lowercase hashtags** (zero `#shorts`), **`## 📘 FACEBOOK REEL (Meta Business Suite)`** (`Text` + `Tags`), `📌 FIRST COMMENT SEED`, and `1 Reel/24h` cadence note.
-   - **Closed Captions (`.srt` for YouTube Search Indexing):** Always run `python tools/export_srt.py --project projects/<slug> --out <export_dir>/captions.srt` from `timeline/words.json` so every export includes `captions.srt` (keeps video pixels clean while indexing 100% of spoken words when uploaded under `YouTube Studio → Languages → Subtitles → Upload file (With timing)` with `Video language = English`).
+**Post-Approval Execution Order (`pipeline.py next`):**
+1. Run full `60fps` render + `python audio/mix.py --project <proj>` (with `input/sfx/*.mp3` real SFX + multi-mood BGM).
+2. Run `python tools/qa_run.py --project <slug>` (`motion_audit.py` + `qa_ending.py` + `loop_audit.py`).
+3. Generate thumbnail via `.agents/skills/tensor-outplay-thumbnail/SKILL.md` (`3`-color `Anton`, border flood-fill cutout, visually verified via `read_file`).
+4. **Strict Packaging (`tensor-outplay-packaging/SKILL.md`):** Read `.agents/skills/tensor-outplay-packaging/SKILL.md` BEFORE writing `youtube.md`, `instagram.md`, and `captions.srt` (`tools/export_srt.py`). Never improvise headers, titles, or tag counts.
 5. Deliver final clickable file table (`Video`, `Thumbnail`, `captions.srt`, `youtube.md`, `instagram.md`).
 
 ---

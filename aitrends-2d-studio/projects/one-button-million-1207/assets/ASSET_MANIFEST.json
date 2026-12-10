@@ -1,0 +1,53 @@
+{
+  "project": "one-button-million-1207",
+  "assets": [
+    {
+      "id": "hero_cast",
+      "status": "HAVE",
+      "path": "shared_assets/cast/cast_CANONICAL.js",
+      "notes": "Canonical HERO rig (blue hoodie, gold emblem, amber+cyan rim)"
+    },
+    {
+      "id": "jake_cast",
+      "status": "HAVE",
+      "path": "shared_assets/cast/cast_CANONICAL.js",
+      "notes": "Canonical JAKE rig (green hoodie, backwards cap) for best friend"
+    },
+    {
+      "id": "hand_grip",
+      "status": "HAVE",
+      "path": "engine/longform.js",
+      "notes": "Canonical articulated forearm/hand pose (drawHandGrip) hovering over button"
+    },
+    {
+      "id": "midnight_room_world",
+      "status": "NEED",
+      "path": "projects/one-button-million-1207/scenes/sets/_button_assets.js",
+      "notes": "Persistent phase-locked L0-L3 midnight room: rain-streaked window, bokeh lights, dust motes, grained obsidian table & subtle warm/crimson bounce"
+    },
+    {
+      "id": "million_button_case",
+      "status": "NEED",
+      "path": "projects/one-button-million-1207/scenes/sets/_button_assets.js",
+      "notes": "Brushed-steel pedestal, etched $1,000,000 plate, glowing crimson dome button, hinged glass security case, and live bezel countdown display"
+    },
+    {
+      "id": "wealth_ledger_hud",
+      "status": "NEED",
+      "path": "projects/one-button-million-1207/scenes/sets/_button_assets.js",
+      "notes": "Zero-slop dark-glass bank deposit (+$1,000,000 / debt cleared) and split-void ($500K -> $0 CONTRACT VIOLATION) HUDs"
+    },
+    {
+      "id": "foreclosed_home_set",
+      "status": "NEED",
+      "path": "projects/one-button-million-1207/scenes/sets/_button_assets.js",
+      "notes": "Full craftsman house silhouette at night with darkened multi-pane windows, porch steps, falling rain, puddles, and FORECLOSED lawn sign"
+    },
+    {
+      "id": "betrayal_phone_hud",
+      "status": "NEED",
+      "path": "projects/one-button-million-1207/scenes/sets/_button_assets.js",
+      "notes": "Illuminated smartphone screen showing $0.00 balance drain + incoming notification: BUTTON PRESSED BY YOU"
+    }
+  ]
+}

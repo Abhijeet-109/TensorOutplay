@@ -1,0 +1,20 @@
+{
+  "title": "What if gravity reversed for 5 seconds?",
+  "aspect": "9:16",
+  "resolution": "1080p",
+  "fps": 30,
+  "style": "dusk",
+  "voice_source": "elevenlabs",
+  "voiceover": "input/silence_vo.wav",
+  "duration": 0,
+  "captions": false,
+  "music": {
+    "enabled": true,
+    "gainDb": -17
+  },
+  "sfx": {
+    "enabled": true,
+    "gainDb": -6
+  },
+  "loudness": -14
+}

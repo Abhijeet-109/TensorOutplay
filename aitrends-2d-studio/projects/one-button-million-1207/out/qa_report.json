@@ -1,0 +1,15 @@
+{
+  "project": "one-button-million-1207",
+  "video": "out/final.mp4",
+  "video_sha256": "7a7075a2a6717db38775513707547af90f1182bfd6bb344f29f04af0dc26d8f8",
+  "pass": false,
+  "motion_audit_rc": 1,
+  "motion_audit_out": "MOTION AUDIT: 11/14 shots fail  (baseline energy 2.81, moving 5.2%)\n  s001 0.0-1.4s  LOW_MOTION energy 0.90 < 1.40; MOSTLY_STATIC only 1.3% of pixels move (< 2.6%)\n  s002 1.4-3.6s  LOW_MOTION energy 1.13 < 1.40; MOSTLY_STATIC only 1.9% of pixels move (< 2.6%)\n  s003 3.6-5.5s  MOSTLY_STATIC only 2.2% of pixels move (< 2.6%)\n  s005 7.4-9.4s  MOSTLY_STATIC only 2.5% of pixels move (< 2.6%)\n  s007 11.8-14.7s  MOSTLY_STATIC only 2.2% of pixels move (< 2.6%)\n  s008 14.7-17.8s  LOW_MOTION energy 0.44 < 1.40; MOSTLY_STATIC only 0.4% of pixels move (< 2.6%); DEAD_HOLD 1.8s identical\n  s009 17.8-20.6s  LOW_MOTION energy 0.92 < 1.40; MOSTLY_STATIC only 1.7% of pixels move (< 2.6%)\n  s010 20.6-24.4s  LOW_MOTION energy 1.12 < 1.40; MOSTLY_STATIC only 1.8% of pixels move (< 2.6%)\n  s011 24.4-28.1s  LOW_MOTION energy 0.29 < 1.40; MOSTLY_STATIC only 0.3% of pixels move (< 2.6%); DEAD_HOLD 1.9s identical\n  s012 28.1-31.3s  LOW_MOTION energy 0.97 < 1.40; MOSTLY_STATIC only 1.7% of pixels move (< 2.6%); DEAD_HOLD 0.8s identical\n  s014 33.4-36.1s  LOW_MOTION energy 0.64 < 1.40; MOSTLY_STATIC only 0.7% of pixels move (< 2.6%)",
+  "qa_ending_rc": 0,
+  "qa_ending_out": "QA REPORT  final.mp4  (mode=loop)\n------------------------------------------------------------------------\n[WARN] audio tail: audio is at full level at the last sample. Acceptable ONLY if the last word/sound is designed to continue into the first line (sentence loop). Verify by playing the last 2s then the first 2s. reference level -21 dB, last 120ms -31 dB, last 1.5s windows [-14, -19, -19, -37, -28, -12]\n[PASS] opening: frame 0 has content (luminance 17/255)\n[PASS] ending frame: last frame has content (luminance 18/255)\n[PASS] audio seam: level jump last->first = 5 dB\n[PASS] loop seam: last frame and first frame share their layout (similarity 0.99)\n[INFO] format: 1080x1920 @ 60/1, 36.12s, audio=yes\n[INFO] ending hold: picture is still moving at the final frame (typical of a cut-off; confirm it is intentional)\n------------------------------------------------------------------------\nContact sheets in qa_out/ : qa_start.jpg (first 1.5s), qa_end.jpg (last 5s)\nMANUAL (cannot be measured): open qa_end.jpg and answer: 1) ONE clear question/CTA with 1-3 word options? 2) Is the last beat the most intense moment? 3) Any closure words ('back to normal', 'the end', 'now you know')? 4) Is the CTA readable at 120px wide?",
+  "loop_audit_rc": 0,
+  "loop_audit_out": "first-vs-last structure similarity 1.00 (need >= 0.85), mean pixel diff 0.4\nmotion in the final 0.6s: 0.30",
+  "title_overlaps": 0,
+  "black_frames": [],
+  "loudness_summary": "I:         -15.5 LUFS"
+}

@@ -1,0 +1,47 @@
+{
+  "project": "fall-into-jupiter-1208",
+  "assets": [
+    {
+      "id": "hero_cast",
+      "status": "HAVE",
+      "path": "shared_assets/cast/cast_CANONICAL.js",
+      "notes": "Canonical HERO rig (blue hoodie MC narrating in foreground over falling astronaut)"
+    },
+    {
+      "id": "space_cosmos_backdrop",
+      "status": "NEED",
+      "path": "projects/fall-into-jupiter-1208/scenes/sets/_jupiter_assets.js",
+      "notes": "Deep-space obsidian cosmos, Milky Way nebula dust ribbon, twinkling parallax stars (k=6,12,18), drifting dust particles"
+    },
+    {
+      "id": "jupiter_planet_orb",
+      "status": "NEED",
+      "path": "projects/fall-into-jupiter-1208/scenes/sets/_jupiter_assets.js",
+      "notes": "Micro-detailed 11-belt banded Jupiter orb with Kelvin-Helmholtz swirls, animated Great Red Spot anticyclone, 3D terminator shadow, and Fresnel limb glow"
+    },
+    {
+      "id": "astronaut_suit_hero",
+      "status": "NEED",
+      "path": "projects/fall-into-jupiter-1208/scenes/sets/_jupiter_assets.js",
+      "notes": "Canonical HERO inside articulated white/slate EVA spacesuit with PLSS backpack, amber/cyan stripes, gold (T) patch, clear bubble visor showing live EXPR + frost & pressure cracks"
+    },
+    {
+      "id": "jupiter_storm_abyss",
+      "status": "NEED",
+      "path": "projects/fall-into-jupiter-1208/scenes/sets/_jupiter_assets.js",
+      "notes": "3-depth rushing ammonia cloud layers at 600 km/h, icy wind shear streaks, pitch-black 0% sunlight zone, and 10x branching violet-cyan mega-lightning"
+    },
+    {
+      "id": "metallic_hydrogen_ocean",
+      "status": "NEED",
+      "path": "projects/fall-into-jupiter-1208/scenes/sets/_jupiter_assets.js",
+      "notes": "Liquid metallic hydrogen waves (2,000,000 ATM / 10,000 C) with molten silver-cyan crests, plasma sparks, and Galileo 22-bar vs 2M-atm crush HUD"
+    },
+    {
+      "id": "suit_telemetry_hud",
+      "status": "NEED",
+      "path": "projects/fall-into-jupiter-1208/scenes/sets/_jupiter_assets.js",
+      "notes": "Sleek transparent visor telemetry strips (2.53g, -145 C, 600 km/h, 10x lightning, 2,000,000 ATM)"
+    }
+  ]
+}

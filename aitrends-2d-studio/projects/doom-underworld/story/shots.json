@@ -1,0 +1,120 @@
+{
+  "title": "Hell Answers To Doom",
+  "duration": 43.8,
+  "shots": [
+    {
+      "id": "s001", "start": 0.00, "end": 3.78,
+      "transition": "cutCurve", "music": { "mood": "mystery", "intensity": 0.55 },
+      "sfx": [{ "at": 0.05, "name": "audio/riser_air.wav", "gain": -10 }],
+      "amb": { "name": "hum", "gain": -24 }
+    },
+    {
+      "id": "s002", "start": 3.78, "end": 7.30,
+      "transition": "cutCurve", "music": { "mood": "mystery", "intensity": 0.65 },
+      "sfx": [{ "at": 0.05, "name": "shimmer", "gain": -10 }],
+      "amb": { "name": "hum", "gain": -24 }
+    },
+    {
+      "id": "s003", "start": 7.30, "end": 9.30,
+      "transition": "zoomThrough", "music": { "mood": "tension", "intensity": 0.72 },
+      "sfx": [{ "at": 0.04, "name": "audio/cut_hit.wav", "gain": -8 }],
+      "amb": { "name": "hum", "gain": -24 }
+    },
+    {
+      "id": "s004", "start": 9.30, "end": 11.20,
+      "transition": "cutCurve", "music": { "mood": "tension", "intensity": 0.78 },
+      "sfx": [{ "at": 0.04, "name": "audio/glitch_burst.wav", "gain": -9 }],
+      "amb": { "name": "hum", "gain": -24 }
+    },
+    {
+      "id": "s005", "start": 11.20, "end": 13.34,
+      "transition": "cutCurve", "music": { "mood": "tension", "intensity": 0.85 },
+      "sfx": [{ "at": 0.02, "name": "audio/sub_drop.wav", "gain": -7 }],
+      "amb": { "name": "wind", "gain": -22 }
+    },
+    {
+      "id": "s006", "start": 13.34, "end": 15.98,
+      "transition": "cutCurve", "music": { "mood": "dark", "intensity": 0.70 },
+      "sfx": [{ "at": 0.04, "name": "audio/cut_hit.wav", "gain": -9 }],
+      "amb": { "name": "roomtone", "gain": -24 }
+    },
+    {
+      "id": "s007", "start": 15.98, "end": 17.60,
+      "transition": "cutCurve", "music": { "mood": "dark", "intensity": 0.82 },
+      "sfx": [{ "at": 0.02, "name": "audio/riser_dark.wav", "gain": -8 }],
+      "amb": { "name": "hum", "gain": -22 }
+    },
+    {
+      "id": "s008", "start": 17.60, "end": 21.58,
+      "transition": "cutCurve", "music": { "mood": "dark", "intensity": 0.85 },
+      "sfx": [{ "at": 0.04, "name": "audio/cut_hit.wav", "gain": -8 }],
+      "amb": { "name": "hum", "gain": -22 }
+    },
+    {
+      "id": "s009", "start": 21.58, "end": 24.44,
+      "transition": "zoomThrough", "silence": true,
+      "sfx": [{ "at": 1.60, "name": "audio/riser_dark.wav", "gain": -6 }],
+      "amb": { "name": "roomtone", "gain": -26 }
+    },
+    {
+      "id": "s010", "start": 24.44, "end": 26.32,
+      "transition": "cutCurve", "silence": true,
+      "sfx": [{ "at": 0.50, "name": "audio/sub_drop.wav", "gain": -5 }]
+    },
+    {
+      "id": "s011", "start": 26.32, "end": 28.60,
+      "transition": "inverseZoom", "silence": true,
+      "sfx": [{ "at": 0.02, "name": "audio/cut_hit.wav", "gain": -6 }]
+    },
+    {
+      "id": "s012", "start": 28.60, "end": 30.75,
+      "transition": "zoomThrough", "silence": true,
+      "sfx": [{ "at": 0.02, "name": "audio/sub_drop.wav", "gain": -5 }]
+    },
+    {
+      "id": "s013", "start": 30.75, "end": 32.18,
+      "transition": "cutCurve", "silence": true,
+      "sfx": [{ "at": 0.01, "name": "audio/cut_hit.wav", "gain": -6 }]
+    },
+    {
+      "id": "s014", "start": 32.18, "end": 33.62,
+      "transition": "cutCurve", "silence": true,
+      "sfx": [{ "at": 0.01, "name": "audio/glitch_burst.wav", "gain": -7 }]
+    },
+    {
+      "id": "s015", "start": 33.62, "end": 35.06,
+      "transition": "zoomThrough", "silence": true,
+      "sfx": [{ "at": 0.01, "name": "audio/cut_hit.wav", "gain": -6 }]
+    },
+    {
+      "id": "s016", "start": 35.06, "end": 36.48,
+      "transition": "inverseZoom", "silence": true,
+      "sfx": [{ "at": 0.01, "name": "audio/sub_drop.wav", "gain": -6 }]
+    },
+    {
+      "id": "s017", "start": 36.48, "end": 37.90,
+      "transition": "cutCurve", "silence": true,
+      "sfx": [{ "at": 0.01, "name": "audio/cut_hit.wav", "gain": -6 }]
+    },
+    {
+      "id": "s018", "start": 37.90, "end": 39.32,
+      "transition": "cutCurve", "silence": true,
+      "sfx": [{ "at": 0.01, "name": "audio/glitch_burst.wav", "gain": -7 }]
+    },
+    {
+      "id": "s019", "start": 39.32, "end": 40.75,
+      "transition": "zoomThrough", "silence": true,
+      "sfx": [{ "at": 0.01, "name": "audio/cut_hit.wav", "gain": -6 }]
+    },
+    {
+      "id": "s020", "start": 40.75, "end": 42.18,
+      "transition": "inverseZoom", "silence": true,
+      "sfx": [{ "at": 0.01, "name": "audio/sub_drop.wav", "gain": -6 }]
+    },
+    {
+      "id": "s021", "start": 42.18, "end": 43.80,
+      "transition": "cutCurve", "silence": true,
+      "sfx": [{ "at": 0.01, "name": "audio/cut_hit.wav", "gain": -7 }]
+    }
+  ]
+}

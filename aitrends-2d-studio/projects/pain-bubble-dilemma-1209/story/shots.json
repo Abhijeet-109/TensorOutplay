@@ -1,0 +1,31 @@
+{
+  "duration": 45.4,
+  "music": [
+    { "start": 0.0, "end": 6.2, "mood": "dark", "intensity": 0.82 },
+    { "start": 6.2, "end": 25.8, "mood": "hopeful", "intensity": 0.62 },
+    { "start": 25.8, "end": 36.5, "mood": "tension", "intensity": 0.90 },
+    { "start": 36.5, "end": 45.4, "mood": "sad", "intensity": 0.85 }
+  ],
+  "shots": [
+    { "id": "s01_night_hook", "file": "scenes/shots/s01_night_hook.js", "start": 0.0, "end": 1.5, "mood": "tension", "transition": "cutCurve", "cutReason": "Frame 0 3AM agony hook", "sfx": [{ "at": 0.0, "name": "input/sfx/heartbeat_hit.mp3", "gain": -4 }] },
+    { "id": "s02_suffer_alone", "file": "scenes/shots/s02_suffer_alone.js", "start": 1.5, "end": 3.2, "mood": "tension", "transition": "zoomThrough", "cutReason": "ECU clenched pain", "sfx": [{ "at": 0.1, "name": "input/sfx/ear_ring.mp3", "gain": -11 }] },
+    { "id": "s03_feeling_pain", "file": "scenes/shots/s03_feeling_pain.js", "start": 3.2, "end": 6.2, "mood": "tension", "transition": "inverseZoom", "cutReason": "Orbiting paw pain bubbles", "sfx": [{ "at": 0.0, "name": "input/sfx/drum_hit.mp3", "gain": -6 }] },
+    { "id": "s04_no_idea_day", "file": "scenes/shots/s04_no_idea_day.js", "start": 6.2, "end": 8.2, "mood": "hopeful", "transition": "zoomThrough", "cutReason": "Contrast cut to day clinic", "sfx": [{ "at": 0.0, "name": "input/sfx/whoosh_day.mp3", "gain": -7 }] },
+    { "id": "s05_pull_pain", "file": "scenes/shots/s05_pull_pain.js", "start": 8.2, "end": 11.4, "mood": "hopeful", "transition": "cutCurve", "cutReason": "Extracting red pain paw-bubble from JAKE", "sfx": [{ "at": 0.8, "name": "input/sfx/extract_wisp.mp3", "gain": -6 }] },
+    { "id": "s06_any_injury", "file": "scenes/shots/s06_any_injury.js", "start": 11.4, "end": 14.0, "mood": "hopeful", "transition": "cutCurve", "cutReason": "Macro anatomical bone & fever healing", "sfx": [{ "at": 0.1, "name": "input/sfx/heal_spell.mp3", "gain": -7 }] },
+    { "id": "s07_line_up_door", "file": "scenes/shots/s07_line_up_door.js", "start": 14.0, "end": 16.3, "mood": "hopeful", "transition": "inverseZoom", "cutReason": "Long patient queue outside clinic", "sfx": [] },
+    { "id": "s08_broken_bones", "file": "scenes/shots/s08_broken_bones.js", "start": 16.3, "end": 18.6, "mood": "hopeful", "transition": "rackFocus", "cutReason": "JAKE cast arm + MAYA hand healed", "sfx": [{ "at": 0.2, "name": "input/sfx/extract_wisp.mp3", "gain": -7 }] },
+    { "id": "s09_back_pain", "file": "scenes/shots/s09_back_pain.js", "start": 18.6, "end": 20.4, "mood": "hopeful", "transition": "cutCurve", "cutReason": "Spine straightens & paw bubble rises", "sfx": [{ "at": 0.3, "name": "input/sfx/heal_spell.mp3", "gain": -7 }] },
+    { "id": "s10_take_it_away", "file": "scenes/shots/s10_take_it_away.js", "start": 20.4, "end": 22.1, "mood": "hopeful", "transition": "cutCurve", "cutReason": "HERO soft smile watching paw bubbles drift up", "sfx": [] },
+    { "id": "s11_hero_god_savior", "file": "scenes/shots/s11_hero_god_savior.js", "start": 22.1, "end": 25.8, "mood": "hopeful", "transition": "cutCurve", "cutReason": "Crowd cheers Hero God Savior; smile cracks", "sfx": [{ "at": 2.8, "name": "input/sfx/riser_twist.mp3", "gain": -6 }] },
+    { "id": "s12_one_condition", "file": "scenes/shots/s12_one_condition.js", "start": 25.8, "end": 28.0, "mood": "tension", "transition": "zoomThrough", "cutReason": "Twist reveal: one condition", "sfx": [{ "at": 0.0, "name": "input/sfx/bass_drop.mp3", "gain": -4 }] },
+    { "id": "s13_becomes_bubble", "file": "scenes/shots/s13_becomes_bubble.js", "start": 28.0, "end": 30.2, "mood": "tension", "transition": "inverseZoom", "cutReason": "Macro paw bubble swarm fills sky", "sfx": [{ "at": 0.2, "name": "input/sfx/cinematic_hit.mp3", "gain": -6 }] },
+    { "id": "s14_come_back", "file": "scenes/shots/s14_come_back.js", "start": 30.2, "end": 33.8, "mood": "tension", "transition": "cutCurve", "cutReason": "Night descent of paw bubbles into clinic window", "sfx": [{ "at": 0.4, "name": "input/sfx/riser_twist.mp3", "gain": -6 }] },
+    { "id": "s15_absorb_all", "file": "scenes/shots/s15_absorb_all.js", "start": 33.8, "end": 36.5, "mood": "tension", "transition": "zoomThrough", "cutReason": "First paw bubble slams chest + meter climbs", "sfx": [{ "at": 0.0, "name": "input/sfx/slam_hit.mp3", "gain": -3 }, { "at": 0.9, "name": "input/sfx/drum_hit.mp3", "gain": -4 }, { "at": 1.7, "name": "input/sfx/slam_hit.mp3", "gain": -3 }] },
+    { "id": "s16_it_hurts", "file": "scenes/shots/s16_it_hurts.js", "start": 36.5, "end": 39.6, "mood": "sad", "transition": "cutCurve", "cutReason": "Peak agony ECU + meter hits 100%", "sfx": [{ "at": 0.0, "name": "input/sfx/cinematic_hit.mp3", "gain": -4 }] },
+    { "id": "s17_almost_quit", "file": "scenes/shots/s17_almost_quit.js", "start": 39.6, "end": 41.3, "mood": "sad", "transition": "cutCurve", "cutReason": "HERO slumped by clinic door handle", "sfx": [{ "at": 0.0, "name": "input/sfx/heartbeat_hit.mp3", "gain": -6 }] },
+    { "id": "s18_blame_me", "file": "scenes/shots/s18_blame_me.js", "start": 41.3, "end": 42.8, "mood": "sad", "transition": "zoomThrough", "cutReason": "Can you blame me? direct eye lock", "sfx": [{ "at": 0.2, "name": "input/sfx/clock_tick.mp3", "gain": -6 }] },
+    { "id": "s19_keep_going", "file": "scenes/shots/s19_keep_going.js", "start": 42.8, "end": 44.3, "mood": "tension", "transition": "cutCurve", "cutReason": "KEEP GOING vs QUIT decision chips", "sfx": [{ "at": 0.2, "name": "input/sfx/clock_tick.mp3", "gain": -6 }, { "at": 0.4, "name": "input/sfx/riser_suction.mp3", "gain": -6 }] },
+    { "id": "s20_knowing_loop", "file": "scenes/shots/s20_knowing_loop.js", "start": 44.3, "end": 45.4, "mood": "tension", "transition": "cutCurve", "cutReason": "Clock 2:59->3:00 match-cut straight into S01", "sfx": [{ "at": 0.2, "name": "input/sfx/clock_tick.mp3", "gain": -5 }] }
+  ]
+}

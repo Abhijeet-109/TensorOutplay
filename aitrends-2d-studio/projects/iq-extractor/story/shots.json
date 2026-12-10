@@ -1,0 +1,160 @@
+{
+  "title": "The IQ Extractor",
+  "duration": 45.5,
+  "music": [
+    { "start": 0.00,  "end": 5.98,  "mood": "mystery", "intensity": 0.55 },
+    { "start": 5.98,  "end": 14.96, "mood": "triumph", "intensity": 0.72 },
+    { "start": 14.96, "end": 32.22, "mood": "playful", "intensity": 0.65 },
+    { "start": 32.22, "end": 45.50, "mood": "tension", "intensity": 0.88 }
+  ],
+  "shots": [
+    {
+      "id": "s001", "start": 0.00, "end": 2.40,
+      "in": { "type": "cut" },
+      "line": "You get a glowing dial that extracts IQ",
+      "amb": { "name": "hum", "gain": -25 },
+      "sfx": [{ "name": "audio/sub_drop.wav", "at": 0.02, "gain": -6 }]
+    },
+    {
+      "id": "s002", "start": 2.40, "end": 4.08,
+      "in": { "type": "zoomThrough", "dur": 0.20 },
+      "line": "from anyone you touch.",
+      "amb": { "name": "hum", "gain": -25 },
+      "sfx": [{ "name": "audio/riser_air.wav", "at": 0.20, "gain": -8 }]
+    },
+    {
+      "id": "s003", "start": 4.08, "end": 5.98,
+      "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.20 },
+      "line": "Keep it or give it away.",
+      "amb": { "name": "roomtone", "gain": -26 },
+      "sfx": [{ "name": "tick", "at": 0.30, "gain": -10, "pitch": 1.2 }]
+    },
+    {
+      "id": "s004", "start": 5.98, "end": 7.80,
+      "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.20 },
+      "line": "You tap your best friend Jake.",
+      "amb": { "name": "roomtone", "gain": -26 },
+      "sfx": [{ "name": "hit", "at": 1.15, "gain": -6, "pitch": 1.1 }]
+    },
+    {
+      "id": "s005", "start": 7.80, "end": 11.02,
+      "in": { "type": "rackFocus", "dur": 0.20 },
+      "line": "Boom! 50 IQ points jump straight into your brain.",
+      "amb": { "name": "hum", "gain": -24 },
+      "sfx": [{ "name": "audio/cut_hit.wav", "at": 0.04, "gain": -5 }, { "name": "shimmer", "at": 0.50, "gain": -8 }]
+    },
+    {
+      "id": "s006", "start": 11.02, "end": 12.60,
+      "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.18 },
+      "line": "You ace every exam.",
+      "amb": { "name": "roomtone", "gain": -26 },
+      "sfx": [{ "name": "ding", "at": 0.45, "gain": -9, "pitch": 1.2 }]
+    },
+    {
+      "id": "s007", "start": 12.60, "end": 14.96,
+      "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.18 },
+      "line": "Build a startup. Everything clicks.",
+      "amb": { "name": "city", "gain": -24 },
+      "sfx": [{ "name": "shimmer", "at": 0.40, "gain": -9 }]
+    },
+    {
+      "id": "s008", "start": 14.96, "end": 16.26,
+      "in": { "type": "rackFocus", "dur": 0.20 },
+      "line": "Then you look at Jake.",
+      "amb": { "name": "roomtone", "gain": -26 },
+      "sfx": [{ "name": "whoosh", "at": 0.10, "gain": -8, "pitch": 0.85 }]
+    },
+    {
+      "id": "s009", "start": 16.26, "end": 18.52,
+      "in": { "type": "cutCurve", "axis": "y", "dir": 1, "dur": 0.18 },
+      "line": "He is sitting at 50 IQ.",
+      "amb": { "name": "roomtone", "gain": -26 },
+      "sfx": [{ "name": "audio/sub_drop.wav", "at": 0.05, "gain": -7 }]
+    },
+    {
+      "id": "s010", "start": 18.52, "end": 21.24,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.20 },
+      "line": "One rule. You cannot refill him from strangers.",
+      "amb": { "name": "hum", "gain": -24 },
+      "sfx": [{ "name": "audio/glitch_burst.wav", "at": 0.80, "gain": -7 }]
+    },
+    {
+      "id": "s011", "start": 21.24, "end": 23.20,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.18 },
+      "line": "You cannot split it back slowly.",
+      "amb": { "name": "hum", "gain": -24 },
+      "sfx": [{ "name": "audio/glitch_burst.wav", "at": 0.45, "gain": -7 }]
+    },
+    {
+      "id": "s012", "start": 23.20, "end": 25.96,
+      "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.20 },
+      "line": "Jake just tried to microwave ice cream with a lid on.",
+      "amb": { "name": "hum", "gain": -23 },
+      "sfx": [{ "name": "buzz", "at": 0.55, "gain": -8, "pitch": 1.1 }]
+    },
+    {
+      "id": "s013", "start": 25.96, "end": 28.36,
+      "in": { "type": "inverseZoom", "dur": 0.22 },
+      "line": "A billion dollar offer sits in your inbox.",
+      "amb": { "name": "city", "gain": -25 },
+      "sfx": [{ "name": "ding", "at": 0.35, "gain": -8, "pitch": 1.0 }]
+    },
+    {
+      "id": "s014", "start": 28.36, "end": 32.22,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.22 },
+      "line": "Or your best friend smiling with a fork in his soup.",
+      "amb": { "name": "roomtone", "gain": -26 },
+      "sfx": [{ "name": "audio/riser_dark.wav", "at": 1.60, "gain": -8 }]
+    },
+    {
+      "id": "s015", "start": 32.22, "end": 33.74,
+      "in": { "type": "cutCurve", "axis": "y", "dir": -1, "dur": 0.18 },
+      "line": "The dial starts locking.",
+      "amb": { "name": "hum", "gain": -22 },
+      "sfx": [{ "name": "audio/cut_hit.wav", "at": 0.05, "gain": -5 }]
+    },
+    {
+      "id": "s016", "start": 33.74, "end": 35.90,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.18 },
+      "line": "Ten, nine, eight...",
+      "amb": { "name": "hum", "gain": -22 },
+      "sfx": [
+        { "name": "tick", "at": 0.05, "gain": -6, "pitch": 1.2 },
+        { "name": "tick", "at": 0.72, "gain": -6, "pitch": 1.25 },
+        { "name": "tick", "at": 1.38, "gain": -6, "pitch": 1.3 }
+      ]
+    },
+    {
+      "id": "s017", "start": 35.90, "end": 38.40,
+      "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.18 },
+      "line": "Keep your genius. Or save Jake.",
+      "amb": { "name": "hum", "gain": -22 },
+      "sfx": [{ "name": "heartbeat", "at": 0.30, "gain": -7 }, { "name": "heartbeat", "at": 1.20, "gain": -7 }]
+    },
+    {
+      "id": "s018", "start": 38.40, "end": 40.58,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.18 },
+      "line": "Three. Two. One.",
+      "amb": { "name": "hum", "gain": -21 },
+      "sfx": [
+        { "name": "tick", "at": 0.05, "gain": -6, "pitch": 1.35 },
+        { "name": "tick", "at": 0.72, "gain": -6, "pitch": 1.45 },
+        { "name": "tick", "at": 1.45, "gain": -6, "pitch": 1.55 }
+      ]
+    },
+    {
+      "id": "s019", "start": 40.58, "end": 43.00,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.20 },
+      "line": "Send this to the friend who needs",
+      "amb": { "name": "roomtone", "gain": -25 },
+      "sfx": [{ "name": "audio/sub_drop.wav", "at": 0.04, "gain": -6 }]
+    },
+    {
+      "id": "s020", "start": 43.00, "end": 45.50,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.20 },
+      "line": "urgent plus 50 IQ most.",
+      "amb": { "name": "roomtone", "gain": -25 },
+      "sfx": [{ "name": "ding", "at": 0.20, "gain": -9, "pitch": 1.1 }]
+    }
+  ]
+}

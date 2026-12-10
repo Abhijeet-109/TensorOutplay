@@ -1,0 +1,19 @@
+{
+  "title": "The Last Seat on the Bunker",
+  "duration": 25.45,
+  "music": [
+    { "start": 0.00, "end": 25.45, "mood": "tension", "intensity": 0.72 }
+  ],
+  "shots": [
+    { "id": "s001", "start": 0.00, "end": 3.20, "in": { "type": "cut" }, "line": "Whose life would you save? Your best friend, or your girlfriend?", "amb": { "name": "hum", "gain": -25 }, "sfx": [] },
+    { "id": "s002", "start": 3.20, "end": 5.32, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.14 }, "line": "<< REWIND 10 MINUTES EARLIER", "amb": { "name": "hum", "gain": -25 }, "sfx": [{ "name": "audio/tape_rewind.wav", "at": 0.02, "gain": -4 }] },
+    { "id": "s003", "start": 5.32, "end": 8.32, "in": { "type": "zoomThrough", "dur": 0.18 }, "line": "Our city is under attack! Move, move, move!", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "audio/missile_siren.wav", "at": 0.02, "gain": -7 }, { "name": "audio/bomb_blast.wav", "at": 1.15, "gain": -6 }] },
+    { "id": "s004", "start": 8.32, "end": 11.48, "in": { "type": "cutCurve", "axis": "y", "dir": 1, "dur": 0.18 }, "line": "I made it down to Bunker Hatch. Only two seats left?", "amb": { "name": "hum", "gain": -25 }, "sfx": [{ "name": "audio/hatch_slam.wav", "at": 0.10, "gain": -6 }] },
+    { "id": "s005a", "start": 11.48, "end": 13.80, "in": { "type": "rackFocus", "dur": 0.18 }, "line": "Then two people sprint to the door.", "amb": { "name": "hum", "gain": -25 }, "sfx": [{ "name": "whoosh", "at": 0.10, "gain": -8 }] },
+    { "id": "s005b", "start": 13.80, "end": 16.12, "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.16 }, "line": "Your best friend Jake, and your girlfriend Sarah.", "amb": { "name": "hum", "gain": -25 }, "sfx": [] },
+    { "id": "s006a", "start": 16.12, "end": 18.00, "in": { "type": "zoomThrough", "dur": 0.16 }, "line": "Bro, open the hatch! They're gonna get us both killed!", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "hit", "at": 0.05, "gain": -7 }] },
+    { "id": "s006b", "start": 18.00, "end": 19.90, "in": { "type": "cutCurve", "axis": "y", "dir": 1, "dur": 0.14 }, "line": "Pull me in!", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "audio/hatch_slam.wav", "at": 0.25, "gain": -7 }] },
+    { "id": "s007", "start": 19.90, "end": 22.98, "in": { "type": "rackFocus", "dur": 0.18 }, "line": "Please, my love. Don't leave me out here.", "amb": { "name": "hum", "gain": -25 }, "sfx": [{ "name": "audio/heartbeat_sub.wav", "at": 0.30, "gain": -5 }] },
+    { "id": "s008", "start": 22.98, "end": 25.45, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.16 }, "line": "Only one seat left. You have to choose.", "amb": { "name": "hum", "gain": -25 }, "sfx": [] }
+  ]
+}

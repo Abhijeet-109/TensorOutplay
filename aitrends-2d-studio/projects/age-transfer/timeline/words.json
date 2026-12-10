@@ -1,0 +1,480 @@
+{
+ "source": "whisper:small",
+ "words": [
+  {
+   "word": "Would",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "word": "you",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "word": "give",
+   "start": 0.4,
+   "end": 0.62
+  },
+  {
+   "word": "20",
+   "start": 0.62,
+   "end": 1.08
+  },
+  {
+   "word": "years",
+   "start": 1.08,
+   "end": 1.3
+  },
+  {
+   "word": "of",
+   "start": 1.3,
+   "end": 1.5
+  },
+  {
+   "word": "your",
+   "start": 1.5,
+   "end": 1.62
+  },
+  {
+   "word": "life",
+   "start": 1.62,
+   "end": 1.92
+  },
+  {
+   "word": "to",
+   "start": 1.92,
+   "end": 2.12
+  },
+  {
+   "word": "your",
+   "start": 2.12,
+   "end": 2.2
+  },
+  {
+   "word": "mother?",
+   "start": 2.2,
+   "end": 2.48
+  },
+  {
+   "word": "Because",
+   "start": 2.98,
+   "end": 3.3
+  },
+  {
+   "word": "a",
+   "start": 3.3,
+   "end": 3.52
+  },
+  {
+   "word": "glowing",
+   "start": 3.52,
+   "end": 3.8
+  },
+  {
+   "word": "slider",
+   "start": 3.8,
+   "end": 4.32
+  },
+  {
+   "word": "just",
+   "start": 4.32,
+   "end": 4.7
+  },
+  {
+   "word": "appeared",
+   "start": 4.7,
+   "end": 5.12
+  },
+  {
+   "word": "between",
+   "start": 5.12,
+   "end": 5.44
+  },
+  {
+   "word": "you.",
+   "start": 5.44,
+   "end": 5.76
+  },
+  {
+   "word": "Every",
+   "start": 6.1,
+   "end": 6.38
+  },
+  {
+   "word": "year",
+   "start": 6.38,
+   "end": 6.64
+  },
+  {
+   "word": "you",
+   "start": 6.64,
+   "end": 6.8
+  },
+  {
+   "word": "drag",
+   "start": 6.8,
+   "end": 7.14
+  },
+  {
+   "word": "sends",
+   "start": 7.14,
+   "end": 7.48
+  },
+  {
+   "word": "your",
+   "start": 7.48,
+   "end": 7.7
+  },
+  {
+   "word": "youth",
+   "start": 7.7,
+   "end": 8.0
+  },
+  {
+   "word": "straight",
+   "start": 8.0,
+   "end": 8.44
+  },
+  {
+   "word": "into",
+   "start": 8.44,
+   "end": 8.72
+  },
+  {
+   "word": "her.",
+   "start": 8.72,
+   "end": 9.0
+  },
+  {
+   "word": "Slide",
+   "start": 9.38,
+   "end": 9.68
+  },
+  {
+   "word": "five",
+   "start": 9.68,
+   "end": 10.02
+  },
+  {
+   "word": "years",
+   "start": 10.02,
+   "end": 10.36
+  },
+  {
+   "word": "and",
+   "start": 10.36,
+   "end": 10.76
+  },
+  {
+   "word": "her",
+   "start": 10.76,
+   "end": 10.9
+  },
+  {
+   "word": "walker",
+   "start": 10.9,
+   "end": 11.38
+  },
+  {
+   "word": "hits",
+   "start": 11.38,
+   "end": 11.54
+  },
+  {
+   "word": "the",
+   "start": 11.54,
+   "end": 11.72
+  },
+  {
+   "word": "floor.",
+   "start": 11.72,
+   "end": 12.04
+  },
+  {
+   "word": "Slide",
+   "start": 12.46,
+   "end": 12.78
+  },
+  {
+   "word": "20",
+   "start": 12.78,
+   "end": 13.16
+  },
+  {
+   "word": "and",
+   "start": 13.16,
+   "end": 13.56
+  },
+  {
+   "word": "her",
+   "start": 13.56,
+   "end": 13.7
+  },
+  {
+   "word": "gray",
+   "start": 13.7,
+   "end": 13.94
+  },
+  {
+   "word": "hair",
+   "start": 13.94,
+   "end": 14.18
+  },
+  {
+   "word": "turns",
+   "start": 14.18,
+   "end": 14.46
+  },
+  {
+   "word": "black",
+   "start": 14.46,
+   "end": 14.76
+  },
+  {
+   "word": "again.",
+   "start": 14.76,
+   "end": 15.12
+  },
+  {
+   "word": "She",
+   "start": 15.54,
+   "end": 15.66
+  },
+  {
+   "word": "stands",
+   "start": 15.66,
+   "end": 15.98
+  },
+  {
+   "word": "up",
+   "start": 15.98,
+   "end": 16.16
+  },
+  {
+   "word": "at",
+   "start": 16.16,
+   "end": 16.28
+  },
+  {
+   "word": "50,",
+   "start": 16.28,
+   "end": 16.58
+  },
+  {
+   "word": "laughing,",
+   "start": 16.86,
+   "end": 17.3
+  },
+  {
+   "word": "completely",
+   "start": 17.6,
+   "end": 18.08
+  },
+  {
+   "word": "healthy.",
+   "start": 18.08,
+   "end": 18.54
+  },
+  {
+   "word": "Then",
+   "start": 19.2,
+   "end": 19.52
+  },
+  {
+   "word": "you",
+   "start": 19.52,
+   "end": 19.88
+  },
+  {
+   "word": "catch",
+   "start": 19.88,
+   "end": 20.14
+  },
+  {
+   "word": "a",
+   "start": 20.14,
+   "end": 20.26
+  },
+  {
+   "word": "reflection",
+   "start": 20.26,
+   "end": 20.7
+  },
+  {
+   "word": "in",
+   "start": 20.7,
+   "end": 20.92
+  },
+  {
+   "word": "the",
+   "start": 20.92,
+   "end": 21.0
+  },
+  {
+   "word": "glass.",
+   "start": 21.0,
+   "end": 21.34
+  },
+  {
+   "word": "Deep",
+   "start": 21.9,
+   "end": 22.14
+  },
+  {
+   "word": "wrinkles,",
+   "start": 22.14,
+   "end": 22.46
+  },
+  {
+   "word": "gray",
+   "start": 22.94,
+   "end": 23.24
+  },
+  {
+   "word": "hair.",
+   "start": 23.24,
+   "end": 23.66
+  },
+  {
+   "word": "Your",
+   "start": 24.12,
+   "end": 24.18
+  },
+  {
+   "word": "back",
+   "start": 24.18,
+   "end": 24.44
+  },
+  {
+   "word": "locks",
+   "start": 24.44,
+   "end": 24.7
+  },
+  {
+   "word": "up",
+   "start": 24.7,
+   "end": 24.92
+  },
+  {
+   "word": "at",
+   "start": 24.92,
+   "end": 25.06
+  },
+  {
+   "word": "45.",
+   "start": 25.06,
+   "end": 25.54
+  },
+  {
+   "word": "Your",
+   "start": 26.2,
+   "end": 26.34
+  },
+  {
+   "word": "mother",
+   "start": 26.34,
+   "end": 26.54
+  },
+  {
+   "word": "touches",
+   "start": 26.54,
+   "end": 26.9
+  },
+  {
+   "word": "your",
+   "start": 26.9,
+   "end": 27.16
+  },
+  {
+   "word": "face",
+   "start": 27.16,
+   "end": 27.52
+  },
+  {
+   "word": "begging",
+   "start": 27.52,
+   "end": 28.08
+  },
+  {
+   "word": "you",
+   "start": 28.08,
+   "end": 28.32
+  },
+  {
+   "word": "to",
+   "start": 28.32,
+   "end": 28.4
+  },
+  {
+   "word": "pull",
+   "start": 28.4,
+   "end": 28.6
+  },
+  {
+   "word": "it",
+   "start": 28.6,
+   "end": 28.72
+  },
+  {
+   "word": "back.",
+   "start": 28.72,
+   "end": 28.96
+  },
+  {
+   "word": "But",
+   "start": 28.96,
+   "end": 29.48
+  },
+  {
+   "word": "once",
+   "start": 29.48,
+   "end": 29.66
+  },
+  {
+   "word": "you",
+   "start": 29.66,
+   "end": 29.82
+  },
+  {
+   "word": "slide",
+   "start": 29.82,
+   "end": 30.12
+  },
+  {
+   "word": "it,",
+   "start": 30.12,
+   "end": 30.3
+  },
+  {
+   "word": "you",
+   "start": 30.56,
+   "end": 30.66
+  },
+  {
+   "word": "can't",
+   "start": 30.66,
+   "end": 31.02
+  },
+  {
+   "word": "take",
+   "start": 31.02,
+   "end": 31.14
+  },
+  {
+   "word": "them",
+   "start": 31.14,
+   "end": 31.3
+  },
+  {
+   "word": "back,",
+   "start": 31.3,
+   "end": 31.58
+  },
+  {
+   "word": "so...",
+   "start": 31.84,
+   "end": 32.38
+  }
+ ]
+}

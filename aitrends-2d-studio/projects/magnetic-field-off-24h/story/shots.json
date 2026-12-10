@@ -1,0 +1,200 @@
+{
+  "title": "What If Earth's Magnetic Field Shut Off for 24 Hours?",
+  "duration": 41.5,
+  "music": [
+    { "start": 0.0,   "end": 10.20, "mood": "mystery", "intensity": 0.65 },
+    { "start": 10.20, "end": 20.34, "mood": "tension", "intensity": 0.80 },
+    { "start": 20.34, "end": 32.10, "mood": "dark",    "intensity": 0.92 },
+    { "start": 32.10, "end": 41.50, "mood": "tension", "intensity": 0.45 }
+  ],
+  "shots": [
+    {
+      "id": "s001",
+      "start": 0.00,
+      "end": 2.45,
+      "in": { "type": "cut" },
+      "line": "If Earth's magnetic field shut off for 24 hours,",
+      "amb": { "name": "hum", "gain": -24 },
+      "sfx": [
+        { "name": "impact", "at": 0.04, "gain": -5, "pitch": 0.75 },
+        { "name": "buzz",   "at": 0.40, "gain": -11, "pitch": 0.8 }
+      ]
+    },
+    {
+      "id": "s002",
+      "start": 2.45,
+      "end": 4.86,
+      "in": { "type": "zoomThrough", "dur": 0.24 },
+      "line": "you wouldn't burn to death.",
+      "amb": { "name": "roomtone", "gain": -26 },
+      "sfx": [
+        { "name": "whoosh", "at": 0.05, "gain": -9, "pitch": 1.0 }
+      ]
+    },
+    {
+      "id": "s003",
+      "start": 4.86,
+      "end": 7.40,
+      "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.24 },
+      "line": "You'd walk outside and see neon-green",
+      "amb": { "name": "wind", "gain": -24 },
+      "sfx": [
+        { "name": "shimmer", "at": 0.35, "gain": -10, "pitch": 1.05 }
+      ]
+    },
+    {
+      "id": "s004",
+      "start": 7.40,
+      "end": 10.20,
+      "in": { "type": "inverseZoom", "dur": 0.28 },
+      "line": "auroras glowing over the equator.",
+      "amb": { "name": "hum", "gain": -25 },
+      "sfx": [
+        { "name": "shimmer", "at": 0.15, "gain": -9, "pitch": 0.9 }
+      ]
+    },
+    {
+      "id": "s005",
+      "start": 10.20,
+      "end": 12.60,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.22 },
+      "line": "Jake grabs his phone to film the free light show.",
+      "amb": { "name": "wind", "gain": -25 },
+      "sfx": [
+        { "name": "tick", "at": 0.5, "gain": -11, "pitch": 1.2 },
+        { "name": "tick", "at": 1.2, "gain": -11, "pitch": 1.2 }
+      ]
+    },
+    {
+      "id": "s006",
+      "start": 12.60,
+      "end": 14.36,
+      "in": { "type": "rackFocus", "dur": 0.22 },
+      "line": "Bad idea.",
+      "silence": true,
+      "amb": { "name": "roomtone", "gain": -26 },
+      "sfx": [
+        { "name": "glitch", "at": 0.08, "gain": -6, "pitch": 0.9 },
+        { "name": "riser",  "at": 0.45, "gain": -8 }
+      ]
+    },
+    {
+      "id": "s007",
+      "start": 14.36,
+      "end": 17.30,
+      "in": { "type": "zoomThrough", "dur": 0.25 },
+      "line": "Without that invisible shield, solar winds slam",
+      "amb": { "name": "hum", "gain": -22 },
+      "sfx": [
+        { "name": "whoosh", "at": 0.10, "gain": -6, "pitch": 0.8 },
+        { "name": "impact", "at": 0.60, "gain": -6, "pitch": 0.85 }
+      ]
+    },
+    {
+      "id": "s008",
+      "start": 17.30,
+      "end": 20.34,
+      "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.22 },
+      "line": "straight into orbit at 500 kilometers per second.",
+      "amb": { "name": "hum", "gain": -21 },
+      "sfx": [
+        { "name": "whoosh", "at": 0.15, "gain": -7, "pitch": 1.1 },
+        { "name": "hit",    "at": 1.10, "gain": -7, "pitch": 0.9 }
+      ]
+    },
+    {
+      "id": "s009",
+      "start": 20.34,
+      "end": 21.85,
+      "in": { "type": "rackFocus", "dur": 0.20 },
+      "line": "Satellites glitch,",
+      "amb": { "name": "hum", "gain": -23 },
+      "sfx": [
+        { "name": "glitch", "at": 0.08, "gain": -6, "pitch": 1.1 }
+      ]
+    },
+    {
+      "id": "s010",
+      "start": 21.85,
+      "end": 23.15,
+      "in": { "type": "cutCurve", "axis": "y", "dir": -1, "dur": 0.18 },
+      "line": "GPS dies,",
+      "amb": { "name": "roomtone", "gain": -25 },
+      "sfx": [
+        { "name": "buzz", "at": 0.10, "gain": -8, "pitch": 0.7 }
+      ]
+    },
+    {
+      "id": "s011",
+      "start": 23.15,
+      "end": 24.94,
+      "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.20 },
+      "line": "planes lose navigation mid-air.",
+      "amb": { "name": "wind", "gain": -22 },
+      "sfx": [
+        { "name": "whoosh", "at": 0.08, "gain": -8, "pitch": 0.95 },
+        { "name": "tick",   "at": 0.50, "gain": -9, "pitch": 1.35 }
+      ]
+    },
+    {
+      "id": "s012",
+      "start": 24.94,
+      "end": 28.48,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.24 },
+      "line": "High-voltage power grids start overheating from surging currents.",
+      "amb": { "name": "hum", "gain": -20 },
+      "sfx": [
+        { "name": "buzz",    "at": 0.25, "gain": -7, "pitch": 0.85 },
+        { "name": "thunder", "at": 1.40, "gain": -7, "pitch": 0.9 }
+      ]
+    },
+    {
+      "id": "s013",
+      "start": 28.48,
+      "end": 32.10,
+      "in": { "type": "inverseZoom", "dur": 0.28 },
+      "line": "24 hours isn't long enough to strip Earth's atmosphere.",
+      "amb": { "name": "hum", "gain": -24 },
+      "sfx": [
+        { "name": "heartbeat", "at": 0.60, "gain": -8 },
+        { "name": "heartbeat", "at": 1.60, "gain": -8 }
+      ]
+    },
+    {
+      "id": "s014",
+      "start": 32.10,
+      "end": 35.90,
+      "in": { "type": "zoomThrough", "dur": 0.25 },
+      "line": "Unless the sun fires a solar storm before the clock hits zero.",
+      "amb": { "name": "hum", "gain": -21 },
+      "sfx": [
+        { "name": "riser",  "at": 0.20, "gain": -7 },
+        { "name": "impact", "at": 1.50, "gain": -5, "pitch": 0.7 }
+      ]
+    },
+    {
+      "id": "s015",
+      "start": 35.90,
+      "end": 38.30,
+      "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.22 },
+      "line": "With zero warning, do you trust the grid, board that flight,",
+      "amb": { "name": "roomtone", "gain": -25 },
+      "sfx": [
+        { "name": "tick", "at": 0.40, "gain": -9, "pitch": 1.25 },
+        { "name": "tick", "at": 1.20, "gain": -9, "pitch": 1.25 }
+      ]
+    },
+    {
+      "id": "s016",
+      "start": 38.30,
+      "end": 41.50,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.22 },
+      "line": "or go off grid?",
+      "amb": { "name": "roomtone", "gain": -26 },
+      "sfx": [
+        { "name": "tick",   "at": 0.30, "gain": -9, "pitch": 1.3 },
+        { "name": "impact", "at": 1.10, "gain": -7, "pitch": 0.8 }
+      ]
+    }
+  ]
+}

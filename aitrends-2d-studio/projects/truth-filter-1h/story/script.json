@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "The 1-Hour Truth Filter",
+    "platform": "youtube_shorts",
+    "target_duration_s": 50,
+    "language": "en",
+    "fiction_label_needed": true,
+    "niche_tags": ["comedy_dilemma", "truth_serum", "friends", "share_bait"]
+  },
+  "hook": {
+    "variants": [
+      {
+        "line": "You get an app that stops one friend from lying for one full hour.",
+        "archetype": "impossible_object",
+        "score": 9.2
+      },
+      {
+        "line": "Tap one contact and they speak every secret out loud for sixty minutes.",
+        "archetype": "forbidden_knowledge",
+        "score": 8.7
+      },
+      {
+        "line": "Ten seconds before your friend loses their filter in front of everyone.",
+        "archetype": "ticking_offer",
+        "score": 8.1
+      }
+    ],
+    "line": "You get an app that stops one friend from lying for one full hour.",
+    "archetype": "impossible_object",
+    "first_frame": {
+      "subject": "HERO holding glowing phone with TRUTH: 60:00",
+      "object": "Glowing TRUTH FILTER contact button",
+      "contrast": "Dark navy + neon cyan phone glow",
+      "text": "TRUTH: 60 MIN",
+      "motion": "DollyIn onto phone screen"
+    },
+    "on_screen_text": "TRUTH: 60 MIN",
+    "open_loop": "What happens when Jake actually loses his filter?",
+    "stakes_named_at_s": 13,
+    "score": 9.2
+  },
+  "dilemma": {
+    "premise_object": "A glowing 1-hour Truth Filter app on your phone",
+    "the_person": "Your best friend Jake",
+    "option_a": { "label": "ACTIVATE", "gain": "Hear every real secret for 60 minutes", "cost": "Jake exposes your secrets too in public" },
+    "option_b": { "label": "CANCEL", "gain": "100% of your secrets stay safe", "cost": "0 truths exposed for 60 minutes" },
+    "rules": [
+      "Once tapped, the 60-minute truth filter cannot be muted.",
+      "Every question near them triggers an instant honest answer.",
+      "If you don't tap in 10 seconds, the app picks a random contact."
+    ],
+    "escape_hatches_closed": [
+      "Cannot mute or lock them in a room (phone/group chat counts)",
+      "Cannot cancel after tapping",
+      "10-second countdown forces a pick before auto-randomizing"
+    ],
+    "timer_s": 10,
+    "defense_a": "One hour of pure honesty exposes fake friends forever.",
+    "defense_b": "Nobody survives sixty minutes of unfiltered thoughts without burning bridges.",
+    "split_estimate": "50/50"
+  },
+  "beats": [
+    {
+      "role": "hook", "t_start": 0, "t_end": 6,
+      "narration": "You get an app that stops one friend from lying for one full hour.",
+      "visual": "HERO looking at glowing TRUTH: 60 MIN app on phone.",
+      "on_screen_text": "TRUTH: 60 MIN", "emotion": "curiosity", "valence": -1, "intensity": 5
+    },
+    {
+      "role": "rules", "t_start": 6, "t_end": 14,
+      "narration": "You tap Jake as a joke. Instantly, you finally hear what everyone actually thinks. Pure honesty. Zero fake smiles.",
+      "visual": "HERO smirking as glowing truth waves hit Jake.",
+      "on_screen_text": "NO MORE LIES", "emotion": "joy", "valence": 2, "intensity": 6
+    },
+    {
+      "role": "turn", "t_start": 14, "t_end": 30,
+      "narration": "Then your boss walks over. One rule. You cannot mute him. Locking him out still triggers his group chat. Jake just blurted out why you really called in sick.",
+      "visual": "Jake panicking with mouth wide open spilling secrets to boss & phone group chat; rules crossed out.",
+      "on_screen_text": "UNFILTERED CHAOS", "emotion": "shock", "valence": -2, "intensity": 8,
+      "micro_interrupts": ["16s: Boss walks over", "23s: Group chat pings"]
+    },
+    {
+      "role": "temptation", "t_start": 30, "t_end": 37,
+      "narration": "Sixty minutes of real truth. Or watching your best friend burn both of your lives down.",
+      "visual": "Split: Truth badge vs HERO facepalming as Jake keeps talking.",
+      "on_screen_text": "60 MIN | ZERO FILTER", "emotion": "guilt", "valence": 1, "intensity": 8
+    },
+    {
+      "role": "clock", "t_start": 37, "t_end": 44,
+      "narration": "Now the app asks who is next. Ten. Nine. Eight. Tap a friend. Or delete it. Three. Two. One.",
+      "visual": "Red 10..1 countdown pulsing over contact list.",
+      "on_screen_text": "10... 9... 8...", "emotion": "panic", "valence": -2, "intensity": 10
+    },
+    {
+      "role": "locked_question", "t_start": 44, "t_end": 50,
+      "narration": "Send this to the friend who would not survive even one hour of truth. Do you tap them, or delete the app?",
+      "visual": "TAP FRIEND? / OR DELETE + laugh/share prompt.",
+      "on_screen_text": "TAP FRIEND? / OR DELETE", "emotion": "tension", "valence": -1, "intensity": 9
+    }
+  ],
+  "cta": {
+    "question": "Do you tap your friend, or delete the app?",
+    "binary_labels": ["TAP FRIEND?", "OR DELETE"],
+    "ending": "freeze"
+  }
+}

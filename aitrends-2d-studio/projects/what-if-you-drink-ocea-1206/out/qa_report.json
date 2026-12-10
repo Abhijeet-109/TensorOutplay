@@ -1,0 +1,15 @@
+{
+  "project": "what-if-you-drink-ocea-1206",
+  "video": "out/final.mp4",
+  "video_sha256": "8c619d3355fd8e73049e8c2f6369c4f274f022c8e01e9d35b866026e80659813",
+  "pass": false,
+  "motion_audit_rc": 1,
+  "motion_audit_out": "MOTION AUDIT: 1/13 shots fail  (baseline energy 2.81, moving 5.2%)\n  s005 7.1-9.1s  LOW_MOTION energy 1.38 < 1.40",
+  "qa_ending_rc": 0,
+  "qa_ending_out": "QA REPORT  final.mp4  (mode=loop)\n------------------------------------------------------------------------\n[WARN] audio tail: audio is at full level at the last sample. Acceptable ONLY if the last word/sound is designed to continue into the first line (sentence loop). Verify by playing the last 2s then the first 2s. reference level -20 dB, last 120ms -14 dB, last 1.5s windows [-15, -19, -19, -19, -18, -15]\n[WARN] audio seam: level jump last->first = 16 dB (pop/gap risk at the loop point)\n[PASS] opening: frame 0 has content (luminance 34/255)\n[PASS] ending frame: last frame has content (luminance 34/255)\n[PASS] loop seam: last frame and first frame share their layout (similarity 0.95)\n[INFO] format: 1080x1920 @ 60/1, 27.70s, audio=yes\n[INFO] ending hold: picture is still moving at the final frame (typical of a cut-off; confirm it is intentional)\n------------------------------------------------------------------------\nContact sheets in qa_out/ : qa_start.jpg (first 1.5s), qa_end.jpg (last 5s)\nMANUAL (cannot be measured): open qa_end.jpg and answer: 1) ONE clear question/CTA with 1-3 word options? 2) Is the last beat the most intense moment? 3) Any closure words ('back to normal', 'the end', 'now you know')? 4) Is the CTA readable at 120px wide?",
+  "loop_audit_rc": 0,
+  "loop_audit_out": "first-vs-last structure similarity 0.99 (need >= 0.85), mean pixel diff 1.0\nmotion in the final 0.6s: 1.49",
+  "title_overlaps": 0,
+  "black_frames": [],
+  "loudness_summary": "I:         -15.4 LUFS"
+}

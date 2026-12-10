@@ -1,0 +1,145 @@
+{
+  "project": "one-button-million-1207",
+  "cards": [
+    {
+      "id": "s001", "line": "Would you still press it?", "mood": "tension",
+      "what_the_audience_should_feel": "Immediate tension staring at the unlocked $1,000,000 button",
+      "expr": "worried", "pose": "reach", "talk": true, "vo_on_character": false,
+      "camera_move": "LOOP_STATE slow push-in 1.00->1.09 toward glowing 3D button case",
+      "parallax_layers": ["L0 wall+window (0.08)", "L1 rain bokeh (0.14)", "L2 dust motes (0.35)", "L3 desk+HERO+button (1.0)"],
+      "sfx_with_reason": "roomtone + riser building into button close-up",
+      "asset_ids": ["hero_cast", "midnight_room_world", "million_button_case"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s002", "line": "One press of this button drops a million dollars", "mood": "tension",
+      "what_the_audience_should_feel": "Temptation hovering millimeters above $1,000,000",
+      "expr": "worried", "pose": "reach", "talk": true, "vo_on_character": false,
+      "camera_move": "zoomThrough onto 3D beveled button + hovering handGrip",
+      "parallax_layers": ["L0 room backdrop (0.05)", "L1 window rain (0.14)", "L2 dust motes (0.35)", "L4 3D button+handGrip (1.0)"],
+      "sfx_with_reason": "heartbeat + riser into payout reveal",
+      "asset_ids": ["hand_grip", "midnight_room_world", "million_button_case"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s003", "line": "straight into your account!", "mood": "reveal",
+      "what_the_audience_should_feel": "Clean fintech thrill watching +$1,000,000 climb",
+      "expr": "thinking", "pose": "stand", "talk": true, "vo_on_character": false,
+      "camera_move": "dollyIn 0.95->1.04 onto titanium payout card + upward sparkline",
+      "parallax_layers": ["L0 midnight wall (0.05)", "L1 window bokeh (0.14)", "L2 dust motes (0.35)", "L4 titanium payout HUD (1.0)"],
+      "sfx_with_reason": "shimmer sweep synced to +$1,000,000 climb",
+      "asset_ids": ["midnight_room_world", "wealth_ledger_hud"],
+      "cut_reason": "reveal"
+    },
+    {
+      "id": "s004", "line": "There's only one catch.", "mood": "dread",
+      "what_the_audience_should_feel": "Chilling shift as the real catch surfaces",
+      "expr": "shocked", "pose": "stand", "talk": true, "vo_on_character": false,
+      "camera_move": "rackFocus onto HERO bigFace lit by crimson underside glow",
+      "parallax_layers": ["L0 room wall (0.05)", "L1 bokeh window (0.14)", "L2 dust motes (0.35)", "L4 HERO bigFace (1.0)"],
+      "sfx_with_reason": "impact + heartbeat on catch turn",
+      "asset_ids": ["hero_cast", "midnight_room_world"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s005", "line": "The exact second you press it,", "mood": "dread",
+      "what_the_audience_should_feel": "Visceral consequence of the finger pressing down",
+      "expr": "scared", "pose": "reach", "talk": true, "vo_on_character": false,
+      "camera_move": "hand slams button down at 1.15s with crimson shockwave rings",
+      "parallax_layers": ["L0 dark room (0.05)", "L1 rain window (0.14)", "L2 dust (0.35)", "L4 button slam + handGrip (1.0)"],
+      "sfx_with_reason": "heavy impact right at button depression",
+      "asset_ids": ["hand_grip", "midnight_room_world", "million_button_case"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s006", "line": "your best friend loses everything.", "mood": "horror",
+      "what_the_audience_should_feel": "Gut-punch seeing JAKE ruined outside his home",
+      "expr": "scared", "pose": "handsOnHead", "talk": true, "vo_on_character": false,
+      "camera_move": "whip landing on JAKE outside foreclosed home in storm rain",
+      "parallax_layers": ["L0 storm sky (0.05)", "L1 rain sheets (0.20)", "L3 clapboard home (0.75)", "L4 JAKE handsOnHead (1.0)"],
+      "sfx_with_reason": "thunder + heartbeat for JAKE loss",
+      "asset_ids": ["jake_cast", "foreclosed_home_set", "midnight_room_world"],
+      "cut_reason": "contrast"
+    },
+    {
+      "id": "s007", "line": "In one night, every bill you owe disappears.", "mood": "awe",
+      "what_the_audience_should_feel": "Seductive relief of zero debt in warm golden light",
+      "expr": "happy", "pose": "cheer", "talk": true, "vo_on_character": false,
+      "camera_move": "panLeft across golden room + clearing debt card",
+      "parallax_layers": ["L0 warm midnight wall (0.05)", "L1 gold window bokeh (0.14)", "L2 gold dust motes (0.35)", "L4 payout HUD (1.0)"],
+      "sfx_with_reason": "warm shimmer as debt clears to $0.00",
+      "asset_ids": ["midnight_room_world", "wealth_ledger_hud"],
+      "cut_reason": "reveal"
+    },
+    {
+      "id": "s008", "line": "Your parents retire. You're rich before morning.", "mood": "awe",
+      "what_the_audience_should_feel": "Peak fantasy contrast right before returning to reality",
+      "expr": "happy", "pose": "relaxed", "talk": true, "vo_on_character": false,
+      "camera_move": "zoomThrough onto HERO in warm golden light + sunrise window glow",
+      "parallax_layers": ["L0 warm room (0.05)", "L1 golden bokeh (0.14)", "L2 dust motes (0.35)", "L4 HERO happy (1.0)"],
+      "sfx_with_reason": "shimmer + subtle riser turning back to reality",
+      "asset_ids": ["hero_cast", "midnight_room_world"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s009", "line": "Meanwhile, your friend wakes up to a foreclosed house,", "mood": "horror",
+      "what_the_audience_should_feel": "Harsh reality whiplash seeing JAKE outside his boarded house",
+      "expr": "sad", "pose": "handsOnHead", "talk": true, "vo_on_character": false,
+      "camera_move": "inverseZoom pull-back across rain-lashed foreclosed home & boxes",
+      "parallax_layers": ["L0 storm sky (0.05)", "L1 heavy rain (0.20)", "L3 clapboard house + boxes (0.80)", "L4 JAKE + FORECLOSED sign (1.0)"],
+      "sfx_with_reason": "harsh impact + thunder snap from warm fantasy",
+      "asset_ids": ["jake_cast", "foreclosed_home_set", "midnight_room_world"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s010", "line": "empty bank accounts, and 10 years of his life wiped clean.", "mood": "horror",
+      "what_the_audience_should_feel": "Helplessness watching checking balance drain to $0.00",
+      "expr": "cry", "pose": "sad", "talk": true, "vo_on_character": false,
+      "camera_move": "zoomThrough onto OLED smartphone balance draining $48,200 -> $0.00",
+      "parallax_layers": ["L0 storm backdrop (0.05)", "L1 rain bokeh (0.15)", "L2 dust/rain (0.35)", "L4 smartphone HUD (1.0)"],
+      "sfx_with_reason": "buzz + heavy heartbeat as balance hits $0",
+      "asset_ids": ["betrayal_phone_hud", "midnight_room_world"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s011", "line": "Try splitting a single dollar with him, and your payout vanishes to zero.", "mood": "dread",
+      "what_the_audience_should_feel": "First escape hatch slammed shut",
+      "expr": "shocked", "pose": "stand", "talk": true, "vo_on_character": false,
+      "camera_move": "push-in on fintech wire attempt jamming at CONTRACT VIOLATION",
+      "parallax_layers": ["L0 dark room (0.05)", "L1 rain window (0.14)", "L2 dust (0.35)", "L4 split_void HUD (1.0)"],
+      "sfx_with_reason": "slam hit + contract buzz on void strike",
+      "asset_ids": ["wealth_ledger_hud", "midnight_room_world"],
+      "cut_reason": "reveal"
+    },
+    {
+      "id": "s012", "line": "Oh, and his phone tells him you pressed it.", "mood": "horror",
+      "what_the_audience_should_feel": "Dread realizing JAKE knows it was you",
+      "expr": "panic", "pose": "stand", "talk": true, "vo_on_character": false,
+      "camera_move": "macro push on OLED notification: ACTIVATED BY: YOUR BEST FRIEND",
+      "parallax_layers": ["L0 dark room (0.05)", "L1 rain bokeh (0.15)", "L2 dust (0.35)", "L4 betrayal phone HUD (1.0)"],
+      "sfx_with_reason": "crimson stinger + rapid heartbeat",
+      "asset_ids": ["betrayal_phone_hud", "midnight_room_world"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s013", "line": "The glass case locks in ten seconds.", "mood": "horror",
+      "what_the_audience_should_feel": "Urgency as live countdown() ticks down and glass hood lowers",
+      "expr": "panic", "pose": "reach", "talk": true, "vo_on_character": false,
+      "camera_move": "whip back onto 3D vault countdown + trembling handGrip",
+      "parallax_layers": ["L0 wall (0.05)", "L1 rain window (0.14)", "L2 dust (0.35)", "L4 3D vault countdown + handGrip (1.0)"],
+      "sfx_with_reason": "sharp clock ticks locking to 10.0s countdown",
+      "asset_ids": ["million_button_case", "hand_grip", "midnight_room_world"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s014", "line": "No splitting it, no taking it back. So?", "mood": "tension",
+      "what_the_audience_should_feel": "Impossible choice peaking then looping smoothly into 'Would you still press it?'",
+      "expr": "worried", "pose": "reach", "talk": true, "vo_on_character": false,
+      "camera_move": "close-up countdown + 1-PRESS / 2-WALK options settling cleanly back to LOOP_STATE",
+      "parallax_layers": ["L0 wall+window (0.08)", "L1 rain bokeh (0.14)", "L2 dust motes (0.35)", "L3 desk+HERO+button (1.0)"],
+      "sfx_with_reason": "tick + heartbeat flowing into frame 0",
+      "asset_ids": ["hero_cast", "midnight_room_world", "million_button_case"],
+      "cut_reason": "motion"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+ "title": "doom-underworld",
+ "aspect": "9:16",
+ "resolution": "1080p",
+ "fps": 60,
+ "style": "dusk",
+ "voiceover": "input/voiceover.m4a",
+ "script": null,
+ "duration": 43.895,
+ "captions": false,
+ "bars": null,
+ "fadeIn": 0,
+ "fadeOut": 0,
+ "music": {
+  "enabled": true,
+  "gainDb": -17
+ },
+ "sfx": {
+  "enabled": true,
+  "gainDb": -6
+ },
+ "loudness": -14
+}

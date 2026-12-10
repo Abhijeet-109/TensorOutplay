@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "title": "The Silent Cure Pill",
+    "platform": "youtube_shorts",
+    "target_duration_s": 60,
+    "language": "en",
+    "fiction_label_needed": true,
+    "niche_tags": ["moral_dilemma", "emotional", "countdown", "what_if"]
+  },
+  "hook": {
+    "variants": [
+      {
+        "line": "Doctors hand you one white pill that cures your mother forever. Notice the scratch.",
+        "archetype": "impossible_object",
+        "score": 9.4
+      },
+      {
+        "line": "One pill saves your mother for 30 years, but your name is scratched inside.",
+        "archetype": "silent_price",
+        "score": 8.7
+      },
+      {
+        "line": "You have 10 seconds to swallow this pill or watch your mother's monitor flatline.",
+        "archetype": "ticking_offer",
+        "score": 8.4
+      }
+    ],
+    "line": "Doctors hand you one white pill that cures your mother forever. Notice the scratch.",
+    "archetype": "impossible_object",
+    "first_frame": {
+      "subject": "HERO in blue hoodie in cold hospital room",
+      "object": "Glowing white capsule pill in trembling hand",
+      "contrast": "Cold blue ICU lighting vs warm amber rim on pill",
+      "text": "1 PILL = 30 YEARS",
+      "motion": "Macro dollyIn onto pill scratch"
+    },
+    "on_screen_text": "1 PILL = 30 YEARS",
+    "open_loop": "Why is there a scratch on the back of the cure pill?",
+    "stakes_named_at_s": 16,
+    "score": 9.4
+  },
+  "dilemma": {
+    "premise_object": "A white cure pill with your name scratched on the back",
+    "the_person": "Your mother",
+    "option_a": {
+      "label": "CURE HER",
+      "gain": "+30 healthy years for your mother",
+      "cost": "0 memories of her left in your brain"
+    },
+    "option_b": {
+      "label": "REMEMBER",
+      "gain": "100% of your memories together stay intact",
+      "cost": "0 days left — she flatlines tonight"
+    },
+    "rules": [
+      "One pill only — no half doses.",
+      "No diaries, photos, or recordings can rebuild the erased memories.",
+      "You must choose before the 10-second cardiac drop hits zero."
+    ],
+    "escape_hatches_closed": [
+      "No half doses (splitting the pill fails completely)",
+      "No recordings or journals can rebuild what it wipes",
+      "Real-time 10-second cardiac countdown leaves zero time to stall"
+    ],
+    "timer_s": 10,
+    "defense_a": "Her life matters more than my memories, even if she becomes a stranger.",
+    "defense_b": "A mother wouldn't want her child to forget her face for 30 years.",
+    "split_estimate": "50/50"
+  },
+  "beats": [
+    {
+      "role": "hook",
+      "t_start": 0,
+      "t_end": 7,
+      "narration": "Doctors hand you one white pill that cures your mother forever. Notice the scratch.",
+      "visual": "Cold ICU room; DOC hands HERO a glowing white pill; macro zoom onto faint scratch on capsule.",
+      "on_screen_text": "1 PILL = 30 YEARS",
+      "emotion": "curiosity",
+      "valence": -1,
+      "intensity": 5,
+      "micro_interrupts": [
+        "0.0s: DOC extends pill",
+        "3.5s: Macro zoom on capsule scratch"
+      ]
+    },
+    {
+      "role": "rules",
+      "t_start": 7,
+      "t_end": 16,
+      "narration": "Thirty healthy years. One swallow erases her illness. You picture her laughing at dinner. Walking pain-free. Finally growing old.",
+      "visual": "Warm golden memory vignette: Mother (MAYA-style elder) smiling at dinner table, walking in sunlight.",
+      "on_screen_text": "+30 HEALTHY YEARS",
+      "emotion": "joy",
+      "valence": 2,
+      "intensity": 6,
+      "micro_interrupts": [
+        "9.5s: Warm dinner glow",
+        "12.5s: Sunlight walk"
+      ]
+    },
+    {
+      "role": "turn",
+      "t_start": 16,
+      "t_end": 36,
+      "narration": "Then you flip the pill over. Your name is carved on the back. One rule. No half doses. No recordings can rebuild what it wipes. Saving her deletes every memory you ever shared with her.",
+      "visual": "Capsule flips revealing carved name; rule diagram: pill split X, video/diary X, brain memory nodes fading to dark.",
+      "on_screen_text": "ALL MEMORIES: ERASED",
+      "emotion": "shock",
+      "valence": -2,
+      "intensity": 8,
+      "micro_interrupts": [
+        "18.0s: Pill flips to show name",
+        "23.0s: Split-pill & camera crossed out",
+        "29.0s: Brain hippocampus memory nodes dimming"
+      ]
+    },
+    {
+      "role": "temptation",
+      "t_start": 36,
+      "t_end": 46,
+      "narration": "Thirty years of her life. Zero memories of her face. She squeezes your hand and whispers, take it, I just want you happy.",
+      "visual": "Split comparison: +30 YEARS (gold) vs 0 MEMORIES (red); calm mother holding HERO's hand while HERO looks torn.",
+      "on_screen_text": "30 YEARS | 0 MEMORIES",
+      "emotion": "guilt",
+      "valence": 1,
+      "intensity": 8,
+      "micro_interrupts": [
+        "39.0s: Mother calm close-up",
+        "42.5s: HERO terrified/torn close-up"
+      ]
+    },
+    {
+      "role": "clock",
+      "t_start": 46,
+      "t_end": 55,
+      "narration": "The heart monitor drops. Ten. Nine. Eight. Thirty years for her. A stranger to you. Three. Two. One.",
+      "visual": "Live sweeping ECG drops 72 -> 38 BPM; giant 10..1 countdown pulsing center frame; intercut HERO & pill.",
+      "on_screen_text": "10... 9... 8...",
+      "emotion": "panic",
+      "valence": -2,
+      "intensity": 10,
+      "micro_interrupts": [
+        "47.0s: ECG alarm red",
+        "50.0s: Intercut mother calm face",
+        "53.0s: HERO trembling hand with pill"
+      ]
+    },
+    {
+      "role": "locked_question",
+      "t_start": 55,
+      "t_end": 60,
+      "narration": "Do you cure your mother, or keep your memories? What would you choose?",
+      "visual": "HERO frozen with pill between binary choices CURE HER? / OR REMEMBER with typing-bubble icon.",
+      "on_screen_text": "CURE HER? / OR REMEMBER",
+      "emotion": "tension",
+      "valence": -1,
+      "intensity": 9,
+      "micro_interrupts": [
+        "57.5s: Binary labels lock + comment bubble pulse"
+      ]
+    }
+  ],
+  "cta": {
+    "question": "Do you cure your mother, or keep your memories? What would you choose?",
+    "binary_labels": ["CURE HER?", "OR REMEMBER"],
+    "ending": "freeze",
+    "pinned_comment": "CURE HER (she lives 30 years, you forget her face) or REMEMBER (you hold her hand until the end)? Which side are you on and why?"
+  }
+}

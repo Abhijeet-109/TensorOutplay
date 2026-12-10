@@ -1,0 +1,530 @@
+{
+ "source": "whisper:small",
+ "words": [
+  {
+   "word": "Would",
+   "start": 0.0,
+   "end": 0.22
+  },
+  {
+   "word": "you",
+   "start": 0.22,
+   "end": 0.36
+  },
+  {
+   "word": "still",
+   "start": 0.36,
+   "end": 0.6
+  },
+  {
+   "word": "press",
+   "start": 0.6,
+   "end": 0.9
+  },
+  {
+   "word": "it?",
+   "start": 0.9,
+   "end": 1.04
+  },
+  {
+   "word": "One",
+   "start": 1.36,
+   "end": 1.72
+  },
+  {
+   "word": "press",
+   "start": 1.72,
+   "end": 1.96
+  },
+  {
+   "word": "of",
+   "start": 1.96,
+   "end": 2.08
+  },
+  {
+   "word": "this",
+   "start": 2.08,
+   "end": 2.22
+  },
+  {
+   "word": "button",
+   "start": 2.22,
+   "end": 2.46
+  },
+  {
+   "word": "drops",
+   "start": 2.46,
+   "end": 2.72
+  },
+  {
+   "word": "a",
+   "start": 2.72,
+   "end": 2.9
+  },
+  {
+   "word": "million",
+   "start": 2.9,
+   "end": 3.22
+  },
+  {
+   "word": "dollars",
+   "start": 3.22,
+   "end": 3.64
+  },
+  {
+   "word": "straight",
+   "start": 3.64,
+   "end": 4.06
+  },
+  {
+   "word": "into",
+   "start": 4.06,
+   "end": 4.3
+  },
+  {
+   "word": "your",
+   "start": 4.3,
+   "end": 4.46
+  },
+  {
+   "word": "account!",
+   "start": 4.46,
+   "end": 4.78
+  },
+  {
+   "word": "There's",
+   "start": 5.52,
+   "end": 5.84
+  },
+  {
+   "word": "only",
+   "start": 5.84,
+   "end": 6.06
+  },
+  {
+   "word": "one",
+   "start": 6.06,
+   "end": 6.36
+  },
+  {
+   "word": "catch.",
+   "start": 6.36,
+   "end": 6.72
+  },
+  {
+   "word": "The",
+   "start": 7.38,
+   "end": 7.5
+  },
+  {
+   "word": "exact",
+   "start": 7.5,
+   "end": 7.9
+  },
+  {
+   "word": "second",
+   "start": 7.9,
+   "end": 8.28
+  },
+  {
+   "word": "you",
+   "start": 8.28,
+   "end": 8.54
+  },
+  {
+   "word": "press",
+   "start": 8.54,
+   "end": 8.82
+  },
+  {
+   "word": "it,",
+   "start": 8.82,
+   "end": 9.0
+  },
+  {
+   "word": "your",
+   "start": 9.28,
+   "end": 9.38
+  },
+  {
+   "word": "best",
+   "start": 9.38,
+   "end": 9.66
+  },
+  {
+   "word": "friend",
+   "start": 9.66,
+   "end": 10.02
+  },
+  {
+   "word": "loses",
+   "start": 10.02,
+   "end": 10.34
+  },
+  {
+   "word": "everything.",
+   "start": 10.34,
+   "end": 11.0
+  },
+  {
+   "word": "In",
+   "start": 11.8,
+   "end": 11.9
+  },
+  {
+   "word": "one",
+   "start": 11.9,
+   "end": 12.18
+  },
+  {
+   "word": "night,",
+   "start": 12.18,
+   "end": 12.48
+  },
+  {
+   "word": "every",
+   "start": 12.76,
+   "end": 13.04
+  },
+  {
+   "word": "bill",
+   "start": 13.04,
+   "end": 13.32
+  },
+  {
+   "word": "you",
+   "start": 13.32,
+   "end": 13.48
+  },
+  {
+   "word": "owe",
+   "start": 13.48,
+   "end": 13.68
+  },
+  {
+   "word": "disappears.",
+   "start": 13.68,
+   "end": 14.04
+  },
+  {
+   "word": "Your",
+   "start": 14.72,
+   "end": 14.82
+  },
+  {
+   "word": "parents",
+   "start": 14.82,
+   "end": 15.14
+  },
+  {
+   "word": "retire.",
+   "start": 15.14,
+   "end": 15.6
+  },
+  {
+   "word": "You're",
+   "start": 16.04,
+   "end": 16.22
+  },
+  {
+   "word": "rich",
+   "start": 16.22,
+   "end": 16.44
+  },
+  {
+   "word": "before",
+   "start": 16.44,
+   "end": 16.74
+  },
+  {
+   "word": "morning.",
+   "start": 16.74,
+   "end": 17.18
+  },
+  {
+   "word": "Meanwhile,",
+   "start": 17.84,
+   "end": 18.28
+  },
+  {
+   "word": "your",
+   "start": 18.68,
+   "end": 18.82
+  },
+  {
+   "word": "friend",
+   "start": 18.82,
+   "end": 19.12
+  },
+  {
+   "word": "wakes",
+   "start": 19.12,
+   "end": 19.38
+  },
+  {
+   "word": "up",
+   "start": 19.38,
+   "end": 19.52
+  },
+  {
+   "word": "to",
+   "start": 19.52,
+   "end": 19.68
+  },
+  {
+   "word": "a",
+   "start": 19.68,
+   "end": 19.78
+  },
+  {
+   "word": "foreclosed",
+   "start": 19.78,
+   "end": 20.32
+  },
+  {
+   "word": "house,",
+   "start": 20.32,
+   "end": 20.62
+  },
+  {
+   "word": "empty",
+   "start": 20.92,
+   "end": 21.16
+  },
+  {
+   "word": "bank",
+   "start": 21.16,
+   "end": 21.46
+  },
+  {
+   "word": "accounts,",
+   "start": 21.46,
+   "end": 21.78
+  },
+  {
+   "word": "and",
+   "start": 21.98,
+   "end": 22.1
+  },
+  {
+   "word": "ten",
+   "start": 22.1,
+   "end": 22.42
+  },
+  {
+   "word": "years",
+   "start": 22.42,
+   "end": 22.64
+  },
+  {
+   "word": "of",
+   "start": 22.64,
+   "end": 22.78
+  },
+  {
+   "word": "his",
+   "start": 22.78,
+   "end": 22.9
+  },
+  {
+   "word": "life",
+   "start": 22.9,
+   "end": 23.18
+  },
+  {
+   "word": "wiped",
+   "start": 23.18,
+   "end": 23.52
+  },
+  {
+   "word": "clean.",
+   "start": 23.52,
+   "end": 23.9
+  },
+  {
+   "word": "Try",
+   "start": 24.42,
+   "end": 24.76
+  },
+  {
+   "word": "splitting",
+   "start": 24.76,
+   "end": 25.04
+  },
+  {
+   "word": "a",
+   "start": 25.04,
+   "end": 25.24
+  },
+  {
+   "word": "single",
+   "start": 25.24,
+   "end": 25.48
+  },
+  {
+   "word": "dollar",
+   "start": 25.48,
+   "end": 25.82
+  },
+  {
+   "word": "with",
+   "start": 25.82,
+   "end": 26.02
+  },
+  {
+   "word": "him,",
+   "start": 26.02,
+   "end": 26.3
+  },
+  {
+   "word": "and",
+   "start": 26.52,
+   "end": 26.64
+  },
+  {
+   "word": "your",
+   "start": 26.64,
+   "end": 26.78
+  },
+  {
+   "word": "payout",
+   "start": 26.78,
+   "end": 27.16
+  },
+  {
+   "word": "vanishes",
+   "start": 27.16,
+   "end": 27.58
+  },
+  {
+   "word": "to",
+   "start": 27.58,
+   "end": 27.78
+  },
+  {
+   "word": "zero.",
+   "start": 27.78,
+   "end": 28.14
+  },
+  {
+   "word": "Oh,",
+   "start": 28.14,
+   "end": 28.86
+  },
+  {
+   "word": "and",
+   "start": 29.22,
+   "end": 29.38
+  },
+  {
+   "word": "his",
+   "start": 29.38,
+   "end": 29.52
+  },
+  {
+   "word": "phone",
+   "start": 29.52,
+   "end": 29.84
+  },
+  {
+   "word": "tells",
+   "start": 29.84,
+   "end": 30.08
+  },
+  {
+   "word": "him",
+   "start": 30.08,
+   "end": 30.24
+  },
+  {
+   "word": "you",
+   "start": 30.24,
+   "end": 30.34
+  },
+  {
+   "word": "pressed",
+   "start": 30.34,
+   "end": 30.66
+  },
+  {
+   "word": "it.",
+   "start": 30.66,
+   "end": 30.88
+  },
+  {
+   "word": "The",
+   "start": 31.3,
+   "end": 31.52
+  },
+  {
+   "word": "glass",
+   "start": 31.52,
+   "end": 31.74
+  },
+  {
+   "word": "case",
+   "start": 31.74,
+   "end": 32.0
+  },
+  {
+   "word": "locks",
+   "start": 32.0,
+   "end": 32.26
+  },
+  {
+   "word": "in",
+   "start": 32.26,
+   "end": 32.46
+  },
+  {
+   "word": "ten",
+   "start": 32.46,
+   "end": 32.74
+  },
+  {
+   "word": "seconds.",
+   "start": 32.74,
+   "end": 33.16
+  },
+  {
+   "word": "No",
+   "start": 33.42,
+   "end": 33.62
+  },
+  {
+   "word": "splitting",
+   "start": 33.62,
+   "end": 33.92
+  },
+  {
+   "word": "it,",
+   "start": 33.92,
+   "end": 34.16
+  },
+  {
+   "word": "no",
+   "start": 34.34,
+   "end": 34.52
+  },
+  {
+   "word": "taking",
+   "start": 34.52,
+   "end": 34.84
+  },
+  {
+   "word": "it",
+   "start": 34.84,
+   "end": 35.0
+  },
+  {
+   "word": "back.",
+   "start": 35.0,
+   "end": 35.22
+  },
+  {
+   "word": "So?",
+   "start": 35.6,
+   "end": 35.84
+  }
+ ]
+}

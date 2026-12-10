@@ -1,0 +1,161 @@
+{
+  "title": "The Silent Cure Pill",
+  "duration": 46.5,
+  "music": [
+    { "start": 0.00,  "end": 5.32,  "mood": "mystery", "intensity": 0.55 },
+    { "start": 5.32,  "end": 14.50, "mood": "hopeful", "intensity": 0.65 },
+    { "start": 14.50, "end": 28.98, "mood": "tension", "intensity": 0.85 },
+    { "start": 28.98, "end": 33.50, "mood": "sad",     "intensity": 0.55 },
+    { "start": 33.50, "end": 46.50, "mood": "dark",    "intensity": 0.90 }
+  ],
+  "shots": [
+    {
+      "id": "s001", "start": 0.00, "end": 2.40,
+      "in": { "type": "cut" },
+      "line": "Doctors hand you one white pill",
+      "amb": { "name": "roomtone", "gain": -25 },
+      "sfx": [{ "name": "audio/sub_drop.wav", "at": 0.02, "gain": -6 }]
+    },
+    {
+      "id": "s002", "start": 2.40, "end": 3.82,
+      "in": { "type": "rackFocus", "dur": 0.20 },
+      "line": "that cures your mother forever.",
+      "amb": { "name": "roomtone", "gain": -26 },
+      "sfx": [{ "name": "heartbeat", "at": 0.25, "gain": -9 }]
+    },
+    {
+      "id": "s003", "start": 3.82, "end": 5.32,
+      "in": { "type": "zoomThrough", "dur": 0.20 },
+      "line": "Notice the scratch.",
+      "amb": { "name": "roomtone", "gain": -26 },
+      "sfx": [{ "name": "audio/riser_air.wav", "at": 0.00, "gain": -8 }]
+    },
+    {
+      "id": "s004", "start": 5.32, "end": 7.28,
+      "in": { "type": "inverseZoom", "dur": 0.24 },
+      "line": "30 healthy years.",
+      "amb": { "name": "roomtone", "gain": -26 },
+      "sfx": [{ "name": "shimmer", "at": 0.15, "gain": -9 }]
+    },
+    {
+      "id": "s005", "start": 7.28, "end": 9.64,
+      "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.22 },
+      "line": "One swallow erases her illness.",
+      "amb": { "name": "hum", "gain": -26 },
+      "sfx": [{ "name": "shimmer", "at": 0.30, "gain": -10 }]
+    },
+    {
+      "id": "s006", "start": 9.64, "end": 11.26,
+      "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.20 },
+      "line": "You picture her laughing at dinner,",
+      "amb": { "name": "roomtone", "gain": -26 },
+      "sfx": []
+    },
+    {
+      "id": "s007", "start": 11.26, "end": 14.50,
+      "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.22 },
+      "line": "walking pain-free, finally growing old.",
+      "amb": { "name": "wind", "gain": -26 },
+      "sfx": [{ "name": "audio/riser_air.wav", "at": 1.60, "gain": -9 }]
+    },
+    {
+      "id": "s008", "start": 14.50, "end": 16.14,
+      "in": { "type": "rackFocus", "dur": 0.20 },
+      "line": "Then you flip the pill over.",
+      "amb": { "name": "hum", "gain": -24 },
+      "sfx": [{ "name": "whoosh", "at": 0.10, "gain": -7, "pitch": 0.9 }]
+    },
+    {
+      "id": "s009", "start": 16.14, "end": 18.04,
+      "in": { "type": "cutCurve", "axis": "y", "dir": -1, "dur": 0.18 },
+      "line": "Your name is carved on the back.",
+      "amb": { "name": "hum", "gain": -23 },
+      "sfx": [{ "name": "audio/cut_hit.wav", "at": 0.05, "gain": -5 }]
+    },
+    {
+      "id": "s010", "start": 18.04, "end": 20.18,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.20 },
+      "line": "One rule, no half doses.",
+      "amb": { "name": "hum", "gain": -24 },
+      "sfx": [{ "name": "audio/glitch_burst.wav", "at": 0.45, "gain": -7 }]
+    },
+    {
+      "id": "s011", "start": 20.18, "end": 22.88,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.20 },
+      "line": "No recordings can rebuild what it wipes.",
+      "amb": { "name": "hum", "gain": -24 },
+      "sfx": [{ "name": "audio/glitch_burst.wav", "at": 0.40, "gain": -7 }]
+    },
+    {
+      "id": "s012", "start": 22.88, "end": 26.04,
+      "in": { "type": "zoomThrough", "dur": 0.24 },
+      "line": "Saving her deletes every memory you ever shared with her.",
+      "amb": { "name": "hum", "gain": -22 },
+      "sfx": [{ "name": "audio/riser_dark.wav", "at": 1.00, "gain": -7 }]
+    },
+    {
+      "id": "s013", "start": 26.04, "end": 28.98,
+      "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.22 },
+      "line": "30 years of her life, zero memories of her face.",
+      "amb": { "name": "roomtone", "gain": -25 },
+      "sfx": [{ "name": "audio/sub_drop.wav", "at": 0.05, "gain": -7 }]
+    },
+    {
+      "id": "s014", "start": 28.98, "end": 31.30,
+      "in": { "type": "rackFocus", "dur": 0.22 },
+      "line": "She squeezes your hand and whispers,",
+      "amb": { "name": "roomtone", "gain": -26 },
+      "sfx": [{ "name": "heartbeat", "at": 0.40, "gain": -8 }]
+    },
+    {
+      "id": "s015", "start": 31.30, "end": 33.50,
+      "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.20 },
+      "line": "Take it. I just want you happy.",
+      "amb": { "name": "roomtone", "gain": -26 },
+      "sfx": [{ "name": "heartbeat", "at": 0.90, "gain": -8 }]
+    },
+    {
+      "id": "s016", "start": 33.50, "end": 34.92,
+      "in": { "type": "cutCurve", "axis": "y", "dir": 1, "dur": 0.18 },
+      "line": "The heart monitor drops.",
+      "amb": { "name": "hum", "gain": -22 },
+      "sfx": [{ "name": "audio/cut_hit.wav", "at": 0.04, "gain": -5 }, { "name": "buzz", "at": 0.45, "gain": -10 }]
+    },
+    {
+      "id": "s017", "start": 34.92, "end": 36.96,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.18 },
+      "line": "Ten, nine, eight,",
+      "amb": { "name": "hum", "gain": -22 },
+      "sfx": [
+        { "name": "tick", "at": 0.05, "gain": -7, "pitch": 1.2 },
+        { "name": "tick", "at": 0.72, "gain": -7, "pitch": 1.25 },
+        { "name": "tick", "at": 1.38, "gain": -7, "pitch": 1.3 }
+      ]
+    },
+    {
+      "id": "s018", "start": 36.96, "end": 39.56,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.20 },
+      "line": "30 years for her. A stranger to you.",
+      "amb": { "name": "hum", "gain": -22 },
+      "sfx": [{ "name": "audio/riser_dark.wav", "at": 0.55, "gain": -7 }]
+    },
+    {
+      "id": "s019", "start": 39.56, "end": 41.58,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.18 },
+      "line": "Three, two, one.",
+      "amb": { "name": "hum", "gain": -21 },
+      "sfx": [
+        { "name": "tick", "at": 0.05, "gain": -6, "pitch": 1.35 },
+        { "name": "tick", "at": 0.70, "gain": -6, "pitch": 1.45 },
+        { "name": "tick", "at": 1.35, "gain": -6, "pitch": 1.55 }
+      ]
+    },
+    {
+      "id": "s020", "start": 41.58, "end": 46.50,
+      "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.22 },
+      "line": "Do you cure your mother or keep your memories? What would you choose?",
+      "amb": { "name": "roomtone", "gain": -25 },
+      "sfx": [{ "name": "audio/sub_drop.wav", "at": 0.04, "gain": -5 }]
+    }
+  ]
+}

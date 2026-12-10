@@ -1,0 +1,8 @@
+{
+  "earth": "/shared_assets/earth/earth_detailed_CANONICAL.js  (drawDetailedEarth)",
+  "sun": "/shared_assets/sun/sun_detailed_CANONICAL.js  (drawDetailedSun)",
+  "city": "/shared_assets/world/world_oxygen_CANONICAL.js (drawMicroCityscape, drawSkyState) or /shared_assets/city/city_vertical_CANONICAL.js (cityVertical)",
+  "skyline": "/shared_assets/world/world_oxygen_CANONICAL.js (drawMicroCityscape)",
+  "bridge": "/shared_assets/world/world_oxygen_CANONICAL.js (drawSuspensionBridge)",
+  "car": "/shared_assets/world/world_oxygen_CANONICAL.js (drawCar)"
+}

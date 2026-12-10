@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "The IQ Extractor",
+    "platform": "youtube_shorts",
+    "target_duration_s": 55,
+    "language": "en",
+    "fiction_label_needed": true,
+    "niche_tags": ["comedy_dilemma", "iq", "countdown", "share_bait"]
+  },
+  "hook": {
+    "variants": [
+      {
+        "line": "You get a glowing dial that extracts IQ from anyone you touch.",
+        "archetype": "impossible_object",
+        "score": 9.3
+      },
+      {
+        "line": "One tap steals fifty IQ points straight from your best friend's brain.",
+        "archetype": "silent_price",
+        "score": 8.6
+      },
+      {
+        "line": "Ten seconds before your friend loses fifty IQ points forever.",
+        "archetype": "ticking_offer",
+        "score": 8.2
+      }
+    ],
+    "line": "You get a glowing dial that extracts IQ from anyone you touch.",
+    "archetype": "impossible_object",
+    "first_frame": {
+      "subject": "HERO holding glowing cyan IQ dial",
+      "object": "Floating +50 IQ HUD dial",
+      "contrast": "Dark navy + bright cyan dial",
+      "text": "IQ DIAL: 100",
+      "motion": "Snap zoom onto dial"
+    },
+    "on_screen_text": "IQ DIAL: 100",
+    "open_loop": "What happens when you actually turn the dial?",
+    "stakes_named_at_s": 14,
+    "score": 9.3
+  },
+  "dilemma": {
+    "premise_object": "A glowing IQ transfer dial on your wrist",
+    "the_person": "Your best friend Jake",
+    "option_a": { "label": "KEEP +50 IQ", "gain": "+50 IQ genius brain (150 IQ)", "cost": "Jake stays at 50 IQ forever" },
+    "option_b": { "label": "GIVE BACK", "gain": "Jake gets his 100 IQ brain back", "cost": "You lose your +50 IQ genius future" },
+    "rules": [
+      "Every point you gain comes straight out of the last person you touched.",
+      "No other person can refill him once the dial locks.",
+      "The 10-second lock timer makes the transfer permanent."
+    ],
+    "escape_hatches_closed": [
+      "Cannot refill from someone else (only original person works)",
+      "Cannot split into small drops (locked +50 / -50 block)",
+      "10-second lock timer forces instant choice"
+    ],
+    "timer_s": 10,
+    "defense_a": "At 150 IQ I can solve huge problems and take care of Jake anyway.",
+    "defense_b": "You cannot leave your best friend unable to open a door for life.",
+    "split_estimate": "50/50"
+  },
+  "beats": [
+    {
+      "role": "hook", "t_start": 0, "t_end": 6,
+      "narration": "You get a glowing dial that extracts IQ from anyone you touch. Keep it, or give it away.",
+      "visual": "HERO wrist glows with cyan IQ DIAL: 100.",
+      "on_screen_text": "IQ DIAL: 100", "emotion": "curiosity", "valence": -1, "intensity": 5
+    },
+    {
+      "role": "rules", "t_start": 6, "t_end": 16,
+      "narration": "You tap your best friend Jake. Boom. Fifty IQ points jump straight into your brain. You ace every exam. Build a startup. Everything clicks.",
+      "visual": "HERO high-fives Jake; golden IQ sparks jump into HERO (150 IQ); HERO acing charts & rocket math.",
+      "on_screen_text": "150 IQ GENIUS", "emotion": "joy", "valence": 2, "intensity": 6
+    },
+    {
+      "role": "turn", "t_start": 16, "t_end": 34,
+      "narration": "Then you look at Jake. He is sitting at fifty IQ. One rule. You cannot refill him from strangers. You cannot split it back slowly. Jake just tried to microwave ice cream with the lid on.",
+      "visual": "Jake staring blankly trying to push a PULL door, then microwaving ice cream; rules crossed out.",
+      "on_screen_text": "JAKE: 50 IQ", "emotion": "shock", "valence": -2, "intensity": 8,
+      "micro_interrupts": ["18s: Jake pushes PULL door", "25s: Jake microwaves ice cream"]
+    },
+    {
+      "role": "temptation", "t_start": 34, "t_end": 42,
+      "narration": "A billion-dollar offer sits in your inbox. Or your best friend smiling with a fork in his soup.",
+      "visual": "Split: $1B offer vs Jake smiling innocently holding a fork over soup.",
+      "on_screen_text": "150 IQ | JAKE 50 IQ", "emotion": "guilt", "valence": 1, "intensity": 8
+    },
+    {
+      "role": "clock", "t_start": 42, "t_end": 50,
+      "narration": "The dial starts locking. Ten. Nine. Eight. Keep your genius. Or save Jake. Three. Two. One.",
+      "visual": "Giant 10..1 red dial lock countdown; intercut HERO torn & Jake waving happily.",
+      "on_screen_text": "10... 9... 8...", "emotion": "panic", "valence": -2, "intensity": 10
+    },
+    {
+      "role": "locked_question", "t_start": 50, "t_end": 55,
+      "narration": "Send this to the friend who needs it most. Do you keep the fifty IQ, or give it back?",
+      "visual": "Binary labels KEEP +50 IQ / OR GIVE BACK + typing/share icon.",
+      "on_screen_text": "KEEP +50 IQ? / OR GIVE BACK", "emotion": "tension", "valence": -1, "intensity": 9
+    }
+  ],
+  "cta": {
+    "question": "Do you keep the fifty IQ, or give it back?",
+    "binary_labels": ["KEEP +50 IQ?", "OR GIVE BACK"],
+    "ending": "freeze"
+  }
+}

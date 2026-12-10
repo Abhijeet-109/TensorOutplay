@@ -1,0 +1,4 @@
+{
+  "drawOrbitalEarth": "Old Earth (engine/longform.js). The owner ordered ONE Earth only. Use drawDetailedEarth from /shared_assets/earth/earth_detailed_CANONICAL.js",
+  "drawEarthSimple": "Old Earth variant. Use drawDetailedEarth from /shared_assets/earth/earth_detailed_CANONICAL.js"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Bunker Thumbnail",
+  "duration": 1.0,
+  "shots": [
+    { "id": "s001", "start": 0.0, "end": 1.0 }
+  ]
+}

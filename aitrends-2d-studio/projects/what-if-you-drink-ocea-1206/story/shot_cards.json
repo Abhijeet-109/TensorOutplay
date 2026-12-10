@@ -1,0 +1,135 @@
+{
+  "project": "what-if-you-drink-ocea-1206",
+  "cards": [
+    {
+      "id": "s001", "line": "Drinking ocean water", "mood": "tension",
+      "what_the_audience_should_feel": "Curiosity and uneasy tension over holding a cup of seawater on dark ocean",
+      "expr": "skeptical", "pose": "sitBack", "talk": true, "vo_on_character": false,
+      "camera_move": "LOOP_STATE gentle dollyIn 1.00->1.08 on moonlit survival raft",
+      "parallax_layers": ["L0 sky+moon+stars (0.04)", "L1 drifting storm clouds (0.12)", "L2 moonlit wave bands (0.45)", "L3 lifeboat+HERO+cup (1.0)", "L4 foreground spray (1.2)"],
+      "sfx_with_reason": "wind ocean ambience + riser into reaction cut",
+      "asset_ids": ["hero_cast", "midnight_ocean_world", "survival_lifeboat", "seawater_cup"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s002", "line": "sounds like a terrible idea.", "mood": "tension",
+      "what_the_audience_should_feel": "Immediate intuitive dread staring at the seawater cup",
+      "expr": "worried", "pose": "holdFront", "talk": true, "vo_on_character": false,
+      "camera_move": "zoomThrough push onto HERO bigFace + trembling cup foreground",
+      "parallax_layers": ["L0 sky+moon (0.04)", "L1 defocused clouds (0.12)", "L2 bokeh ocean waves (0.35)", "L4 HERO bigFace + seawater cup (1.0)"],
+      "sfx_with_reason": "heartbeat pulse matching bigFace close-up",
+      "asset_ids": ["hero_cast", "midnight_ocean_world", "seawater_cup"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s003", "line": "Your kidneys agree.", "mood": "reveal",
+      "what_the_audience_should_feel": "Clinical scientific confirmation inside the human torso",
+      "expr": "neutral", "pose": "stand", "talk": true, "vo_on_character": false,
+      "camera_move": "zoomThrough into 8-head xray lumbar torso & glowing kidneys",
+      "parallax_layers": ["L0 midnight gradient (0.02)", "L1 ocean bokeh glow (0.12)", "L2 8-head xray ribcage (0.65)", "L4 anatomical kidneys (1.0)"],
+      "sfx_with_reason": "heartbeat + shimmer highlight on ~1,200 mOsm/L renal limit",
+      "asset_ids": ["anatomy_atlas", "anatomical_kidneys", "midnight_ocean_world"],
+      "cut_reason": "reveal"
+    },
+    {
+      "id": "s004", "line": "All that salt makes your body", "mood": "tension",
+      "what_the_audience_should_feel": "Microscopic osmotic attack as hypertonic ions flood blood",
+      "expr": "neutral", "pose": "stand", "talk": true, "vo_on_character": false,
+      "camera_move": "rackFocus dollyIn 1.0->1.14 into microscopic RBC osmosis chamber",
+      "parallax_layers": ["L0 dark plasma (0.02)", "L1 blurred seawater bokeh (0.15)", "L3 RBC cells + H2O efflux (0.85)", "L4 Na+/Cl- ions (1.15)"],
+      "sfx_with_reason": "osmotic buzz + riser into fluid loss reveal",
+      "asset_ids": ["cellular_osmosis", "molecular_sphere", "midnight_ocean_world"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s005", "line": "use more water just to get rid of it.", "mood": "dread",
+      "what_the_audience_should_feel": "Trap realization: 1.0L in forces 1.5L out (-500 mL net deficit)",
+      "expr": "neutral", "pose": "stand", "talk": true, "vo_on_character": false,
+      "camera_move": "smooth push-in 0.96->1.03 on dark-glass Fluid Balance HUD over crenating cells",
+      "parallax_layers": ["L0 midnight depth (0.02)", "L1 defocused crenating RBCs (0.20)", "L3 Fluid Balance glass HUD (1.0)", "L4 animated level glow (1.08)"],
+      "sfx_with_reason": "impact + tick highlighting -500 mL deficit",
+      "asset_ids": ["dehydration_hud", "cellular_osmosis", "midnight_ocean_world"],
+      "cut_reason": "reveal"
+    },
+    {
+      "id": "s006", "line": "Congratulations, you drank water", "mood": "tension",
+      "what_the_audience_should_feel": "Dark irony seeing HERO tilt the nearly empty cup on the raft",
+      "expr": "nervous", "pose": "sitBack", "talk": true, "vo_on_character": false,
+      "camera_move": "vertical whip landing on lifeboat + subtle sway",
+      "parallax_layers": ["L0 sky+moon+stars (0.04)", "L1 storm clouds (0.12)", "L2 ocean waves (0.45)", "L3 lifeboat+HERO+tilted cup (1.0)"],
+      "sfx_with_reason": "hit on whip landing + ocean wind",
+      "asset_ids": ["hero_cast", "midnight_ocean_world", "survival_lifeboat", "seawater_cup"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s007", "line": "and somehow got even thirstier.", "mood": "dread",
+      "what_the_audience_should_feel": "Immediate dehydration whiplash",
+      "expr": "scared", "pose": "handsOnHead", "talk": true, "vo_on_character": false,
+      "camera_move": "zoomThrough onto HERO bigFace + parched throat glow & -500 mL readout",
+      "parallax_layers": ["L0 midnight stars (0.04)", "L2 bokeh ocean waves (0.30)", "L4 HERO bigFace (1.0)", "L5 subtle salt haze (1.25)"],
+      "sfx_with_reason": "heavy heartbeat + riser into day-3 wide reveal",
+      "asset_ids": ["hero_cast", "midnight_ocean_world"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s008", "line": "Now imagine day three on a lifeboat.", "mood": "dread",
+      "what_the_audience_should_feel": "Isolation and vastness of open midnight ocean",
+      "expr": "worried", "pose": "sitBack", "talk": true, "vo_on_character": false,
+      "camera_move": "inverseZoom pull-back from 1.25->0.88 revealing tiny lifeboat in huge swells",
+      "parallax_layers": ["L0 sky+moon+stars (0.04)", "L1 clouds+horizon haze (0.12)", "L2 distant swells (0.40)", "L3 tiny lifeboat+HERO (0.75)", "L4 foreground spray (1.20)"],
+      "sfx_with_reason": "impact arrival + distant low thunder rumble",
+      "asset_ids": ["hero_cast", "midnight_ocean_world", "survival_lifeboat"],
+      "cut_reason": "contrast"
+    },
+    {
+      "id": "s009", "line": "No rain, no rescue,", "mood": "dread",
+      "what_the_audience_should_feel": "Helpless overhead perspective of emptiness",
+      "expr": "worried", "pose": "sitBack", "talk": true, "vo_on_character": false,
+      "camera_move": "aerial top-down panRight + slow dollyOut over dark pelagic swells",
+      "parallax_layers": ["L0 deep abyss water (0.08)", "L1 subtle moonlight shimmer (0.22)", "L2 aerial wave ripples (0.48)", "L4 top-down raft (1.0)"],
+      "sfx_with_reason": "heavy open-sea wind gust",
+      "asset_ids": ["midnight_ocean_world", "survival_lifeboat"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s010", "line": "just endless ocean and one cup of seawater.", "mood": "tension",
+      "what_the_audience_should_feel": "Hypnotic focus narrowing down to the one cup of seawater",
+      "expr": "worried", "pose": "holdFront", "talk": true, "vo_on_character": false,
+      "camera_move": "zoomThrough ocean horizon into macro handGrip holding swirling seawater cup",
+      "parallax_layers": ["L0 sky+stars bokeh (0.04)", "L2 ocean bokeh moonlight (0.30)", "L3 handGrip sleeve (0.95)", "L4 swirling Na+/Cl- cup (1.05)"],
+      "sfx_with_reason": "riser + heartbeat as temptation peaks",
+      "asset_ids": ["hand_grip", "seawater_cup", "midnight_ocean_world", "hero_cast"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s011", "line": "Your throat is begging,", "mood": "horror",
+      "what_the_audience_should_feel": "Visceral parched physical craving",
+      "expr": "panic", "pose": "stand", "talk": true, "vo_on_character": false,
+      "camera_move": "zoomThrough xray zoom onto pulsing parched throat & esophagus",
+      "parallax_layers": ["L0 midnight depth (0.02)", "L1 blurred ocean glow (0.15)", "L3 8-head xray upper torso/neck (0.95)", "L4 parched amber pharynx pulse (1.08)"],
+      "sfx_with_reason": "hit + rapid heartbeat",
+      "asset_ids": ["anatomy_atlas", "midnight_ocean_world"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s012", "line": "your brain is losing the argument,", "mood": "horror",
+      "what_the_audience_should_feel": "Neurological breakdown under hypernatremia Na+ > 160 mmol/L",
+      "expr": "panic", "pose": "stand", "talk": true, "vo_on_character": false,
+      "camera_move": "handheld tremor over cranial nervous system + survival clock comparison",
+      "parallax_layers": ["L0 dark void (0.02)", "L1 ocean bokeh (0.15)", "L3 cranial nervous system Na+>160 (0.90)", "L4 survival window HUD (1.05)"],
+      "sfx_with_reason": "neural buzz + riser into final loop return",
+      "asset_ids": ["nervous_system", "dehydration_hud", "midnight_ocean_world"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s013", "line": "and that's how desperate you'd have to be to consider", "mood": "tension",
+      "what_the_audience_should_feel": "Haunting realization seamlessly looping back to Frame 0",
+      "expr": "skeptical", "pose": "sitBack", "talk": true, "vo_on_character": false,
+      "camera_move": "rackFocus from bigFace+shaking cup -> smooth settle back to LOOP_STATE raft",
+      "parallax_layers": ["L0 sky+moon+stars (0.04)", "L1 drifting storm clouds (0.12)", "L2 moonlit wave bands (0.45)", "L3 lifeboat+HERO+cup (1.0)", "L4 foreground spray (1.2)"],
+      "sfx_with_reason": "heartbeat + continuous wind matching frame 0",
+      "asset_ids": ["hero_cast", "midnight_ocean_world", "survival_lifeboat", "seawater_cup"],
+      "cut_reason": "motion"
+    }
+  ]
+}

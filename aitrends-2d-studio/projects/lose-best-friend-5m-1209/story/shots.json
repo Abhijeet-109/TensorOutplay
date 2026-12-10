@@ -1,0 +1,163 @@
+{
+  "duration": 39.236,
+  "music": [
+    { "start": 0.0, "end": 1.45, "mood": "warm", "intensity": 0.65 },
+    { "start": 1.45, "end": 8.65, "mood": "tension", "intensity": 0.72 },
+    { "start": 8.65, "end": 20.80, "mood": "tension", "intensity": 0.85 },
+    { "start": 20.80, "end": 33.25, "mood": "sad", "intensity": 0.75 },
+    { "start": 33.25, "end": 39.236, "mood": "tension", "intensity": 0.92 }
+  ],
+  "shots": [
+    {
+      "id": "s01_whats_up_bro",
+      "file": "scenes/shots/s01_whats_up_bro.js",
+      "start": 0.0,
+      "end": 1.45,
+      "mood": "warm",
+      "transition": "cutCurve",
+      "cutReason": "Frame-0 golden-hour park hook in motion leading into Jake's cold shock",
+      "sfx": [
+        { "at": 0.0, "name": "input/sfx/snap_hit.mp3", "gain": -5 }
+      ]
+    },
+    {
+      "id": "s02_who_are_you",
+      "file": "scenes/shots/s02_who_are_you.js",
+      "start": 1.45,
+      "end": 2.85,
+      "mood": "tension",
+      "transition": "zoomThrough",
+      "cutReason": "Hard push-in shock on HERO bigFace as Jake says Who are you",
+      "sfx": [
+        { "at": 0.0, "name": "input/sfx/slam_hit.mp3", "gain": -4 }
+      ]
+    },
+    {
+      "id": "s03_best_friend",
+      "file": "scenes/shots/s03_best_friend.js",
+      "start": 2.85,
+      "end": 5.45,
+      "mood": "tension",
+      "transition": "cutCurve",
+      "cutReason": "HERO pleads with flickering Polaroids before Jake rejects him",
+      "sfx": [
+        { "at": 0.10, "name": "input/sfx/click_ui.mp3", "gain": -7 },
+        { "at": 1.20, "name": "input/sfx/click_ui.mp3", "gain": -7 }
+      ]
+    },
+    {
+      "id": "s04_never_seen_you",
+      "file": "scenes/shots/s04_never_seen_you.js",
+      "start": 5.45,
+      "end": 8.65,
+      "mood": "tension",
+      "transition": "inverseZoom",
+      "cutReason": "Jake steps back coldly and scene pulls into yesterday's MIB flashback",
+      "sfx": [
+        { "at": 0.15, "name": "input/sfx/glass_break.mp3", "gain": -6 },
+        { "at": 1.75, "name": "input/sfx/whoosh_meteor.mp3", "gain": -6 }
+      ]
+    },
+    {
+      "id": "s05_mib_briefcase",
+      "file": "scenes/shots/s05_mib_briefcase.js",
+      "start": 8.65,
+      "end": 12.40,
+      "mood": "tension",
+      "transition": "rackFocus",
+      "cutReason": "MIB Stranger offers $5M briefcase before HERO signs the paper",
+      "sfx": [
+        { "at": 0.0, "name": "input/sfx/riser_flashback.mp3", "gain": -7 },
+        { "at": 2.15, "name": "input/sfx/cash_chime.mp3", "gain": -5 }
+      ]
+    },
+    {
+      "id": "s06_signed_paper",
+      "file": "scenes/shots/s06_signed_paper.js",
+      "start": 12.40,
+      "end": 15.60,
+      "mood": "tension",
+      "transition": "cutCurve",
+      "cutReason": "HERO signs without reading fine print, ramping straight into Page 3 reveal",
+      "sfx": [
+        { "at": 0.25, "name": "input/sfx/click_ui.mp3", "gain": -5 },
+        { "at": 1.40, "name": "input/sfx/riser_suspense.mp3", "gain": -6 }
+      ]
+    },
+    {
+      "id": "s07_page_three",
+      "file": "scenes/shots/s07_page_three.js",
+      "start": 15.60,
+      "end": 20.80,
+      "mood": "tension",
+      "transition": "zoomThrough",
+      "cutReason": "Macro Page-3 clause sweep lands on forever bass drop before memory dissolve",
+      "sfx": [
+        { "at": 2.55, "name": "input/sfx/bass_drop.mp3", "gain": -4 }
+      ]
+    },
+    {
+      "id": "s08_memory_gone",
+      "file": "scenes/shots/s08_memory_gone.js",
+      "start": 20.80,
+      "end": 23.85,
+      "mood": "sad",
+      "transition": "inverseZoom",
+      "cutReason": "Bike rides Polaroid dissolves as cash rises and Jake walks away",
+      "sfx": [
+        { "at": 0.10, "name": "input/sfx/slow_down.mp3", "gain": -6 }
+      ]
+    },
+    {
+      "id": "s09_late_nights",
+      "file": "scenes/shots/s09_late_nights.js",
+      "start": 23.85,
+      "end": 26.45,
+      "mood": "sad",
+      "transition": "cutCurve",
+      "cutReason": "Remaining Polaroids ash away and friendship meter hits 0%",
+      "sfx": [
+        { "at": 1.20, "name": "input/sfx/heartbeat_hit.mp3", "gain": -5 }
+      ]
+    },
+    {
+      "id": "s10_moneys_real",
+      "file": "scenes/shots/s10_moneys_real.js",
+      "start": 26.45,
+      "end": 29.85,
+      "mood": "sad",
+      "transition": "rackFocus",
+      "cutReason": "HERO stares at $5M briefcase on lonely bench before wide isolation cut",
+      "sfx": [
+        { "at": 0.0, "name": "input/sfx/whoosh_clean.mp3", "gain": -7 }
+      ]
+    },
+    {
+      "id": "s11_stranger_wide",
+      "file": "scenes/shots/s11_stranger_wide.js",
+      "start": 29.85,
+      "end": 33.25,
+      "mood": "sad",
+      "transition": "cutCurve",
+      "cutReason": "Wide isolation shot builds riser into direct-camera Question-Lock",
+      "sfx": [
+        { "at": 1.50, "name": "input/sfx/riser_essential.mp3", "gain": -6 }
+      ]
+    },
+    {
+      "id": "s12_question_loop",
+      "file": "scenes/shots/s12_question_loop.js",
+      "start": 33.25,
+      "end": 39.236,
+      "mood": "tension",
+      "transition": "cutCurve",
+      "cutReason": "Direct-camera Question-Lock with countdown and happy smile loop into Frame 0",
+      "sfx": [
+        { "at": 0.50, "name": "input/sfx/click_ui.mp3", "gain": -6 },
+        { "at": 1.50, "name": "input/sfx/click_ui.mp3", "gain": -6 },
+        { "at": 2.50, "name": "input/sfx/click_ui.mp3", "gain": -6 },
+        { "at": 3.20, "name": "input/sfx/riser_suction.mp3", "gain": -5 }
+      ]
+    }
+  ]
+}

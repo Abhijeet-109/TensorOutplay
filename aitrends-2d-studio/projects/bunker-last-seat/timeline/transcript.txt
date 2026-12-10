@@ -1,0 +1,15 @@
+[00:00.00 -> 00:01.08] Whose life would you save?
+[00:01.50 -> 00:03.10] Your best friend, or your girlfriend?
+[00:05.32 -> 00:06.42] Our city is under attack!
+[00:06.88 -> 00:07.80] Move, move, move!
+[00:08.32 -> 00:09.58] I made it down to Bunker Hatch.
+[00:10.00 -> 00:10.96] Only two seats left?
+[00:11.48 -> 00:13.08] Then two people sprint to the door.
+[00:13.50 -> 00:15.72] Your best friend Jake, and your girlfriend Sarah.
+[00:16.12 -> 00:17.18] Bro, open the hatch!
+[00:17.60 -> 00:18.72] They're gonna get us both killed!
+[00:18.98 -> 00:19.54] Pull me in!
+[00:19.90 -> 00:20.88] Please, my love.
+[00:21.46 -> 00:22.58] Don't leave me out here.
+[00:22.98 -> 00:24.10] Only one seat left.
+[00:24.42 -> 00:25.20] You have to choose.

@@ -1,0 +1,71 @@
+{
+  "project": "what-if-you-drink-ocea-1206",
+  "assets": [
+    {
+      "id": "hero_cast",
+      "status": "HAVE",
+      "path": "shared_assets/cast/cast_CANONICAL.js",
+      "notes": "Canonical HERO rig (locked blue hoodie, cream sneakers/drawstrings, gold emblem, amber+cyan rim)"
+    },
+    {
+      "id": "anatomy_atlas",
+      "status": "HAVE",
+      "path": "engine/anatomy.js",
+      "notes": "Canonical 8-head Vitruvian anatomical layers (xray/organs) for kidney, throat, and whole-body cutaway beats"
+    },
+    {
+      "id": "anatomical_kidneys",
+      "status": "HAVE",
+      "path": "engine/longform.js",
+      "notes": "Canonical multi-layer renal organs + ureters + strain glow (drawAnatomicalKidneys)"
+    },
+    {
+      "id": "nervous_system",
+      "status": "HAVE",
+      "path": "engine/longform.js",
+      "notes": "Canonical brain & cranial/spinal neural pulse rig (drawNervousSystemAnatomy) for hypernatremia Na+ > 160 mmol/L beat"
+    },
+    {
+      "id": "hand_grip",
+      "status": "HAVE",
+      "path": "engine/longform.js",
+      "notes": "Canonical articulated sleeve + 4 curled fingers + opposing thumb (drawHandGrip) holding seawater cup"
+    },
+    {
+      "id": "molecular_sphere",
+      "status": "HAVE",
+      "path": "engine/longform.js",
+      "notes": "Canonical shaded 3D ionic/water spheres (drawMolecularSphere) for Na+, Cl-, and H2O particles"
+    },
+    {
+      "id": "midnight_ocean_world",
+      "status": "NEED",
+      "path": "projects/what-if-you-drink-ocea-1206/scenes/sets/_ocean_assets.js",
+      "notes": "Persistent phase-locked L0-L3 midnight ocean world (T=27.70s harmonics k=1,2,6,9,12,18,36): top-right moon & corona, twinkling stars, drifting storm clouds, moonlit shimmer corridor, 5-layer swell bands & foam spray"
+    },
+    {
+      "id": "survival_lifeboat",
+      "status": "NEED",
+      "path": "projects/what-if-you-drink-ocea-1206/scenes/sets/_ocean_assets.js",
+      "notes": "Micro-detailed survival inflatable raft (3/4 + top-down modes): orange vinyl gradient pontoons, baffle AO creases, catenary nylon grab-line loops, carabiner rings, aluminum paddle, crushed empty canteen, hull waterline ripples & periodic heave/tilt"
+    },
+    {
+      "id": "seawater_cup",
+      "status": "NEED",
+      "path": "projects/what-if-you-drink-ocea-1206/scenes/sets/_ocean_assets.js",
+      "notes": "Brushed steel/glass tumbler with rolled rim, sloshing refractive ocean meniscus, exterior condensation droplets, and swirling Na+/Cl- salt ions"
+    },
+    {
+      "id": "cellular_osmosis",
+      "status": "NEED",
+      "path": "projects/what-if-you-drink-ocea-1206/scenes/sets/_ocean_assets.js",
+      "notes": "Microscopic lipid/RBC osmotic crenation chamber: shaded biconcave red blood cells buckling under hypertonic Na+ (102pm) / Cl- (181pm) ions with animated H2O efflux flow arrows"
+    },
+    {
+      "id": "dehydration_hud",
+      "status": "NEED",
+      "path": "projects/what-if-you-drink-ocea-1206/scenes/sets/_ocean_assets.js",
+      "notes": "Zero-slop dark glass telemetry HUDs (>=30px labels, isTitle:false counters): 1.0L IN -> 1.5L URINE OUT (-500 mL Net Loss) and NO WATER (3-7 DAYS) vs SEAWATER (2-3 DAYS)"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "tone": "horror",
+  "vo": {
+    "source": "owner_mp3",
+    "direction": [
+      {"line": "L01", "emotion": "calm, intriguing", "pace": "slow"},
+      {"line": "L02", "emotion": "urgent, panicked", "pace": "fast"},
+      {"line": "L03", "emotion": "shocked", "pace": "moderate"},
+      {"line": "L04", "emotion": "urgent", "pace": "fast"},
+      {"line": "L05", "emotion": "shocked", "pace": "moderate"},
+      {"line": "L06", "emotion": "shocked", "pace": "moderate"},
+      {"line": "L07", "emotion": "shocked", "pace": "moderate"},
+      {"line": "L08", "emotion": "shocked", "pace": "moderate"},
+      {"line": "L09", "emotion": "dark deadpan", "pace": "slow"},
+      {"line": "L10", "emotion": "dark deadpan", "pace": "slow"},
+      {"line": "L11", "emotion": "lean in, curious", "pace": "moderate"},
+      {"line": "L12", "emotion": "dark deadpan", "pace": "slow"},
+      {"line": "L13", "emotion": "dark deadpan", "pace": "slow"},
+      {"line": "L14", "emotion": "calm", "pace": "slow"}
+    ]
+  },
+  "sfx": [
+    {"shot": "S01", "t": 0.0, "name": "sub_impact", "cat": "impact", "gain_db": -6, "why": "Gravity reversal"},
+    {"shot": "S02", "t": 2.0, "name": "sharp_whoosh", "cat": "impact", "gain_db": -6, "why": "Hurled skyward"},
+    {"shot": "S07", "t": 10.0, "name": "water_roar", "cat": "impact", "gain_db": -6, "why": "Ocean surge"},
+    {"shot": "S09", "t": 13.2, "name": "wind_howl", "cat": "impact", "gain_db": -6, "why": "Atmosphere thin"},
+    {"shot": "S10", "t": 14.8, "name": "ear_pop", "cat": "impact", "gain_db": -6, "why": "Pressure drop"},
+    {"shot": "S13", "t": 21.2, "name": "thunderclap", "cat": "impact", "gain_db": -6, "why": "Gravity snap back"},
+    {"shot": "S14", "t": 22.8, "name": "wind_scream", "cat": "impact", "gain_db": -6, "why": "Falling"}
+  ],
+  "music": {
+    "mood": "dark cinematic pulse",
+    "bpm": 90,
+    "curve": [
+      {"t": 0, "level": 0.3},
+      {"t": 40, "level": 0.9},
+      {"t": 47.5, "level": 0.0}
+    ],
+    "duck_db": -10
+  },
+  "tail": {
+    "type": "sting_decay",
+    "t": 46.8,
+    "decay_s": 1.2
+  },
+  "mix": {
+    "target_lufs": -14,
+    "true_peak_db": -1
+  }
+}

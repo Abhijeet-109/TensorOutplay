@@ -65,6 +65,10 @@ Use ONE key-light direction for the whole video (match the existing frames; defa
 - HUD/UI panels: glass panel (blur, 1 px inner border, subtle gradient), glow on key numbers, tabular numerals
 - Stick figures / characters (16:9 & 9:16 explainers): keep exact line weights & locked blue hoodie spec (`rig2d.js`), add raglan seams, fold shadows, specular key edge light, under-collar ambient occlusion, translucent head radial shading (`bigFace`), blink, chest breathing, and drawstring sway follow-through.
 - Studio engine builders (`engine/anatomy.js` & `engine/longform.js`): prefer `drawHumanAnatomyLayer()` (8-head classical athletic `crown -410 -> soles +410`), `drawOrbitalEarth()`, `drawMolecularSphere()`, `drawRealisticEar()` (translucent cyan glass temporal shell), `drawAerodynamicCar()`, and `drawWidebodyJetliner()` over ad-hoc primitive stubs.
+- Glass / Vault Enclosures: 3D-perspective roof & side bevel planes, corner brackets, dual-pin hinge block + hydraulic strut when open, knurled socket collar, corner bolts, and recessed bezel readout (never a bare tilting rectangle).
+- Smartphones / Devices: Edge-to-edge OLED screen, thin brushed-titanium bezel + hardware buttons, Dynamic Island pill, lockscreen/widget typography, frosted push-alert card with separated app label and timestamp, and diagonal glass glint (never thick Nokia-style slabs).
+- Fintech / Ledger HUDs: Brushed dark-titanium card + gold EMV chip + live growth sparkline + hairline column dividers and tabular numbers (never generic stacked blue boxes).
+- Working-Class / Foreclosed Homes: Horizontal clapboard siding, shutters, eaves + gutter/downspout, porch overhang, foreclosure door notice, and stacked moving boxes so displaced characters look displaced rather than begging.
 - Anything not listed: apply the layer stack above, using real-world reference for its parts
 
 # Motion micro-detail (`motion-doctrine` + `cut-the-curve` + `gsap-timeline` discipline)

@@ -20,7 +20,7 @@ Before writing `<export_dir>/youtube.md` and `<export_dir>/instagram.md`:
    - Primary Upload Window: **`00:30–01:00 UTC` (`06:00–06:30 AM IST`)** on YouTube (`18:00–18:30 IST` secondary); **1 Reel/24h** on Instagram (`06:30 AM IST` or `7:00 PM IST`) for `<100`-follower accounts.
 5. **Timed Closed Captions (`captions.srt`):** Always export `<export_dir>/captions.srt` via `python tools/export_srt.py --project <proj> --out <export_dir>/captions.srt` (from `timeline/words.json`) so YouTube Search indexes every spoken word without burning text onto the video. Remind the uploader to set `Video language = English` and upload `captions.srt` under `YouTube Studio → Languages → Subtitles → Upload file (With timing)`.
 
-*(Do NOT write `seo_packaging.md` and do NOT add extra prose inside `youtube.md` or `instagram.md` — keep them pure, copy-ready boxes.)*
+*(Always export **both** `<export_dir>/youtube.md` and `<export_dir>/instagram.md` matching these exact section headers — never merge into `PACKAGING.md` or `seo_packaging.md`, and do NOT add extra prose outside the copy-ready boxes.)*
 
 ---
 

@@ -1,0 +1,20 @@
+{
+  "title": "What If You Only Ate Sugar For 2 Weeks?",
+  "aspect": "9:16",
+  "resolution": "1080p",
+  "fps": 60,
+  "style": "clinical-pop",
+  "voiceover": "E:/Youtube/Stick Man Story Generation/03_Content/Short_Form/Audio_Inputs/what if you eat obnly sugar/ElevenLabs_2026-11-30T19_16_33_Mike - 2D & 3D POV_Storytime _pvc_s50_sim75_v4.mp3",
+  "script": "story/script.md",
+  "duration": 42.03,
+  "captions": true,
+  "music": {
+    "enabled": true,
+    "gainDb": -18
+  },
+  "sfx": {
+    "enabled": true,
+    "gainDb": -5
+  },
+  "loudness": -14
+}

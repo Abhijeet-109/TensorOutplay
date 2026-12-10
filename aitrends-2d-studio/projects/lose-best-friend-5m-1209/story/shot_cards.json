@@ -1,0 +1,137 @@
+{
+  "project": "lose-best-friend-5m-1209",
+  "cards": [
+    {
+      "id": "s01_whats_up_bro",
+      "line": "What's up, bro?",
+      "mood": "warm",
+      "expr": "happy",
+      "pose": "wave",
+      "talk": true,
+      "parallax_layers": ["L0 sunset sky (0.1)", "L1 sun & clouds (0.2)", "L2 park trees & bench (0.55)", "L3 HERO & JAKE + leaves (1.0)"],
+      "asset_ids": ["canonical_cast", "mib_stranger_and_dilemma_props"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s02_who_are_you",
+      "line": "Who are you?",
+      "mood": "tension",
+      "expr": "shocked",
+      "pose": "stand",
+      "talk": true,
+      "parallax_layers": ["L0 twilight sky (0.1)", "L1 treeline (0.2)", "L2 JAKE cold stare (0.85)", "L3 HERO bigFace shock (1.0)"],
+      "asset_ids": ["canonical_cast", "mib_stranger_and_dilemma_props"],
+      "cut_reason": "reveal"
+    },
+    {
+      "id": "s03_best_friend",
+      "line": "Jake, it's me, your best friend!",
+      "mood": "tension",
+      "expr": "scared",
+      "pose": "handsOnHead",
+      "talk": true,
+      "parallax_layers": ["L0 twilight sky (0.1)", "L1 treeline (0.2)", "L2 flickering Polaroids (0.65)", "L3 HERO & JAKE (1.0)"],
+      "asset_ids": ["canonical_cast", "mib_stranger_and_dilemma_props"],
+      "cut_reason": "contrast"
+    },
+    {
+      "id": "s04_never_seen_you",
+      "line": "Dude, I've never seen you before.",
+      "mood": "tension",
+      "expr": "worried",
+      "pose": "stand",
+      "talk": true,
+      "parallax_layers": ["L0 darkening sky (0.1)", "L1 treeline (0.2)", "L2 lamppost & bench (0.55)", "L3 HERO & JAKE stepping away (1.0)"],
+      "asset_ids": ["canonical_cast", "mib_stranger_and_dilemma_props"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s05_mib_briefcase",
+      "line": "Yesterday, a stranger handed me five million dollars.",
+      "mood": "tension",
+      "expr": "surprised",
+      "pose": "stand",
+      "talk": true,
+      "parallax_layers": ["L0 midnight room (0.1)", "L1 cyan spotlight (0.3)", "L2 $5M briefcase glow (0.7)", "L3 HERO & MIB Stranger (1.0)"],
+      "asset_ids": ["canonical_cast", "mib_stranger_and_dilemma_props"],
+      "cut_reason": "reveal"
+    },
+    {
+      "id": "s06_signed_paper",
+      "line": "I signed the paper, but I didn't read the fine print.",
+      "mood": "tension",
+      "expr": "worried",
+      "pose": "point",
+      "talk": true,
+      "parallax_layers": ["L0 midnight room (0.1)", "L1 MIB agent watching (0.75)", "L2 HERO signing (0.9)", "L3 Page 3 contract (1.0)"],
+      "asset_ids": ["canonical_cast", "mib_stranger_and_dilemma_props"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s07_page_three",
+      "line": "Page three, five million, and your best friend forgets you forever.",
+      "mood": "tension",
+      "expr": "realization",
+      "pose": "stand",
+      "talk": true,
+      "parallax_layers": ["L0 crimson vignette (0.1)", "L1 fine print blur (0.3)", "L2 Page 3 crimson sweep (0.9)", "L3 HERO bigFace realization (1.0)"],
+      "asset_ids": ["canonical_cast", "mib_stranger_and_dilemma_props"],
+      "cut_reason": "reveal"
+    },
+    {
+      "id": "s08_memory_gone",
+      "line": "Every memory, gone. The bike rides,",
+      "mood": "sad",
+      "expr": "sad",
+      "pose": "stand",
+      "talk": true,
+      "parallax_layers": ["L0 dusk sky (0.1)", "L1 park bench (0.55)", "L2 split meters & dissolving Polaroid (0.75)", "L3 HERO & departing JAKE (1.0)"],
+      "asset_ids": ["canonical_cast", "mib_stranger_and_dilemma_props"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s09_late_nights",
+      "line": "the late nights, even my name.",
+      "mood": "sad",
+      "expr": "sad",
+      "pose": "sad",
+      "talk": true,
+      "parallax_layers": ["L0 night park sky (0.1)", "L1 trees & bench (0.55)", "L2 dissolving Polaroids & 0% meter (0.75)", "L3 lone HERO (1.0)"],
+      "asset_ids": ["canonical_cast", "mib_stranger_and_dilemma_props"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s10_moneys_real",
+      "line": "The money's real. My family's problems, solved.",
+      "mood": "sad",
+      "expr": "sad",
+      "pose": "sad",
+      "talk": true,
+      "parallax_layers": ["L0 night park sky (0.1)", "L1 park bench (0.55)", "L2 $5M cash balance HUD (0.75)", "L3 HERO & open $5M briefcase (1.0)"],
+      "asset_ids": ["canonical_cast", "mib_stranger_and_dilemma_props"],
+      "cut_reason": "contrast"
+    },
+    {
+      "id": "s11_stranger_wide",
+      "line": "But the one person who knew me is a stranger,",
+      "mood": "sad",
+      "expr": "sad",
+      "pose": "sad",
+      "talk": true,
+      "parallax_layers": ["L0 night park sky (0.1)", "L1 fogged treeline (0.35)", "L2 split meters (0.75)", "L3 HERO & distant JAKE (1.0)"],
+      "asset_ids": ["canonical_cast", "mib_stranger_and_dilemma_props"],
+      "cut_reason": "match"
+    },
+    {
+      "id": "s12_question_loop",
+      "line": "if you were in my shoes. Would you take the five million, or keep the one person who'd answer when you say,",
+      "mood": "tension",
+      "expr": "happy",
+      "pose": "stand",
+      "talk": true,
+      "parallax_layers": ["L0 warming sunset sky (0.1)", "L1 sun glow (0.2)", "L2 park trees & bench (0.55)", "L3 HERO bigFace + countdown + chips (1.0)"],
+      "asset_ids": ["canonical_cast", "mib_stranger_and_dilemma_props"],
+      "cut_reason": "match"
+    }
+  ]
+}

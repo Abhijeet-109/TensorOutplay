@@ -29,3 +29,12 @@ Every analytics response MUST present the real API numbers in:
 3. **Full Per-Video Performance Table** (Video Title, Status/Visibility, Format/Duration, Published/Scheduled Date in IST & UTC, Live Views, Likes, Comments, Like Rate %, and 28d Avg View Duration where available).
 4. **Honest, Original Data-Backed Diagnosis & Next Actions:**
    - Pinpoint exact retention/packaging/SEO bottlenecks (3s hook, title CTR, hashtag placement, duration vs completion rate, upload window) directly from the observed numbers and recommend concrete, actionable fixes.
+
+## 4. Cohort Segmentation & 1.5K Seed-Ceiling Diagnostics
+When diagnosing Shorts performance or format experiments:
+- **Cohort & Engagement Rates:** Compute `Like Rate %` (`likes / views`), `Comment Rate %` (`comments / views`), and `Sub Conversion %` (`subs_gained / views`) per format/cadence cohort. Exclude `<24h` ramping uploads from matured averages and label them explicitly.
+- **IST Upload-Slot Check:** Convert `published_at` (UTC) to `IST (UTC+5:30)` to spot same-day evening cannibalization vs morning (`06:30 IST`) stability.
+- **Phase-1 Seed Ceiling (`~1,100–1,500` views) Diagnosis:**
+  1. **Gate 1 (`Viewed vs. Swiped Away`):** Needs `>=70%` Stayed-to-Watch to unlock Phase 2 (`10K+`). Because YouTube Data/Analytics APIs do not expose `Viewed vs. Swiped Away`, explicitly tell the user to check YT Studio App whenever a Short has `70%+` AVD yet stalls at `~1.5K` (proving `0.0–1.5s` Frame-0 swipe-away is the bottleneck).
+  2. **Gate 2 (Length-Normalized APV):** Target `85–100%+` APV on `24–35s` loops and `70%+` on `45–60s` Shorts.
+  3. **Niche Classifier Consistency:** Flag alternating formats mid-sprint (e.g., Moral Dilemma vs Science) as a seed-classifier reset risk.

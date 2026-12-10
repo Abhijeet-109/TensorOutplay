@@ -1,0 +1,17 @@
+{
+  "project": "lose-best-friend-5m-1209",
+  "assets": [
+    {
+      "id": "canonical_cast",
+      "status": "HAVE",
+      "path": "shared_assets/cast/cast_CANONICAL.js",
+      "notes": "HERO (blue hoodie) & JAKE (green hoodie + backwards cap)"
+    },
+    {
+      "id": "mib_stranger_and_dilemma_props",
+      "status": "NEED",
+      "path": "projects/lose-best-friend-5m-1209/scenes/sets/_dilemma_assets.js",
+      "notes": "Micro-detailed Men-in-Black agent stranger, $5M steel briefcase, Page-3 contract with crimson highlight, golden-hour parallax park, dissolving memory Polaroids, split cash/friendship meters"
+    }
+  ]
+}

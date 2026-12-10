@@ -23,7 +23,8 @@ Do NOT use an image-generation model for any part of it. Every pixel comes from 
    ```bash
    python ".agents/skills/tensor-outplay-thumbnail/scripts/make_thumbnail.py" --video in.mp4 --scene-t 3 --mascot-t 60 --tag "WHAT IF" --line1 "30 DAYS" --line2 "ONLY ENERGY DRINKS?" --accent 9BE22A --out thumb.png
    ```
-5. **Inspect the output** at `540x960` and downscaled to ~`120px` wide (phone-feed size) via `read_file`. Run every item in the Quality Checklist. Fix by tuning arguments (`--scene-t`, `--mascot-t`, `--mascot-scale`, `--mascot-min-y`, text), never by adding glow/particles. Max 3 iterations.
+   - **PowerShell `$` Escaping:** Never pass unescaped `$` inside double quotes on Windows PowerShell (`"$1,000,000"` expands `$1` to empty string, yielding `,000,000`). Use words (`"ONE MILLION"`) or escape `` `$ ``.
+5. **Inspect the output** at `540x960` and downscaled to ~`120px` wide (phone-feed size) via `read_file`. Verify `--mascot-t` did NOT land inside a `blinkAt()` closed-eye frame! Run every item in the Quality Checklist. Fix by tuning arguments (`--scene-t`, `--mascot-t`, `--mascot-scale`, `--mascot-min-y`, text), never by adding glow/particles. Max 3 iterations.
 
 # Design Rules (Why It Stops the Scroll)
 - **Palette: 3 colours.** Ink `#080A14`, off-white `#F2EEE3`, one accent colour sampled from the scene. Zero gradients on text, zero outer glow, zero lens flare, zero chrome/3D text, zero random particles.
@@ -45,6 +46,8 @@ Do NOT use an image-generation model for any part of it. Every pixel comes from 
 
 # Known Limits & 16:9 Landscape Rule
 - Cut-out assumes the `--mascot-t` frame has a smooth/dark background. If all frames have busy architectural backgrounds behind the MC, ask the user for a clean transparent MC PNG or render one clean MC bust still directly from `engine/rig2d.js` (`bigFace`) on flat `#080A14`.
+- **Gradient Room Cutout Fix:** When `--mascot-t` comes from a dark gradient room (`lum 30–70`) where simple luminance thresholding leaves a rectangular box, use a **border-connected flood-fill** (`max(R,G,B) < 72` via `scipy.ndimage.label` touching image edges, keeping the largest foreground component) + `1px` erosion + `1px` Gaussian feather on alpha.
+- **Line-2 Headroom Clearance:** Verify `--scene-t` hero subjects/helmets sit cleanly below `Line 2` (`Y >= 690`); if the top of a subject clips `Line 2`, shift the background layer down cleanly before compositing the `#080A14` top fade.
 - **16:9 Landscape (`1280x720`):** Requires a dedicated 2-column composition (text left, mascot/focal prop right, same 3-colour `#080A14` + `#F2EEE3` + 1 accent + `Anton` caps). Never crop a `9:16` thumbnail to `16:9`.
 
 # Output

@@ -1,0 +1,24 @@
+{
+  "title": "Every Night You Suffer Alone",
+  "aspect": "9:16",
+  "resolution": "1080p",
+  "fps": 60,
+  "style": "midnight",
+  "voice_source": "elevenlabs",
+  "voiceover": "input/voiceover.mp3",
+  "duration": 45.4,
+  "seamlessLoop": true,
+  "captions": false,
+  "bars": null,
+  "fadeIn": 0,
+  "fadeOut": 0,
+  "music": {
+    "enabled": true,
+    "gainDb": -17
+  },
+  "sfx": {
+    "enabled": true,
+    "gainDb": -6
+  },
+  "loudness": -14
+}

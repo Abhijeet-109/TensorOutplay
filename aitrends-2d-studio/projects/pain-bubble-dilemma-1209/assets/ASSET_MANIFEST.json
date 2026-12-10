@@ -1,0 +1,17 @@
+{
+  "project": "pain-bubble-dilemma-1209",
+  "assets": [
+    {
+      "id": "canonical_cast",
+      "status": "HAVE",
+      "path": "shared_assets/cast/cast_CANONICAL.js",
+      "notes": "HERO, JAKE, MAYA (+ rig-matched queue extras)"
+    },
+    {
+      "id": "pain_bubble_world_and_props",
+      "status": "NEED",
+      "path": "projects/pain-bubble-dilemma-1209/scenes/sets/_pain_assets.js",
+      "notes": "3:00 AM dark room w/ ticking wall clock & door, warm sunlit clinic exterior, micro-detailed Fresnel Pain Bubble, sky bubble swarm, macro bone/fever/spine/hand healing inserts, open-sky pain meter"
+    }
+  ]
+}

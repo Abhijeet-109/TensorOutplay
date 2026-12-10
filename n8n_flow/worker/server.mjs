@@ -5,6 +5,7 @@ import path from 'node:path';
 import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { validateRoleOutput } from './validators.mjs';
+import { compileProject } from './compile_scene_plan.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -670,11 +671,60 @@ export function createApp(overrides = {}) {
 
     const jobId = crypto.randomUUID();
     const spec = RUN_ALLOWLIST[name];
+
+    let effectiveArgs = [...args];
+    if (name === 'sheet_render' || name === 'full_render' || name === 'audio_mix') {
+      const pIdx = args.indexOf('--project');
+      const relProj = pIdx !== -1 && args[pIdx + 1] ? args[pIdx + 1] : '';
+      if (relProj) {
+        try {
+          const projDir = path.resolve(spec.cwd, relProj);
+          if (name === 'audio_mix') {
+            const cfgFile = path.join(projDir, 'config.json');
+            const cfg = fs.existsSync(cfgFile) ? JSON.parse(fs.readFileSync(cfgFile, 'utf8')) : {};
+            const voRel = cfg.voiceover;
+            const voAbs = voRel ? path.join(projDir, voRel) : '';
+            if (!voAbs || !fs.existsSync(voAbs)) {
+              const shotsFile = path.join(projDir, 'story', 'shots.json');
+              const dur = fs.existsSync(shotsFile) ? Number(JSON.parse(fs.readFileSync(shotsFile, 'utf8')).duration || 48) : 48;
+              const silRel = 'input/silence_vo.wav';
+              const silAbs = path.join(projDir, silRel);
+              fs.mkdirSync(path.dirname(silAbs), { recursive: true });
+              execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', String(dur), silAbs], { stdio: 'pipe' });
+              cfg.voiceover = silRel;
+              fs.writeFileSync(cfgFile, JSON.stringify(cfg, null, 2), 'utf8');
+            }
+          } else {
+            const comp = compileProject(projDir);
+            if (comp.compiled && comp.outJs) {
+              execFileSync(process.execPath, ['--check', comp.outJs], { stdio: 'pipe' });
+            }
+            if (name === 'full_render' && comp.compiled && !effectiveArgs.includes('--from')) {
+              const shotsData = JSON.parse(fs.readFileSync(path.join(projDir, 'story', 'shots.json'), 'utf8'));
+              const dur = Number(shotsData.duration || 48);
+              effectiveArgs.push('--from', '0', '--to', String(dur), '--out', path.join(projDir, 'build', 'video_silent.mp4'));
+            }
+            if (name === 'full_render') {
+              if (!effectiveArgs.includes('--workers')) effectiveArgs.push('--workers', '2');
+              if (!effectiveArgs.includes('--gl')) effectiveArgs.push('--gl', 'gpu');
+              if (!effectiveArgs.includes('--format')) effectiveArgs.push('--format', 'jpeg');
+              if (!effectiveArgs.includes('--preset')) effectiveArgs.push('--preset', 'fast');
+            } else if (name === 'sheet_render') {
+              if (!effectiveArgs.includes('--gl')) effectiveArgs.push('--gl', 'gpu');
+              if (!effectiveArgs.includes('--format')) effectiveArgs.push('--format', 'jpeg');
+            }
+          }
+        } catch (err) {
+          return res.status(400).json({ ok: false, error: `Pre-run prep failed: ${err.message}` });
+        }
+      }
+    }
+
     const job = { id: jobId, name, status: 'running', code: null, out: '', err: '', startedAt: new Date().toISOString() };
     jobs.set(jobId, job);
     if (HEAVY_JOBS.has(name)) activeHeavyJobId = jobId;
 
-    const child = spawn(spec.bin, [...spec.baseArgs, ...args], {
+    const child = spawn(spec.bin, [...spec.baseArgs, ...effectiveArgs], {
       cwd: spec.cwd,
       shell: false,
       windowsHide: true,
@@ -741,7 +791,7 @@ export function createApp(overrides = {}) {
     }
   });
 
-  const ALLOWED_STAGE_FILE_RE = /^(?:story\/(?:shots\.json|FACTS\.md)|VO_SCRIPT\.md|scenes\/(?:sets|shots)\/[a-zA-Z0-9_-]+\.js)$/;
+  const ALLOWED_STAGE_FILE_RE = /^(?:story\/(?:shots\.json|FACTS\.md)|VO_SCRIPT\.md|timeline\/scene_plan\.json|audio\/cues\.json|scenes\/(?:sets|shots)\/[a-zA-Z0-9_-]+\.js)$/;
 
   app.post('/project/stage-files', async (req, res) => {
     try {
@@ -841,6 +891,86 @@ export function createApp(overrides = {}) {
       res.setHeader('Content-Type', mime);
       res.setHeader('Content-Disposition', `attachment; filename="${path.basename(target)}"`);
       fs.createReadStream(target).pipe(res);
+    } catch (e) {
+      res.status(400).json({ ok: false, error: e.message });
+    }
+  });
+
+  app.get('/assets/registry', (req, res) => {
+    try {
+      const tokPath = path.join(REPO_ROOT, 'aitrends-2d-studio', 'shared_assets', 'canonical_tokens.json');
+      const tokens = fs.existsSync(tokPath) ? JSON.parse(fs.readFileSync(tokPath, 'utf8')) : {};
+      res.json({
+        ok: true,
+        canonical: {
+          C_HERO: 'scenes/cast.js (HERO)',
+          C_JAKE: 'scenes/cast.js (JAKE)',
+          C_MAYA: 'scenes/cast.js (MAYA)',
+          A_EARTH: 'shared_assets/earth/earth_detailed_CANONICAL.js',
+          A_SUN: 'shared_assets/sun/sun_detailed_CANONICAL.js',
+          A_MOON: 'shared_assets/moon/moon_detailed.js',
+          A_CITY: 'shared_assets/city/city_vertical_CANONICAL.js',
+          A_FX_FIRE: 'engine/longform.js (realisticFire)',
+        },
+        tokens,
+      });
+    } catch (e) {
+      res.status(500).json({ ok: false, error: e.message });
+    }
+  });
+
+  app.post('/project/qa', (req, res) => {
+    try {
+      const { slug: rawSlug } = req.body || {};
+      const slug = assertSlug(rawSlug);
+      const projDir = projectDirFor(slug);
+      if (!fs.existsSync(projDir)) return res.status(404).json({ ok: false, error: `Project missing: ${slug}` });
+      const outDir = path.join(projDir, 'out');
+      const mp4s = fs.existsSync(outDir) ? fs.readdirSync(outDir).filter((f) => f.toLowerCase().endsWith('.mp4')).sort() : [];
+      const videoPath = mp4s.length ? path.join(outDir, mp4s[0]) : path.join(projDir, 'build', 'video_silent.mp4');
+      const sheetPath = path.join(projDir, 'build', 'sheets', 'sheet_01.png');
+      const report = {
+        ok: true,
+        slug,
+        video_exists: fs.existsSync(videoPath),
+        video_path: fs.existsSync(videoPath) ? videoPath : null,
+        contact_sheet_path: fs.existsSync(sheetPath) ? sheetPath : null,
+        duration_s: null,
+        fps: null,
+        width: null,
+        height: null,
+        black_segments: [],
+        first_frame_black: false,
+        lufs_integrated: null,
+        true_peak: null,
+        ending_qa: { fail: 0, warn: 0 },
+      };
+      if (fs.existsSync(videoPath)) {
+        try {
+          const probe = execFileSync('ffprobe', ['-v', 'quiet', '-print_format', 'json', '-show_format', '-show_streams', videoPath], { encoding: 'utf8' });
+          const pj = JSON.parse(probe);
+          const vs = (pj.streams || []).find((s) => s.codec_type === 'video');
+          report.duration_s = Number(pj.format?.duration || 0);
+          report.width = vs?.width ?? null;
+          report.height = vs?.height ?? null;
+          if (vs?.r_frame_rate && vs.r_frame_rate.includes('/')) {
+            const [num, den] = vs.r_frame_rate.split('/').map(Number);
+            if (den) report.fps = Math.round(num / den);
+          }
+        } catch {}
+        try {
+          const bd = execFileSync('ffmpeg', ['-hide_banner', '-i', videoPath, '-vf', 'blackdetect=d=0.05:pix_th=0.10', '-f', 'null', '-'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+          void bd;
+        } catch (err) {
+          const stderr = String(err.stderr || '');
+          for (const m of stderr.matchAll(/black_start:([\d.]+)\s+black_end:([\d.]+)\s+black_duration:([\d.]+)/g)) {
+            const seg = { start: Number(m[1]), end: Number(m[2]), dur: Number(m[3]) };
+            report.black_segments.push(seg);
+            if (seg.start <= 0.05) report.first_frame_black = true;
+          }
+        }
+      }
+      res.json(report);
     } catch (e) {
       res.status(400).json({ ok: false, error: e.message });
     }

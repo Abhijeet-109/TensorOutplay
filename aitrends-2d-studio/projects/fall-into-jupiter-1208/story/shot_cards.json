@@ -1,0 +1,165 @@
+{
+  "project": "fall-into-jupiter-1208",
+  "cards": [
+    {
+      "id": "s001", "line": "This is what would happen if you fell into Jupiter.", "mood": "tension",
+      "what_the_audience_should_feel": "Cosmic awe and vertigo staring down at massive banded Jupiter",
+      "expr": "shocked", "pose": "fall", "talk": true, "vo_on_character": false,
+      "camera_move": "LOOP_STATE smooth push-in 1.00->1.16 toward Jupiter's banded limb & astronaut",
+      "parallax_layers": ["L0 cosmos+stars (0.06)", "L1 Milky Way nebula (0.12)", "L2 11-belt Jupiter+GRS (0.55)", "L4 Astronaut HERO (1.0)"],
+      "sfx_with_reason": "deep space hum + riser into atmospheric entry",
+      "asset_ids": ["space_cosmos_backdrop", "jupiter_planet_orb", "astronaut_suit_hero"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s002", "line": "In the first second, Jupiter's gravity yanks you down", "mood": "tension",
+      "what_the_audience_should_feel": "Sudden 2.53g gravitational yank downward",
+      "expr": "scared", "pose": "fall", "talk": true, "vo_on_character": false,
+      "camera_move": "zoomThrough accelerating dive beside astronaut + descent telemetry",
+      "parallax_layers": ["L0 cosmos (0.06)", "L2 rising Jupiter limb (0.55)", "L3 Suit Descent HUD (0.85)", "L4 Astronaut HERO (1.0)"],
+      "sfx_with_reason": "entry impact as gravity grabs the suit",
+      "asset_ids": ["space_cosmos_backdrop", "jupiter_planet_orb", "astronaut_suit_hero", "suit_telemetry_hud"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s003", "line": "at 2.5 times Earth's pull.", "mood": "dread",
+      "what_the_audience_should_feel": "Helpless acceleration toward the Great Red Spot",
+      "expr": "panic", "pose": "fall", "talk": true, "vo_on_character": false,
+      "camera_move": "close plunging chase pan across rising Great Red Spot storm",
+      "parallax_layers": ["L0 cosmos (0.06)", "L1 nebula (0.12)", "L2 giant Jupiter+GRS (0.65)", "L4 Astronaut tumbling (1.0)"],
+      "sfx_with_reason": "heartbeat + riser into freezing cloud entry",
+      "asset_ids": ["space_cosmos_backdrop", "jupiter_planet_orb", "astronaut_suit_hero"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s004", "line": "Within minutes, minus 145 degree ammonia clouds freeze your visor,", "mood": "horror",
+      "what_the_audience_should_feel": "Biting -145 C ammonia crystal frost icing over the helmet",
+      "expr": "scared", "pose": "fall", "talk": true, "vo_on_character": false,
+      "camera_move": "whip landing inside upper ammonia cloud deck with rising frost",
+      "parallax_layers": ["L0 storm gradient (0.05)", "L1 distant cloud deck (0.30)", "L2 icy wind shear (0.65)", "L4 Astronaut frost visor (1.0)"],
+      "sfx_with_reason": "howling -145 C ammonia wind",
+      "asset_ids": ["jupiter_storm_abyss", "astronaut_suit_hero", "suit_telemetry_hud"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s005", "line": "while winds whip past at", "mood": "horror",
+      "what_the_audience_should_feel": "Violent lateral turbulence buffeting the astronaut",
+      "expr": "panic", "pose": "fall", "talk": true, "vo_on_character": false,
+      "camera_move": "lateral camera whip across 600 km/h cloud shear streams",
+      "parallax_layers": ["L0 deep storm (0.05)", "L1 cloud banks (0.35)", "L2 wind streaks (0.75)", "L4 Astronaut spinning (1.0)"],
+      "sfx_with_reason": "buffeting storm buzz",
+      "asset_ids": ["jupiter_storm_abyss", "astronaut_suit_hero"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s006", "line": "600 kilometers an hour.", "mood": "horror",
+      "what_the_audience_should_feel": "Claustrophobic visor panic at 600 km/h",
+      "expr": "panic", "pose": "fall", "talk": true, "vo_on_character": false,
+      "camera_move": "tight visor close-up push-in against supersonic wind streaks",
+      "parallax_layers": ["L0 storm haze (0.05)", "L1 streaking clouds (0.35)", "L3 wind shear streaks (0.80)", "L4 macro frosted visor HERO (1.0)"],
+      "sfx_with_reason": "wind impact + rapid heartbeat",
+      "asset_ids": ["jupiter_storm_abyss", "astronaut_suit_hero"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s007", "line": "Drop deeper, and sunlight vanishes completely.", "mood": "dread",
+      "what_the_audience_should_feel": "Fading warmth and creeping abyssal darkness",
+      "expr": "worried", "pose": "fall", "talk": true, "vo_on_character": false,
+      "camera_move": "smooth downward chase as cloud deck darkens to 0% sunlight",
+      "parallax_layers": ["L0 darkening sky (0.05)", "L1 deep ammonia haze (0.30)", "L2 dark clouds (0.70)", "L4 shrinking Astronaut (1.0)"],
+      "sfx_with_reason": "low sub-riser as sunlight dies",
+      "asset_ids": ["jupiter_storm_abyss", "astronaut_suit_hero"],
+      "cut_reason": "contrast"
+    },
+    {
+      "id": "s008", "line": "Pitch black.", "mood": "horror",
+      "what_the_audience_should_feel": "Total sensory isolation lit only by chest LEDs",
+      "expr": "scared", "pose": "fall", "talk": true, "vo_on_character": false,
+      "camera_move": "tight drift in near-black abyss around glowing suit LEDs",
+      "parallax_layers": ["L0 obsidian void (0.05)", "L1 faint cloud shadows (0.30)", "L2 wind streaks (0.70)", "L4 LED-lit Astronaut (1.0)"],
+      "sfx_with_reason": "heavy isolated heartbeat",
+      "asset_ids": ["jupiter_storm_abyss", "astronaut_suit_hero"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s009", "line": "Except for lightning 10 times stronger than anything on Earth.", "mood": "horror",
+      "what_the_audience_should_feel": "Blinding shock as mega-lightning illuminates the storm",
+      "expr": "shocked", "pose": "fall", "talk": true, "vo_on_character": false,
+      "camera_move": "handheld tremor amidst branching violet-cyan mega-lightning",
+      "parallax_layers": ["L0 storm void (0.05)", "L1 backlit storm clouds (0.35)", "L3 10x mega-lightning arcs (0.80)", "L4 Astronaut flailing (1.0)"],
+      "sfx_with_reason": "twin mega-thunder cracks on bolts",
+      "asset_ids": ["jupiter_storm_abyss", "astronaut_suit_hero"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s010", "line": "Now you wait to hit the ground.", "mood": "tension",
+      "what_the_audience_should_feel": "Bracing for impact that never comes",
+      "expr": "worried", "pose": "fall", "talk": true, "vo_on_character": false,
+      "camera_move": "inverseZoom pull-back showing astronaut bracing above empty void",
+      "parallax_layers": ["L0 deep void (0.05)", "L1 storm mist (0.30)", "L2 wind streaks (0.70)", "L4 Astronaut looking down (1.0)"],
+      "sfx_with_reason": "tense heartbeat waiting for ground",
+      "asset_ids": ["jupiter_storm_abyss", "astronaut_suit_hero"],
+      "cut_reason": "contrast"
+    },
+    {
+      "id": "s011", "line": "Except Jupiter doesn't have one.", "mood": "reveal",
+      "what_the_audience_should_feel": "Mind-bending reveal of zero solid planetary surface",
+      "expr": "shocked", "pose": "fall", "talk": true, "vo_on_character": false,
+      "camera_move": "wide pan revealing endless gas abyss with zero ground",
+      "parallax_layers": ["L0 deep abyss (0.05)", "L1 drifting haze (0.30)", "L3 telemetry GROUND: NONE (0.85)", "L4 Astronaut shrinking (1.0)"],
+      "sfx_with_reason": "reveal shimmer on NO SOLID GROUND",
+      "asset_ids": ["jupiter_storm_abyss", "astronaut_suit_hero", "suit_telemetry_hud"],
+      "cut_reason": "reveal"
+    },
+    {
+      "id": "s012", "line": "At 2 million atmospheres and 10,000 degrees, gas turns into a crushing", "mood": "horror",
+      "what_the_audience_should_feel": "Suffocating thermal pressure spiking past Galileo limits",
+      "expr": "panic", "pose": "fall", "talk": true, "vo_on_character": false,
+      "camera_move": "zoomThrough descent toward blinding metallic hydrogen glow + crush HUD",
+      "parallax_layers": ["L0 thermal abyss (0.05)", "L1 plasma sparks (0.40)", "L3 Crush Telemetry HUD (0.85)", "L4 cracked Astronaut suit (1.0)"],
+      "sfx_with_reason": "pressure buzz + riser into metallic hydrogen ocean",
+      "asset_ids": ["metallic_hydrogen_ocean", "astronaut_suit_hero", "suit_telemetry_hud"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s013", "line": "ocean of liquid metallic hydrogen", "mood": "horror",
+      "what_the_audience_should_feel": "Awe & terror at scorching molten-silver hydrogen waves",
+      "expr": "panic", "pose": "fall", "talk": true, "vo_on_character": false,
+      "camera_move": "sweeping pan over surging liquid metallic hydrogen waves",
+      "parallax_layers": ["L0 thermal sky (0.05)", "L1 horizon glow (0.25)", "L2 molten metallic waves (0.65)", "L4 Astronaut plunging (1.0)"],
+      "sfx_with_reason": "deep ocean plasma impact + distant rumble",
+      "asset_ids": ["metallic_hydrogen_ocean", "astronaut_suit_hero"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s014", "line": "and you'd be flattened long before you ever reached it.", "mood": "horror",
+      "what_the_audience_should_feel": "Visceral pressure crush on the suit visor",
+      "expr": "panic", "pose": "fall", "talk": true, "vo_on_character": false,
+      "camera_move": "tight tremor push on cracked visor + pressure shockwaves",
+      "parallax_layers": ["L0 plasma abyss (0.05)", "L1 metallic wave glow (0.35)", "L2 sparks (0.70)", "L4 Suit implosion strain (1.0)"],
+      "sfx_with_reason": "metallic crash + heartbeat",
+      "asset_ids": ["metallic_hydrogen_ocean", "astronaut_suit_hero"],
+      "cut_reason": "beat"
+    },
+    {
+      "id": "s015", "line": "Knowing there's nowhere to land, would you jump in for a billion dollars?", "mood": "tension",
+      "what_the_audience_should_feel": "Direct challenge as MC narrates in foreground while astronaut still falls behind",
+      "expr": "worried", "pose": "explain", "talk": true, "vo_on_character": true,
+      "camera_move": "rackFocus pan bringing blue-hoodie MC HERO to foreground while astronaut falls in BG",
+      "parallax_layers": ["L0 cosmos+stars (0.06)", "L1 Jupiter limb (0.45)", "L2 falling Astronaut BG (0.75)", "L4 MC HERO foreground (1.0)"],
+      "sfx_with_reason": "heartbeat + subtle riser into loop question",
+      "asset_ids": ["space_cosmos_backdrop", "jupiter_planet_orb", "astronaut_suit_hero", "hero_cast"],
+      "cut_reason": "motion"
+    },
+    {
+      "id": "s016", "line": "Because...", "mood": "tension",
+      "what_the_audience_should_feel": "Seamless loop pull-back returning straight into Frame 0",
+      "expr": "shocked", "pose": "fall", "talk": true, "vo_on_character": false,
+      "camera_move": "smooth glide from MC exit back to LOOP_STATE Jupiter + Astronaut",
+      "parallax_layers": ["L0 cosmos+stars (0.06)", "L1 Milky Way nebula (0.12)", "L2 11-belt Jupiter (0.55)", "L4 Astronaut HERO (1.0)"],
+      "sfx_with_reason": "continuous space hum into frame 0",
+      "asset_ids": ["space_cosmos_backdrop", "jupiter_planet_orb", "astronaut_suit_hero"],
+      "cut_reason": "motion"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "What If You Only Ate Sugar For 2 Weeks?",
+  "duration": 42.03,
+  "music": [
+    { "start": 0.0, "end": 42.03, "mood": "clinical-pop", "intensity": 0.9 }
+  ],
+  "shots": [
+    { "id": "s001", "start": 0.0, "end": 1.5, "line": "If you stopped eating everything but sugar right now...", "in": { "type": "cut" }, "amb": { "name": "clinical_hum", "gain": -20 }, "sfx": [{ "name": "crystal_crackle", "at": 0.1, "gain": -5 }] },
+    { "id": "s002", "start": 1.5, "end": 3.0, "line": "you wouldn’t feel a thing.", "in": { "type": "cut" }, "sfx": [{ "name": "heartbeat", "at": 0.1, "gain": -8 }] },
+    { "id": "s003", "start": 3.0, "end": 4.5, "line": "For maybe, three hours.", "in": { "type": "flash", "dur": 0.2 }, "sfx": [{ "name": "liquid_drip", "at": 0.1, "gain": -6 }] },
+    { "id": "s004", "start": 4.5, "end": 6.5, "line": "Then, the sludge sets in.", "in": { "type": "whip", "dir": 1, "dur": 0.2 }, "sfx": [{ "name": "viscous_slow", "at": 0.1, "gain": -5 }] },
+    { "id": "s005", "start": 6.5, "end": 7.5, "line": "Jake thinks that’s just a sugar crash. Wrong.", "in": { "type": "cut" }, "sfx": [{ "name": "buzzer", "at": 0.0, "gain": -5 }, { "name": "glitch_snap", "at": 0.6, "gain": -4 }] },
+    { "id": "s006", "start": 7.5, "end": 10.5, "line": "By day four, your bloodstream is a literal sugar-glaze. It’s thick, viscous sludge.", "in": { "type": "zoomThrough", "dur": 0.3 }, "sfx": [{ "name": "slow_flow", "at": 0.1, "gain": -6 }] },
+    { "id": "s007", "start": 10.5, "end": 13.5, "line": "Your capillaries? They're suffocating.", "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.3 }, "sfx": [{ "name": "breath_struggle", "at": 0.2, "gain": -6 }] },
+    { "id": "s008", "start": 13.5, "end": 17.5, "line": "Glucose is everywhere outside your cells, but it can’t get inside—your insulin locks are rusted shut.", "in": { "type": "rackFocus", "dur": 0.3 }, "sfx": [{ "name": "lock_click", "at": 0.5, "gain": -7 }, { "name": "alarm_fast", "at": 2.0, "gain": -8 }] },
+    { "id": "s009", "start": 17.5, "end": 20.5, "line": "Worse—your mitochondria are bypassing fat entirely, burning nothing but sucrose.", "in": { "type": "zoomThrough", "dur": 0.3 }, "sfx": [{ "name": "fire_crackle", "at": 0.1, "gain": -7 }] },
+    { "id": "s010", "start": 20.5, "end": 24.5, "line": "You aren't just gaining weight. You are cellularly confused.", "in": { "type": "cut" }, "sfx": [{ "name": "confused_glitch", "at": 0.5, "gain": -6 }] },
+    { "id": "s011", "start": 24.5, "end": 28.0, "line": "Which breaks you first:", "in": { "type": "whip", "dir": -1, "dur": 0.2 }, "sfx": [{ "name": "stinger_low", "at": 0.1, "gain": -5 }] },
+    { "id": "s012", "start": 28.0, "end": 31.0, "line": "the brain fog,", "in": { "type": "rackFocus", "dur": 0.3 }, "sfx": [{ "name": "fog_whoosh", "at": 0.1, "gain": -7 }] },
+    { "id": "s013", "start": 31.0, "end": 34.0, "line": "the organ failure,", "in": { "type": "cut" }, "sfx": [{ "name": "organ_pulse", "at": 0.1, "gain": -7 }] },
+    { "id": "s014", "start": 34.0, "end": 37.0, "line": "or the fact that you’re physically addicted to your own collapse?", "in": { "type": "zoomThrough", "dur": 0.3 }, "sfx": [{ "name": "heart_fast", "at": 0.1, "gain": -6 }] },
+    { "id": "s015", "start": 37.0, "end": 42.03, "line": "Your metabolic flexibility is officially offline. Reset your sensitivity now.", "in": { "type": "cut" }, "sfx": [{ "name": "power_down", "at": 0.1, "gain": -5 }, { "name": "click_cta", "at": 3.0, "gain": -6 }] }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "title": "The 1-Hour Truth Filter",
+  "duration": 45.2,
+  "shots": [
+    {
+      "id": "s001",
+      "start": 0.0,
+      "end": 4.05,
+      "transition": "cutCurve",
+      "music": {
+        "mood": "mystery",
+        "intensity": 0.55
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "gain": -8,
+          "name": "audio/riser_air.wav"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s002",
+      "start": 4.05,
+      "end": 6.88,
+      "transition": "cutCurve",
+      "music": {
+        "mood": "playful",
+        "intensity": 0.65
+      },
+      "sfx": [
+        {
+          "at": 0.9,
+          "gain": -8,
+          "name": "audio/cut_hit.wav"
+        }
+      ],
+      "amb": {
+        "name": "city",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s003",
+      "start": 6.88,
+      "end": 9.82,
+      "transition": "cutCurve",
+      "music": {
+        "mood": "playful",
+        "intensity": 0.72
+      },
+      "sfx": [
+        {
+          "at": 0.05,
+          "gain": -8,
+          "name": "audio/glitch_burst.wav"
+        }
+      ],
+      "amb": {
+        "name": "city",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s004",
+      "start": 9.82,
+      "end": 12.0,
+      "transition": "zoomThrough",
+      "music": {
+        "mood": "playful",
+        "intensity": 0.72
+      },
+      "sfx": [
+        {
+          "at": 0.05,
+          "gain": -8,
+          "name": "audio/cut_hit.wav"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s005",
+      "start": 12.0,
+      "end": 14.38,
+      "transition": "inverseZoom",
+      "music": {
+        "mood": "hopeful",
+        "intensity": 0.75
+      },
+      "sfx": [
+        {
+          "at": 0.05,
+          "gain": -8,
+          "name": "audio/cut_hit.wav"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s006",
+      "start": 14.38,
+      "end": 16.04,
+      "transition": "cutCurve",
+      "music": {
+        "mood": "tension",
+        "intensity": 0.78
+      },
+      "sfx": [
+        {
+          "at": 0.04,
+          "gain": -8,
+          "name": "audio/sub_drop.wav"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s007",
+      "start": 16.04,
+      "end": 17.02,
+      "transition": "cutCurve",
+      "music": {
+        "mood": "tension",
+        "intensity": 0.82
+      },
+      "sfx": [
+        {
+          "at": 0.02,
+          "gain": -8,
+          "name": "audio/cut_hit.wav"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s008",
+      "start": 17.02,
+      "end": 19.44,
+      "transition": "cutCurve",
+      "music": {
+        "mood": "tension",
+        "intensity": 0.85
+      },
+      "sfx": [
+        {
+          "at": 0.05,
+          "gain": -8,
+          "name": "audio/glitch_burst.wav"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s009",
+      "start": 19.44,
+      "end": 21.3,
+      "transition": "zoomThrough",
+      "music": {
+        "mood": "tension",
+        "intensity": 0.88
+      },
+      "sfx": [
+        {
+          "at": 0.04,
+          "gain": -8,
+          "name": "audio/riser_dark.wav"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s010",
+      "start": 21.3,
+      "end": 22.96,
+      "transition": "cutCurve",
+      "music": {
+        "mood": "tension",
+        "intensity": 0.9
+      },
+      "sfx": [
+        {
+          "at": 0.04,
+          "gain": -8,
+          "name": "audio/cut_hit.wav"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s011",
+      "start": 22.96,
+      "end": 25.18,
+      "transition": "cutCurve",
+      "music": {
+        "mood": "tension",
+        "intensity": 0.85
+      },
+      "sfx": [
+        {
+          "at": 0.05,
+          "gain": -8,
+          "name": "audio/sub_drop.wav"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s012",
+      "start": 25.18,
+      "end": 26.35,
+      "transition": "cutCurve",
+      "music": {
+        "mood": "tension",
+        "intensity": 0.9
+      },
+      "sfx": [
+        {
+          "at": 0.02,
+          "gain": -8,
+          "name": "audio/cut_hit.wav"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s013",
+      "start": 26.35,
+      "end": 27.3,
+      "transition": "cutCurve",
+      "music": {
+        "mood": "tension",
+        "intensity": 0.9
+      },
+      "sfx": [
+        {
+          "at": 0.02,
+          "gain": -8,
+          "name": "audio/cut_hit.wav"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s014",
+      "start": 27.3,
+      "end": 28.1,
+      "transition": "cutCurve",
+      "music": {
+        "mood": "tension",
+        "intensity": 0.92
+      },
+      "sfx": [
+        {
+          "at": 0.02,
+          "gain": -8,
+          "name": "audio/glitch_burst.wav"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s015",
+      "start": 28.1,
+      "end": 30.86,
+      "transition": "zoomThrough",
+      "music": {
+        "mood": "tension",
+        "intensity": 0.92
+      },
+      "sfx": [
+        {
+          "at": 0.05,
+          "gain": -8,
+          "name": "audio/riser_dark.wav"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s016",
+      "start": 30.86,
+      "end": 33.34,
+      "transition": "cutCurve",
+      "music": {
+        "mood": "tension",
+        "intensity": 0.95
+      },
+      "sfx": [
+        {
+          "at": 0.05,
+          "gain": -8,
+          "name": "tick"
+        },
+        {
+          "at": 0.85,
+          "gain": -8,
+          "name": "tick"
+        },
+        {
+          "at": 1.65,
+          "gain": -8,
+          "name": "tick"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s017",
+      "start": 33.34,
+      "end": 35.24,
+      "transition": "cutCurve",
+      "music": {
+        "mood": "tension",
+        "intensity": 0.95
+      },
+      "sfx": [
+        {
+          "at": 0.04,
+          "gain": -8,
+          "name": "audio/cut_hit.wav"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s018",
+      "start": 35.24,
+      "end": 37.05,
+      "transition": "cutCurve",
+      "music": {
+        "mood": "tension",
+        "intensity": 0.98
+      },
+      "sfx": [
+        {
+          "at": 0.05,
+          "gain": -8,
+          "name": "heartbeat"
+        },
+        {
+          "at": 0.65,
+          "gain": -8,
+          "name": "heartbeat"
+        },
+        {
+          "at": 1.25,
+          "gain": -8,
+          "name": "heartbeat"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s019",
+      "start": 37.05,
+      "end": 41.8,
+      "transition": "inverseZoom",
+      "music": {
+        "mood": "playful",
+        "intensity": 0.78
+      },
+      "sfx": [
+        {
+          "at": 0.05,
+          "gain": -8,
+          "name": "audio/sub_drop.wav"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    },
+    {
+      "id": "s020",
+      "start": 41.8,
+      "end": 45.2,
+      "transition": "cutCurve",
+      "music": {
+        "mood": "tension",
+        "intensity": 0.82
+      },
+      "sfx": [
+        {
+          "at": 0.05,
+          "gain": -8,
+          "name": "audio/cut_hit.wav"
+        }
+      ],
+      "amb": {
+        "name": "hum",
+        "gain": -22
+      }
+    }
+  ]
+}

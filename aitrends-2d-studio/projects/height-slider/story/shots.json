@@ -1,0 +1,32 @@
+{
+  "title": "The Height Slider",
+  "duration": 40.5,
+  "music": [
+    { "start": 0.00,  "end": 4.00,  "mood": "mystery", "intensity": 0.55 },
+    { "start": 4.00,  "end": 10.78, "mood": "hopeful", "intensity": 0.72 },
+    { "start": 10.78, "end": 26.68, "mood": "playful", "intensity": 0.68 },
+    { "start": 26.68, "end": 40.50, "mood": "tension", "intensity": 0.88 }
+  ],
+  "shots": [
+    { "id": "s001", "start": 0.00, "end": 2.15, "in": { "type": "cut" }, "line": "You get a slider that borrows 8 cm", "amb": { "name": "hum", "gain": -25 }, "sfx": [{ "name": "audio/sub_drop.wav", "at": 0.02, "gain": -6 }] },
+    { "id": "s002", "start": 2.15, "end": 4.00, "in": { "type": "zoomThrough", "dur": 0.18 }, "line": "of height from any friend.", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "audio/riser_air.wav", "at": 0.15, "gain": -8 }] },
+    { "id": "s003", "start": 4.00, "end": 5.74, "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.18 }, "line": "You slide it up before your date.", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "shimmer", "at": 0.30, "gain": -9 }] },
+    { "id": "s004", "start": 5.74, "end": 7.90, "in": { "type": "inverseZoom", "dur": 0.22 }, "line": "Instantly, you hit 6 foot 2.", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "audio/cut_hit.wav", "at": 0.05, "gain": -5 }, { "name": "ding", "at": 0.45, "gain": -9, "pitch": 1.2 }] },
+    { "id": "s005", "start": 7.90, "end": 9.08, "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.16 }, "line": "Clothes fit better.", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [] },
+    { "id": "s006", "start": 9.08, "end": 10.78, "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.18 }, "line": "Everyone turns their head.", "amb": { "name": "city", "gain": -24 }, "sfx": [{ "name": "shimmer", "at": 0.20, "gain": -9 }] },
+    { "id": "s007", "start": 10.78, "end": 12.00, "in": { "type": "rackFocus", "dur": 0.18 }, "line": "Then Jake walks in.", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "whoosh", "at": 0.08, "gain": -8, "pitch": 0.85 }] },
+    { "id": "s008", "start": 12.00, "end": 13.96, "in": { "type": "cutCurve", "axis": "y", "dir": 1, "dur": 0.18 }, "line": "His hoodie drags on the floor.", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "audio/sub_drop.wav", "at": 0.05, "gain": -7 }] },
+    { "id": "s009", "start": 13.96, "end": 16.84, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.18 }, "line": "One rule. You cannot spread it across strangers.", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "audio/glitch_burst.wav", "at": 0.70, "gain": -7 }] },
+    { "id": "s010", "start": 16.84, "end": 19.04, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.18 }, "line": "You cannot undo it after midnight.", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "audio/glitch_burst.wav", "at": 0.45, "gain": -7 }] },
+    { "id": "s011", "start": 19.04, "end": 22.00, "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.20 }, "line": "He just dropped 8 cm below his shelf.", "amb": { "name": "roomtone", "gain": -25 }, "sfx": [{ "name": "hit", "at": 0.85, "gain": -8, "pitch": 1.2 }] },
+    { "id": "s012", "start": 22.00, "end": 23.78, "in": { "type": "inverseZoom", "dur": 0.20 }, "line": "6 foot 2 for life.", "amb": { "name": "city", "gain": -25 }, "sfx": [{ "name": "ding", "at": 0.30, "gain": -9 }] },
+    { "id": "s013", "start": 23.78, "end": 26.68, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.20 }, "line": "Or Jake needing a step stool for the fridge.", "amb": { "name": "roomtone", "gain": -26 }, "sfx": [{ "name": "audio/riser_dark.wav", "at": 0.80, "gain": -8 }] },
+    { "id": "s014", "start": 26.68, "end": 28.22, "in": { "type": "cutCurve", "axis": "y", "dir": -1, "dur": 0.18 }, "line": "The slider flashes red.", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "audio/cut_hit.wav", "at": 0.04, "gain": -5 }] },
+    { "id": "s015", "start": 28.22, "end": 30.22, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.16 }, "line": "10, 9, 8.", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "tick", "at": 0.05, "gain": -6, "pitch": 1.2 }, { "name": "tick", "at": 0.70, "gain": -6, "pitch": 1.25 }, { "name": "tick", "at": 1.35, "gain": -6, "pitch": 1.3 }] },
+    { "id": "s016", "start": 30.22, "end": 31.30, "in": { "type": "cutCurve", "axis": "x", "dir": 1, "dur": 0.16 }, "line": "Keep your height.", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "heartbeat", "at": 0.20, "gain": -7 }] },
+    { "id": "s017", "start": 31.30, "end": 32.88, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.16 }, "line": "Or save Jake.", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "heartbeat", "at": 0.20, "gain": -7 }] },
+    { "id": "s018", "start": 32.88, "end": 34.80, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.16 }, "line": "3, 2, 1.", "amb": { "name": "hum", "gain": -21 }, "sfx": [{ "name": "tick", "at": 0.05, "gain": -6, "pitch": 1.35 }, { "name": "tick", "at": 0.68, "gain": -6, "pitch": 1.45 }, { "name": "tick", "at": 1.35, "gain": -6, "pitch": 1.55 }] },
+    { "id": "s019", "start": 34.80, "end": 37.50, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.18 }, "line": "Send this to the short friend", "amb": { "name": "roomtone", "gain": -25 }, "sfx": [{ "name": "audio/sub_drop.wav", "at": 0.04, "gain": -6 }] },
+    { "id": "s020", "start": 37.50, "end": 40.50, "in": { "type": "cutCurve", "axis": "x", "dir": -1, "dur": 0.18 }, "line": "you'd never steal a centimeter from.", "amb": { "name": "roomtone", "gain": -25 }, "sfx": [{ "name": "ding", "at": 0.25, "gain": -9, "pitch": 1.1 }] }
+  ]
+}

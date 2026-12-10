@@ -1,0 +1,24 @@
+{
+ "title": "The Last Seat on the Bunker",
+ "aspect": "9:16",
+ "resolution": "1080p",
+ "fps": 60,
+ "style": "dusk",
+ "voiceover": "input/voiceover.mp3",
+ "script": null,
+ "duration": 25.45,
+ "captions": false,
+ "seamlessLoop": true,
+ "bars": null,
+ "fadeIn": 0,
+ "fadeOut": 0,
+ "music": {
+  "enabled": true,
+  "gainDb": -17
+ },
+ "sfx": {
+  "enabled": true,
+  "gainDb": -5
+ },
+ "loudness": -14
+}

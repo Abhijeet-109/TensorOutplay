@@ -144,3 +144,14 @@
    - `instagram.md`: `REEL CAPTION` (2026 NLP keyword-optimized hook + breakdown + CTA + **strictly max 5 hashtags**), `FIRST COMMENT SEED`, `POSTING TIMING`.
 3. **Never Copy-Paste Content From Other Videos:** Match the **FORMAT**, write 100% original copy grounded in the target video's `Script.txt` / `story/shots.json` / `FACTS.md`.
 4. **Never Trust Stale Cached Analytics:** Always run `yt_analytics.py` / `ig_analytics.py` (and check `generated_at`) before citing live metrics.
+
+
+---
+
+## 4. Sculta 3D Engine & Skill (`sculta` / `sculta-3d v0.4.6`) — Added 2026-12-09
+
+- **Skill Installed:** `.agents/skills/sculta/SKILL.md` (from `https://github.com/wrong-nebula/sculta`).
+- **Runtime:** Pure-Rust WASM CLI (`sculta 0.4.6`, Node.js `v22.23.1`; `cargo` not installed). Runs offline via `npx` only if `npm install -g sculta-3d` is installed (pending user approval), or directly via the cloned CLI at `C:\Users\abhijeet\.gemini\antigravity\brain\5987e0bb-3575-4b07-9352-523f6ac271d2\scratch\sculta\bin\sculta.mjs`.
+- **Verified First Run (`3d_models/keyboard/`):** Built a 61-key ANSI 60% mechanical keyboard (`keyboard.sculta` -> `keyboard.glb`, `keyboard_iso.png`, `keyboard_quad.png`, `keyboard_blueprint.svg`) in **72.22 ms** (`--strict --scene`, all 5 parts `WT=ok NM=0 B=0`).
+  - *Lesson:* For wide rectangular keycaps (`6.25u` Spacebar, modifiers), use `box(...) | bevel(top_rim, 2.0, segs=1)` instead of `loft(..., segs=8)` to avoid corner twist, and combine mesh lists with `union(list1) | add(list2)` (`+` on lists is not concatenation in `Sculta-Pipe`).
+- **Video Pipeline Fit:** Sculta is a **static geometry/CAD & prop builder** (no built-in skeletal rigging or timeline rendering). Use it to generate multi-part `.glb` mechanical props (e.g., drill machine, desk sets, pixel/low-poly 3D props, modular stickman parts) in milliseconds, then load those `.glb` assets into **Three.js / HyperFrames** to animate and render MP4s.

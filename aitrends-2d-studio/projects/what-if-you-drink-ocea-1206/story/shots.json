@@ -1,0 +1,22 @@
+{
+  "title": "Drinking Ocean Water",
+  "duration": 27.70,
+  "music": [
+    { "start": 0.00, "end": 27.70, "mood": "tension", "intensity": 0.68 }
+  ],
+  "shots": [
+    { "id": "s001", "start": 0.00, "end": 1.48, "mood": "tension", "in": { "type": "cut" }, "line": "Drinking ocean water", "amb": { "name": "wind", "gain": -24 }, "sfx": [{ "name": "riser", "at": 0.80, "gain": -10, "dur": 0.65 }] },
+    { "id": "s002", "start": 1.48, "end": 3.55, "mood": "tension", "in": { "type": "zoomThrough", "dur": 0.08 }, "line": "sounds like a terrible idea.", "amb": { "name": "wind", "gain": -25 }, "sfx": [{ "name": "heartbeat", "at": 0.14, "gain": -6, "dur": 0.75 }] },
+    { "id": "s003", "start": 3.55, "end": 5.05, "mood": "reveal", "in": { "type": "zoomThrough", "dur": 0.08 }, "line": "Your kidneys agree.", "amb": { "name": "hum", "gain": -24 }, "sfx": [{ "name": "heartbeat", "at": 0.10, "gain": -6, "dur": 0.70 }, { "name": "shimmer", "at": 0.35, "gain": -9, "dur": 0.80 }] },
+    { "id": "s004", "start": 5.05, "end": 7.10, "mood": "tension", "in": { "type": "rackFocus", "dur": 0.08 }, "line": "All that salt makes your body", "amb": { "name": "hum", "gain": -23 }, "sfx": [{ "name": "buzz", "at": 0.10, "gain": -10, "dur": 1.30 }, { "name": "riser", "at": 1.25, "gain": -9, "dur": 0.80 }] },
+    { "id": "s005", "start": 7.10, "end": 9.05, "mood": "dread", "in": { "type": "cut" }, "line": "use more water just to get rid of it.", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "impact", "at": 0.10, "gain": -8, "dur": 0.90 }, { "name": "tick", "at": 1.15, "gain": -7 }] },
+    { "id": "s006", "start": 9.05, "end": 11.15, "mood": "tension", "in": { "type": "whip", "axis": "y", "dir": -1, "dur": 0.08 }, "line": "Congratulations, you drank water", "amb": { "name": "wind", "gain": -23 }, "sfx": [{ "name": "hit", "at": 0.06, "gain": -8, "dur": 0.50 }] },
+    { "id": "s007", "start": 11.15, "end": 13.30, "mood": "dread", "in": { "type": "zoomThrough", "dur": 0.08 }, "line": "and somehow got even thirstier.", "amb": { "name": "hum", "gain": -23 }, "sfx": [{ "name": "heartbeat", "at": 0.16, "gain": -6, "dur": 0.80 }, { "name": "riser", "at": 1.30, "gain": -8, "dur": 0.90 }] },
+    { "id": "s008", "start": 13.30, "end": 15.65, "mood": "dread", "in": { "type": "inverseZoom", "dur": 0.10 }, "line": "Now imagine day three on a lifeboat.", "amb": { "name": "wind", "gain": -21 }, "sfx": [{ "name": "impact", "at": 0.04, "gain": -7, "dur": 0.95 }, { "name": "thunder", "at": 0.45, "gain": -12, "dur": 1.40 }] },
+    { "id": "s009", "start": 15.65, "end": 18.25, "mood": "dread", "in": { "type": "cut" }, "line": "No rain, no rescue,", "amb": { "name": "wind", "gain": -20 }, "sfx": [{ "name": "wind", "at": 0.20, "gain": -10, "dur": 1.60 }] },
+    { "id": "s010", "start": 18.25, "end": 21.12, "mood": "tension", "in": { "type": "zoomThrough", "dur": 0.08 }, "line": "just endless ocean and one cup of seawater.", "amb": { "name": "wind", "gain": -23 }, "sfx": [{ "name": "riser", "at": 1.15, "gain": -9, "dur": 1.10 }, { "name": "heartbeat", "at": 2.15, "gain": -6, "dur": 0.75 }] },
+    { "id": "s011", "start": 21.12, "end": 22.76, "mood": "horror", "in": { "type": "zoomThrough", "dur": 0.08 }, "line": "Your throat is begging,", "amb": { "name": "hum", "gain": -22 }, "sfx": [{ "name": "hit", "at": 0.05, "gain": -7, "dur": 0.50 }, { "name": "heartbeat", "at": 0.45, "gain": -5, "dur": 0.75 }] },
+    { "id": "s012", "start": 22.76, "end": 24.78, "mood": "horror", "in": { "type": "cut" }, "line": "your brain is losing the argument,", "amb": { "name": "hum", "gain": -21 }, "sfx": [{ "name": "buzz", "at": 0.12, "gain": -9, "dur": 1.20 }, { "name": "riser", "at": 1.00, "gain": -8, "dur": 0.95 }] },
+    { "id": "s013", "start": 24.78, "end": 27.70, "mood": "tension", "in": { "type": "rackFocus", "dur": 0.08 }, "line": "and that's how desperate you'd have to be to consider", "amb": { "name": "wind", "gain": -24 }, "sfx": [{ "name": "heartbeat", "at": 0.20, "gain": -6, "dur": 0.80 }] }
+  ]
+}

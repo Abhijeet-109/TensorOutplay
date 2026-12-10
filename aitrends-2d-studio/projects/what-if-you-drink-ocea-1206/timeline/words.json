@@ -1,0 +1,375 @@
+{
+ "source": "whisper:small",
+ "words": [
+  {
+   "word": "Drinking",
+   "start": 0.0,
+   "end": 0.54
+  },
+  {
+   "word": "ocean",
+   "start": 0.54,
+   "end": 1.04
+  },
+  {
+   "word": "water",
+   "start": 1.04,
+   "end": 1.48
+  },
+  {
+   "word": "sounds",
+   "start": 1.48,
+   "end": 2.28
+  },
+  {
+   "word": "like",
+   "start": 2.28,
+   "end": 2.52
+  },
+  {
+   "word": "a",
+   "start": 2.52,
+   "end": 2.62
+  },
+  {
+   "word": "terrible",
+   "start": 2.62,
+   "end": 2.9
+  },
+  {
+   "word": "idea.",
+   "start": 2.9,
+   "end": 3.38
+  },
+  {
+   "word": "Your",
+   "start": 3.7,
+   "end": 3.96
+  },
+  {
+   "word": "kidneys",
+   "start": 3.96,
+   "end": 4.28
+  },
+  {
+   "word": "agree.",
+   "start": 4.28,
+   "end": 4.68
+  },
+  {
+   "word": "All",
+   "start": 5.2,
+   "end": 5.42
+  },
+  {
+   "word": "that",
+   "start": 5.42,
+   "end": 5.6
+  },
+  {
+   "word": "salt",
+   "start": 5.6,
+   "end": 5.94
+  },
+  {
+   "word": "makes",
+   "start": 5.94,
+   "end": 6.2
+  },
+  {
+   "word": "your",
+   "start": 6.2,
+   "end": 6.36
+  },
+  {
+   "word": "body",
+   "start": 6.36,
+   "end": 6.64
+  },
+  {
+   "word": "use",
+   "start": 6.64,
+   "end": 6.92
+  },
+  {
+   "word": "more",
+   "start": 6.92,
+   "end": 7.24
+  },
+  {
+   "word": "water",
+   "start": 7.24,
+   "end": 7.64
+  },
+  {
+   "word": "just",
+   "start": 7.64,
+   "end": 7.94
+  },
+  {
+   "word": "to",
+   "start": 7.94,
+   "end": 8.14
+  },
+  {
+   "word": "get",
+   "start": 8.14,
+   "end": 8.26
+  },
+  {
+   "word": "rid",
+   "start": 8.26,
+   "end": 8.46
+  },
+  {
+   "word": "of",
+   "start": 8.46,
+   "end": 8.6
+  },
+  {
+   "word": "it",
+   "start": 8.6,
+   "end": 8.78
+  },
+  {
+   "word": "Congratulations,",
+   "start": 9.22,
+   "end": 9.54
+  },
+  {
+   "word": "you",
+   "start": 10.1,
+   "end": 10.5
+  },
+  {
+   "word": "drank",
+   "start": 10.5,
+   "end": 10.72
+  },
+  {
+   "word": "water",
+   "start": 10.72,
+   "end": 11.08
+  },
+  {
+   "word": "and",
+   "start": 11.08,
+   "end": 11.42
+  },
+  {
+   "word": "somehow",
+   "start": 11.42,
+   "end": 11.88
+  },
+  {
+   "word": "got",
+   "start": 11.88,
+   "end": 12.14
+  },
+  {
+   "word": "even",
+   "start": 12.14,
+   "end": 12.36
+  },
+  {
+   "word": "thirstier.",
+   "start": 12.36,
+   "end": 13.02
+  },
+  {
+   "word": "Now",
+   "start": 13.48,
+   "end": 13.7
+  },
+  {
+   "word": "imagine",
+   "start": 13.7,
+   "end": 14.08
+  },
+  {
+   "word": "day",
+   "start": 14.08,
+   "end": 14.4
+  },
+  {
+   "word": "three",
+   "start": 14.4,
+   "end": 14.78
+  },
+  {
+   "word": "on",
+   "start": 14.78,
+   "end": 15.02
+  },
+  {
+   "word": "a",
+   "start": 15.02,
+   "end": 15.14
+  },
+  {
+   "word": "lifeboat",
+   "start": 15.14,
+   "end": 15.64
+  },
+  {
+   "word": "No",
+   "start": 15.64,
+   "end": 16.26
+  },
+  {
+   "word": "rain",
+   "start": 16.26,
+   "end": 16.64
+  },
+  {
+   "word": "no",
+   "start": 16.64,
+   "end": 17.22
+  },
+  {
+   "word": "rescue",
+   "start": 17.22,
+   "end": 17.68
+  },
+  {
+   "word": "just",
+   "start": 17.68,
+   "end": 18.28
+  },
+  {
+   "word": "endless",
+   "start": 18.28,
+   "end": 18.8
+  },
+  {
+   "word": "ocean",
+   "start": 18.8,
+   "end": 19.3
+  },
+  {
+   "word": "and",
+   "start": 19.3,
+   "end": 19.92
+  },
+  {
+   "word": "one",
+   "start": 19.92,
+   "end": 20.22
+  },
+  {
+   "word": "cup",
+   "start": 20.22,
+   "end": 20.46
+  },
+  {
+   "word": "of",
+   "start": 20.46,
+   "end": 20.62
+  },
+  {
+   "word": "seawater",
+   "start": 20.62,
+   "end": 21.12
+  },
+  {
+   "word": "Your",
+   "start": 21.12,
+   "end": 21.78
+  },
+  {
+   "word": "throat",
+   "start": 21.78,
+   "end": 22.14
+  },
+  {
+   "word": "is",
+   "start": 22.14,
+   "end": 22.36
+  },
+  {
+   "word": "begging",
+   "start": 22.36,
+   "end": 22.76
+  },
+  {
+   "word": "your",
+   "start": 22.76,
+   "end": 23.26
+  },
+  {
+   "word": "brain",
+   "start": 23.26,
+   "end": 23.66
+  },
+  {
+   "word": "is",
+   "start": 23.66,
+   "end": 23.92
+  },
+  {
+   "word": "losing",
+   "start": 23.92,
+   "end": 24.24
+  },
+  {
+   "word": "the",
+   "start": 24.24,
+   "end": 24.46
+  },
+  {
+   "word": "argument",
+   "start": 24.46,
+   "end": 24.78
+  },
+  {
+   "word": "and",
+   "start": 24.78,
+   "end": 25.32
+  },
+  {
+   "word": "that's",
+   "start": 25.32,
+   "end": 25.74
+  },
+  {
+   "word": "how",
+   "start": 25.74,
+   "end": 25.86
+  },
+  {
+   "word": "desperate",
+   "start": 25.86,
+   "end": 26.3
+  },
+  {
+   "word": "you'd",
+   "start": 26.3,
+   "end": 26.58
+  },
+  {
+   "word": "have",
+   "start": 26.58,
+   "end": 26.7
+  },
+  {
+   "word": "to",
+   "start": 26.7,
+   "end": 26.84
+  },
+  {
+   "word": "be",
+   "start": 26.84,
+   "end": 27.02
+  },
+  {
+   "word": "to",
+   "start": 27.02,
+   "end": 27.14
+  },
+  {
+   "word": "consider",
+   "start": 27.14,
+   "end": 27.44
+  }
+ ]
+}
